@@ -49,38 +49,58 @@
           <option value="es">Español</option>
         </select>
         <details class="tools">
-          <summary data-i18n="nav.tools">tools ▾</summary>
+          <summary data-i18n="nav.tools">Tools ▾</summary>
           <div class="tools-menu">
-            <a href="/image-to-pixel-art/" data-i18n="nav.pixel">image → pixel art</a>
-            <a href="/normal-map/" data-i18n="nav.normal">normal map</a>
-            <a href="/pixel-art-upscaler/" data-i18n="nav.upscale">upscaler</a>
-            <a href="/sprite-sheet/" data-i18n="nav.sheet">sprite sheet</a>
-            <a href="/editor/" data-i18n="nav.editor">effects editor</a>
-            <a href="/templates/" data-i18n="nav.templates">game templates</a>
-            <a href="/free-assets/" data-i18n="nav.assets">free assets</a>
+            <a href="/image-to-pixel-art/" data-i18n="nav.pixel">Image → Pixel Art</a>
+            <a href="/normal-map/" data-i18n="nav.normal">Normal Map</a>
+            <a href="/pixel-art-upscaler/" data-i18n="nav.upscale">Pixel Upscaler</a>
+            <a href="/sprite-sheet/" data-i18n="nav.sheet">Sprite Sheet &amp; GIF</a>
+            <a href="/editor/" data-i18n="nav.editor">Effects Editor</a>
+            <a href="/templates/" data-i18n="nav.templates">Templates</a>
+            <a href="/free-assets/" data-i18n="nav.assets">Free Assets</a>
             <a href="/free-resources/" data-i18n="fr.h1">More free game assets</a>
           </div>
         </details>
-        <a href="/credits/" data-i18n="nav.credits">credits</a>
+        <a href="/credits/" data-i18n="nav.credits">Credits</a>
       </nav>
     </div>
   </header>
 
-  <section class="home-band" aria-labelledby="effects-title">
-    <h1 id="effects-title" data-i18n="effects.h1">Pixel effects library</h1>
-    <p class="lede" data-i18n="effects.lede">Browse 244 pixel effects from pixelfx (MIT). Open an effect to preview, recolor and export sprite sheets, GIFs or sound.</p>
+  <section class="effects-hero" aria-labelledby="effects-title">
+    <div class="effects-hero-in">
+      <div class="effects-hero-copy">
+        <h1 id="effects-title" data-i18n="effects.h1">Pixel effects library</h1>
+        <p class="lede" data-i18n="effects.lede">Browse 244 pixel effects from pixelfx (MIT). Open an effect to preview, recolor and export sprite sheets, GIFs or sound.</p>
+      </div>
+      <div class="effects-hero-controls">
+        <button id="sidebar-toggle" class="btn sidebar-toggle" type="button" aria-expanded="true" aria-controls="effects">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M7.5 3.5v13"/></svg>
+          <span id="sidebar-toggle-label" data-i18n="effects.sidebarHide">Hide sidebar</span>
+        </button>
+      </div>
+    </div>
   </section>
-  <div class="bar" id="effects">
-    <div class="bar-in">
-      <div class="chips" id="chips" role="toolbar" aria-label="Effect categories" data-i18n-aria="home.catsAria"></div>
-      <input id="q" type="search" placeholder="search 244 effects…  ( / )" aria-label="Search effects" data-i18n-ph="home.searchPh" data-i18n-aria="home.searchAria" autocomplete="off">
-      <button id="cat-toggle" class="cat-toggle" type="button" aria-expanded="false" aria-controls="chips">categories ▾</button>
+
+  <div class="effects-shell" id="effects-shell">
+    <aside class="bar effects-sidebar" id="effects" aria-label="Effect categories" data-i18n-aria="home.catsAria">
+      <div class="bar-in">
+        <div class="effects-search-row">
+          <input id="q" type="search" placeholder="search 244 effects…  ( / )" aria-label="Search effects" data-i18n-ph="home.searchPh" data-i18n-aria="home.searchAria" autocomplete="off">
+          <button id="cat-toggle" class="cat-toggle" type="button" aria-expanded="false" aria-controls="chips">categories ▾</button>
+        </div>
+        <div class="chips" id="chips" role="toolbar" aria-label="Effect categories" data-i18n-aria="home.catsAria"></div>
+      </div>
+    </aside>
+
+    <div class="effects-content">
+      <div class="effects-status" id="effects-status">
+        <span id="effects-count" class="effects-count" role="status"></span>
+        <button id="effects-reset" class="effects-reset" type="button" hidden data-i18n="effects.clearFilter">Reset</button>
+      </div>
+      <main class="grid-main" id="grid"></main>
+      <p class="empty" id="none" hidden data-i18n-html="home.empty">Nothing matches that. Try <b>fire</b>, <b>slash</b> or <b>loop</b>.</p>
     </div>
   </div>
-
-
-  <main class="grid-main" id="grid"></main>
-  <p class="empty" id="none" hidden data-i18n-html="home.empty">Nothing matches that. Try <b>fire</b>, <b>slash</b> or <b>loop</b>.</p>
 
   <footer>
     <div class="foot-in">

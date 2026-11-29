@@ -130,10 +130,15 @@ function chips() {
   for (const s of sections) mk(s.id, catLabel(s.id), s.list.length);
 }
 
-// ---- mobile: categories hide behind a toggle so the first screen shows tiles
+// ---- mobile drawer & desktop collapsible sidebar
 
 const catToggle = $<HTMLButtonElement>("#cat-toggle");
 const chipsBox = $("#chips");
+const shell = document.querySelector<HTMLElement>("#effects-shell");
+const sidebarToggle = document.querySelector<HTMLButtonElement>("#sidebar-toggle");
+const sidebarToggleLabel = document.querySelector<HTMLElement>("#sidebar-toggle-label");
+const countEl = document.querySelector<HTMLElement>("#effects-count");
+const resetBtn = document.querySelector<HTMLButtonElement>("#effects-reset");
 
 /** The toggle names the active category (and shows ▾/▴ for the drawer state). */
 function syncCatToggle() {
@@ -142,14 +147,33 @@ function syncCatToggle() {
   catToggle.dataset.on = String(state.cat !== "all");
 }
 
+function syncSidebarToggle() {
+  if (!shell || !sidebarToggle || !sidebarToggleLabel) return;
+  const collapsed = shell.classList.contains("sidebar-collapsed");
+  sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+  sidebarToggleLabel.textContent = t(collapsed ? "effects.sidebarShow" : "effects.sidebarHide");
+}
+
+sidebarToggle?.addEventListener("click", () => {
+  shell?.classList.toggle("sidebar-collapsed");
+  syncSidebarToggle();
+});
+
+resetBtn?.addEventListener("click", () => {
+  const qInput = $("#q") as HTMLInputElement;
+  qInput.value = "";
+  state.q = "";
+  setCat("all");
+});
+
 catToggle.addEventListener("click", () => {
   const open = chipsBox.classList.toggle("open");
   catToggle.setAttribute("aria-expanded", String(open));
   syncCatToggle();
 });
 
-// a desktop-width window shows the chip row itself; don't leave drawer state behind
-matchMedia("(max-width: 940px)").addEventListener("change", (e) => {
+// a desktop-width window shows the sidebar itself; don't leave drawer state behind
+matchMedia("(max-width: 1099px)").addEventListener("change", (e) => {
   if (!e.matches) {
     chipsBox.classList.remove("open");
     catToggle.setAttribute("aria-expanded", "false");
@@ -195,6 +219,13 @@ function filter() {
     s.sec.hidden = !any;
   }
   $("#none").hidden = shown > 0;
+  if (countEl) {
+    const activeName = state.cat === "all" ? t("home.all") : catLabel(state.cat);
+    countEl.textContent = `${activeName} · ${t("effects.showing", { shown, total: CATALOG.length })}`;
+  }
+  if (resetBtn) {
+    resetBtn.hidden = state.cat === "all" && !q;
+  }
 }
 
 // ---- keyboard-friendly search
@@ -251,6 +282,8 @@ applyStaticText();
 mountLangSwitcher();
 mountToolsMenu();
 syncHeaderOffset();
+syncSidebarToggle();
+filter();
 document.title = t("effects.h1") + " – PixJuice";
 onLocaleChange(() => {
   document.title = t("effects.h1") + " – PixJuice";
@@ -265,5 +298,6 @@ onLocaleChange(() => {
   }
   for (const c of chipLabels) c.node.textContent = c.id === "all" ? t("home.all") : catLabel(c.id);
   syncCatToggle();
+  syncSidebarToggle();
   filter();
 });
