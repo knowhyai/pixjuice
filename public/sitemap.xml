@@ -1,68 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pixjuice.pages.dev/</loc>
+    <loc>https://pixjuice.knowhy.net/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://pixjuice.knowhy.net/sprite-sheet/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/sprite-sheet/</loc>
+    <loc>https://pixjuice.knowhy.net/editor/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/editor/</loc>
+    <loc>https://pixjuice.knowhy.net/image-to-pixel-art/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/image-to-pixel-art/</loc>
+    <loc>https://pixjuice.knowhy.net/normal-map/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/normal-map/</loc>
+    <loc>https://pixjuice.knowhy.net/pixel-art-upscaler/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/pixel-art-upscaler/</loc>
+    <loc>https://pixjuice.knowhy.net/templates/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/templates/</loc>
+    <loc>https://pixjuice.knowhy.net/templates/gacha/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/templates/gacha/</loc>
+    <loc>https://pixjuice.knowhy.net/templates/save-load/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/templates/save-load/</loc>
+    <loc>https://pixjuice.knowhy.net/templates/settlement/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/templates/settlement/</loc>
+    <loc>https://pixjuice.knowhy.net/free-assets/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
+  <url><loc>https://pixjuice.knowhy.net/free-resources/</loc></url>
   <url>
-    <loc>https://pixjuice.pages.dev/free-assets/</loc>
-    <lastmod>2026-11-10</lastmod>
-  </url>
-  <url><loc>https://pixjuice.pages.dev/free-resources/</loc></url>
-  <url>
-    <loc>https://pixjuice.pages.dev/feel/</loc>
+    <loc>https://pixjuice.knowhy.net/feel/</loc>
     <lastmod>2026-11-11</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/feel/hit/</loc>
+    <loc>https://pixjuice.knowhy.net/feel/hit/</loc>
     <lastmod>2026-11-11</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/feel/boss-hp/</loc>
+    <loc>https://pixjuice.knowhy.net/feel/boss-hp/</loc>
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/feel/jump/</loc>
+    <loc>https://pixjuice.knowhy.net/feel/jump/</loc>
   </url>
-  <url><loc>https://pixjuice.pages.dev/effects/</loc></url>
-  <url><loc>https://pixjuice.pages.dev/feel/move/</loc></url>
-  <url><loc>https://pixjuice.pages.dev/feel/camera/</loc></url>
-  <url><loc>https://pixjuice.pages.dev/feel/spring/</loc></url>
-  <url><loc>https://pixjuice.pages.dev/free-icons/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/effects/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/feel/move/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/feel/camera/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/feel/spring/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/free-icons/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/about/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/privacy/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/terms/</loc></url>
+  <url><loc>https://pixjuice.knowhy.net/contact/</loc></url>
 </urlset>

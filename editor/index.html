@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="PixJuice">
   <meta property="og:title" content="PixJuice editor — pixel VFX, recolored and exported">
   <meta property="og:description" content="Live pixel effect editor: palette, seed, flip, angle, speed, sprite sheet + JSON + GIF + WAV/OGG/MP3 sound export.">
-  <meta property="og:image" content="https://pixjuice.pages.dev/og.png">
+  <meta property="og:image" content="https://pixjuice.knowhy.net/og.png">
   <meta name="theme-color" content="#0b0a10">
 </head>
 <body>
@@ -32,7 +32,7 @@
           <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
         </svg>
         <div>
-          <h1>Pix<em>Juice</em></h1>
+          <span class="brand-name">Pix<em>Juice</em></span>
           <p class="sub" id="ed-crumb">editor</p>
         </div>
       </a>
@@ -65,7 +65,7 @@
 
   <main class="editor-main wrap">
     <div id="ed-error" class="center-box" hidden>
-      <h1>4<span>0</span>4</h1>
+      <h2 class="err-code">4<span>0</span>4</h2>
       <p id="ed-error-msg" data-i18n="ed.err404">That effect doesn't exist.</p>
       <p><a class="btn primary" href="/effects/" data-i18n="ed.backBtn">Back to the catalog</a></p>
     </div>
@@ -83,6 +83,7 @@
 
       <aside>
         <div class="ed-meta">
+          <h1 class="ed-heading" id="ed-heading" data-i18n="nav.editor">Effects editor</h1>
           <p class="desc" id="fx-desc"></p>
           <button class="more" id="fx-more" type="button" hidden aria-expanded="false">more</button>
           <dl id="fx-facts"></dl>

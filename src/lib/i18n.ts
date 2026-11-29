@@ -37,7 +37,7 @@ const FX: Partial<Record<Locale, Record<string, FxEntry>>> = {
 };
 
 const STORAGE_KEY = "pixjuice-lang";
-const PREFIXED_PAGES = /^\/(templates|free-assets|free-resources|free-icons|feel|effects|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter)(\/|$)/;
+const PREFIXED_PAGES = /^\/(templates|free-assets|free-resources|free-icons|feel|effects|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact)(\/|$)/;
 
 function detect(): Locale {
   const prefix = location.pathname.split("/")[1];
@@ -157,6 +157,9 @@ export function applyStaticText(root: ParentNode = document): void {
   });
   root.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((e) => {
     e.setAttribute("aria-label", t(e.dataset.i18nAria!));
+  });
+  root.querySelectorAll<HTMLImageElement>("img[data-i18n-alt]").forEach((img) => {
+    img.setAttribute("alt", t(img.dataset.i18nAlt!));
   });
   root.querySelectorAll<HTMLImageElement>("img[data-preview]").forEach((img) => {
     const name = img.dataset.preview;

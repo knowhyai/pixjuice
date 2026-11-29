@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {unzipSync} from 'fflate';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const base=process.env.TEST_URL||'https://templates.pixjuice.pages.dev',out='/workspace/pixjuice-briefs';
+const base=process.env.TEST_URL||process.env.VITE_SITE_URL||'https://pixjuice.knowhy.net',out='/workspace/pixjuice-briefs';
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,headless:true,args:['--no-sandbox']});
 const ctx=await browser.newContext({viewport:{width:1440,height:1200},reducedMotion:'no-preference'}),p=await ctx.newPage();

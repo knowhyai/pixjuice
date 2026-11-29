@@ -103,7 +103,7 @@ The card pool and wheel keep their separate configuration and rules.
 All crate icons are original inline SVG. The ZIP bundles the matching chest
 sprites under `assets/chest-wood/` for the Semi-Realistic dark gold interface. Unzip and open index.html:
 no network connection is needed. Use the language selector for five languages.
-The source library remains at https://pixjuice.pages.dev/free-assets/ .
+The source library remains at https://pixjuice.knowhy.net/free-assets/ .
 
 ## License
 

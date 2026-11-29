@@ -1,5 +1,7 @@
 import { legacyEffectsTarget } from "./effects-routes";
 import { getLocale, onLocaleChange, t, LOCALES, setLocale } from "./i18n";
+import { getKnowhyCopy, renderKnowhyFooterBlock, renderKnowhyHeaderMenuSection } from "./knowhy";
+import { initAnalytics } from "./analytics";
 
 /** Pixel mark used in the static HTML of every entry. Kept here so remounting
  *  the shared header doesn't drop the logo. Colors match src/style.css tokens. */
@@ -37,8 +39,26 @@ const TOOL_PATHS = [
 
 const TOOL_KEYS = ["nav.pixel", "nav.normal", "nav.upscale", "nav.sheet", "nav.editor", "fr.h1", "nav.freeIcons", "nav.textFit", "nav.uiSounds", "nav.cameraShake", "nav.audioScenes", "nav.weaponSwitch", "nav.reload", "nav.typewriter"] as const;
 
+function syncKnowhyFooter(locale: string): void {
+  if (typeof document.querySelectorAll !== "function") return;
+  const footers = Array.from(document.querySelectorAll<HTMLElement>("footer")).filter(
+    (f) => f && f.tagName === "FOOTER" && f.id !== "audio-footer" && !f.classList.contains("envelope-footer"),
+  );
+  const target = footers[footers.length - 1];
+  if (!target) return;
+  const html = renderKnowhyFooterBlock(locale);
+  const existing = target.querySelector<HTMLElement>("[data-knowhy-footer]");
+  if (existing) {
+    existing.outerHTML = html;
+  } else if (typeof target.insertAdjacentHTML === "function") {
+    target.insertAdjacentHTML("beforeend", html);
+  }
+}
+
 /** One site header, shared by every entry point. */
 export function mountToolsMenu(): void {
+  initAnalytics();
+
   const found = document.querySelector<HTMLElement>("header.head");
   if (!found) return;
   const header = found;
@@ -50,8 +70,8 @@ export function mountToolsMenu(): void {
     } catch {
       /* private mode */
     }
-    document.documentElement.dataset.theme =
-      saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    // Preserve PixJuice's dark pixel-lab aesthetic by default unless the user explicitly toggles light.
+    document.documentElement.dataset.theme = saved || "dark";
   };
   applyTheme();
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme);
@@ -70,6 +90,7 @@ export function mountToolsMenu(): void {
 
   function render(): void {
     const l = getLocale();
+    const knowhy = getKnowhyCopy(l);
     const prefix = l === "en" ? "" : "/" + l;
     let path = location.pathname.replace(/^\/(zh|ja|ko|es)(?=\/|$)/, "") || "/";
     if (path !== "/" && !path.endsWith("/")) path += "/";
@@ -82,7 +103,7 @@ export function mountToolsMenu(): void {
     const link = (href: string, label: string, current: boolean): string =>
       `<a href="${prefix}${href}"${current ? ' aria-current="page" class="cur"' : ""}>${label}</a>`;
 
-    header.innerHTML = `<div class="head-in"><a class="brand" href="${prefix}/" aria-label="PixJuice home">${MARK}<div><h1>Pix<em>Juice</em></h1><p class="sub"${editor ? ' id="ed-crumb"' : ""}>${t("nav.tagline")}</p></div></a><nav class="nav" aria-label="Main">${link("/", t("nav.home"), atRoot && !redirecting)}${link("/effects/", t("nav.effects"), effects)}${link("/feel/", t("nav.feel"), path.startsWith("/feel/"))}${link("/templates/", t("nav.templates"), path.startsWith("/templates/"))}${link("/free-assets/", t("nav.assets"), path.startsWith("/free-assets/"))}<details class="tools"><summary${inTools ? ' class="cur" aria-current="true"' : ""}>${t("nav.tools")}</summary><div class="tools-menu">${TOOL_PATHS.map((p, i) => link(p, t(TOOL_KEYS[i]), path === p)).join("")}</div></details>${link("/credits/", t("nav.credits"), path === "/credits/")}<select data-shared-lang="true" id="lang" class="lang" aria-label="${t("lang.aria")}">${LOCALES.map((x) => `<option value="${x.code}"${x.code === l ? " selected" : ""}>${x.native}</option>`).join("")}</select><button class="btn theme-toggle" type="button" aria-label="${t("nav.theme")}" title="${t("nav.theme")}"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7 7 0 1 0 19 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></nav></div>`;
+    header.innerHTML = `<div class="head-in"><div class="brand-cluster"><a class="brand" href="${prefix}/" aria-label="PixJuice home">${MARK}<div><span class="brand-name">Pix<em>Juice</em></span><p class="sub"${editor ? ' id="ed-crumb"' : ""}>${t("nav.tagline")}</p></div></a><a class="knowhy-badge" href="https://knowhy.net" target="_blank" rel="noopener" title="${knowhy.brandTitle}" aria-label="${knowhy.brandAria}">KNOWHY</a></div><nav class="nav" aria-label="Main">${link("/", t("nav.home"), atRoot && !redirecting)}${link("/effects/", t("nav.effects"), effects)}${link("/feel/", t("nav.feel"), path.startsWith("/feel/"))}${link("/templates/", t("nav.templates"), path.startsWith("/templates/"))}${link("/free-assets/", t("nav.assets"), path.startsWith("/free-assets/"))}<details class="tools"><summary${inTools ? ' class="cur" aria-current="true"' : ""}>${t("nav.tools")}</summary><div class="tools-menu">${TOOL_PATHS.map((p, i) => link(p, t(TOOL_KEYS[i]), path === p)).join("")}${renderKnowhyHeaderMenuSection(l)}</div></details>${link("/credits/", t("nav.credits"), path === "/credits/")}<select data-shared-lang="true" id="lang" class="lang" aria-label="${t("lang.aria")}">${LOCALES.map((x) => `<option value="${x.code}"${x.code === l ? " selected" : ""}>${x.native}</option>`).join("")}</select><button class="btn theme-toggle" type="button" aria-label="${t("nav.theme")}" title="${t("nav.theme")}"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7 7 0 1 0 19 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></nav></div>`;
 
     const crumb = header.querySelector("#ed-crumb");
     if (crumb && crumbText != null) crumb.textContent = crumbText;
@@ -105,6 +126,8 @@ export function mountToolsMenu(): void {
     document.querySelectorAll(".crumb:not(#ed-crumb)").forEach((el) => {
       (el as HTMLElement).hidden = true;
     });
+
+    syncKnowhyFooter(l);
   }
 
   render();

@@ -13,7 +13,7 @@ const ROOT = join(HERE, "..");
 const MANIFEST = join(ROOT, "public/free-assets/manifest.json");
 const OUT = join(ROOT, "free-assets");
 
-const SITE = "https://pixjuice.pages.dev";
+const SITE = (process.env.VITE_SITE_URL || "https://pixjuice.knowhy.net").replace(/\/+$/, "");
 
 function faqFor(name, kind) {
   return [
@@ -67,7 +67,7 @@ const header = (crumb) => `  <header class="head">
           <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
         </svg>
         <div>
-          <h1>Pix<em>Juice</em></h1>
+          <span class="brand-name">Pix<em>Juice</em></span>
           <p class="sub">free game assets</p>
         </div>
       </a>
@@ -154,7 +154,7 @@ for (const a of [...manifest.assets,...products]) {
   <meta property="og:site_name" content="PixJuice">
   <meta property="og:title" content="${name} — Free Game Asset">
   <meta property="og:description" content="${desc.replaceAll('"', "&quot;")}">
-  <meta property="og:image" content="https://pixjuice.pages.dev/og.png">
+  <meta property="og:image" content="${SITE}/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0a10">
   ${a.placeholder || a.hidden || a.product_hidden || a.style_tier !== "realistic" ? '<meta name="robots" content="noindex, nofollow">' : ""}

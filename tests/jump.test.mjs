@@ -273,7 +273,7 @@ test('jump: catalog, localized SEO and all five locale labels ship with the room
   assert.match(catalog, /href="\/feel\/jump\/"/);
   assert.match(readFileSync('vite.config.ts', 'utf8'), /feel\/jump\/index\.html/);
   assert.match(readFileSync('scripts/localize-pages.mjs', 'utf8'), /path==='feel\/jump\/'\?'jump'/);
-  assert.match(readFileSync('public/sitemap.xml', 'utf8'), /https:\/\/pixjuice\.pages\.dev\/feel\/jump\//);
+  assert.match(readFileSync('public/sitemap.xml', 'utf8'), /https:\/\/pixjuice\.knowhy\.net\/feel\/jump\//);
   assert.doesNotMatch(readFileSync('feel/hit/index.html', 'utf8'), /feel-freeze/);
   assert.doesNotMatch(readFileSync('src/feel/demo.ts', 'utf8'), /VictimSquash|squashAmount/);
 });

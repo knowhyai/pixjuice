@@ -169,8 +169,8 @@ test('advisor: malformed or out-of-range ?tune= tokens are rejected whole', () =
 });
 
 test('advisor: share URL replaces only the tune param and keeps hash and others', () => {
-  const url = buildShareUrl('https://pixjuice.pages.dev', '/feel/hit/', '?fx=slash&tune=old', '#screen-shake', '1-abc-4');
-  assert.equal(url, 'https://pixjuice.pages.dev/feel/hit/?fx=slash&tune=1-abc-4#screen-shake');
+  const url = buildShareUrl('https://pixjuice.knowhy.net', '/feel/hit/', '?fx=slash&tune=old', '#screen-shake', '1-abc-4');
+  assert.equal(url, 'https://pixjuice.knowhy.net/feel/hit/?fx=slash&tune=1-abc-4#screen-shake');
   const cleared = buildShareUrl('https://x.dev', '/feel/', '?tune=zzz', '', '');
   assert.equal(cleared, 'https://x.dev/feel/', 'empty token drops the param');
   assert.equal(TUNE_PARAM, 'tune');

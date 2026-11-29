@@ -33,17 +33,18 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   const assetPage = `free-assets/${asset.id}`;
   const outDir = fs.mkdtempSync(join(tmpdir(), "pixjuice-json-ld-"));
   t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
+  const compliancePages = ["about", "privacy", "terms", "contact"];
   const sourcePages = new Set([
-    "", "free-resources", ...unlicensedPages, ...assets.map(({ id }) => `free-assets/${id}`),
+    "", "free-resources", ...compliancePages, ...unlicensedPages, ...assets.map(({ id }) => `free-assets/${id}`),
     ...assets.filter(({ product_id }) => product_id).map(({ product_id }) => `free-assets/${product_id}`),
   ]);
   const imageTools = ["image-to-pixel-art", "normal-map", "pixel-art-upscaler", "sprite-sheet"];
-  const sourceFixtures = new Set(["credits", iconDirectory, "free-assets", "free-resources", ...imageTools]);
+  const sourceFixtures = new Set(["", "credits", ...compliancePages, iconDirectory, "free-assets", "free-resources", ...imageTools]);
   for (const page of sourcePages) {
     const dir = join(outDir, page);
     fs.mkdirSync(dir, { recursive: true });
     const destination = join(dir, "index.html");
-    if (sourceFixtures.has(page)) fs.copyFileSync(join(page, "index.html"), destination);
+    if (sourceFixtures.has(page)) fs.copyFileSync(page ? join(page, "index.html") : "index.html", destination);
     else fs.writeFileSync(destination, '<html lang="en"><head></head><body></body></html>');
   }
 
@@ -56,16 +57,41 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     else process.env.PIXJUICE_OUTDIR = previousOutDir;
   }
 
-  const site = "https://pixjuice.pages.dev";
+  const site = (process.env.VITE_SITE_URL || "https://pixjuice.knowhy.net").replace(/\/+$/, "");
   const langs = ["en", "zh", "ja", "ko", "es"];
   const pageUrlFor = (lang, page) => `${site}/${lang === "en" ? "" : `${lang}/`}${page}/`;
   const sitemap = fs.readFileSync(join(outDir, "sitemap.xml"), "utf8");
+  assert.ok(!sitemap.includes("pages.dev"), "sitemap must not contain pages.dev");
   const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc));
   const redirects = fs.readFileSync(join(outDir, "_redirects"), "utf8").split("\n");
   assert.ok(redirects.includes("/en/free-icons /free-icons/ 301"));
   assert.ok(redirects.includes("/en/free-icons/ /free-icons/ 301"));
   for (const lang of langs) {
     const prefix = lang === "en" ? "" : lang;
+    // Verify homepage unique H1, SoftwareApplication + FAQPage JSON-LD, zero pages.dev
+    const homeHtml = fs.readFileSync(join(outDir, prefix, "index.html"), "utf8");
+    assert.ok(!homeHtml.includes("pages.dev"), `home ${lang} must not contain pages.dev`);
+    assert.equal((homeHtml.match(/<h1\b/gi) || []).length, 1, `home ${lang} must have exactly one h1`);
+    const [, homeJson] = homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    const homeSchema = JSON.parse(homeJson);
+    assert.ok(homeSchema.some((n) => n["@type"] === "SoftwareApplication"), `home ${lang} SoftwareApplication`);
+    assert.ok(homeSchema.some((n) => n["@type"] === "FAQPage"), `home ${lang} FAQPage`);
+
+    // Verify credits keeps /licenses/*.txt|.md unprefixed in non-English locales
+    const creditsHtml = fs.readFileSync(join(outDir, prefix, "credits", "index.html"), "utf8");
+    assert.ok(creditsHtml.includes('href="/licenses/pixelfx-LICENSE.txt"'), `credits ${lang} license txt`);
+    assert.ok(creditsHtml.includes('href="/licenses/pixelfx-NOTICE.md"'), `credits ${lang} notice md`);
+    assert.ok(!creditsHtml.includes(`href="/${lang}/licenses/`), `credits ${lang} must not prefix /licenses/`);
+
+    // Verify compliance pages exist, are indexed, have unique H1 and localized KNOWHY footer
+    for (const cp of compliancePages) {
+      const cpUrl = pageUrlFor(lang, cp);
+      const cpHtml = fs.readFileSync(join(outDir, prefix, cp, "index.html"), "utf8");
+      assert.ok(sitemapUrls.has(cpUrl), `sitemap missing ${cpUrl}`);
+      assert.equal((cpHtml.match(/<h1\b/gi) || []).length, 1, `${cpUrl} unique h1`);
+      assert.ok(cpHtml.includes(`rel="canonical" href="${cpUrl}"`), `${cpUrl} canonical`);
+      assert.ok(cpHtml.includes('data-knowhy-footer="true"'), `${cpUrl} KNOWHY footer`);
+    }
     for (const page of [...unlicensedPages, "free-assets/wall-stone", assetPage]) {
       const html = fs.readFileSync(join(outDir, prefix, page, "index.html"), "utf8");
       const [, json] = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -159,6 +185,11 @@ runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/effects-routes.ts", 
   },
 });
 
+const knowhyMod = {};
+runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/knowhy.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: knowhyMod });
+
 function mountHeader(pathname, hash, locale, dict, tools = null) {
   const window = new EventTarget();
   const location = { pathname, hash, search: "" };
@@ -190,6 +221,8 @@ function mountHeader(pathname, hash, locale, dict, tools = null) {
     matchMedia: () => new EventTarget(),
     require: (id) => {
       if (id === "./effects-routes") return routes;
+      if (id === "./knowhy") return knowhyMod;
+      if (id === "./analytics") return { initAnalytics() {} };
       assert.equal(id, "./i18n");
       return {
         getLocale: () => locale,

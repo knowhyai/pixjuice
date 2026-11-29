@@ -105,6 +105,8 @@ function syncEditorHeading(entry: CatalogEntry): void {
   document.title = t("title.fx", { name });
   const crumb = document.querySelector("#ed-crumb");
   if (crumb) crumb.textContent = t("ed.crumbFx", { name });
+  const heading = document.querySelector("#ed-heading");
+  if (heading) heading.textContent = name;
 }
 
 function runEditor(entry: CatalogEntry): void {

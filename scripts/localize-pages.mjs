@@ -1,10 +1,10 @@
 // Produce crawlable static pages in five languages after Vite, without runtime SSR.
-import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import ts from 'typescript';
 await import('../src/templates/gacha/strings.js');
 await import('../src/templates/settlement/strings.js');
-const SITE='https://pixjuice.pages.dev';
+const SITE=(process.env.VITE_SITE_URL || 'https://pixjuice.knowhy.net').replace(/\/+$/,'');
 const outDir=process.env.PIXJUICE_OUTDIR || 'dist';
 const langs=['en','zh','ja','ko','es'];
 const seo=JSON.parse(await readFile('src/templates/seo.json','utf8'));
@@ -14,6 +14,7 @@ async function readDictionary(path) {
  return import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
 }
 for(const lang of langs) dicts[lang]=(await readDictionary(`src/lib/locales/${lang}.ts`)).default;
+const { renderKnowhyFooterBlock } = await readDictionary('src/lib/knowhy.ts');
 const lookup=(d,k)=>k.split('.').reduce((v,k)=>v?.[k],d);
 const translate=(l,k)=>globalThis.PixStrings[l]?.[k]??lookup(dicts[l],k)??lookup(dicts.en,k)??k;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -21,7 +22,8 @@ const strip=s=>s.replace(/<[^>]*>/g,'');
 const manifest=JSON.parse(await readFile('public/free-assets/manifest.json','utf8'));
 const isPublicListing=a=>a&&a.style_tier==='realistic'&&!a.hidden&&!a.product_hidden&&!a.placeholder;
 const products=[...new Set(manifest.assets.map(a=>a.product_id).filter(Boolean))];
-const paths=['','effects/','credits/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','free-assets/','free-resources/','free-icons/','feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
+const COMPLIANCE_PATHS=['about/','privacy/','terms/','contact/'];
+const paths=['','effects/','credits/',...COMPLIANCE_PATHS,'editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','free-assets/','free-resources/','free-icons/','feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
 const listedPaths=paths.filter(path=>{
   if(!path.startsWith('free-assets/')||path==='free-assets/')return true;
   const id=path.slice('free-assets/'.length).replace(/\/$/,'');
@@ -64,22 +66,48 @@ const TOOL_SEO = {
   'sprite-sheet/': { title: 'title.sheet', desc: 'sheet.lede' },
   'editor/': { title: 'title.editor' },
   'credits/': { title: 'title.credits' },
+  'about/': { title: 'title.about', desc: 'title.aboutDesc' },
+  'privacy/': { title: 'title.privacy', desc: 'title.privacyDesc' },
+  'terms/': { title: 'title.terms', desc: 'title.termsDesc' },
+  'contact/': { title: 'title.contact', desc: 'title.contactDesc' },
 };
+const SOFTWARE_APP_PATHS = new Set([
+  '', 'effects/', 'editor/', 'text-fit/', 'audio-envelope/', 'camera-shake/', 'audio-scenes/',
+  'weapon-switch/', 'reload/', 'typewriter/', 'image-to-pixel-art/', 'normal-map/',
+  'pixel-art-upscaler/', 'sprite-sheet/', 'templates/', 'templates/gacha/',
+  'templates/save-load/', 'templates/settlement/', 'feel/', 'feel/hit/', 'feel/boss-hp/',
+  'feel/jump/', 'feel/move/', 'feel/camera/', 'feel/spring/',
+]);
 const LOCALE_PREFIXES = ['/zh/', '/ja/', '/ko/', '/es/', '/zh', '/ja', '/ko', '/es'];
-const STATIC_HREF = /\.(svg|png|jpg|jpeg|webp|gif|css|js|json|xml|ico|woff2?|map)(\?|$)/i;
+const STATIC_HREF = /\.(svg|png|jpg|jpeg|webp|gif|css|js|json|xml|ico|woff2?|map|txt|md|glb|wav|ogg|mp3|zip)(\?|$)/i;
 function prefixLocalizedHrefs(html, lang) {
   if (lang === 'en') return html;
   return html.replace(/href="(\/[^"]*)"/g, (all, href) => {
-    if (STATIC_HREF.test(href)) return all;
+    if (STATIC_HREF.test(href) || href.startsWith('/licenses/')) return all;
     if (LOCALE_PREFIXES.some((p) => href === p.replace(/\/$/, '') || href.startsWith(p) || href.startsWith(p.replace(/\/$/, '') + '#'))) return all;
     return `href="/${lang}${href}"`;
   });
+}
+
+function insertBeforeLastFooter(html, snippet) {
+  if (!snippet) return html;
+  const idx = html.lastIndexOf('<footer');
+  if (idx === -1) return html;
+  return html.slice(0, idx) + snippet + html.slice(idx);
+}
+
+function injectIntoLastFooter(html, snippet) {
+  if (!snippet || html.includes('data-knowhy-footer="true"')) return html;
+  const idx = html.lastIndexOf('</footer>');
+  if (idx === -1) return html;
+  return html.slice(0, idx) + '\n  ' + snippet + '\n  ' + html.slice(idx);
 }
 
 const noindexUrls=new Set();
 for(const path of paths) {
  const original=await readFile(join(outDir,path,'index.html'),'utf8');
  const tool=TOOL_SEO[path];
+ const isCompliance=COMPLIANCE_PATHS.includes(path);
  for(const lang of langs) {
   const d=seo[lang],key=path==='templates/gacha/'?'gx':path==='templates/save-load/'?'sv':path==='templates/settlement/'?'se':path==='templates/'?'tplIndex':path==='free-resources/'?'fr':path==='free-icons/'?'fi':path==='feel/'?'feelIndex':path==='feel/hit/'?'feelHit':path==='feel/boss-hp/'?'feelBoss':path==='feel/jump/'?'jump':path==='feel/move/'?'move':path==='feel/camera/'?'camera':path==='feel/spring/'?'spring':path==='effects/'?'effects':tool?.copy?'lab':'fa';
   const asset=manifest.assets.find(a=>path===`free-assets/${a.id}/`) || manifest.assets.find(a=>path===`free-assets/${a.product_id}/`);
@@ -113,6 +141,7 @@ for(const path of paths) {
   // Translate static text and rich text (the same data keys the browser uses).
   html=html.replace(/<([a-z][\w-]*)\b([^>]*\bdata-i18n(?:-html)?="([^"]+)"[^>]*)>[\s\S]*?<\/\1>/gi,(all,tag,attrs,k)=>`<${tag}${attrs}>${attrs.includes('data-i18n-html=')?translate(lang,k):esc(translate(lang,k))}</${tag}>`);
   html=html.replace(/aria-label="[^"]*" data-i18n-aria="([^"]+)"/g, (all,k)=>`aria-label="${esc(translate(lang,k))}" data-i18n-aria="${k}"`);
+  html=html.replace(/alt="[^"]*" data-i18n-alt="([^"]+)"/g, (all,k)=>`alt="${esc(translate(lang,k))}" data-i18n-alt="${k}"`);
   if(tool?.copy){
     const marked=new RegExp(`<([a-z][\\w-]*)\\b([^>]*\\b${tool.copyAttr}="([^"]+)"[^>]*)>[^<]*<\\/\\1>`,'gi');
     if(path==='typewriter/'){
@@ -136,30 +165,67 @@ for(const path of paths) {
    .replace(/(<meta name="description" content=")[^"]*(")/,`$1${esc(desc)}$2`)
    .replace(/(<meta property="og:title" content=")[^"]*(")/,`$1${esc(title)}$2`)
    .replace(/(<meta property="og:description" content=")[^"]*(")/,`$1${esc(desc)}$2`)
+   .replace(/(<meta property="og:image" content=")[^"]*(")/,`$1${SITE}/og.png$2`)
+   .replaceAll('https://pixjuice.pages.dev',SITE)
    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'')
    .replace(/<link\b(?=[^>]*\srel="canonical")[^>]*>|<link\b(?=[^>]*\srel="alternate")(?=[^>]*\shreflang=")[^>]*>/gi,'');
-  const questions=key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2],[translate(lang,'tplIndex.faqNextQ'),translate(lang,'tplIndex.faqNextA')]]:key==='lab' ||path===''||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]];
+  const questions=isCompliance?[]:path===''?[[translate(lang,'homeFaq.q1'),translate(lang,'homeFaq.a1')],[translate(lang,'homeFaq.q2'),translate(lang,'homeFaq.a2')],[translate(lang,'homeFaq.q3'),translate(lang,'homeFaq.a3')]]:key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2],[translate(lang,'tplIndex.faqNextQ'),translate(lang,'tplIndex.faqNextA')]]:key==='lab'||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]];
   const json=[{'@context':'https://schema.org','@type':path===''||key==='fr'||key==='fi'?'CollectionPage':'CreativeWork',name:title,description:desc,url:url(lang,path),inLanguage:lang,isAccessibleForFree:true,license:asset?.license.file?`${SITE}/free-assets/${asset.license.file}`:undefined}];
+  if(SOFTWARE_APP_PATHS.has(path)) {
+    json.push({
+      '@context':'https://schema.org',
+      '@type':'SoftwareApplication',
+      name:path===''?'PixJuice':title,
+      description:desc,
+      applicationCategory:'DeveloperApplication',
+      operatingSystem:'Web Browser',
+      url:url(lang,path),
+      inLanguage:lang,
+      isAccessibleForFree:true,
+      offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},
+      publisher:{'@type':'Organization',name:'KNOWHY',url:'https://knowhy.net'},
+    });
+  }
   if(questions.length) json.push({'@context':'https://schema.org','@type':'FAQPage',inLanguage:lang,mainEntity:questions.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
   const unpublished=asset? !isPublicListing(asset) && !(path===`free-assets/${asset.product_id}/` && manifest.assets.some(a=>a.product_id===asset.product_id&&isPublicListing(a))) : path.startsWith('free-assets/') && path!=='free-assets/' && !listedPaths.includes(path);
-  const head=`${unpublished?'<meta name="robots" content="noindex, nofollow">\n':''}<link rel="canonical" href="${url(lang,path)}">\n${langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l,path)}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${url('en',path)}">\n<script type="application/ld+json">${JSON.stringify(json).replaceAll('<','\\u003c')}</script>`;
+  const head=`${unpublished?'<meta name="robots" content="noindex, nofollow">\n':''}<meta property="og:url" content="${url(lang,path)}">\n<link rel="canonical" href="${url(lang,path)}">\n${langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l,path)}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${url('en',path)}">\n<script type="application/ld+json">${JSON.stringify(json).replaceAll('<','\\u003c')}</script>`;
   html=html.replace('</head>',head+'\n</head>');
   if(/<meta\b(?=[^>]*\sname="robots")(?=[^>]*\scontent="[^"]*\bnoindex\b)[^>]*>/i.test(html)) noindexUrls.add(url(lang,path));
-  const faq=questions.length?`<section class="tpl-faq"><h2>${esc(d.faq)}</h2>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>\n`:'';
+  const faqClass=path===''?'tpl-faq home-faq':'tpl-faq';
+  const faq=questions.length?`<section class="${faqClass}"><h2>${esc(d.faq)}</h2>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>\n`:'';
   if(key==='fi') html=html.replace('</main>',faq+'</main>');
-  else html=html.replace(/\s*<footer>/,faq+'<footer>');
+  else html=insertBeforeLastFooter(html,faq);
   if(lang!=='en') html=prefixLocalizedHrefs(html, lang);
+  // Inject localized KNOWHY & compliance footer block (already carries locale-prefixed internal paths)
+  html=injectIntoLastFooter(html, renderKnowhyFooterBlock(lang));
   const folder=join(outDir,lang==='en'?'':lang,path);
   await mkdir(folder,{recursive:true});await writeFile(join(folder,'index.html'),html);
  }
 }
 // Keep existing tool URLs and add all language alternatives for the library.
-let sitemap=await readFile('public/sitemap.xml','utf8');
+let sitemap=(await readFile('public/sitemap.xml','utf8'))
+  .replaceAll('https://pixjuice.pages.dev',SITE)
+  .replaceAll('https://pixjuice.knowhy.net',SITE);
 sitemap=sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g,(entry,loc)=>noindexUrls.has(loc)?'':entry);
 const localizedUrls=listedPaths.flatMap(p=>langs.map(l=>url(l,p))).filter(loc=>!noindexUrls.has(loc)&&!sitemap.includes(`<loc>${loc}</loc>`));
 sitemap=sitemap.replace('</urlset>',localizedUrls.map(loc=>`  <url><loc>${loc}</loc></url>`).join('\n')+'\n</urlset>');
 await writeFile(join(outDir,'sitemap.xml'),sitemap);
-console.log(`Localized ${paths.length} library pages × ${langs.length} languages, with canonical/hreflang, FAQ and sitemap.`);
+
+// Sync robots.txt & llms.txt to SITE so VITE_SITE_URL overrides propagate everywhere.
+try {
+  const robots=(await readFile('public/robots.txt','utf8'))
+    .replaceAll('https://pixjuice.pages.dev',SITE)
+    .replaceAll('https://pixjuice.knowhy.net',SITE);
+  await writeFile(join(outDir,'robots.txt'),robots);
+} catch { /* optional in test temp dirs */ }
+try {
+  const llms=(await readFile('public/llms.txt','utf8'))
+    .replaceAll('https://pixjuice.pages.dev',SITE)
+    .replaceAll('https://pixjuice.knowhy.net',SITE);
+  await writeFile(join(outDir,'llms.txt'),llms);
+} catch { /* optional in test temp dirs */ }
+
+console.log(`Localized ${paths.length} library pages × ${langs.length} languages, with canonical/hreflang, FAQ, SoftwareApplication and sitemap.`);
 
 // Pages redirects run before static files; retain old source assets on disk.
 const redirects=[];

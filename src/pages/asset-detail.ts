@@ -10,6 +10,7 @@ import { mountToolsMenu } from "../lib/navmenu";
 import { loadManifest, kindOf, productId, type FaAsset } from "../lib/assets/manifest";
 import { makeZip, type ZipEntry } from "../lib/zip";
 import { el } from "../lib/el";
+import { SITE_URL } from "../lib/site";
 
 mountToolsMenu();
 mountLangSwitcher();
@@ -239,7 +240,7 @@ function extOf(path: string): string {
 function readmeFor(a: FaAsset): string {
   return [
     `${a.name.en}${a.name.zh ? ` (${a.name.zh})` : ""}`,
-    `From the PixJuice free asset library: https://pixjuice.pages.dev/free-assets/${a.id}/`,
+    `From the PixJuice free asset library: ${SITE_URL}/free-assets/${a.id}/`,
     `License: ${a.license.id} — commercial use, no attribution required (${a.license.file ?? "see the asset page"}).`,
     "",
     "Files in this ZIP are the asset's published files; the detail page above documents",

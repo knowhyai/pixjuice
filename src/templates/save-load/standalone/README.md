@@ -71,7 +71,7 @@ This ZIP contains no art — the demo renders its own shapes on canvas, so it ru
 fully offline. If you want matching art (chest sprites, icons, tiles), grab it
 from the PixJuice free asset library:
 
-- <https://pixjuice.pages.dev/free-assets/> — 2D & 3D assets, free for
+- <https://pixjuice.knowhy.net/free-assets/> — 2D & 3D assets, free for
   commercial use (license on each asset page).
 
 ## License
