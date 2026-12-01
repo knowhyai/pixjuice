@@ -30,3 +30,5 @@ import './reload.test.mjs';
 import './typewriter.test.mjs';
 import './free-icons.test.mjs';
 import './editor-r3.test.mjs';
+
+import "./editor-r4a.test.mjs";

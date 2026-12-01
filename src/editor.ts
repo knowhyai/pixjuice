@@ -14,14 +14,23 @@ import {
 } from "./lib/fxinfo";
 import { Player, defaultStyle, type PlayerStyle } from "./lib/player";
 import {
+  buildApng,
   buildGif,
   canvasToBlob,
   download,
-  renderBareFrameAt,
+  exportCurrentFrame,
   renderBareFrames,
   sheetCanvas,
   sheetJson,
 } from "./lib/exports";
+import { godotSpriteFrames, phaserAtlas, unitySliceSpec, type EngineSheet } from "./lib/engine-exports";
+import { sheetLayout } from "./lib/sheet-layout";
+import {
+  PALETTE_MAX_STOPS, PALETTE_NAME_LIMIT, PALETTE_PREFIX, deletePalette, importedRamp,
+  parsePastedPalette, readPalettes, savePalette, type PersonalPalette,
+} from "./lib/editor-palettes";
+import { fetchLospecPalette, isLospecSlug } from "./lib/lospec";
+import { HANDOFF_PATHS, storeToolHandoff, type HandoffTarget } from "./lib/tool-handoff";
 import { makeZip, type ZipEntry } from "./lib/zip";
 import { familyForCategory, sfx, type SfxDials, type SfxFamily } from "./lib/sfx";
 import { encodeSfx, oggSupported, SFX_LICENSE, type SfxFormat } from "./lib/sfxenc";
@@ -121,7 +130,7 @@ function readLookUrl(style: PlayerStyle, entry: CatalogEntry): string {
   if (pal && PRESET_KEYS.has(pal) && PAL[pal]) {
     style.palette = PAL[pal];
     palKey = pal;
-  } else if (ramp.length >= 2 && ramp.length <= 16 && ramp.every((h) => HEX6.test(h))) {
+  } else if (ramp.length >= 2 && ramp.length <= PALETTE_MAX_STOPS && ramp.every((h) => HEX6.test(h))) {
     style.palette = ramp.map((h) => `#${h.toLowerCase()}`);
     palKey = "custom";
   }
@@ -421,6 +430,109 @@ function runEditor(entry: CatalogEntry): void {
   pal.value = lookPreset;
   paintSwatches();
   syncCustomInputs();
+
+  const paletteInput = $<HTMLTextAreaElement>("#palette-input");
+  const paletteName = $<HTMLInputElement>("#palette-name");
+  const paletteSaved = $<HTMLSelectElement>("#palette-saved");
+  const paletteApply = $<HTMLButtonElement>("#palette-apply");
+  const paletteDelete = $<HTMLButtonElement>("#palette-delete");
+  const paletteImport = $<HTMLButtonElement>("#palette-import");
+  const paletteNote = $("#palette-note");
+  let savedPalettes: PersonalPalette[] = [];
+
+  function paletteStatus(message: string, ok = false): void {
+    paletteNote.textContent = message;
+    paletteNote.classList.toggle("export-ok", ok);
+  }
+
+  function syncSavedPalettes(preferred = paletteSaved.value): void {
+    try {
+      savedPalettes = readPalettes(localStorage);
+    } catch {
+      savedPalettes = [];
+      paletteStatus(t("r4.paletteStorageFail"));
+    }
+    paletteSaved.replaceChildren(
+      ...savedPalettes.map(({ name }) => el("option", { value: name, textContent: name })),
+    );
+    if (savedPalettes.some(({ name }) => name === preferred)) paletteSaved.value = preferred;
+    if (!savedPalettes.length) {
+      paletteSaved.append(el("option", { value: "", textContent: t("r4.paletteEmpty") }));
+    }
+    paletteSaved.disabled = paletteApply.disabled = paletteDelete.disabled = !savedPalettes.length;
+  }
+  syncSavedPalettes();
+  addEventListener("storage", (event) => {
+    if (event.key === null || event.key.startsWith(PALETTE_PREFIX)) syncSavedPalettes();
+  });
+
+  function selectRamp(ramp: string[]): void {
+    pal.value = "custom";
+    applyPalette(ramp);
+    flushLookUrl();
+  }
+  $("#palette-save-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = paletteName.value.trim();
+    const ramp = currentRamp();
+    if (!name || !ramp || ramp.length < 2 || ramp.length > PALETTE_MAX_STOPS) {
+      paletteStatus(t("r4.paletteSaveInvalid"));
+      return;
+    }
+    try {
+      savePalette(localStorage, name, ramp);
+      syncSavedPalettes(name);
+      paletteStatus(t("r4.paletteSavedNote", { name }), true);
+    } catch {
+      paletteStatus(t("r4.paletteStorageFail"));
+    }
+  });
+  paletteApply.addEventListener("click", () => {
+    const saved = savedPalettes.find(({ name }) => name === paletteSaved.value);
+    if (!saved) return;
+    selectRamp(saved.ramp);
+    paletteName.value = saved.name;
+    paletteStatus(t("r4.paletteApplied", { name: saved.name }), true);
+  });
+  paletteDelete.addEventListener("click", () => {
+    const name = paletteSaved.value;
+    if (!name) return;
+    try {
+      deletePalette(localStorage, name);
+      syncSavedPalettes();
+      if (paletteName.value === name) paletteName.value = "";
+      paletteStatus(t("r4.paletteDeleted", { name }), true);
+    } catch {
+      paletteStatus(t("r4.paletteStorageFail"));
+    }
+  });
+  $("#palette-import-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (paletteImport.disabled) return;
+    const text = paletteInput.value.trim();
+    let colors = parsePastedPalette(text);
+    let name = t("r4.paletteHexName");
+    if (!colors.length && isLospecSlug(text)) {
+      paletteImport.disabled = true;
+      paletteStatus(t("pa.lospecFetching"));
+      try {
+        ({ name, colors } = await fetchLospecPalette(text));
+      } catch {
+        paletteStatus(t("pa.lospecFail"));
+        return;
+      } finally {
+        paletteImport.disabled = false;
+      }
+    }
+    const ramp = importedRamp(colors);
+    if (!ramp.length) {
+      paletteStatus(t("r4.paletteInputInvalid"));
+      return;
+    }
+    selectRamp(ramp);
+    paletteName.value = name.slice(0, PALETTE_NAME_LIMIT);
+    paletteStatus(t("r4.paletteImported", { name, count: ramp.length }), true);
+  });
 
   // ---- look: seed, mirror, angle, glow
 
@@ -735,6 +847,12 @@ function runEditor(entry: CatalogEntry): void {
     "#exp-src",
     "#copy-src",
     "#copy-prompt",
+    "#exp-apng",
+    "#exp-godot",
+    "#exp-phaser",
+    "#exp-unity",
+    "#send-sheet",
+    "#send-upscaler",
   ].map((s) => $<HTMLButtonElement>(s));
   // the sound downloads live in the Sound panel, but are guarded (disabled) like exports too
   const sfxBtns = ["#sfx-wav", "#sfx-batch", "#sfx-share"].map((s) => $<HTMLButtonElement>(s));
@@ -746,16 +864,16 @@ function runEditor(entry: CatalogEntry): void {
   function renderSpec(): void {
     const n = frameCount(meta);
     const [w, h] = meta.size;
-    const cols = Math.min(n, Math.max(1, Math.ceil(Math.sqrt((n * h) / w)))); // same packing as sheetCanvas
-    const rows = Math.ceil(n / cols);
+    const { cols, rows, width, height } = sheetLayout(w, h, n);
     const k = +gifScale.value || 2;
     const parts = [
-      t("ed.specSheet", { cols, rows, sw: cols * w, sh: rows * h }),
+      t("ed.specSheet", { cols, rows, sw: width, sh: height }),
       t("ed.specFrames", { n, w, h, fps: FPS }),
       t("ed.specGif", { gw: w * k, gh: h * k, k }),
+      t("r4.specApng", { aw: w * k, ah: h * k, k }),
     ];
     expSpec.replaceChildren(...parts.map((p) => el("span", { textContent: p })));
-    if (Math.max(cols * w, rows * h) > 4096) expSpec.append(el("span", { className: "warn", textContent: t("ed.specBig") }));
+    if (Math.max(width, height) > 4096) expSpec.append(el("span", { className: "warn", textContent: t("ed.specBig") }));
   }
   gifScale.addEventListener("change", renderSpec);
   renderSpec();
@@ -815,16 +933,74 @@ function runEditor(entry: CatalogEntry): void {
       done(`${base}.gif`, await buildGif(r, +gifScale.value || 2, (i, n) => note(t("ed.noteGif", { i, n }))));
     }),
   );
+  function describeCurrentFrame(): void {
+    if (entry.mod.act) expBtns[4].title = t("r4.actFrameTitle");
+  }
+  describeCurrentFrame();
   expBtns[4].addEventListener("click", () =>
+    guarded(async () => done(`${base}-frame.png`, await exportCurrentFrame(player, shownT()))),
+  );
+
+  $("#exp-apng").addEventListener("click", () =>
     guarded(async () => {
-      const [w, h] = meta.size;
-      const cv = document.createElement("canvas");
-      cv.width = w;
-      cv.height = h;
-      cv.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(renderBareFrameAt(entry, style, shownT())), w, h), 0, 0);
-      done(`${base}-frame.png`, await canvasToBlob(cv));
+      const r = renderBareFrames(entry, style);
+      note(t("r4.noteApng", { i: 0, n: r.n }));
+      const apng = await buildApng(r, +gifScale.value || 2, !!meta.loop, (i, n) => note(t("r4.noteApng", { i, n })));
+      done(`${base}.apng`, apng);
     }),
   );
+
+  const encoder = new TextEncoder();
+  const engineExports = {
+    godot: (sheet: EngineSheet) => ({
+      name: `${base}.tres`,
+      config: godotSpriteFrames(sheet),
+      guide: t("r4.godotGuide"),
+    }),
+    phaser: (sheet: EngineSheet) => ({
+      name: `${base}.json`,
+      config: JSON.stringify(phaserAtlas(sheet), null, 2),
+      guide: t("r4.phaserGuide", { base, fps: sheet.fps }),
+    }),
+    unity: (sheet: EngineSheet) => ({
+      name: "slice-spec.json",
+      config: JSON.stringify(unitySliceSpec(sheet), null, 2),
+      guide: t("r4.unityGuide"),
+    }),
+  };
+  for (const [engine, build] of Object.entries(engineExports)) {
+    $(`#exp-${engine}`).addEventListener("click", () => guarded(async () => {
+      const r = renderBareFrames(entry, style);
+      note(t("ed.notePacking", { n: r.n }));
+      const image = `${base}.png`;
+      const png = new Uint8Array(await (await canvasToBlob(sheetCanvas(r))).arrayBuffer());
+      const { name, config, guide } = build({ ...r, image, loop: !!meta.loop, pivot: meta.origin });
+      done(`${base}-${engine}.zip`, makeZip([
+        { name: image, data: png },
+        { name, data: encoder.encode(config) },
+        { name: "README.txt", data: encoder.encode(guide + "\n") },
+      ]));
+    }));
+  }
+
+  for (const target of ["sheet", "upscaler"] as const satisfies readonly HandoffTarget[]) {
+    $(`#send-${target}`).addEventListener("click", () => guarded(async () => {
+      note(t("handoff.sending"));
+      const r = renderBareFrames(entry, style);
+      const { cols, rows } = sheetLayout(r.w, r.h, r.n);
+      const blob = await canvasToBlob(sheetCanvas(r));
+      try {
+        const id = await storeToolHandoff(target, {
+          blob, filename: `${base}.png`, effectName: fxName(entry), cellW: r.w, cellH: r.h,
+          cols, rows, frameCount: r.n, fps: r.fps, loop: !!meta.loop,
+        });
+        const query = new URLSearchParams({ handoff: id, "handoff-lang": getLocale() });
+        location.assign(`${HANDOFF_PATHS[target]}?${query}`);
+      } catch {
+        note(t("handoff.unavailable"));
+      }
+    }));
+  }
 
   // ---- the Sound panel's downloads: WAV / OGG / MP3 picker, batch ZIP, share link
 
@@ -1024,6 +1200,8 @@ function runEditor(entry: CatalogEntry): void {
     syncFav();
     syncTransport();
     renderSpec();
+    describeCurrentFrame();
+    syncSavedPalettes();
     lookNote.hidden = true;
     $("#sfx-family").textContent = famText();
     syncSfxBtns();

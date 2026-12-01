@@ -140,7 +140,7 @@ a:hover { text-decoration: underline; }
 .btn.primary:hover { border-color: #fff; }
 .btn[disabled] { opacity: 0.5; cursor: wait; transform: none; }
 
-input[type="search"], input[type="text"], input[type="number"], select {
+input[type="search"], input[type="text"], input[type="number"], select, .workflow-form textarea {
   font: 600 14px/1.2 inherit;
   color: var(--text);
   background: var(--bg2);
@@ -148,7 +148,7 @@ input[type="search"], input[type="text"], input[type="number"], select {
   border-radius: 4px;
   padding: 8px 10px;
 }
-input:focus-visible, select:focus-visible { outline: 2px solid var(--acc2); outline-offset: 1px; }
+input:focus-visible, select:focus-visible, .workflow-form textarea:focus-visible { outline: 2px solid var(--acc2); outline-offset: 1px; }
 
 input[type="range"] { accent-color: var(--acc); width: 100%; }
 input[type="color"] {
@@ -455,6 +455,37 @@ section.cat .blurb { margin: 0; color: var(--dim); font-size: 13.5px; }
 :root[data-theme="light"] .fav-btn[aria-pressed="true"] { color: #8a5a00; border-color: #c08a2a; }
 
 .look-actions { margin-top: 14px; }
+.workflow-palette {
+  border-block: 1px solid var(--line);
+  padding-block: 4px;
+  margin-block: 12px;
+}
+.workflow-palette summary {
+  display: list-item;
+  align-content: center;
+  min-height: 36px;
+  color: var(--acc2);
+  cursor: pointer;
+}
+.workflow-form { display: grid; gap: 8px; margin-block: 12px; }
+.workflow-form :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+.workflow-form textarea { font: inherit; resize: vertical; }
+.workflow-form > .btn { justify-self: start; }
+.workflow-form .btnrow { margin: 0; }
+#palette-note:empty { margin: 0; }
+#palette-note, .handoff-notice { overflow-wrap: anywhere; }
+.workflow-exports { margin-top: 12px; }
+.workflow-exports p { margin: 0 0 6px; color: var(--dim); font-size: 0.85rem; }
+.handoff-notice {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  margin-block: 12px;
+}
+@media (max-width: 640px) {
+  .workflow-palette :is(summary, button, input, select), .workflow-exports .btn, #exp-apng { min-height: 44px; }
+}
 .export-spec { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .export-spec span {
   font: 600 11.5px/1.3 var(--mono);
@@ -590,7 +621,8 @@ section.cat .blurb { margin: 0; color: var(--dim); font-size: 13.5px; }
 .btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
 .btnrow .btn { flex: none; }
 /* the GIF button rides with its scale control; `contents` keeps the desktop row flat */
-.gif-group { display: contents; }
+.gif-group { display: flex; align-items: center; gap: 8px; }
+.gif-scale { color: var(--dim); font-size: 0.85rem; }
 
 .export-note { color: var(--faint); font-size: 12.5px; margin: 10px 0 0; }
 .export-ok { color: var(--good); font-weight: 600; }
@@ -627,7 +659,7 @@ section.cat .blurb { margin: 0; color: var(--dim); font-size: 13.5px; }
   gap: 20px;
   align-items: start;
 }
-.sheet-left { min-width: 0; }
+.sheet-grid > * { min-width: 0; }
 
 .sheet-stage {
   border: 2px solid var(--line);
@@ -937,7 +969,8 @@ footer {
 
 @media (max-width: 940px) {
   .ed-grid { grid-template-columns: 1fr; }
-  .sheet-grid { grid-template-columns: 1fr; }
+  .sheet-grid { grid-template-columns: minmax(0, 1fr); }
+  #sh-cap { white-space: normal; line-height: 1.3; overflow-wrap: anywhere; }
   .stagebox { position: static; }
   .ed-meta .desc.open { max-height: none; overflow: visible; } /* nothing is pinned here, expand freely */
 
@@ -970,11 +1003,11 @@ footer {
   details.tools > summary { padding: 9px 2px; min-height: 44px; display: inline-flex; align-items: center; }
   .lang { min-height: 44px; }
 
-  /* export rows become a tidy 2-per-row grid; the zip button and the GIF+scale group keep whole rows */
+  /* export rows become a tidy 2-per-row grid; the zip button and the animation scale keep whole rows */
   .ex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .ex-grid .btn { width: 100%; }
   .ex-grid .primary { grid-column: 1 / -1; }
-  .gif-group { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .gif-group { grid-column: 1 / -1; flex-wrap: wrap; }
 }
 
 @media (max-width: 560px) {

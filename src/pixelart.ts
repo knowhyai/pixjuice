@@ -19,6 +19,7 @@ import {
 } from "./lib/pixels";
 import { applyStaticText, getLocale, mountLangSwitcher, onLocaleChange, t } from "./lib/i18n";
 import { mountToolsMenu } from "./lib/navmenu";
+import { fetchLospecPalette } from "./lib/lospec";
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T;
 
@@ -246,12 +247,8 @@ async function loadLospec(): Promise<void> {
   // otherwise treat it as a Lospec palette slug and fetch the JSON API
   lospecNote.textContent = t("pa.lospecFetching");
   try {
-    const res = await fetch(`https://lospec.com/palettes/${encodeURIComponent(text.toLowerCase())}.json`);
-    if (!res.ok) throw new Error(String(res.status));
-    const json = (await res.json()) as { name?: string; colors: string[] };
-    const colors = parseHexPalette(json.colors.join(" "));
-    if (colors.length < 2) throw new Error("empty");
-    customPalette = { name: json.name ?? text, colors };
+    customPalette = await fetchLospecPalette(text);
+    const { colors } = customPalette;
     lospecNote.textContent = t("pa.lospecOk", { name: customPalette.name, n: colors.length });
   } catch {
     customPalette = null;

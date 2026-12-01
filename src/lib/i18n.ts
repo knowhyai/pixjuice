@@ -43,6 +43,11 @@ function detect(): Locale {
   const prefix = location.pathname.split("/")[1];
   if (["zh", "ja", "ko", "es"].includes(prefix)) return prefix as Locale;
   if (PREFIXED_PAGES.test(location.pathname)) return "en";
+  if (location.pathname === "/sprite-sheet/" || location.pathname === "/pixel-art-upscaler/") {
+    const query = new URLSearchParams(location.search);
+    const language = LOCALES.find(({ code }) => code === query.get("handoff-lang"));
+    if (query.has("handoff") && language) return language.code;
+  }
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && saved in DICTS) return saved as Locale;
