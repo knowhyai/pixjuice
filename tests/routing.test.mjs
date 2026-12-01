@@ -11,7 +11,7 @@ import { resolveRoute, createRoutingMiddleware } from '../scripts/preview-routin
 // and the generated dist/_redirects from ever serving the homepage at a wrong
 // URL: trailing-slash canonicalization, /en → unprefixed, unknown → 404.
 const templateDemos = ['templates/gacha', 'templates/save-load', 'templates/settlement'];
-const newTools = ['text-fit', 'audio-envelope', 'camera-shake', 'audio-scenes', 'weapon-switch', 'reload', 'typewriter', 'free-icons'];
+const newTools = ['text-fit', 'audio-envelope', 'camera-shake', 'audio-scenes', 'weapon-switch', 'reload', 'typewriter', 'free-icons', 'game-feel'];
 const pages = new Set([
   '/',
   '/feel/',

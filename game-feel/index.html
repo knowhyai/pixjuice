@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Feel Sandbox — tune hit stop, screen shake &amp; hit flash, copy Godot / Unity / Phaser code – PixJuice</title>
+  <meta name="description" content="Tune hit stop, screen shake, hit flash, knockback, squash and sparks on a live 2D demo, share the recipe as a link, and paste ready-made Godot 4 GDScript, Unity C# or Phaser 3 code.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PixJuice">
+  <meta property="og:title" content="Game Feel Sandbox — tune hit stop, screen shake &amp; hit flash, copy Godot / Unity / Phaser code">
+  <meta property="og:description" content="Tune hit stop, screen shake, hit flash, knockback, squash and sparks on a live 2D demo, share the recipe as a link, and paste ready-made Godot 4 GDScript, Unity C# or Phaser 3 code.">
+  <meta property="og:image" content="https://pixjuice.knowhy.net/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0a10">
+</head>
+<body>
+  <header class="head">
+    <div class="head-in">
+      <a class="brand" href="/" aria-label="PixJuice home">
+        <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-hidden="true">
+          <rect width="16" height="16" fill="#0b0a10"/>
+          <rect x="7" y="1" width="2" height="2" fill="#ff4d6d"/>
+          <rect x="6" y="3" width="4" height="2" fill="#ff4d6d"/>
+          <rect x="5" y="5" width="6" height="1" fill="#ff4d6d"/>
+          <rect x="4" y="6" width="8" height="3" fill="#ff4d6d"/>
+          <rect x="5" y="9" width="6" height="1" fill="#d63a58"/>
+          <rect x="6" y="10" width="4" height="1" fill="#d63a58"/>
+          <rect x="7" y="11" width="2" height="1" fill="#d63a58"/>
+          <rect x="6" y="5" width="2" height="2" fill="#ffd9e0"/>
+          <rect x="12" y="2" width="2" height="2" fill="#4cd7ff"/>
+          <rect x="11" y="1" width="1" height="1" fill="#4cd7ff"/>
+          <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
+        </svg>
+        <div>
+          <span class="brand-name">Pix<em>Juice</em></span>
+          <p class="sub" data-i18n="nav.tagline">Systems, feel, effects, assets and tools</p>
+        </div>
+      </a>
+      <nav class="nav">
+        <select id="lang" class="lang">
+          <option value="en">English</option>
+          <option value="zh">简体中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+        </select>
+        <a href="/templates/" data-i18n="nav.templates">game templates</a>
+        <a href="/free-assets/" data-i18n="nav.assets">free assets</a>
+        <a href="/effects/" data-i18n="nav.effects">effects</a>
+        <a href="/feel/" class="cur" aria-current="page" data-i18n="nav.feel">Game Feel</a>
+        <details class="tools">
+          <summary data-i18n="nav.tools">tools ▾</summary>
+          <div class="tools-menu">
+            <a href="/image-to-pixel-art/" data-i18n="nav.pixel">image → pixel art</a>
+            <a href="/normal-map/" data-i18n="nav.normal">normal map</a>
+            <a href="/pixel-art-upscaler/" data-i18n="nav.upscale">upscaler</a>
+            <a href="/sprite-sheet/" data-i18n="nav.sheet">sprite sheet</a>
+            <a href="/editor/" data-i18n="nav.editor">effects editor</a>
+            <a href="/free-resources/" data-i18n="fr.h1">More free game assets</a>
+          </div>
+        </details>
+        <a href="/credits/" data-i18n="nav.credits">credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tpl-page game-feel">
+    <section class="tpl-hero">
+      <p class="tpl-crumbs"><a href="/feel/" data-i18n="nav.feel">game feel</a> / <span data-i18n="gf.crumbs">Game Feel Sandbox</span></p>
+      <h1 data-i18n="gf.h1">Game Feel Sandbox — tune a hit, then copy the code</h1>
+      <p class="lede" data-i18n="gf.lede">Six juice layers on one 2D hit — hit stop, screen shake, hit flash, knockback, squash and sparks. Drag a slider and the demo answers; switch to Godot, Unity or Phaser and the snippet rebuilds with your numbers; share the recipe as a link.</p>
+      <div class="tpl-badges" aria-hidden="true">
+        <span class="hot" data-i18n="gf.badgeEngines">Godot 4 · Unity · Phaser 3</span>
+        <span data-i18n="gf.badgePresets">3 presets + reset</span>
+        <span data-i18n="gf.badgeShare">Shareable recipe links</span>
+      </div>
+    </section>
+
+    <div class="feel-main gf-main">
+      <aside class="feel-side">
+        <section class="feel-demo-card" aria-labelledby="gf-demo-h">
+          <div class="feel-stage">
+            <h2 id="gf-demo-h" class="gf-demo-h" data-i18n="gf.demoTitle">Live demo</h2>
+            <div class="feel-view-row">
+              <p class="cap feel-hint" data-i18n="gf.demoHint">Trigger a hit, or tap the stage · Space also swings</p>
+              <label class="feel-sub gf-motion"><span data-i18n="gf.reduceMotion">Reduce motion</span>
+                <select id="gf-reduce-motion" aria-label="Reduced motion">
+                  <option value="auto" data-i18n="gf.motionAuto">Auto</option>
+                  <option value="on" data-i18n="gf.motionOn">On</option>
+                  <option value="off" data-i18n="gf.motionOff">Off</option>
+                </select>
+              </label>
+            </div>
+            <div class="gf-host">
+              <canvas id="gf-canvas" class="gf-canvas" role="img" aria-label="Pixel knight hitting a slime" data-i18n-aria="gf.canvasAria" width="480" height="270"></canvas>
+            </div>
+            <div class="feel-zone gf-actions" role="group" aria-label="Trigger a hit" data-i18n-aria="gf.actionsAria">
+              <button type="button" class="btn primary gf-trigger" data-i18n="gf.trigger">⚡ Trigger hit</button>
+              <span class="gf-key" aria-hidden="true"><kbd>Space</kbd></span>
+            </div>
+            <p class="cap gf-status" id="gf-status" role="status" data-i18n="gf.statusIdle">Ready · hit stop 70 ms · shake 6 px · flash 2 frames</p>
+          </div>
+          <div class="feel-demo-controls">
+            <div class="feel-presets" role="group" aria-labelledby="gf-presets-h">
+              <span class="feel-ctl-label" id="gf-presets-h" data-i18n="gf.presets">Presets — one click, then trigger to compare</span>
+              <button type="button" class="btn feel-preset" data-gf-preset="subtle" aria-pressed="false" data-i18n="gf.preset.subtle">Subtle</button>
+              <button type="button" class="btn feel-preset on" data-gf-preset="crisp" aria-pressed="true" data-i18n="gf.preset.crisp">Crisp</button>
+              <button type="button" class="btn feel-preset" data-gf-preset="heavy" aria-pressed="false" data-i18n="gf.preset.heavy">Heavy</button>
+              <button type="button" class="btn gf-reset" data-i18n="gf.reset">↺ Reset</button>
+            </div>
+            <p class="cap gf-preset-hint" data-i18n="gf.presetHint">Subtle is for fast combos, Crisp is the page default, Heavy is for finishing blows. Reset returns to Crisp.</p>
+            <div class="feel-compare" role="group" aria-labelledby="gf-share-h">
+              <span class="feel-ctl-label" id="gf-share-h" data-i18n="gf.shareLabel">Share this recipe</span>
+              <button type="button" class="btn feel-share gf-share" data-i18n="gf.share">⧉ Copy recipe link</button>
+              <span class="gf-share-status" id="gf-share-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="cap feel-shared-note" id="gf-shared-note" hidden data-i18n="gf.sharedNote">Opened from a recipe link — these are that recipe's numbers, not a recommendation.</p>
+            <input class="feel-share-url" id="gf-share-url" type="text" readonly hidden aria-label="Recipe link" data-i18n-aria="gf.shareUrlAria">
+          </div>
+        </section>
+      </aside>
+
+      <div class="feel-layers" aria-labelledby="gf-layers-h">
+        <h2 id="gf-layers-h" data-i18n="gf.layers">Sandbox parameters</h2>
+
+        <section class="feel-layer" id="hit-stop" data-layer="hitStop">
+          <header class="feel-layer-head">
+            <div class="feel-layer-text">
+              <h3><a href="#hit-stop">1 · <span data-i18n="gf.l1t">Hit stop</span></a></h3>
+              <p data-i18n="gf.l1d">Freeze the whole simulation for a few dozen milliseconds at the moment of impact. Nothing moves — and that pause is the weight.</p>
+            </div>
+          </header>
+          <div class="feel-layer-controls" data-gf-controls="hitStop"></div>
+          <p class="feel-rec" data-i18n="gf.l1rec">Published anchors: action games freeze “a few frames” (Song 2005); Guilty Gear Xrd ≈7 frames light / ≈10 heavy (Lin et al. 2022); Smash Ultimate ≈15 frames at 15 % damage, 30-frame cap (SmashWiki). At 60 fps, 7 frames ≈ 117 ms.</p>
+          <p class="feel-pit"><b data-i18n="feel.pitTag">Pitfall</b> <span data-i18n="gf.l1p">Past about 250 ms the freeze reads as a dropped frame, not as weight.</span></p>
+        </section>
+
+        <section class="feel-layer" id="screen-shake" data-layer="shake">
+          <header class="feel-layer-head">
+            <div class="feel-layer-text">
+              <h3><a href="#screen-shake">2 · <span data-i18n="gf.l2t">Screen shake</span></a></h3>
+              <p data-i18n="gf.l2d">Offset the camera by smooth sines under an exponential envelope. Amplitude is the peak offset in pixels, decay how fast it fades.</p>
+            </div>
+          </header>
+          <div class="feel-layer-controls" data-gf-controls="shake"></div>
+          <p class="feel-rec" data-i18n="gf.l2rec">Directional, short and fast with a quick decay — practice from Nijman (2013) and Song (2005). Amplitudes have no published standard: tunable defaults.</p>
+          <p class="feel-pit"><b data-i18n="feel.pitTag">Pitfall</b> <span data-i18n="gf.l2p">The shake runs on the real clock, so it keeps breathing through the hit stop. Fresh random jitter every frame reads as a glitch.</span></p>
+        </section>
+
+        <section class="feel-layer" id="hit-flash" data-layer="flash">
+          <header class="feel-layer-head">
+            <div class="feel-layer-text">
+              <h3><a href="#hit-flash">3 · <span data-i18n="gf.l3t">Hit flash</span></a></h3>
+              <p data-i18n="gf.l3d">The victim turns into a solid silhouette for N real frames. Counted outside the freeze, so the flash is visible during the hit stop.</p>
+            </div>
+          </header>
+          <div class="feel-layer-controls" data-gf-controls="flash"></div>
+          <p class="feel-rec" data-i18n="gf.l3rec">A 1–2 frame flash follows the Jonasson &amp; Purho demo (2012). Frames, not milliseconds: the count survives any frame rate.</p>
+          <p class="feel-pit"><b data-i18n="feel.pitTag">Pitfall</b> <span data-i18n="gf.l3p">A flash longer than about six frames blurs into a color error instead of a blink.</span></p>
+        </section>
+
+        <section class="feel-layer" id="knockback" data-layer="knockback">
+          <header class="feel-layer-head">
+            <div class="feel-layer-text">
+              <h3><a href="#knockback">4 · <span data-i18n="gf.l4t">Knockback</span></a></h3>
+              <p data-i18n="gf.l4d">Launch the victim along the hit direction with one impulse, then damp the velocity exponentially until it stops dead.</p>
+            </div>
+          </header>
+          <div class="feel-layer-controls" data-gf-controls="knockback"></div>
+          <p class="feel-rec" data-i18n="gf.l4rec">Direction follows the attack line (Song 2005; Nijman 2013). No published distance table — the travel is force ÷ damping, so start from the presets.</p>
+          <p class="feel-pit"><b data-i18n="feel.pitTag">Pitfall</b> <span data-i18n="gf.l4p">Low damping makes a long uniform slide — that reads as weightless. Fast out, sudden stop.</span></p>
+        </section>
+
+        <section class="feel-layer" id="squash" data-layer="squash">
+          <header class="feel-layer-head">
+            <div class="feel-layer-text">
+              <h3><a href="#squash">5 · <span data-i18n="gf.l5t">Squash &amp; stretch</span></a></h3>
+              <p data-i18n="gf.l5d">The victim compresses along the blow and widens across it, then springs back past its resting shape once before it settles.</p>
+            </div>
+          </header>
+          <div class="feel-layer-controls" data-gf-controls="squash"></div>
+          <p class="feel-rec" data-i18n="gf.l5rec">Squash and stretch is the first of Disney's twelve animation principles (Thomas &amp; Johnston 1981); the amount is a tunable default.</p>
+          <p class="feel-pit"><b data-i18n="feel.pitTag">Pitfall</b> <span data-i18n="gf.l5p">Scale the visual only — never the collision body — and keep the feet planted, or the character appears to jump.</span></p>
+        </section>
+
+        <section class="feel-layer" id="sparks" data-layer="sparks">
+          <header class="feel-layer-head">
+            <div class="feel-layer-text">
+              <h3><a href="#sparks">6 · <span data-i18n="gf.l6t">Directional sparks</span></a></h3>
+              <p data-i18n="gf.l6d">A burst that travels with the force, into and through the target. The cone follows the hit direction.</p>
+            </div>
+          </header>
+          <div class="feel-layer-controls" data-gf-controls="sparks"></div>
+          <p class="feel-rec" data-i18n="gf.l6rec">Particles and hit light appear in the Juice It or Lose It demo and Song (2005); counts have no standard — pair the burst with a PixJuice impact effect below.</p>
+          <p class="feel-pit"><b data-i18n="feel.pitTag">Pitfall</b> <span data-i18n="gf.l6p">An isotropic burst at the impact point reads as confetti. Aim the cone along the hit.</span></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="feel-code feel-code-wide" aria-labelledby="gf-code-h">
+      <h2 id="gf-code-h" data-i18n="gf.code">Engine code</h2>
+      <p class="cap" data-i18n="gf.codeNote">These snippets rebuild from the sliders above, so the numbers you see are the numbers they carry. Paste them straight into your project.</p>
+      <p class="cap gf-export" id="gf-export"><span data-i18n="gf.exportPrefix">Exporting:</span> <b id="gf-export-name">Crisp</b></p>
+      <div class="codebox feel-codebox" id="gf-codebox"></div>
+      <details class="feel-hookup">
+        <summary data-i18n="gf.hookupH">Hookup &amp; limits</summary>
+        <ul>
+          <li data-i18n-html="gf.hk1">Targets <b>Godot 4.x</b> GDScript, <b>Unity 2021.2+</b> C# and <b>Phaser 3.60+</b> JavaScript. Hit stop sets the engine's time scale to 0; the restore timer, the shake and the flash counter run on real time, so the freeze can always end.</li>
+          <li data-i18n-html="gf.hk2">Call <code>impact(direction, hit_point)</code> (Godot, Phaser) or <code>Impact(direction, hitPoint)</code> (Unity) from your own hit detection. Each snippet's header lists the nodes it expects.</li>
+          <li data-i18n-html="gf.hk3">The squash scales the visual node only, never the collision body. Unity's true white flash needs the included <code>HitFlash.shader</code> (Built-in Render Pipeline); without it the sprite is tinted instead. Phaser uses <code>setTintFill</code>.</li>
+          <li data-i18n-html="gf.hk4">Every number is a tunable default exported from the sandbox — a starting point to retune, not a rule. Units are pixels and milliseconds at the demo's scale.</li>
+        </ul>
+      </details>
+      <p class="cap feel-license" data-i18n="gf.cc0">Code snippets are CC0 — reuse them without attribution.</p>
+    </section>
+
+    <section class="gf-guide" id="gf-guide" aria-labelledby="gf-guide-h">
+      <h2 id="gf-guide-h" data-i18n="gf.guide.h">How to tune a hit that feels good</h2>
+      <p data-i18n="gf.guide.p1">Game feel is the difference between a hit that lands and a hit that lands softly. When players swing and connect, they read the weight of the blow from six cues that arrive within a fifth of a second: a short freeze, a shake of the camera, a flash of white on the target, the target flying backwards, its body squashing on impact, and a burst of sparks. Remove any one of them and the hit gets quieter. Stack them carelessly and the screen turns into noise. The sandbox above lets you dial each cue separately on a live 2D demo, compare three presets, and copy the result into Godot, Unity or Phaser.</p>
+      <h3 data-i18n="gf.guide.h1">Hit stop: the pause is the weight</h3>
+      <p data-i18n="gf.guide.p2">Hit stop freezes everything at the moment of contact — animation, physics, particles — for a few dozen milliseconds. Nothing in the game actually changes during the freeze; it simply gives the player's eye time to register the impact before the world moves on. Light attacks usually take 30 to 60 milliseconds, heavy attacks 100 to 200. Past a quarter of a second the freeze stops reading as weight and starts reading as a dropped frame.</p>
+      <h3 data-i18n="gf.guide.h2">Screen shake: small, fast, short</h3>
+      <p data-i18n="gf.guide.p3">A good shake is a few pixels at a high frequency, decaying within a quarter of a second. Run it on the real clock rather than the game clock, or it freezes along with everything else during the hit stop and is never seen. Shake biased along the attack line reads as a push; pure random jitter reads as a glitch.</p>
+      <h3 data-i18n="gf.guide.h3">Hit flash: the cheapest signal</h3>
+      <p data-i18n="gf.guide.p4">One to three frames of solid white — or a hot color such as yellow or red — on the struck target is the clearest single signal that damage happened, and it costs nothing to draw. Keep it short and count it in real frames so it stays visible through the hit stop. Longer flashes blur into a color error.</p>
+      <h3 data-i18n="gf.guide.h4">Knockback: fast out, sudden stop</h3>
+      <p data-i18n="gf.guide.p5">Launch the target fast along the hit direction and damp the velocity quickly so it stops dead; a slow constant slide reads as weightless. In fighting games the launch scales with damage, and heavy hits carry the target much further than light ones. A wall nearby is free juice — let the target hit it.</p>
+      <h3 data-i18n="gf.guide.h5">Squash and stretch</h3>
+      <p data-i18n="gf.guide.p6">Compress the target along the axis of the blow and widen it across it, then let it spring back past its resting shape once before it settles. Ten to thirty percent is enough for a human character; slimes, blobs and cartoon enemies can take far more.</p>
+      <h3 data-i18n="gf.guide.h6">Sparks: travel with the force</h3>
+      <p data-i18n="gf.guide.p7">Particles that travel with the force, into and through the target, tell the eye where the energy went; an isotropic burst reads as confetti. Pair the feel with a ready-made pixel impact from the PixJuice library — Critical hit, Blunt hit, Hit spark or Impact frame — so the burst and the behavior agree.</p>
+      <h3 data-i18n="gf.guide.h7">Tune by comparison, not by numbers</h3>
+      <p data-i18n="gf.guide.p8">Settle on a preset, trigger it next to the page default, and move one slider at a time until the hit reads the way you want. Every value on this page is a tunable starting point from common action-game practice, not a published standard — the ranges below show where to begin, not where to end.</p>
+    </section>
+
+    <section class="gf-ranges" id="gf-ranges" aria-labelledby="gf-ranges-h">
+      <h2 id="gf-ranges-h" data-i18n="gf.table.h">Common starting ranges</h2>
+      <p data-i18n="gf.table.note">The three presets side by side, with the range each value usually sits in. Numbers are tunable defaults from action-game practice; retune for your game.</p>
+      <div class="gf-table-wrap">
+        <table class="gf-table">
+          <caption class="gf-sr" data-i18n="gf.table.caption">Parameter starting ranges per preset</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="gf.table.param">Parameter</th>
+              <th scope="col" data-i18n="gf.preset.subtle">Subtle</th>
+              <th scope="col" data-i18n="gf.preset.crisp">Crisp</th>
+              <th scope="col" data-i18n="gf.preset.heavy">Heavy</th>
+              <th scope="col" data-i18n="gf.table.range">Common range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="gf.pHitstop">Hit stop (ms)</th>
+              <td>40</td><td>70</td><td>160</td>
+              <td data-i18n="gf.rHitstop">Light 30–60 · heavy 100–200</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="gf.pShakeAmp">Shake amplitude (px)</th>
+              <td>3</td><td>6</td><td>14</td>
+              <td data-i18n="gf.rShakeAmp">2–4 light · 8–16 heavy</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="gf.pShakeDecay">Shake decay (/s)</th>
+              <td>14</td><td>9</td><td>5</td>
+              <td data-i18n="gf.rShakeDecay">5–20 · gone within 0.5 s</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="gf.pShakeFreq">Shake frequency (Hz)</th>
+              <td>44</td><td>34</td><td>22</td>
+              <td data-i18n="gf.rShakeFreq">20–60 · low for heavy, high for light</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="gf.pFlash">Hit flash</th>
+              <td data-i18n="gf.vFlash1">1 frame · white</td>
+              <td data-i18n="gf.vFlash2">2 frames · white</td>
+              <td data-i18n="gf.vFlash5">5 frames · yellow</td>
+              <td data-i18n="gf.rFlash">1–3 frames · 6 at the most</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="gf.pKnockForce">Knockback force (px/s)</th>
+              <td>110</td><td>240</td><td>520</td>
+              <td data-i18n="gf.rKnockForce">Scale with damage</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="gf.pKnockDamp">Knockback damping (/s)</th>
+              <td>12</td><td>7</td><td>4.5</td>
+              <td data-i18n="gf.rKnockDamp">5–15 · stop within 0.5 s</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="gf.pSquash">Squash amount</th>
+              <td>0.15</td><td>0.30</td><td>0.60</td>
+              <td data-i18n="gf.rSquash">0.1–0.3 humans · up to 0.7 blobs</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="gf.pSparks">Sparks</th>
+              <td>8</td><td>18</td><td>40</td>
+              <td data-i18n="gf.rSparks">6–40 · cone along the hit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 data-i18n="gf.frames.h">Frames to milliseconds at 60 fps</h3>
+      <div class="gf-table-wrap">
+        <table class="gf-table gf-table-frames">
+          <caption class="gf-sr" data-i18n="gf.frames.caption">Hit stop and flash length in frames and milliseconds</caption>
+          <thead>
+            <tr>
+              <th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">6</th><th scope="col">9</th><th scope="col">12</th><th scope="col">18</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>17 ms</td><td>33 ms</td><td>50 ms</td><td>67 ms</td><td>100 ms</td><td>150 ms</td><td>200 ms</td><td>300 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap" data-i18n="gf.frames.note">Engines count hit stop and flash in frames; the sandbox takes milliseconds and frames so both habits work. At 30 fps the same frame counts last twice as long.</p>
+    </section>
+
+    <section class="gf-related" id="gf-related" aria-labelledby="gf-related-h">
+      <h2 id="gf-related-h" data-i18n="gf.related.h">Pair the feel with a pixel impact</h2>
+      <p data-i18n="gf.related.note">The behavior above is engine code; these are the pixels. Each impact is a free MIT-licensed pixelfx effect you can recolor and export as a sprite sheet.</p>
+      <div class="recipe-grid gf-fx-grid">
+        <a class="recipe-card" href="/effects/crit-hit/" data-i18n-href="gf.fx.crit.href">
+          <div class="stage"><img class="tile-preview" src="/previews/fx/crit-hit.png" alt="Critical hit pixel effect preview" data-i18n-alt="gf.fx.crit.t" width="1200" height="630" loading="lazy"></div>
+          <div class="recipe-card-body">
+            <b data-i18n="gf.fx.crit.t">Critical hit</b>
+            <p data-i18n="gf.fx.crit.d">A bright starburst for the hits that carry Heavy: long hit stop, big shake, gold flash.</p>
+            <span class="recipe-card-cta" data-i18n="gf.fx.cta">Open the effect page →</span>
+          </div>
+        </a>
+        <a class="recipe-card" href="/effects/blunt-hit/" data-i18n-href="gf.fx.blunt.href">
+          <div class="stage"><img class="tile-preview" src="/previews/fx/blunt-hit.png" alt="Blunt hit pixel effect preview" data-i18n-alt="gf.fx.blunt.t" width="1200" height="630" loading="lazy"></div>
+          <div class="recipe-card-body">
+            <b data-i18n="gf.fx.blunt.t">Blunt hit</b>
+            <p data-i18n="gf.fx.blunt.d">A dull thump with dust — the everyday impact that suits the Crisp default.</p>
+            <span class="recipe-card-cta" data-i18n="gf.fx.cta">Open the effect page →</span>
+          </div>
+        </a>
+        <a class="recipe-card" href="/effects/hit-spark/" data-i18n-href="gf.fx.spark.href">
+          <div class="stage"><img class="tile-preview" src="/previews/fx/hit-spark.png" alt="Hit spark pixel effect preview" data-i18n-alt="gf.fx.spark.t" width="1200" height="630" loading="lazy"></div>
+          <div class="recipe-card-body">
+            <b data-i18n="gf.fx.spark.t">Hit spark</b>
+            <p data-i18n="gf.fx.spark.d">The directional spark layer on its own — swap it in for the Subtle preset's small burst.</p>
+            <span class="recipe-card-cta" data-i18n="gf.fx.cta">Open the effect page →</span>
+          </div>
+        </a>
+        <a class="recipe-card" href="/effects/impact-frame/" data-i18n-href="gf.fx.frame.href">
+          <div class="stage"><img class="tile-preview" src="/previews/fx/impact-frame.png" alt="Impact frame pixel effect preview" data-i18n-alt="gf.fx.frame.t" width="1200" height="630" loading="lazy"></div>
+          <div class="recipe-card-body">
+            <b data-i18n="gf.fx.frame.t">Impact frame</b>
+            <p data-i18n="gf.fx.frame.d">A manga-style inverted flash for finishers — the same idea as a long hit stop and a colored flash.</p>
+            <span class="recipe-card-cta" data-i18n="gf.fx.cta">Open the effect page →</span>
+          </div>
+        </a>
+      </div>
+      <div class="recipe-grid gf-lab-grid">
+        <a class="recipe-card" href="/feel/hit/" data-i18n-href="gf.lab.hit.href">
+          <div class="stage"><img class="tile-preview" src="/previews/en/feel-hit.jpg" data-preview="feel-hit" alt="Hit feel recipe preview" data-i18n-alt="feel.recipe.hit.t" width="640" height="400" loading="lazy"></div>
+          <div class="recipe-card-body">
+            <b data-i18n="gf.lab.hit.t">3D hit feel recipe</b>
+            <p data-i18n="gf.lab.hit.d">The same layers on two rigged knights in WebGL, plus damage numbers, shockwave and three-band impact audio.</p>
+            <span class="recipe-card-cta" data-i18n="gf.lab.cta">Open the recipe →</span>
+          </div>
+        </a>
+        <a class="recipe-card" href="/camera-shake/" data-i18n-href="gf.lab.shake.href">
+          <div class="stage"><img class="tile-preview" src="/previews/camera-shake.jpg" alt="Camera shake lab preview" data-i18n-alt="gf.lab.shake.t" width="640" height="400" loading="lazy"></div>
+          <div class="recipe-card-body">
+            <b data-i18n="gf.lab.shake.t">Camera shake lab</b>
+            <p data-i18n="gf.lab.shake.d">Compare two shakes side by side on a trace plot — amplitude, frequency and duration in isolation.</p>
+            <span class="recipe-card-cta" data-i18n="gf.lab.cta">Open the lab →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <details class="feel-more feel-sources" aria-labelledby="gf-sources-h">
+      <summary id="gf-sources-h" data-i18n="feel.sourcesH">Sources &amp; method</summary>
+      <p class="feel-sources-note" data-i18n="feel.sourcesNote">Slider numbers are tunable defaults — starting points to retune for your project, not universal rules. Published sources are cited separately below; unlabeled numbers come from action-game practice (the industry's oral tradition), not research. Retune for your game.</p>
+      <div data-i18n-html="gf.sources">
+        <ul>
+          <li>Song, “Improving the Combat ‘Impact’ of Action Games” (2005) — frame freezing, directional camera shift, hit light, layered audio. <a href="https://www.gamedeveloper.com/audio/improving-the-combat-impact-of-action-games" target="_blank" rel="noopener">Article ↗</a></li>
+          <li>Sakurai, Famitsu vol. 490–491 — hitstop scales with damage; both sides freeze equally. <a href="https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/" target="_blank" rel="noopener">Translation ↗</a></li>
+          <li>SmashWiki, “Hitlag” — per-game formulas: Ultimate ≈15 frames at 15% damage, 30-frame cap. <a href="https://www.ssbwiki.com/Hitlag" target="_blank" rel="noopener">Wiki ↗</a></li>
+          <li>Lin et al. (2022) — Guilty Gear Xrd ≈7 light / ≈10 heavy frames; hit stop, sound consistency and camera control are the critical three. <a href="https://arxiv.org/abs/2208.06155" target="_blank" rel="noopener">arXiv ↗</a></li>
+          <li>Jonasson &amp; Purho, “Juice It or Lose It” (2012) — flash, squash, particles, the toggle-and-compare method. <a href="https://github.com/grapefrukt/juicy-breakout" target="_blank" rel="noopener">Demo ↗</a></li>
+          <li>Nijman, “The Art of Screenshake” (2013) — directional, fast-decaying shake; knockback as a layer.</li>
+          <li>Thomas &amp; Johnston, <i>The Illusion of Life</i> (1981) — squash and stretch as the first principle of animation.</li>
+          <li>Kao (2020) — moderate juiciness beats none and extreme. <a href="https://doi.org/10.1016/j.entcom.2020.100359" target="_blank" rel="noopener">DOI ↗</a></li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <span data-i18n-html="foot.templates">
+<a href="/templates/">game templates</a> · <a href="/free-assets/">free assets</a> · part of the PixJuice free library for indie devs</span>
+      <span data-i18n-html="foot.home2">
+<a href="/credits/">credits &amp; licenses</a> · made for indie game devs</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/pages/game-feel.ts"></script>
+</body>
+</html>

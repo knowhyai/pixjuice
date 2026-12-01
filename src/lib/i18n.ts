@@ -37,7 +37,7 @@ const FX: Partial<Record<Locale, Record<string, FxEntry>>> = {
 };
 
 const STORAGE_KEY = "pixjuice-lang";
-const PREFIXED_PAGES = /^\/(templates|free-assets|free-resources|free-icons|feel|effects|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact)(\/|$)/;
+const PREFIXED_PAGES = /^\/(templates|free-assets|free-resources|free-icons|feel|game-feel|effects|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact)(\/|$)/;
 
 function detect(): Locale {
   const prefix = location.pathname.split("/")[1];
@@ -177,6 +177,10 @@ export function applyStaticText(root: ParentNode = document): void {
   });
   root.querySelectorAll<HTMLImageElement>("img[data-i18n-alt]").forEach((img) => {
     img.setAttribute("alt", t(img.dataset.i18nAlt!));
+  });
+  // per-locale link targets, e.g. an effect landing page (en + zh) vs. the localized editor
+  root.querySelectorAll<HTMLElement>("[data-i18n-href]").forEach((e) => {
+    e.setAttribute("href", t(e.dataset.i18nHref!));
   });
   root.querySelectorAll<HTMLImageElement>("img[data-preview]").forEach((img) => {
     const name = img.dataset.preview;

@@ -16,6 +16,7 @@ import { createRoutingMiddleware } from "./scripts/preview-routing.mjs";
 //   /templates/<slug>/    one template demo page (gacha, save-load, settlement)
 //   /free-assets/         2D/3D asset library (free-assets/index.html)
 //   /free-assets/<id>/    one asset detail page per manifest entry (generated)
+//   /game-feel/           Game Feel sandbox: live hit-stop/shake/flash sliders + Godot/Unity/Phaser code
 //   /effects/<slug>/      one landing page per effect (stamped into dist/ after the build by
 //                         scripts/gen-effect-pages.mjs from the fxshell entry below; en + zh)
 //   /404.html             served by Cloudflare Pages for unknown routes
@@ -79,6 +80,7 @@ export default defineConfig({
         resources: "free-resources/index.html",
         freeicons: "free-icons/index.html",
         feel: "feel/index.html",
+        gamefeel: "game-feel/index.html",
         feelhit: "feel/hit/index.html",
         feelcamera: "feel/camera/index.html",
         feelspring: "feel/spring/index.html",

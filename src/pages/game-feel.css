@@ -1,0 +1,316 @@
+/* /game-feel/ — the Game Feel sandbox workbench. Sits on top of feel.css (the
+   pinned demo card, the layer list, the engine code block) and adds only what
+   the sandbox needs: the pixel stage, the help lines, the guide, the ranges
+   table and the related-effect cards. Site variables only; no new fonts. */
+
+.game-feel .tpl-hero h1 {
+  font-size: clamp(26px, 3.6vw, 40px);
+  max-width: 34ch;
+}
+
+.game-feel .tpl-hero .lede {
+  max-width: 80ch;
+}
+
+/* ---- pixel stage ---- */
+
+.gf-demo-h {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.gf-host {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.gf-canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gf-motion {
+  white-space: nowrap;
+  cursor: default;
+}
+
+.gf-motion select {
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 6px;
+  max-width: 120px;
+}
+
+.gf-key {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gf-key kbd {
+  font: 600 11px/1 var(--mono);
+  color: var(--dim);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 3px 6px;
+  background: var(--panel2);
+}
+
+.gf-status {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.gf-preset-hint {
+  margin: 0;
+}
+
+.gf-share-status {
+  color: var(--good);
+  font-size: 12.5px;
+}
+
+.gf-share-status:empty {
+  display: none;
+}
+
+/* flash color: label, live swatch, select */
+.feel-sub.gf-color {
+  cursor: default;
+}
+
+.feel-sub select {
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+.gf-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  vertical-align: -1px;
+}
+
+/* one line under each slider: what the number does */
+.gf-help {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+.gf-export b {
+  color: var(--text);
+}
+
+.gf-copy-status {
+  margin-right: auto;
+  align-self: center;
+  font-size: 12px;
+  color: var(--good);
+}
+
+.gf-copy-status:empty {
+  display: none;
+}
+
+.gf-code-pre {
+  max-height: 440px;
+}
+
+/* the legacy-copy textarea: focused but never on screen */
+.gf-copy-fallback {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+  opacity: 0;
+}
+
+/* ---- guide, ranges table, related cards ---- */
+
+.gf-guide,
+.gf-ranges,
+.gf-related {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 20px 30px;
+}
+
+.gf-guide h2,
+.gf-ranges h2,
+.gf-related h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.gf-guide h3,
+.gf-ranges h3 {
+  margin: 22px 0 6px;
+  font-size: 16.5px;
+}
+
+.gf-guide p,
+.gf-ranges p,
+.gf-related > p {
+  margin: 0;
+  max-width: 82ch;
+  color: var(--dim);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.gf-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  max-width: 100%;
+}
+
+.gf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gf-table th,
+.gf-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.gf-table thead th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  background: var(--bg2);
+}
+
+.gf-table tbody th {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.gf-table tbody td {
+  color: var(--dim);
+}
+
+.gf-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.gf-table td:last-child {
+  white-space: normal;
+  min-width: 16ch;
+  color: var(--text);
+}
+
+.gf-table-frames th,
+.gf-table-frames td {
+  text-align: center;
+  color: var(--text);
+}
+
+.gf-table-frames td {
+  font-weight: 650;
+}
+
+/* visually hidden, still read by screen readers */
+.gf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.gf-fx-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gf-related .recipe-card .stage img {
+  object-fit: cover;
+}
+
+.gf-lab-grid {
+  margin-top: 16px;
+}
+
+@media (max-width: 1000px) {
+  .gf-fx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .gf-guide,
+  .gf-ranges,
+  .gf-related {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .gf-fx-grid,
+  .gf-lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gf-table th,
+  .gf-table td {
+    padding: 8px 10px;
+  }
+  /* the first screen is for the stage: Trigger hit must sit above the fold,
+     so the hero badges and the hint line step aside (the kbd hint stays) */
+  .game-feel .tpl-badges,
+  .game-feel .feel-view-row .feel-hint {
+    display: none;
+  }
+  .game-feel .tpl-hero {
+    padding-bottom: 2px;
+  }
+  .game-feel .tpl-hero .lede {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  /* the ranges table scrolls sideways inside its frame on a phone; keep the
+     parameter names pinned so the columns still read */
+  .gf-table :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--panel);
+    box-shadow: 1px 0 0 var(--line);
+  }
+  .gf-table thead th:first-child {
+    background: var(--bg2);
+  }
+}

@@ -23,7 +23,7 @@ const manifest=JSON.parse(await readFile('public/free-assets/manifest.json','utf
 const isPublicListing=a=>a&&a.style_tier==='realistic'&&!a.hidden&&!a.product_hidden&&!a.placeholder;
 const products=[...new Set(manifest.assets.map(a=>a.product_id).filter(Boolean))];
 const COMPLIANCE_PATHS=['about/','privacy/','terms/','contact/'];
-const paths=['','effects/','credits/',...COMPLIANCE_PATHS,'editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','free-assets/','free-resources/','free-icons/','feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
+const paths=['','effects/','credits/',...COMPLIANCE_PATHS,'editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','free-assets/','free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
 const listedPaths=paths.filter(path=>{
   if(!path.startsWith('free-assets/')||path==='free-assets/')return true;
   const id=path.slice('free-assets/'.length).replace(/\/$/,'');
@@ -76,7 +76,7 @@ const SOFTWARE_APP_PATHS = new Set([
   'weapon-switch/', 'reload/', 'typewriter/', 'image-to-pixel-art/', 'normal-map/',
   'pixel-art-upscaler/', 'sprite-sheet/', 'templates/', 'templates/gacha/',
   'templates/save-load/', 'templates/settlement/', 'feel/', 'feel/hit/', 'feel/boss-hp/',
-  'feel/jump/', 'feel/move/', 'feel/camera/', 'feel/spring/',
+  'feel/jump/', 'feel/move/', 'feel/camera/', 'feel/spring/', 'game-feel/',
 ]);
 const LOCALE_PREFIXES = ['/zh/', '/ja/', '/ko/', '/es/', '/zh', '/ja', '/ko', '/es'];
 const STATIC_HREF = /\.(svg|png|jpg|jpeg|webp|gif|css|js|json|xml|ico|woff2?|map|txt|md|glb|wav|ogg|mp3|zip)(\?|$)/i;
@@ -109,7 +109,7 @@ for(const path of paths) {
  const tool=TOOL_SEO[path];
  const isCompliance=COMPLIANCE_PATHS.includes(path);
  for(const lang of langs) {
-  const d=seo[lang],key=path==='templates/gacha/'?'gx':path==='templates/save-load/'?'sv':path==='templates/settlement/'?'se':path==='templates/'?'tplIndex':path==='free-resources/'?'fr':path==='free-icons/'?'fi':path==='feel/'?'feelIndex':path==='feel/hit/'?'feelHit':path==='feel/boss-hp/'?'feelBoss':path==='feel/jump/'?'jump':path==='feel/move/'?'move':path==='feel/camera/'?'camera':path==='feel/spring/'?'spring':path==='effects/'?'effects':tool?.copy?'lab':'fa';
+  const d=seo[lang],key=path==='templates/gacha/'?'gx':path==='templates/save-load/'?'sv':path==='templates/settlement/'?'se':path==='templates/'?'tplIndex':path==='free-resources/'?'fr':path==='free-icons/'?'fi':path==='game-feel/'?'gf':path==='feel/'?'feelIndex':path==='feel/hit/'?'feelHit':path==='feel/boss-hp/'?'feelBoss':path==='feel/jump/'?'jump':path==='feel/move/'?'move':path==='feel/camera/'?'camera':path==='feel/spring/'?'spring':path==='effects/'?'effects':tool?.copy?'lab':'fa';
   const asset=manifest.assets.find(a=>path===`free-assets/${a.id}/`) || manifest.assets.find(a=>path===`free-assets/${a.product_id}/`);
   const styleKey={realistic:'tpl.skin.realistic',stylized:'tpl.skin.stylized','clean-low-poly':'tpl.skin.lowpoly','pixel-art':'tpl.skin.pixel'};
   const name=asset?(asset.product_id === "chest-wood"?[translate(lang,'v3.product'),...(path===`free-assets/${asset.product_id}/`?[]:[translate(lang,styleKey[asset.style_tier]),translate(lang,'v3.'+asset.palette),translate(lang,'v3.'+asset.state)])].join(' · '):(lang==='zh'?asset.name.zh||asset.name.en:asset.name.en)):null;
@@ -141,6 +141,8 @@ for(const path of paths) {
   // Translate static text and rich text (the same data keys the browser uses).
   html=html.replace(/<([a-z][\w-]*)\b([^>]*\bdata-i18n(?:-html)?="([^"]+)"[^>]*)>[\s\S]*?<\/\1>/gi,(all,tag,attrs,k)=>`<${tag}${attrs}>${attrs.includes('data-i18n-html=')?translate(lang,k):esc(translate(lang,k))}</${tag}>`);
   html=html.replace(/aria-label="[^"]*" data-i18n-aria="([^"]+)"/g, (all,k)=>`aria-label="${esc(translate(lang,k))}" data-i18n-aria="${k}"`);
+  // per-locale link targets (an effect's landing page exists in en + zh only; other locales point at the localized editor)
+  html=html.replace(/href="[^"]*" data-i18n-href="([^"]+)"/g, (all,k)=>`href="${esc(translate(lang,k))}" data-i18n-href="${k}"`);
   html=html.replace(/alt="[^"]*" data-i18n-alt="([^"]+)"/g, (all,k)=>`alt="${esc(translate(lang,k))}" data-i18n-alt="${k}"`);
   if(tool?.copy){
     const marked=new RegExp(`<([a-z][\\w-]*)\\b([^>]*\\b${tool.copyAttr}="([^"]+)"[^>]*)>[^<]*<\\/\\1>`,'gi');
@@ -169,7 +171,7 @@ for(const path of paths) {
    .replaceAll('https://pixjuice.pages.dev',SITE)
    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'')
    .replace(/<link\b(?=[^>]*\srel="canonical")[^>]*>|<link\b(?=[^>]*\srel="alternate")(?=[^>]*\shreflang=")[^>]*>/gi,'');
-  const questions=isCompliance?[]:path===''?[[translate(lang,'homeFaq.q1'),translate(lang,'homeFaq.a1')],[translate(lang,'homeFaq.q2'),translate(lang,'homeFaq.a2')],[translate(lang,'homeFaq.q3'),translate(lang,'homeFaq.a3')]]:key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2],[translate(lang,'tplIndex.faqNextQ'),translate(lang,'tplIndex.faqNextA')]]:key==='lab'||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]];
+  const questions=isCompliance?[]:path===''?[[translate(lang,'homeFaq.q1'),translate(lang,'homeFaq.a1')],[translate(lang,'homeFaq.q2'),translate(lang,'homeFaq.a2')],[translate(lang,'homeFaq.q3'),translate(lang,'homeFaq.a3')]]:key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2],[translate(lang,'tplIndex.faqNextQ'),translate(lang,'tplIndex.faqNextA')]]:key==='lab'||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='gf'?[[translate(lang,'gf.faq1q'),translate(lang,'gf.faq1a')],[translate(lang,'gf.faq2q'),translate(lang,'gf.faq2a')],[translate(lang,'gf.faq3q'),translate(lang,'gf.faq3a')],[translate(lang,'gf.faq4q'),translate(lang,'gf.faq4a')],[translate(lang,'gf.faq5q'),translate(lang,'gf.faq5a')],[translate(lang,'gf.faq6q'),translate(lang,'gf.faq6a')],[translate(lang,'gf.faq7q'),translate(lang,'gf.faq7a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]];
   const json=[{'@context':'https://schema.org','@type':path===''||key==='fr'||key==='fi'?'CollectionPage':'CreativeWork',name:title,description:desc,url:url(lang,path),inLanguage:lang,isAccessibleForFree:true,license:asset?.license.file?`${SITE}/free-assets/${asset.license.file}`:undefined}];
   if(SOFTWARE_APP_PATHS.has(path)) {
     json.push({

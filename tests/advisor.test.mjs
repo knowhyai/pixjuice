@@ -234,12 +234,13 @@ test('advisor: generated code carries the demo side of the compare (repro tunes)
 
 // ---- problem entry links only to live routes --------------------------------------------
 
-test('advisor: /feel/ catalog cards link only to the six live recipes', () => {
+test('advisor: /feel/ catalog cards link only to the seven live recipes', () => {
   const html = fs.readFileSync('feel/index.html', 'utf8');
   const catalog = html.slice(html.indexOf('id="recipes"'), html.indexOf('feel-more'));
   assert.ok(catalog.length > 0, 'recipe catalog exists before the folded section');
   const hrefs = [...catalog.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs.sort(), ['/feel/boss-hp/', '/feel/camera/', '/feel/hit/', '/feel/jump/', '/feel/move/', '/feel/spring/'], 'exactly the six live recipes are linked');
+  // the six feel recipes plus the /game-feel/ sandbox (R4-C) — nothing invented
+  assert.deepEqual(hrefs.sort(), ['/feel/boss-hp/', '/feel/camera/', '/feel/hit/', '/feel/jump/', '/feel/move/', '/feel/spring/', '/game-feel/'], 'exactly the seven live recipes are linked');
   const upcoming = html.slice(html.indexOf('feel-upcoming'), html.indexOf('feel-domains'));
   assert.ok(upcoming.length > 0, 'notes remain below the live catalog');
   assert.equal(upcoming.indexOf('<a '), -1, 'not-yet-live problems must not link anywhere');

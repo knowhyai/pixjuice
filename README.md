@@ -71,3 +71,20 @@ with the PNG sheet plus the ticked Aseprite JSON / Godot 4 `.tres` / Phaser 3 at
 and pixelfx's MIT license. `src/lib/batch-export.ts` drives the same render pipeline as the editor,
 yielding between frames so the export can be cancelled; moves keep their own colors because they
 chain effects that carry their own ramps.
+
+## Game Feel sandbox (`/game-feel/`)
+
+An interactive parameter sandbox on a 160×90 pixel stage: hit stop (ms), screen shake (amplitude,
+decay, frequency), hit flash (frames + color), knockback (force, damping), squash & stretch and
+directional sparks. `src/feel/sandbox-params.ts` is the single source of truth; `sandbox-sim.ts` is the
+DOM-free simulation the canvas draws from (real clock for freeze / flash / shake, sim clock for the
+rest); `sandbox-share.ts` packs a tune into `?recipe=`; `sandbox-codegen.ts` rebuilds Godot 4
+GDScript, Unity C# (+ `HitFlash.shader`) and Phaser 3 JS from the live numbers. Subtle / Crisp / Heavy
+presets, reset, `Trigger hit` or `Space`, Copy recipe link, and copy with a legacy-clipboard fallback.
+The page ships in five languages with a static guide, a starting-ranges table, an FAQ (FAQPage JSON-LD)
+and links to the impact effect landing pages.
+
+```sh
+node --test tests/game-feel.test.mjs                      # model, sim, share, codegen, locales, dist
+node --test tests/game-feel.browser.mjs                   # 1440×900 + 390×844 on `vite preview` (see the file header)
+```

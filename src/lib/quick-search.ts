@@ -21,6 +21,16 @@ function buildItems(): SearchItem[] {
 
   const feel: SearchItem[] = [
     {
+      id: "game-feel",
+      group: "feel",
+      title: t("gf.crumbs"),
+      subtitle: t("gf.card"),
+      badge: "Godot + Unity + Phaser",
+      href: url("/game-feel/"),
+      keywords: "game feel sandbox hit stop screen shake hit flash knockback squash sparks recipe 手感 沙盒 顿帧 屏震 闪白 ゲームフィール サンドボックス ヒットストップ 게임 필 샌드박스 히트스톱 sandbox golpe sacudida",
+      featured: true,
+    },
+    {
       id: "feel-hit",
       group: "feel",
       title: t("feel.recipe.hit.t"),

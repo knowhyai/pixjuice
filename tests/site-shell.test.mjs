@@ -26,7 +26,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     "audio-scenes", "weapon-switch", "reload", "typewriter", "image-to-pixel-art",
     "normal-map", "pixel-art-upscaler", "sprite-sheet", "templates", "templates/gacha",
     "templates/save-load", "templates/settlement", "free-assets", iconDirectory, "feel", "feel/hit", "feel/boss-hp",
-    "feel/jump", "feel/move", "feel/camera", "feel/spring",
+    "feel/jump", "feel/move", "feel/camera", "feel/spring", "game-feel",
   ];
   const { assets } = JSON.parse(fs.readFileSync("public/free-assets/manifest.json", "utf8"));
   const asset = assets.find(({ id }) => id === "chest-wood-realistic-wood-intact");
