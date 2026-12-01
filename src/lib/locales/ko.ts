@@ -235,6 +235,56 @@ const ko: Partial<Dict> = {
     favAdd: "{name} 즐겨찾기에 추가",
     favRemove: "{name} 즐겨찾기에서 제거",
     favEmpty: "아직 즐겨찾기가 없습니다. 이펙트의 ☆를 누르면(에디터에서는 F 키) 여기에 모입니다.",
+    specs: "사양",
+  },
+  // /effects/ 일괄 내보내기: 최대 24개를 선택해 팔레트 하나로 ZIP 하나에
+  batch: {
+    toggle: "일괄 내보내기",
+    title: "일괄 내보내기",
+    selectOne: "{name}을(를) 일괄 내보내기에 추가",
+    selected: "{n} / {max} 선택됨",
+    selectFiltered: "필터 결과 모두 선택",
+    selectFav: "즐겨찾기 선택",
+    clear: "지우기",
+    export: "ZIP 내보내기…",
+    limit: "ZIP 1개당 최대 {max}개 — {n}개는 추가하지 않았습니다.",
+    summary: "이펙트 {n}개 · 각각 폴더에 투명 PNG 스프라이트시트 포함",
+    palette: "팔레트",
+    palDefault: "각 이펙트의 기본 색상 유지",
+    palPreset: "프리셋 램프",
+    palPersonal: "개인 팔레트",
+    palEmpty: "저장된 팔레트가 없습니다. 에디터에서 저장하세요.",
+    palSave: "에디터 열기",
+    formats: "포함 형식",
+    fmtPng: "PNG 스프라이트시트(항상 포함)",
+    fmtAseprite: "Aseprite JSON",
+    fmtGodot: "Godot 4 .tres",
+    fmtPhaser: "Phaser 3 아틀라스 JSON",
+    moveNote: "선택 항목 중 {n}개는 고유 색상을 유지하는 동작입니다 — 연결된 각 부분에 자체 램프가 있습니다.",
+    run: "ZIP 내보내기",
+    cancel: "내보내기 취소",
+    close: "닫기",
+    progressRender: "{name} 렌더링 중 · 프레임 {frame} / {frames}",
+    progressEncode: "{name} 인코딩 중",
+    progressZip: "ZIP 패키징 중…",
+    done: "{name}({mb} MB) 다운로드 완료 — 이펙트 {n}개.",
+    cancelled: "취소됨 — 다운로드된 항목이 없습니다.",
+    failed: "내보내기 실패: {msg}",
+    readme: `PixJuice 일괄 내보내기 — 이펙트 {n}개
+팔레트: {palette}
+형식: {formats}
+{date}에 {site}에서 생성 · 언어 {locale}
+
+각 이펙트는 자체 폴더(<slug>/)에 있습니다:
+  pixjuice-<category>-<slug>.png           투명 스프라이트시트(항상 포함)
+  pixjuice-<category>-<slug>.json           Aseprite 스타일 JSON: 프레임 사각형, 길이, fps, 루프, 피벗
+  pixjuice-<category>-<slug>.tres           AnimatedSprite2D용 Godot 4 SpriteFrames(텍스처 필터: Nearest)
+  pixjuice-<category>-<slug>.phaser.json    Phaser 3 JSON Array 아틀라스(프레임 이름 frame_0000 …, this.anims.generateFrameNames)
+manifest.json에 각 이펙트의 프레임 크기, 프레임 수, fps, 루프 플래그, 시트 그리드, 피벗, 태그, 파일이 기록됩니다.
+LICENSE.txt는 pixelfx의 MIT 라이선스(Copyright (c) 2026 Patch, Hugo Duprez)입니다. 상업적 사용, 수정, 재배포가 허용되며 소스를 재배포할 때는 고지 문구를 유지하세요.
+
+이펙트:
+{list}`,
   },
   foot: {
     credit: `이펙트는 Patch와 Hugo Duprez의 <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">pixelfx</a>(MIT 라이선스)에서 제공됩니다.`,

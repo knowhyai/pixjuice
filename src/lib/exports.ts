@@ -57,8 +57,10 @@ function edgeFade(f: Frame, E = 8) {
   }
 }
 
-/** The effect alone on transparency, like upstream renderFrames with margin 0. */
-export function renderBareFrames(entry: CatalogEntry, style: PlayerStyle): RenderedFrames {
+/** The effect alone on transparency, frame by frame, like upstream renderFrames with margin 0 —
+ *  the one renderer behind the sheet, GIF, APNG, engine and batch exports. Draining it gives
+ *  RenderedFrames (renderBareFrames); the batch export pulls it with awaits so the page stays responsive. */
+export function* bareFrames(entry: CatalogEntry, style: PlayerStyle): Generator<Uint8ClampedArray, RenderedFrames> {
   const meta = entry.meta;
   const [w, h] = meta.size;
   const [ox, oy] = meta.origin;
@@ -73,9 +75,19 @@ export function renderBareFrames(entry: CatalogEntry, style: PlayerStyle): Rende
     clearFrame(bare);
     inst.draw(bare);
     if (fade) edgeFade(bare);
-    frames.push(composite(bare, new Uint8ClampedArray(w * h * 4), null) as Uint8ClampedArray);
+    const rgba = composite(bare, new Uint8ClampedArray(w * h * 4), null) as Uint8ClampedArray;
+    frames.push(rgba);
+    yield rgba;
   }
   return { w, h, fps, n, frames };
+}
+
+/** The effect alone on transparency, every frame at once. */
+export function renderBareFrames(entry: CatalogEntry, style: PlayerStyle): RenderedFrames {
+  const frames = bareFrames(entry, style);
+  let step = frames.next();
+  while (!step.done) step = frames.next();
+  return step.value;
 }
 
 /** One bare frame at a given effect time (snapped to the frame grid), for the single-frame export. */

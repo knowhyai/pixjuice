@@ -190,6 +190,12 @@ runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/knowhy.ts", "utf8"),
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports: knowhyMod });
 
+// the landing-page route helpers navmenu imports (pure module, no dependencies)
+const landing = {};
+runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/effect-landing.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: landing });
+
 function mountHeader(pathname, hash, locale, dict, tools = null) {
   const window = new EventTarget();
   const location = { pathname, hash, search: "" };
@@ -221,6 +227,7 @@ function mountHeader(pathname, hash, locale, dict, tools = null) {
     matchMedia: () => new EventTarget(),
     require: (id) => {
       if (id === "./effects-routes") return routes;
+      if (id === "./effect-landing") return landing;
       if (id === "./knowhy") return knowhyMod;
       if (id === "./analytics") return { initAnalytics() {} };
       assert.equal(id, "./i18n");

@@ -235,6 +235,56 @@ const ja: Partial<Dict> = {
     favAdd: "{name} をお気に入りに追加",
     favRemove: "{name} をお気に入りから外す",
     favEmpty: "お気に入りはまだありません。エフェクトの ☆ をタップ（エディタでは F キー）するとここに集まります。",
+    specs: "スペック",
+  },
+  // /effects/ の一括エクスポート：最大24個を選び、1つのパレットで1つのZIPに
+  batch: {
+    toggle: "一括エクスポート",
+    title: "一括エクスポート",
+    selectOne: "{name} を一括エクスポートに追加",
+    selected: "{n} / {max} 選択中",
+    selectFiltered: "表示中をすべて選択",
+    selectFav: "お気に入りを選択",
+    clear: "解除",
+    export: "ZIPを書き出す…",
+    limit: "1つのZIPに最大{max}個まで — 残り{n}個は追加されませんでした。",
+    summary: "{n}個のエフェクト · 各フォルダーに透明PNGスプライトシート",
+    palette: "パレット",
+    palDefault: "各エフェクトの既定色を維持",
+    palPreset: "プリセットグラデーション",
+    palPersonal: "個人パレット",
+    palEmpty: "保存したパレットはありません。エディタで保存してください。",
+    palSave: "エディタを開く",
+    formats: "含める形式",
+    fmtPng: "PNGスプライトシート（常に含む）",
+    fmtAseprite: "Aseprite JSON",
+    fmtGodot: "Godot 4 .tres",
+    fmtPhaser: "Phaser 3 アトラスJSON",
+    moveNote: "選択中の{n}個は技で、固有の色を保ちます — 連結する各パーツに独自のグラデーションがあります。",
+    run: "ZIPを書き出す",
+    cancel: "エクスポートを中止",
+    close: "閉じる",
+    progressRender: "{name} を描画中 · フレーム {frame} / {frames}",
+    progressEncode: "{name} をエンコード中",
+    progressZip: "ZIPをまとめています…",
+    done: "{name}（{mb} MB）をダウンロードしました — {n}個のエフェクト。",
+    cancelled: "中止しました — ダウンロードはありません。",
+    failed: "エクスポートに失敗しました：{msg}",
+    readme: `PixJuice 一括エクスポート — {n}個のエフェクト
+パレット：{palette}
+形式：{formats}
+{date} に {site} で生成 · 言語 {locale}
+
+各エフェクトは独自のフォルダー（<slug>/）にあります：
+  pixjuice-<category>-<slug>.png           透明スプライトシート（常に含む）
+  pixjuice-<category>-<slug>.json           Aseprite形式JSON：フレーム矩形、長さ、fps、ループ、ピボット
+  pixjuice-<category>-<slug>.tres           AnimatedSprite2D用 Godot 4 SpriteFrames（テクスチャフィルター：Nearest）
+  pixjuice-<category>-<slug>.phaser.json    Phaser 3 JSON Arrayアトラス（フレーム名 frame_0000 …、this.anims.generateFrameNames）
+manifest.json に各エフェクトのフレームサイズ、フレーム数、fps、ループフラグ、シートグリッド、ピボット、タグ、ファイルを記載。
+LICENSE.txt は pixelfx の MIT ライセンス（Copyright (c) 2026 Patch, Hugo Duprez）です。商用利用・改変・再配布が可能です。ソースを再配布する場合は表記を保持してください。
+
+エフェクト：
+{list}`,
   },
   foot: {
     credit: `エフェクトは Patch と Hugo Duprez による <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">pixelfx</a>（MIT ライセンス）のものです。`,

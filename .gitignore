@@ -3,3 +3,7 @@ dist/
 *.local
 .DS_Store
 .vite/
+# local agent tooling (security scans, screen recorders) — never part of the site
+.mimosa/
+.v2c/
+.video_agent/

@@ -16,6 +16,8 @@ import { createRoutingMiddleware } from "./scripts/preview-routing.mjs";
 //   /templates/<slug>/    one template demo page (gacha, save-load, settlement)
 //   /free-assets/         2D/3D asset library (free-assets/index.html)
 //   /free-assets/<id>/    one asset detail page per manifest entry (generated)
+//   /effects/<slug>/      one landing page per effect (stamped into dist/ after the build by
+//                         scripts/gen-effect-pages.mjs from the fxshell entry below; en + zh)
 //   /404.html             served by Cloudflare Pages for unknown routes
 
 // asset detail pages are generated from the manifest — pick them up dynamically
@@ -84,6 +86,8 @@ export default defineConfig({
         feeljump: "feel/jump/index.html",
         feelboss: "feel/boss-hp/index.html",
         ...assetDetailInputs(),
+        // build shell for the 488 generated effect pages: carries the page module's hashed asset tags
+        fxshell: "src/pages/effect-page.shell.html",
         notfound: "404.html",
       },
       output: {

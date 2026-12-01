@@ -95,12 +95,59 @@
     <div class="effects-content">
       <div class="effects-status" id="effects-status">
         <span id="effects-count" class="effects-count" role="status"></span>
-        <button id="effects-reset" class="effects-reset" type="button" hidden data-i18n="effects.clearFilter">Reset</button>
+        <span class="effects-status-tools">
+          <button id="batch-toggle" class="effects-reset batch-toggle" type="button" aria-pressed="false" aria-controls="batch-bar" data-i18n="batch.toggle">Batch export</button>
+          <button id="effects-reset" class="effects-reset" type="button" hidden data-i18n="effects.clearFilter">Reset</button>
+        </span>
+      </div>
+      <div class="batch-bar" id="batch-bar" hidden aria-label="Batch export" data-i18n-aria="batch.title">
+        <span class="batch-count" id="batch-count" role="status"></span>
+        <span class="batch-actions">
+          <button id="batch-select-filtered" class="btn" type="button" data-i18n="batch.selectFiltered">Select all filtered</button>
+          <button id="batch-select-fav" class="btn" type="button" data-i18n="batch.selectFav">Select favorites</button>
+          <button id="batch-clear" class="btn" type="button" data-i18n="batch.clear">Clear</button>
+          <button id="batch-open" class="btn primary" type="button" data-i18n="batch.export">Export ZIP…</button>
+        </span>
+        <span class="batch-note" id="batch-note" role="status"></span>
       </div>
       <main class="grid-main" id="grid"></main>
       <p class="empty" id="none" hidden data-i18n-html="home.empty">Nothing matches that. Try <b>fire</b>, <b>slash</b> or <b>loop</b>.</p>
     </div>
   </div>
+
+  <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+    <div class="batch-dialog-in">
+      <h2 id="batch-title" data-i18n="batch.title">Batch export</h2>
+      <p class="batch-summary" id="batch-summary"></p>
+      <fieldset class="batch-group">
+        <legend data-i18n="batch.palette">Palette</legend>
+        <label><input type="radio" name="batch-pal" value="default" checked><span data-i18n="batch.palDefault">Keep each effect's own colors</span></label>
+        <label><input type="radio" name="batch-pal" value="preset"><span data-i18n="batch.palPreset">Preset ramp</span>
+          <select id="batch-preset" class="batch-select" aria-label="Preset ramp" data-i18n-aria="batch.palPreset"></select></label>
+        <label id="batch-personal-label"><input type="radio" name="batch-pal" value="personal"><span data-i18n="batch.palPersonal">Personal palette</span>
+          <select id="batch-personal" class="batch-select" aria-label="Personal palette" data-i18n-aria="batch.palPersonal"></select></label>
+        <p class="batch-note" id="batch-pal-empty" hidden><span data-i18n="batch.palEmpty">No saved palettes yet — save one in the editor.</span> <a id="batch-pal-save" href="/editor/" data-i18n="batch.palSave">Open the editor</a></p>
+        <div class="batch-swatches" id="batch-swatches" hidden aria-hidden="true"></div>
+      </fieldset>
+      <fieldset class="batch-group">
+        <legend data-i18n="batch.formats">Include</legend>
+        <label><input type="checkbox" id="batch-fmt-png" checked disabled><span data-i18n="batch.fmtPng">PNG sprite sheet (always)</span></label>
+        <label><input type="checkbox" id="batch-fmt-aseprite" checked><span data-i18n="batch.fmtAseprite">Aseprite JSON</span></label>
+        <label><input type="checkbox" id="batch-fmt-godot"><span data-i18n="batch.fmtGodot">Godot 4 .tres</span></label>
+        <label><input type="checkbox" id="batch-fmt-phaser"><span data-i18n="batch.fmtPhaser">Phaser 3 atlas JSON</span></label>
+      </fieldset>
+      <p class="batch-note" id="batch-move-note" hidden></p>
+      <div class="batch-progress" id="batch-progress" hidden>
+        <progress id="batch-progress-bar" max="100" value="0"></progress>
+        <span id="batch-progress-text" role="status" aria-live="polite"></span>
+      </div>
+      <p class="batch-status" id="batch-status" role="status" aria-live="polite"></p>
+      <div class="batch-buttons">
+        <button class="btn" id="batch-cancel" type="button" data-i18n="batch.close">Close</button>
+        <button class="btn primary" id="batch-run" type="button" data-i18n="batch.run">Export ZIP</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer>
     <div class="foot-in">

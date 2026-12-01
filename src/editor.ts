@@ -38,6 +38,7 @@ import { applyStaticText, fxDesc, fxName, getLocale, mountLangSwitcher, onLocale
 import { effectCategory } from "./lib/effects-routes";
 import { mountToolsMenu } from "./lib/navmenu";
 import { isFav, onFavChange, toggleFav } from "./lib/favorites";
+import { PRESETS } from "./lib/presets";
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T;
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -63,17 +64,7 @@ const fxSources = import.meta.glob("/node_modules/pixelfx/src/fx/**/*.js", {
 // (the home page's catalog loads them all — see lib/catalog.ts).
 const fxMods = import.meta.glob("/node_modules/pixelfx/src/fx/**/*.js", { exhaustive: true });
 
-// Palette presets: upstream ramps, two renamed for the menu ("poison" → toxic, "stone" → mono).
-const PRESETS: { value: string; label: string }[] = (
-  [
-    ["fire", "fire"], ["ember", "ember"], ["lava", "lava"], ["ice", "ice"], ["water", "water"],
-    ["electric", "electric"], ["volt", "volt"], ["poison", "toxic"], ["holy", "holy"], ["heal", "heal"],
-    ["arcane", "arcane"], ["shadow", "shadow"], ["blood", "blood"], ["gold", "gold"], ["leaf", "leaf"],
-    ["wood", "wood"], ["earth", "earth"], ["stone", "mono"], ["metal", "metal"], ["bone", "bone"],
-    ["neon", "neon"], ["cyber", "cyber"], ["matrix", "matrix"], ["candy", "candy"], ["smoke", "smoke"],
-    ["dust", "dust"], ["night", "night"],
-  ] as [string, string][]
-).map(([value, label]) => ({ value, label }));
+// Palette presets (lib/presets.ts, shared with the library's batch export).
 
 function hexToRgb(h: string): [number, number, number] {
   const v = parseInt(h.replace("#", "").slice(0, 6), 16);

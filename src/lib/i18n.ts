@@ -109,9 +109,21 @@ export function onLocaleChange(fn: Listener): void {
   listeners.add(fn);
 }
 
+/** Pages that exist in fewer languages than the picker offers can send the other picks somewhere
+ *  useful instead of a 404: return a URL to go to, or null to keep the default behaviour. */
+let localeFallback: ((next: Locale) => string | null) | null = null;
+export function setLocaleFallback(fn: (next: Locale) => string | null): void {
+  localeFallback = fn;
+}
+
 /** Navigate localized pages, preserving the query and hash, or translate in place. */
 export function setLocale(next: Locale): void {
   if (!(next in DICTS) || next === locale) return;
+  const fallback = localeFallback?.(next);
+  if (fallback) {
+    location.assign(fallback);
+    return;
+  }
   const path = location.pathname.replace(/^\/(zh|ja|ko|es)(?=\/)/, "");
   if (PREFIXED_PAGES.test(path)) {
     location.assign((next === "en" ? "" : "/" + next) + path + location.search + location.hash);

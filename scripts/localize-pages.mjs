@@ -207,7 +207,11 @@ let sitemap=(await readFile('public/sitemap.xml','utf8'))
   .replaceAll('https://pixjuice.pages.dev',SITE)
   .replaceAll('https://pixjuice.knowhy.net',SITE);
 sitemap=sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g,(entry,loc)=>noindexUrls.has(loc)?'':entry);
-const localizedUrls=listedPaths.flatMap(p=>langs.map(l=>url(l,p))).filter(loc=>!noindexUrls.has(loc)&&!sitemap.includes(`<loc>${loc}</loc>`));
+// Every effect's landing page (English + 简体中文), stamped by scripts/gen-effect-pages.mjs.
+const {LANDING_LANGS,effectSlug}=await import('./lib/effect-pages.mjs');
+const {effects:fxMods}=await import('pixelfx/fx/index');
+const effectUrls=Object.keys(fxMods).flatMap(id=>LANDING_LANGS.map(l=>url(l,`effects/${effectSlug(id)}/`)));
+const localizedUrls=[...listedPaths.flatMap(p=>langs.map(l=>url(l,p))),...effectUrls].filter(loc=>!noindexUrls.has(loc)&&!sitemap.includes(`<loc>${loc}</loc>`));
 sitemap=sitemap.replace('</urlset>',localizedUrls.map(loc=>`  <url><loc>${loc}</loc></url>`).join('\n')+'\n</urlset>');
 await writeFile(join(outDir,'sitemap.xml'),sitemap);
 

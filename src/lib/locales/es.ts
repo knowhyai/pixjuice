@@ -235,6 +235,56 @@ const es: Partial<Dict> = {
     favAdd: "Añadir {name} a favoritos",
     favRemove: "Quitar {name} de favoritos",
     favEmpty: "Aún no hay favoritos: toca ☆ en cualquier efecto (o pulsa F en el editor) para guardarlo aquí.",
+    specs: "Ficha",
+  },
+  // Exportación por lotes de /effects/: hasta 24 efectos, una paleta, un ZIP
+  batch: {
+    toggle: "Exportación por lotes",
+    title: "Exportación por lotes",
+    selectOne: "Seleccionar {name} para exportar por lotes",
+    selected: "{n} / {max} seleccionados",
+    selectFiltered: "Seleccionar filtrados",
+    selectFav: "Seleccionar favoritos",
+    clear: "Limpiar",
+    export: "Exportar ZIP…",
+    limit: "Un ZIP admite hasta {max} efectos — {n} no se añadieron.",
+    summary: "{n} efectos · cada uno en su carpeta con una hoja de sprites PNG transparente",
+    palette: "Paleta",
+    palDefault: "Mantener los colores de cada efecto",
+    palPreset: "Rampa predefinida",
+    palPersonal: "Paleta personal",
+    palEmpty: "Aún no hay paletas guardadas: guarda una en el editor.",
+    palSave: "Abrir el editor",
+    formats: "Incluir",
+    fmtPng: "Hoja de sprites PNG (siempre)",
+    fmtAseprite: "JSON de Aseprite",
+    fmtGodot: ".tres de Godot 4",
+    fmtPhaser: "Atlas JSON de Phaser 3",
+    moveNote: "{n} de los seleccionados son movimientos que conservan sus colores: las partes que encadenan llevan sus propias rampas.",
+    run: "Exportar ZIP",
+    cancel: "Cancelar exportación",
+    close: "Cerrar",
+    progressRender: "Renderizando {name} · fotograma {frame} / {frames}",
+    progressEncode: "Codificando {name}",
+    progressZip: "Empaquetando el ZIP…",
+    done: "Descargado {name} ({mb} MB) — {n} efectos.",
+    cancelled: "Cancelado — no se descargó nada.",
+    failed: "Error al exportar: {msg}",
+    readme: `PixJuice exportación por lotes — {n} efectos
+Paleta: {palette}
+Formatos: {formats}
+Generado el {date} con {site} · idioma {locale}
+
+Cada efecto está en su propia carpeta (<slug>/):
+  pixjuice-<category>-<slug>.png           hoja de sprites transparente (siempre incluida)
+  pixjuice-<category>-<slug>.json           JSON estilo Aseprite: rectángulos de fotograma, duraciones, fps, bucle, pivote
+  pixjuice-<category>-<slug>.tres           SpriteFrames de Godot 4 para un AnimatedSprite2D (filtro de textura: Nearest)
+  pixjuice-<category>-<slug>.phaser.json    Atlas JSON Array de Phaser 3 (fotogramas frame_0000 …, this.anims.generateFrameNames)
+manifest.json enumera el tamaño de fotograma, el número de fotogramas, los fps, el bucle, la cuadrícula, el pivote, las etiquetas y los archivos de cada efecto.
+LICENSE.txt es la licencia MIT de pixelfx (Copyright (c) 2026 Patch, Hugo Duprez): se permite el uso comercial, la modificación y la redistribución; conserva el aviso con el código fuente redistribuido.
+
+Efectos:
+{list}`,
   },
   foot: {
     credit: `Efectos de <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">pixelfx</a> por Patch y Hugo Duprez, licencia MIT.`,

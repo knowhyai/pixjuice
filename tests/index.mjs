@@ -32,3 +32,6 @@ import './free-icons.test.mjs';
 import './editor-r3.test.mjs';
 
 import "./editor-r4a.test.mjs";
+
+import "./effect-pages.test.mjs";
+import "./batch-export.test.mjs";

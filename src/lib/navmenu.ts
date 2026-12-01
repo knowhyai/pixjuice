@@ -1,4 +1,5 @@
 import { legacyEffectsTarget } from "./effects-routes";
+import { isEffectLanding } from "./effect-landing";
 import { getLocale, onLocaleChange, t, LOCALES, setLocale } from "./i18n";
 import { getKnowhyCopy, renderKnowhyFooterBlock, renderKnowhyHeaderMenuSection } from "./knowhy";
 import { initAnalytics } from "./analytics";
@@ -95,7 +96,8 @@ export function mountToolsMenu(): void {
     let path = location.pathname.replace(/^\/(zh|ja|ko|es)(?=\/|$)/, "") || "/";
     if (path !== "/" && !path.endsWith("/")) path += "/";
     const atRoot = path === "/";
-    const effects = path === "/effects/";
+    // an effect's landing page (/effects/fireball/) sits inside the library, so Effects stays current
+    const effects = path === "/effects/" || isEffectLanding(path);
     const editor = path === "/editor/";
     const crumbText = editor ? header.querySelector("#ed-crumb")?.textContent : null;
     const redirecting = atRoot && legacyEffectsTarget(location.pathname, location.search, location.hash) !== null;
