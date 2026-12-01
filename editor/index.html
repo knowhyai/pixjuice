@@ -79,11 +79,46 @@
           <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub timeline" data-i18n-aria="ed.scrubAria">
           <span class="time" id="time">0.00s</span>
         </div>
+        <div class="transport-tools" role="toolbar" aria-label="Preview tools" data-i18n-aria="ed.toolsAria">
+          <div class="seg" role="group" aria-label="Step frames" data-i18n-aria="ed.stepAria">
+            <button class="btn seg-btn" id="step-prev" type="button" aria-label="Previous frame (←)" data-i18n-aria="ed.prevFrame">◀︎▮</button>
+            <button class="btn seg-btn" id="step-next" type="button" aria-label="Next frame (→)" data-i18n-aria="ed.nextFrame">▮▶︎</button>
+            <span class="frame-lbl" id="frame-lbl">1 / 1</span>
+          </div>
+          <div class="seg" id="speed-seg" role="group" aria-label="Playback speed" data-i18n-aria="ed.speedAria">
+            <span class="seg-lbl" data-i18n="ed.speed">speed</span>
+            <button class="btn seg-btn" type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+            <button class="btn seg-btn" type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button class="btn seg-btn" type="button" data-speed="2" aria-pressed="false">2×</button>
+          </div>
+          <div class="seg" id="zoom-seg" role="group" aria-label="Preview zoom" data-i18n-aria="ed.zoomAria">
+            <span class="seg-lbl" data-i18n="ed.zoom">zoom</span>
+            <button class="btn seg-btn" type="button" data-zoom="fit" aria-pressed="true" data-i18n="ed.zoomFit">fit</button>
+            <button class="btn seg-btn" type="button" data-zoom="1" aria-pressed="false">1×</button>
+            <button class="btn seg-btn" type="button" data-zoom="2" aria-pressed="false">2×</button>
+            <button class="btn seg-btn" type="button" data-zoom="4" aria-pressed="false">4×</button>
+          </div>
+        </div>
+        <details class="keys" id="keys">
+          <summary data-i18n="ed.keys">⌨ keyboard shortcuts</summary>
+          <dl class="keys-list">
+            <div><dt><kbd>Space</kbd></dt><dd data-i18n="ed.kPlay">play / pause</dd></div>
+            <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-i18n="ed.kStep">step one frame (Shift: 10)</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd data-i18n="ed.kReplay">replay from the start</dd></div>
+            <div><dt><kbd>B</kbd></dt><dd data-i18n="ed.kBg">next backdrop</dd></div>
+            <div><dt><kbd>Z</kbd></dt><dd data-i18n="ed.kZoom">next zoom level</dd></div>
+            <div><dt><kbd>F</kbd></dt><dd data-i18n="ed.kFav">favorite / unfavorite</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd data-i18n="ed.kBack">back to the effects library</dd></div>
+          </dl>
+        </details>
       </div>
 
       <aside>
         <div class="ed-meta">
-          <h1 class="ed-heading" id="ed-heading" data-i18n="nav.editor">Effects editor</h1>
+          <div class="ed-title-row">
+            <h1 class="ed-heading" id="ed-heading" data-i18n="nav.editor">Effects editor</h1>
+            <button class="btn fav-btn" id="fav" type="button" aria-pressed="false" title="Keep this effect in your favorites (saved in this browser)" data-i18n-title="ed.favTitle">☆ favorite</button>
+          </div>
           <p class="desc" id="fx-desc"></p>
           <button class="more" id="fx-more" type="button" hidden aria-expanded="false">more</button>
           <dl id="fx-facts"></dl>
@@ -128,6 +163,7 @@
             <label data-i18n="ed.backdrop">backdrop</label>
             <div class="btnrow" id="bgs"></div>
           </div>
+          <p class="hint" data-i18n="ed.bgHint">transparent shows a checkerboard, so you can judge alpha and glow edges before export.</p>
           <div class="row" id="actor-row">
             <label data-i18n="ed.character">character</label>
             <button class="btn" id="actor" type="button" aria-pressed="true">✓ shown</button>
@@ -136,10 +172,17 @@
             <label data-i18n="ed.replayLabel">replay</label>
             <button class="btn" id="replay" type="button" aria-pressed="true">✓ auto</button>
           </div>
+          <div class="row" id="speed-row"></div>
+          <div class="btnrow look-actions">
+            <button class="btn" id="look-reset" type="button" title="Put every Look dial back to this effect's defaults" data-i18n="ed.resetLook" data-i18n-title="ed.resetLookTitle">↺ reset look</button>
+            <button class="btn" id="look-link" type="button" title="Copy a link that reopens this effect with your palette, seed, mirror, angle, glow, speed and backdrop" data-i18n="ed.lookLink" data-i18n-title="ed.lookLinkTitle">⧉ copy look link</button>
+          </div>
+          <p class="export-note" id="look-note" role="status" hidden></p>
         </section>
 
         <section class="panel">
           <h3 data-i18n="ed.export">Export</h3>
+          <p class="export-spec" id="exp-spec"></p>
           <div class="btnrow ex-grid" style="margin-bottom: 10px;">
             <button class="btn primary" id="exp-zip" type="button" data-i18n="ed.expZip">⬇ sheet + JSON (.zip)</button>
             <button class="btn" id="exp-sheet" type="button" data-i18n="ed.expSheet">PNG sheet</button>
@@ -168,7 +211,7 @@
         <section class="panel">
           <h3 data-i18n="ed.sound">Sound</h3>
           <div class="row">
-            <label for="speed2" data-i18n="ed.family">family</label>
+            <label data-i18n="ed.family">family</label>
             <span class="grow" id="sfx-family" style="font: 600 13px var(--mono); color: var(--acc2);">—</span>
           </div>
           <div class="row">

@@ -8,10 +8,14 @@ import { applyStaticText, fxDesc, fxName, getLocale, mountLangSwitcher, onLocale
 import { effectCategory } from "./lib/effects-routes";
 import { syncHeaderOffset } from "./lib/header-offset";
 import { mountToolsMenu } from "./lib/navmenu";
+import { favCount, isFav, onFavChange, toggleFav } from "./lib/favorites";
+
+/** The pseudo-category that shows only the effects starred in this browser. */
+const FAV = "fav";
 
 /** Localized display name for a category id; unknown ids fall back to the id itself. */
 function catLabel(id: string): string {
-  return t(`cat.${id}`);
+  return id === FAV ? t("effects.fav") : t(`cat.${id}`);
 }
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,6 +41,7 @@ interface Tile {
   fig: HTMLElement;
   nameEl: HTMLElement;
   lenEl: HTMLElement;
+  favBtn: HTMLButtonElement;
   player: Player | null;
   visible: boolean;
 }
@@ -61,11 +66,19 @@ function build() {
       const cv = el("canvas", { ariaLabel: fx.name });
       const nameEl = el("b", { textContent: fxName(fx) });
       const lenEl = el("small", { textContent: tileLen(fx) });
+      const favBtn = el("button", { className: "tile-fav", type: "button" });
       const fig = el("figure", { className: "tile", tabIndex: 0 }, [
         el("div", { className: "stage" }, [cv]),
-        el("figcaption", {}, [nameEl, lenEl]),
+        el("figcaption", {}, [nameEl, el("span", { className: "tile-end" }, [lenEl, favBtn])]),
       ]);
-      const tile: Tile = { fx, fig, nameEl, lenEl, player: null, visible: false };
+      const tile: Tile = { fx, fig, nameEl, lenEl, favBtn, player: null, visible: false };
+      syncTileFav(tile);
+      // the star lives inside the clickable tile: keep its clicks and keys from opening the editor
+      favBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFav(fx.id);
+      });
+      favBtn.addEventListener("keydown", (e) => e.stopPropagation());
       const go = () => {
         const locale = getLocale();
         const prefix = locale === "en" ? "" : `/${locale}`;
@@ -73,6 +86,7 @@ function build() {
       };
       fig.addEventListener("click", go);
       fig.addEventListener("keydown", (e) => {
+        if (e.target !== fig) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           go();
@@ -109,24 +123,39 @@ function build() {
   tiles.forEach((t) => io.observe(t.fig));
 }
 
+/** Star state + localized label for one tile's favorite button. */
+function syncTileFav(tile: Tile): void {
+  const on = isFav(tile.fx.id);
+  tile.favBtn.textContent = on ? "★" : "☆";
+  tile.favBtn.setAttribute("aria-pressed", String(on));
+  const label = t(on ? "effects.favRemove" : "effects.favAdd", { name: fxName(tile.fx) });
+  tile.favBtn.setAttribute("aria-label", label);
+  tile.favBtn.title = label;
+}
+
 // ---- filters
 
 const state = { cat: "all", q: "" };
 
 // chip label text nodes, kept so a language switch can relabel them in place
 const chipLabels: { id: string; node: Text }[] = [];
+let favCountEl: HTMLElement | null = null;
 
 function chips() {
   const box = $("#chips");
   const mk = (id: string, label: string, n: number) => {
     const node = document.createTextNode(label);
-    const b = el("button", { className: "chip", type: "button" }, [node, el("span", { textContent: String(n) })]);
+    const count = el("span", { textContent: String(n) });
+    const b = el("button", { className: "chip", type: "button" }, [node, count]);
     b.dataset.cat = id;
     b.addEventListener("click", () => setCat(id));
     box.append(b);
     chipLabels.push({ id, node });
+    return count;
   };
   mk("all", t("home.all"), CATALOG.length);
+  favCountEl = mk(FAV, catLabel(FAV), favCount());
+  favCountEl.parentElement!.classList.add("chip-fav");
   for (const s of sections) mk(s.id, catLabel(s.id), s.list.length);
 }
 
@@ -182,7 +211,7 @@ matchMedia("(max-width: 1099px)").addEventListener("change", (e) => {
 });
 
 function setCat(id: string, fromHash = false) {
-  state.cat = sections.some((s) => s.id === id) ? id : "all";
+  state.cat = id === FAV || sections.some((s) => s.id === id) ? id : "all";
   document.querySelectorAll(".chip").forEach((b) =>
     b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.cat === state.cat)),
   );
@@ -206,7 +235,7 @@ function filter() {
       const t = tiles.find((x) => x.fx === fx);
       if (!t) continue;
       const hit =
-        (state.cat === "all" || state.cat === s.id) &&
+        (state.cat === "all" || state.cat === s.id || (state.cat === FAV && isFav(fx.id))) &&
         (!q ||
           [fx.id, fx.name, fx.meta.desc ?? "", ...(fx.meta.tags ?? []), fxName(fx), fxDesc(fx)]
             .join(" ")
@@ -218,7 +247,11 @@ function filter() {
     }
     s.sec.hidden = !any;
   }
-  $("#none").hidden = shown > 0;
+  const none = $("#none");
+  none.hidden = shown > 0;
+  // an empty favorites view explains how to fill it instead of "nothing matches"
+  if (state.cat === FAV && !favCount()) none.textContent = t("effects.favEmpty");
+  else none.innerHTML = t("home.empty");
   if (countEl) {
     const activeName = state.cat === "all" ? t("home.all") : catLabel(state.cat);
     countEl.textContent = `${activeName} · ${t("effects.showing", { shown, total: CATALOG.length })}`;
@@ -269,12 +302,19 @@ build();
 chips();
 wireSearch();
 function syncCategoryFromLocation(): void {
-  setCat(effectCategory(location.hash), true);
+  setCat(location.hash === `#${FAV}` ? FAV : effectCategory(location.hash), true);
 }
 syncCategoryFromLocation();
 window.addEventListener("hashchange", syncCategoryFromLocation);
 window.addEventListener("popstate", syncCategoryFromLocation);
 run();
+
+// a star toggled here (or in another tab, or in the editor) updates tiles, count and filter
+onFavChange(() => {
+  for (const tile of tiles) syncTileFav(tile);
+  if (favCountEl) favCountEl.textContent = String(favCount());
+  filter();
+});
 
 // ---- i18n: static chrome now, dynamic bits re-render on switch (no reload — ?fx survives)
 
@@ -297,6 +337,7 @@ onLocaleChange(() => {
     (tile.fig.querySelector("canvas") as HTMLCanvasElement).setAttribute("aria-label", fxName(tile.fx));
   }
   for (const c of chipLabels) c.node.textContent = c.id === "all" ? t("home.all") : catLabel(c.id);
+  for (const tile of tiles) syncTileFav(tile);
   syncCatToggle();
   syncSidebarToggle();
   filter();

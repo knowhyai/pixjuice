@@ -29,3 +29,4 @@ import './weapon-switch.test.mjs';
 import './reload.test.mjs';
 import './typewriter.test.mjs';
 import './free-icons.test.mjs';
+import './editor-r3.test.mjs';
