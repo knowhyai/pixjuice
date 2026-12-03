@@ -28,7 +28,7 @@
   - [Save / Load System](https://pixelartvfx.com/templates/save-load/): Slot management, autosave, export/import, and switchable journal/codex/waystation looks.
   - [Stage Results / Settlement](https://pixelartvfx.com/templates/settlement/): Victory/defeat screens with ranks, stats, rewards, and switchable rite/honor/report looks.
   - [Roguelike Upgrade Draft](https://pixelartvfx.com/templates/upgrade-draft/): Choose one of three perks, reroll, ban or lock cards, and see the resulting stats.
-- [Free Game Assets](https://pixelartvfx.com/assets/): MIT pixel effects, CC0 sound and chest assets, open-source icon sets, and playable templates.
+- [Free Game Assets](https://pixelartvfx.com/free-assets/): MIT pixel effects, CC0 sound and chest assets, open-source icon sets, and playable templates.
 - [More Free Game Assets](https://pixelartvfx.com/free-resources/): Curated directory of external CC0 and indie game asset sources.
 - [Open-Source Icon Libraries](https://pixelartvfx.com/free-icons/): Filterable directory of MIT / CC0 / CC BY animated, game, and UI icon sets.
 - [Game Sound Effects by Scene](https://pixelartvfx.com/audio-scenes/): Preview and download original CC0 OGG game sound effects by scene.

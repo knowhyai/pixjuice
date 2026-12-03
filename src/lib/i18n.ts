@@ -4,6 +4,7 @@ import "../templates/settlement/strings.js";
 // for every missing key. No runtime dependency, no URL routing — the canonical URLs stay
 // English (SEO), and a language pick only swaps visible text for that session.
 
+import { r3Text } from "../data/r3-ui";
 import { r2Text } from "../data/r2-copy";
 import EN, { type Dict } from "./locales/en";
 import ZH from "./locales/zh";
@@ -33,7 +34,7 @@ const FX: Partial<Record<Locale, Record<string, FxEntry>>> = {
 };
 
 const STORAGE_KEY = "pixjuice-lang";
-const PREFIXED_PAGES = /^\/(templates|assets|tools|damage-numbers|dash-ghost|free-assets|free-resources|free-icons|feel|game-feel|effects|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact)(\/|$)/;
+const PREFIXED_PAGES = /^\/(templates|tools|unity-pixel-art-vfx|godot-pixel-art-vfx|phaser-pixel-art-vfx|pixel-art-explosion-sprites|damage-numbers|dash-ghost|free-assets|free-resources|free-icons|feel|game-feel|effects|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact)(\/|$)/;
 
 function detect(): Locale {
   const prefix = location.pathname.split("/")[1];
@@ -82,7 +83,7 @@ function lookup(dict: unknown, path: string[]): unknown {
  *  to the key's last segment — a raw dotted path can never leak into the UI. */
 export function t(key: string, vars?: Record<string, string | number>): string {
   const path = key.split(".");
-  let str = (key.startsWith("r2.") ? r2Text(locale, key.slice(3)) : undefined) ?? window.PixStrings[locale]?.[key] ?? lookup(DICTS[locale], path) ?? lookup(EN, path);
+  let str = (key.startsWith("r2.") ? r2Text(locale, key.slice(3)) : undefined) ?? (key.startsWith("r3.") ? r3Text(locale, key.slice(3)) : undefined) ?? window.PixStrings[locale]?.[key] ?? lookup(DICTS[locale], path) ?? lookup(EN, path);
   if (typeof str !== "string") str = path[path.length - 1];
   if (vars)
     for (const [k, v] of Object.entries(vars)) str = (str as string).replaceAll(`{${k}}`, String(v));

@@ -1,10 +1,18 @@
 const tools = [
   ["/effects/", "legal.footerEffects"],
+  ["/free-assets/", "nav.assets"],
   ["/game-feel/", "legal.footerFeel"],
   ["/sprite-sheet/", "nav.sheet"],
   ["/image-to-pixel-art/", "nav.pixel"],
   ["/pixel-art-upscaler/", "nav.upscale"],
   ["/normal-map/", "nav.normal"],
+];
+
+const guides = [
+  ["/unity-pixel-art-vfx/", "r3.unity"],
+  ["/godot-pixel-art-vfx/", "r3.godot"],
+  ["/phaser-pixel-art-vfx/", "r3.phaser"],
+  ["/pixel-art-explosion-sprites/", "r3.explosions"],
 ];
 
 const legal = [
@@ -26,6 +34,7 @@ export function renderSiteFooter(locale: string, t: (key: string) => string): st
   return `<div class="brand-footer" data-site-footer="true">
     <a class="foot-wordmark" href="${prefix}/">PixelArt<span>VFX</span></a>
     <nav class="foot-tools" aria-label="${escapeHtml(t("nav.tools"))}">${links(tools)}</nav>
+    <nav class="foot-tools" aria-label="${escapeHtml(t("r3.guides"))}">${links(guides)}</nav>
     <nav class="foot-legal" aria-label="${escapeHtml(t("legal.footerLabel"))}">${links(legal)}</nav>
   </div>`;
 }

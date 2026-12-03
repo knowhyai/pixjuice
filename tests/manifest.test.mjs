@@ -47,7 +47,8 @@ test('four broad categories expose vehicles only after a finished visible vehicl
 
 test('built sitemap lists the asset center and published chest, but omits placeholders', {skip: !existsSync('dist/sitemap.xml')}, ()=>{
  const xml=readFileSync('dist/sitemap.xml','utf8');
- assert.ok(xml.includes('https://pixelartvfx.com/assets/'));
+ assert.ok(!xml.includes('https://pixelartvfx.com/assets/'));
+ assert.ok(xml.includes('https://pixelartvfx.com/free-assets/'));
  assert.ok(xml.includes('https://pixelartvfx.com/free-assets/chest-wood/'));
  assert.ok(!xml.includes('https://pixelartvfx.com/free-assets/chest-wood-pixel-art-wood-intact/'));
  assert.equal((xml.match(/free-assets\/(wall-stone|gold-pile|barrel-wood)\//g)||[]).length,0);

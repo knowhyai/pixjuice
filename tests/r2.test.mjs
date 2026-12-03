@@ -91,3 +91,14 @@ test("catalog links expose 10 distinct feel labs and 4 playable templates", () =
   assert.equal(new Set(feelCatalog.map(([href]) => href)).size, 10);
   assert.equal(new Set(templateCatalog.map(([slug]) => slug)).size, 4);
 });
+
+test("Unity dash ghosts apply the renderer's world transform once and clean up detached sprites", () => {
+  const code = dashCode(dashPresets.default, "unity");
+  assert.match(code, /NewSprite\("Dash ghost", player\.sprite, position\)/);
+  assert.match(code, /ghost\.transform\.rotation = player\.transform\.rotation/);
+  assert.match(code, /ghost\.transform\.localScale = player\.transform\.lossyScale/);
+  assert.match(code, /image\.transform\.position = position/);
+  assert.doesNotMatch(code, /SetParent|\.parent\s*=/);
+  assert.match(code, /effects\.Add\(image\)/);
+  assert.match(code, /foreach \(var effect in effects\)\s+if \(effect\) Destroy\(effect\.gameObject\)/);
+});

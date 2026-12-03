@@ -1,0 +1,124 @@
+# effects/
+## Del catálogo de efectos a tu juego
+### Empieza por la información que necesita el jugador
+Fuego, hielo y electricidad distinguen proyectiles o zonas de peligro. Un arco de espada indica alcance y dirección. Un impacto o una explosión confirma el contacto, mientras que un aura o un efecto meteorológico puede repetirse durante toda una acción. Prueba la silueta al tamaño de juego y comprueba que el personaje siga siendo visible durante la animación.
+### Ajusta la paleta y conserva el punto de origen
+Reserva los tonos más claros para el borde de ataque o el núcleo de un impacto. Compara el color en zonas claras y oscuras del nivel. Para variantes aliadas y enemigas, conserva la duración y el anclaje, y añade una diferencia de silueta si el color resulta ambiguo. Guarda el enlace del editor para recuperar el ajuste.
+### Exporta para cada motor y conserva la licencia
+Usa PNG con datos de corte en el juego y GIF para revisar o compartir. Comprueba la cuadrícula, los fotogramas reales, la velocidad y el pivote al importar en Godot, Unity o Phaser. Prueba el filtro de vecino más cercano y retira los efectos de un solo uso cuando acaben. Los efectos de pixelfx tienen licencia MIT. Puedes usarlos comercialmente conservando los avisos de copyright y permiso cuando distribuyas copias o partes sustanciales.
+? ¿Puedo usarlos en un juego de pago? | Sí. Conserva los avisos exigidos por la licencia MIT al distribuir los efectos.
+? ¿Cómo elimino el fondo? | Elige el fondo transparente en el editor antes de exportar.
+? ¿Qué descargo para Phaser? | El ZIP de Phaser contiene el PNG y el atlas JSON correspondiente.
+? ¿Basta con cambiar el color del equipo? | Prueba la luminancia sobre el nivel y añade diferencias de forma o ritmo cuando haga falta.
+# templates/upgrade-draft/
+## Integra una selección de tres mejoras roguelike
+### Abre el panel desde el sistema de progresión
+Al subir de nivel, pasa al selector las mejoras elegibles, niveles ya adquiridos y repeticiones restantes. Pon el foco en la primera tarjeta y pausa los controles de acción. Confirma una sola vez y devuelve el foco al juego. La plantilla incluye estadísticas de demostración. Conecta el resultado con tu sistema de progresión y guardado.
+### Ajusta rareza, repeticiones y bloqueos
+Los pesos iniciales de las cuatro rarezas son 7, 5, 3 y 1. Cada carta elegible aporta el peso de su nivel, de modo que la probabilidad cambia con la composición del conjunto. Una repetición conserva las cartas bloqueadas e intenta sustituir las demás. Veta una carta para excluirla de las ofertas siguientes. Prueba conjuntos pequeños y guarda el estado aleatorio si las partidas tienen que reproducirse.
+### Adapta la entrada al motor
+Las teclas 1, 2 y 3 eligen una tarjeta. Ajusta el manejador de teclado o traslada las acciones al mapa de entrada del juego. En mando, separa el movimiento de foco y la confirmación. Desactiva los controles al aplicar la mejora y muestra el atributo que cambió.
+? ¿El código se puede usar comercialmente? | Sí. El código descargable es CC0. Comprueba las licencias del arte o las fuentes que añadas.
+? ¿Qué guardo al cerrar el juego? | Guarda identificadores, niveles, oferta actual y cualquier estado de repetición o aleatoriedad que necesites recuperar.
+? ¿Se pueden cambiar las teclas? | Sí, en el manejador keydown o en las asignaciones de tu motor.
+? ¿Qué pasa al bloquear todas las tarjetas? | La demostración desactiva el botón de repetir.
+# audio-scenes/
+## Construye una escena sonora por capas
+### Da espacio a cada evento
+Parte de un fondo discreto y añade transitorios para acciones concretas. En un cofre, sincroniza el pestillo con la apertura y reserva un timbre para la aparición de la recompensa. En combate, deja que el ataque breve anuncie el contacto y que una cola suave sugiera el material. Escucha con la música activa y limita la superposición de pasos o proyectiles para mantener margen de volumen.
+### Importa OGG y WAV según su uso
+El catálogo ofrece descargas OGG. En Godot, usa AudioStreamPlayer para la interfaz y AudioStreamPlayer2D para fuentes que deben variar con la distancia. En Unity, compara la carga de PCM o descompresión para avisos cortos y la transmisión para fondos largos en el dispositivo objetivo. Para editar un sonido sintetizado propio, descarga un WAV desde el laboratorio de envolventes.
+### Verifica la mezcla y el bucle
+Sitúa un sonido crítico en el mismo evento que confirma el golpe o la acción. Prueba un bucle ambiental en la unión y ajusta la mezcla con música y diálogo. Conserva el origen y la licencia de cada archivo junto con los recursos de tu proyecto.
+? ¿El catálogo descarga WAV? | Las escenas ofrecen OGG. El laboratorio de envolventes exporta sonidos generados en WAV.
+? ¿Todos los sonidos necesitan posición? | Los avisos de interfaz suelen ir centrados. Aplica posición cuando ayude a localizar la fuente.
+? ¿Por qué se oye un clic en el bucle? | Busca un salto de amplitud en la unión y recorta o aplica un fundido cruzado.
+? ¿Puedo publicar un juego con estas muestras? | Revisa la licencia de cada archivo y conserva los avisos aplicables.
+# audio-envelope/
+## Ajusta clics, sonidos al enfocar y avisos mediante ADSR
+### Controla primero el volumen en el tiempo
+El ataque fija el tiempo hasta el pico. El decaimiento llega al nivel de sostenimiento y la liberación se oye al soltar la nota. Para un clic, prueba una onda triangular cerca de 750 Hz con menos de 10 ms de ataque y una cola corta. Iguala el volumen al comparar versiones y prueba varias activaciones seguidas.
+### Distingue el foco de una confirmación
+Usa un sonido breve y suave al cambiar de opción. Para una notificación importante, prueba una onda sinusoidal cerca de 660 Hz y una liberación de alrededor de un cuarto de segundo. Una caída de tono puede señalar un error. Acompaña las señales importantes con un cambio visible para que también funcionen sin sonido.
+### Conserva la forma y el audio
+Guarda el WAV para importar y el JSON para recuperar el ajuste. Envía los sonidos a un bus de interfaz y escucha con el resto de la mezcla. Si las colas se pisan al pulsar rápidamente, reduce su duración o el número de voces simultáneas.
+? ¿El sostenimiento se mide en milisegundos? | Es un nivel. Su duración depende del tiempo que se mantenga la nota.
+? ¿Se puede hacer un barrido tonal con ruido? | Los controles de tono actúan sobre ondas tonales. Da forma al ruido con la envolvente.
+? ¿Cómo recupero un sonido exacto? | Conserva el JSON del ajuste junto al WAV.
+? ¿Por qué aumenta el volumen con clics seguidos? | Las colas se suman. Acorta la liberación o limita las voces.
+# tools/
+## Procesa imágenes localmente en el navegador
+### Abre las herramientas antes de desconectarte
+Carga primero la página que necesitas. El navegador procesa los archivos locales de conversión, corte, mapas normales y escalado sin subirlos. Puedes seguir trabajando sin conexión tras cargar el código. Guarda los resultados antes de cerrar o recargar, ya que una navegación nueva puede requerir internet.
+### Combina corte, normales y escala
+Abre la hoja y ajusta su cuadrícula y separación. Revisa el primer fotograma, uno intermedio y el último, con el mismo punto de apoyo. Genera el mapa normal desde la resolución original y pruébalo con luz oblicua para confirmar la orientación de los canales. Si necesitas una textura mayor, aplica el mismo factor entero a los mapas de color y normales para que sigan alineados.
+### Revisa el resultado en el motor
+Importa una muestra pequeña con filtrado de vecino más cercano y comprueba el movimiento de cámara. Busca recortes y celdas vacías al final de la animación. Mantén el original y los parámetros de exportación para volver a generar la variante.
+? ¿Se suben mis archivos? | Las herramientas de imagen procesan los archivos elegidos dentro del navegador.
+? ¿Puedo recargar la página sin conexión? | Trabaja desde la pestaña cargada. Una recarga o una ruta nueva puede necesitar conexión.
+? ¿Cuándo conviene un mapa normal? | Cuando una luz 2D deba responder al relieve aparente de un sprite.
+? ¿Cómo agrando sin deformar píxeles? | Usa un múltiplo entero, como 2× o 3×, y revísalo con el zoom final.
+# templates/
+## Lleva una plantilla jugable a tu proyecto
+### Elige por interacción
+Prueba la selección de mejoras, el guardado, el resultado de nivel o la revelación de una recompensa con teclado y puntero. Define a qué pantalla vuelve el foco, cuándo se desactiva una opción y cómo se muestra un error. Trabaja desde una copia del HTML descargado para conservar la referencia del prototipo.
+### Aplica CC0 donde corresponda
+El código de las plantillas es CC0 1.0. Puedes adaptarlo y distribuirlo en un juego comercial sin atribución por el código. Comprueba por separado las licencias del arte, audio y fuentes que incorpores.
+### Migra estados y acciones
+En Godot, reconstruye el panel con nodos Control y señales. En Unity, vincula los botones de uGUI o UI Toolkit al sistema de entrada. En web, integra la estructura y los eventos del HTML en tus componentes. La vista lee el estado. El servicio de juego guarda los datos y aplica recompensas. Prueba una ranura vacía, una traducción larga y un fallo real de escritura.
+? ¿Debo acreditar el código? | CC0 no requiere atribución. Cada recurso añadido conserva su propia licencia.
+? ¿Necesito un servidor para abrirlo? | El HTML descargado se abre localmente en un navegador moderno, salvo dependencias externas que tú añadas.
+? ¿Puedo insertar el HTML directamente en Unity o Godot? | Úsalo como referencia y reproduce sus estados y eventos con la interfaz nativa.
+? ¿Sirve su guardado de demostración para producción? | Conecta el sistema de persistencia, migraciones y errores de tu juego.
+# unity-pixel-art-vfx/
+## VFX pixel art para Unity — hojas de sprites gratis y C#
+> Recolorea efectos, descarga el ZIP para Unity y configura los cortes, el filtro y la reproducción en un proyecto 2D.
+### Corta la hoja a partir del JSON
+Importa el PNG como Sprite (2D and UI) y elige Multiple. Usa Point, malla Full Rect y una resolución máxima que conserve la hoja completa. Aplica los cambios y abre Sprite Editor. En Grid By Cell Size, introduce el ancho y alto del JSON de corte. Conserva la cantidad indicada por frameCount, ya que la última fila puede contener celdas vacías.
+### Coloca el pivote y prueba URP 2D
+Usa píxeles por unidad coherentes con el resto del juego. Aplica el pivote: la coordenada Y de Unity se mide desde el borde inferior. Comprueba que el efecto toca el punto de impacto en todas las imágenes. En URP 2D, prueba Sprite Unlit para un destello propio o Sprite Lit para recibir luz, y revisa la capa de orden de cada luz. Compara el resultado con la cámara y resolución finales.
+### Crea el clip y vincula el disparo
+Ordena los sprites por nombre, pon los Samples al FPS del paquete y activa Loop Time solo para efectos persistentes. Para una explosión, comienza la animación al confirmar el contacto y retira el objeto cuando termine. El ejemplo C# inicia un estado Animator por nombre. Un impacto o una estela congelada debe quedarse en coordenadas del mundo. Distribuye el arte con el aviso MIT.
+? ¿El ZIP se importa como .unitypackage? | Contiene un PNG, los datos de corte y las instrucciones. Importa el PNG y corta la hoja en Sprite Editor.
+? ¿Por qué están borrosos los píxeles? | Comprueba Point, compresión, tamaño máximo y la escala de cámara.
+? ¿Puedo usarlo en un juego de pago? | Sí, conserva el aviso de copyright y permiso MIT al distribuir.
+? ¿Por qué aparecen fotogramas vacíos al final? | La cuadrícula puede tener celdas de relleno. Añade al clip solo los fotogramas de frameCount.
+# godot-pixel-art-vfx/
+## VFX pixel art para Godot 4 — paquetes AnimatedSprite2D
+> Importa el PNG y su recurso SpriteFrames en Godot 4 y reproduce los efectos desde eventos del juego.
+### Conserva la pareja PNG y .tres
+Exporta un ZIP para Godot, extrae sus archivos juntos dentro de res:// y espera a que se importe el PNG. Añade AnimatedSprite2D y asigna el .tres a Sprite Frames. La animación se llama default. Si mueves la carpeta, vuelve a comprobar que la ruta de la textura sigue resolviéndose.
+### Ajusta filtrado y posiciones
+Usa Nearest en Texture Filter. Comprueba la resolución base y una escala de pantalla entera. Si notas vibración al mover la cámara, compara los ajustes de Pixel Snap en Rendering > 2D > Snap y revisa si Centered deja los fotogramas impares a medio píxel. Usa offset o un nodo como ancla si el centro del estallido debe coincidir con el contacto.
+### Incorpora señales y limpieza
+Una explosión pertenece a un nodo de efectos del mundo, mientras que un aura puede seguir al actor. Espera animation_finished en secuencias de una sola reproducción. Detén manualmente los bucles cuando caduque el estado. Usa el FPS del recurso como punto de partida y verifica dos impactos seguidos para averiguar si quedan nodos sueltos. Mantén el aviso MIT junto al arte.
+? ¿Se puede cargar el .tres en Godot 3? | El recurso se genera para Godot 4. Puedes cortar el PNG manualmente en versiones anteriores.
+? ¿Por qué no aparecen los fotogramas? | Comprueba que el PNG fue importado y que su ruta aparece correctamente en el recurso.
+? ¿Por qué no llega animation_finished? | Detén los bucles desde el código que controla el estado. La señal se emite al terminar una reproducción única.
+? ¿Cómo reduzco el parpadeo al desplazar la cámara? | Compara Nearest, escalado entero y Pixel Snap en la escena real.
+# phaser-pixel-art-vfx/
+## VFX pixel art para Phaser 3 — atlas JSON gratis y ejemplos
+> Descarga un atlas PNG y JSON, cárgalo con Phaser 3 y reproduce secuencias con fotogramas nombrados.
+### Carga el PNG y el JSON por HTTP
+Extrae el ZIP de Phaser en un directorio accesible desde tu servidor de desarrollo. Usa this.load.atlas en preload con una clave de textura y las dos rutas. Si falta el efecto, revisa que ambas peticiones devuelvan los archivos previstos y que se hayan exportado juntos.
+### Reproduce frame_0000 y los siguientes fotogramas
+Con generateFrameNames indica prefijo frame_, relleno de cuatro cifras e índice final según el recuento real. En create, registra una clave propia de animación y usa los FPS del efecto. Para una explosión, deja repeat en cero y libera el sprite al recibir animationcomplete. Un aura repetida requiere detenerla junto con el estado que la mantiene.
+### Comprueba el lienzo en el móvil
+Activa pixelArt: true y prueba un zoom entero tanto en el lienzo como en la cámara. Si el arte vibra al mover la cámara, compara roundPixels con el movimiento sin redondeo. Usa un origen fijo, conserva la profundidad coherente con el escenario y dispara el efecto desde el evento de contacto. Haz la prueba con varios sprites simultáneos y conserva los avisos MIT.
+? ¿Cargo el atlas con load.spritesheet? | Usa load.atlas con el PNG y el JSON. Las hojas cargadas por cuadrícula usan índices numéricos.
+? ¿Cómo verifico los nombres? | Lee el JSON y comprueba el prefijo, el relleno y los límites de generateFrameNames.
+? ¿Por qué se ve borroso en móvil? | Comprueba pixelArt, la escala CSS del lienzo y el zoom de la cámara.
+? ¿Hace falta el GIF en Phaser? | El juego reproduce el atlas PNG y JSON. El GIF sirve para revisar el efecto.
+# pixel-art-explosion-sprites/
+## Sprites de explosiones pixel art gratis — PNG, GIF y recolor
+> Explora explosiones, ondas de choque, humo y fuegos artificiales listos para recolorear y exportar.
+### Elige una silueta según el evento
+Un barril necesita un destello cerca del suelo y fragmentos. Una onda comunica su alcance con un anillo que crece. El humo cubre una retirada, mientras que las chispas ascendentes funcionan bien para celebrar una victoria. Revisa la silueta al tamaño de juego y reserva el núcleo claro para el primer momento de contacto.
+### Vincula los fotogramas al golpe
+A 30 FPS un fotograma ocupa unos 33 ms. Prueba a desplazar el brillo uno o dos fotogramas hasta que coincida con el evento. Deja que se expanda el contorno y reduce el brillo en la cola. Añade un golpe sonoro corto y una sacudida leve si la acción lo necesita. Prueba varios impactos juntos con las opciones de accesibilidad del juego.
+### Guarda un anclaje estable
+Usa la paleta para distinguir fuego, energía o magia oscura. Comprueba el contraste sobre el escenario final. Exporta PNG transparente y sus datos para el motor. Usa GIF para comparar versiones. Mantén el origen en el centro de la onda o en el punto de contacto con el suelo. Reproduce la explosión una vez, revisa el recorte del fotograma más grande y conserva el aviso MIT.
+? ¿Qué formato llevo al motor? | Una hoja PNG con sus datos de importación. GIF es práctico para compartir vistas previas.
+? ¿A qué velocidad reproduzco la explosión? | Empieza por el FPS de exportación y alinea el destello con el impacto.
+? ¿Cómo preparo variantes de tamaño? | Usa el mismo origen y revisa filtrado, espacio y recorte en el juego.
+? ¿Debe repetirse la explosión? | Reprodúcela una vez. Deja el bucle para humo o peligros persistentes.

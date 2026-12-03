@@ -74,6 +74,7 @@ export default defineConfig({
         contact: "contact/index.html",
         templates: "templates/index.html",
         tools: "tools/index.html",
+        guideShell: "r3-guide.html",
         damageNumbers: "damage-numbers/index.html",
         dashGhost: "dash-ghost/index.html",
         upgradeDraft: "templates/upgrade-draft/index.html",

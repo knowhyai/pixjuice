@@ -33,8 +33,9 @@ for (const lang of ["en", "zh"]) dicts[lang] = (await importTs(`src/lib/locales/
 const fxZh = JSON.parse(await readFile(join(ROOT, "src/lib/locales/fx-zh.json"), "utf8"));
 const { renderSiteFooter } = await importTs("src/lib/site-footer.ts");
 const { renderSiteHeader, SITE_LOCALES } = await importTs("src/lib/site-header.ts");
+const { r3Text } = await importTs("src/data/r3-ui.ts");
 const translate = (lang) => (key, vars) => {
-  let s = lookup(dicts[lang], key) ?? lookup(dicts.en, key) ?? key;
+  let s = (key.startsWith("r3.") ? r3Text(lang, key.slice(3)) : undefined) ?? lookup(dicts[lang], key) ?? lookup(dicts.en, key) ?? key;
   if (typeof s !== "string") throw new Error(`gen-effect-pages: missing string ${lang}:${key}`);
   for (const [k, v] of Object.entries(vars ?? {})) s = s.replaceAll(`{${k}}`, String(v));
   return s;

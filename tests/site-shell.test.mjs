@@ -9,6 +9,8 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
+import { guidePaths, guideEffectIds, tutorialPaths } from "../scripts/lib/r3-guides.mjs";
+import { effects } from "pixelfx/fx/index";
 import { categories } from "pixelfx/fx/categories";
 
 const loadTs = (file) => {
@@ -33,6 +35,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   const assetPage = `free-assets/${asset.id}`;
   const outDir = fs.mkdtempSync(join(tmpdir(), "pixjuice-json-ld-"));
   t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
+  fs.copyFileSync("r3-guide.html", join(outDir, "r3-guide.html"));
   const compliancePages = ["about", "privacy", "terms", "contact"];
   const sourcePages = new Set([
     "tools", "damage-numbers", "dash-ghost", "templates/upgrade-draft",
@@ -40,7 +43,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     ...assets.filter(({ product_id }) => product_id).map(({ product_id }) => `free-assets/${product_id}`),
   ]);
   const imageTools = ["image-to-pixel-art", "normal-map", "pixel-art-upscaler", "sprite-sheet"];
-  const sourceFixtures = new Set(["", "credits", ...compliancePages, iconDirectory, "free-assets", "free-resources", ...imageTools]);
+  const sourceFixtures = new Set([...tutorialPaths.map(path => path.slice(0, -1)), "", "credits", ...compliancePages, iconDirectory, "free-assets", "free-resources", ...imageTools]);
   for (const page of sourcePages) {
     const dir = join(outDir, page);
     fs.mkdirSync(dir, { recursive: true });
@@ -67,6 +70,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   const redirects = fs.readFileSync(join(outDir, "_redirects"), "utf8").split("\n");
   assert.ok(redirects.includes("/en/free-icons /free-icons/ 301"));
   assert.ok(redirects.includes("/en/free-icons/ /free-icons/ 301"));
+  const llms = fs.readFileSync(join(outDir, "llms.txt"), "utf8");
   for (const lang of langs) {
     const prefix = lang === "en" ? "" : lang;
     // Verify homepage unique H1, SoftwareApplication + FAQPage JSON-LD, zero pages.dev
@@ -77,6 +81,34 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     const homeSchema = JSON.parse(homeJson);
     assert.ok(homeSchema.some((n) => n["@type"] === "SoftwareApplication"), `home ${lang} SoftwareApplication`);
     assert.ok(homeSchema.some((n) => n["@type"] === "FAQPage"), `home ${lang} FAQPage`);
+
+    assert.equal([...homeHtml.matchAll(/data-hero-fx="/g)].length, 4);
+    assert.equal([...homeHtml.matchAll(/data-hero-pal="/g)].length, 5);
+    assert.match(homeHtml, /src="\/previews\/hero-fireball\.png" width="143" height="80"/);
+    assert.ok(!homeHtml.includes('href="/assets/"'));
+    const freeAssetHtml = fs.readFileSync(join(outDir, prefix, "free-assets/index.html"), "utf8");
+    const assetUrl = pageUrlFor(lang, "free-assets");
+    assert.ok(sitemapUrls.has(assetUrl));
+    assert.ok(llms.includes(`](${assetUrl})`));
+    assert.doesNotMatch(freeAssetHtml, /<meta name="robots" content="[^"]*noindex/);
+    assert.ok(!sitemapUrls.has(pageUrlFor(lang, "assets")));
+    const legacyPath = `/${prefix ? prefix + "/" : ""}assets`;
+    for (const ending of ["", "/"]) {
+      assert.ok(redirects.includes(`${legacyPath}${ending} ${new URL(assetUrl).pathname} 301`));
+    }
+    for (const path of [...guidePaths, ...tutorialPaths]) {
+      const html = fs.readFileSync(join(outDir, prefix, path, "index.html"), "utf8");
+      assert.match(html, /<article class="vfx-tutorial" data-r3-tutorial\b/);
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+      const faq = schema.find(node => node["@type"] === "FAQPage");
+      assert.equal(faq.mainEntity.length, 4);
+      if (!guidePaths.includes(path)) continue;
+      const url = pageUrlFor(lang, path.slice(0, -1));
+      assert.ok(sitemapUrls.has(url));
+      assert.ok(llms.includes(`](${url})`));
+      assert.equal(schema.find(node => node["@type"] === "BreadcrumbList").itemListElement[2].item, url);
+      assert.deepEqual([...html.matchAll(/data-guide-effect="([^"]+)"/g)].map(([, id]) => id), guideEffectIds(path, effects));
+    }
 
     // Verify credits keeps /licenses/*.txt|.md unprefixed in non-English locales
     const creditsHtml = fs.readFileSync(join(outDir, prefix, "credits", "index.html"), "utf8");
@@ -110,7 +142,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
         assert.ok(!sitemapUrls.has(pageUrl), pageUrl);
       }
       const schema = JSON.parse(json);
-      const pageType = page === iconDirectory ? "CollectionPage" : "CreativeWork";
+      const pageType = [iconDirectory, "free-assets"].includes(page) ? "CollectionPage" : "CreativeWork";
       const work = schema.find((node) => node["@type"] === pageType && node.url === pageUrl);
       assert.ok(work, `Missing ${pageType} for ${pageUrl}`);
       if (page === iconDirectory) {
@@ -167,7 +199,7 @@ test("shell: shared header lists real sections and a site tagline, not the asset
   assert.match(src, /theme-toggle/, "light/dark control stays in the shared header");
   assert.match(src, /class="mark"/, "pixel mark is remounted, not dropped");
   assert.ok(!/Free game assets/.test(src), "hardcoded assets-only tagline is gone");
-  assert.match(src, /link\("\/".*link\("\/effects\/".*link\("\/game-feel\/".*link\("\/templates\/".*link\("\/assets\/"/,
+  assert.match(src, /link\("\/".*link\("\/effects\/".*link\("\/game-feel\/".*link\("\/templates\/".*link\("\/free-assets\/"/,
     "nav order is home → effects → feel → templates → assets");
 });
 
@@ -427,18 +459,18 @@ test("shell: homepage is an advisor station, not only effects or two feel recipe
   assert.match(html, /data-i18n="home\.heroCtaTemplates"/);
   assert.match(html, /id="live"/);
   assert.match(html, /id="recipes"/);
-  assert.doesNotMatch(html, /id="(?:effects|grid|chips)"|<canvas|src="\/src\/main\.ts"/);
+  assert.doesNotMatch(html, /id="(?:effects|grid|chips)"|src="\/src\/main\.ts"/);
   assert.match(html, /src="\/src\/home\.ts"/);
   assert.match(html, /href="\/feel\/hit\/"/);
   assert.match(html, /href="\/feel\/boss-hp\/"/);
   assert.match(html, /href="\/templates\/"/);
-  assert.match(html, /class="home-entry" href="\/assets\/"/);
+  assert.match(html, /class="home-entry" href="\/free-assets\/"/);
   assert.match(html, /href="\/effects\/"/);
   assert.match(html, /href="\/feel\/jump\/"/);
   assert.match(html, /href="\/templates\/gacha\/"/);
   assert.match(html, /data-preview="feel-hit"/);
   assert.match(html, /data-preview="feel-boss"/);
-  assert.match(html, /src="\/previews\/effects-preview\.jpg"/);
+  assert.match(html, /src="\/previews\/hero-fireball\.png"/);
   assert.equal((html.match(/class="recipe-card"/g) || []).length, 3);
   assert.match(html, /class="recipe-card"/);
   assert.match(html, /data-i18n="feel\.recipe\.hit\.solves"/);
@@ -525,7 +557,7 @@ test("shell: effects library owns the renderer, localized links and editor retur
   assert.equal((editor.match(/location\.replace\(libraryReturnUrl\(\)\)/g) || []).length, 2);
   assert.match(localize, /'image-to-pixel-art\/': \{ title: 'title\.pa'/);
   assert.match(localize, /path==='effects\/'\?'effects'/);
-  const prefixSource = localize.slice(localize.indexOf("const LOCALE_PREFIXES"), localize.indexOf("for(const path of paths)"));
+  const prefixSource = localize.slice(localize.indexOf("const LOCALE_PREFIXES"), localize.indexOf("const noindexUrls"));
   const prefixLinks = runInNewContext(prefixSource + "\nprefixLocalizedHrefs");
   for (const locale of ["zh", "ja", "ko", "es"]) {
     assert.equal(prefixLinks('<a href="/effects/">Effects</a>', locale), `<a href="/${locale}/effects/">Effects</a>`);
