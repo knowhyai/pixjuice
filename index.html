@@ -75,12 +75,23 @@
 
       <div class="home-bento">
         <div class="bento-main">
-          <div class="bento-stage">
-            <img src="/previews/effects-preview.jpg" alt="244 pixel skill effects library preview" data-i18n-alt="home.fxCardT" width="480" height="300">
-            <div class="bento-stage-pills" aria-hidden="true">
-              <span class="bento-pill bento-pill-acc">244 VFX</span>
-              <span class="bento-pill">MIT</span>
-              <span class="bento-pill">PNG · GIF · WAV</span>
+          <div class="bento-stage" data-hero-preview>
+            <div class="hero-fx" role="group" aria-label="Choose effect" data-i18n-aria="r3.effectsLabel">
+              <button type="button" disabled data-hero-fx="fire/fireball" aria-pressed="true" data-i18n="r3.fireball">Fireball</button>
+              <button type="button" disabled data-hero-fx="melee/sword-slash" aria-pressed="false" data-i18n="r3.slash">Slash</button>
+              <button type="button" disabled data-hero-fx="lightning/lightning-strike" aria-pressed="false" data-i18n="r3.lightning">Lightning</button>
+              <button type="button" disabled data-hero-fx="explosions/small-explosion" aria-pressed="false" data-i18n="r3.explosion">Explosion</button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <img src="/previews/hero-fireball.png" width="143" height="80" alt="">
+              <canvas width="143" height="80" hidden></canvas>
+            </div>
+            <div class="hero-palettes" role="group" aria-label="Choose palette" data-i18n-aria="r3.palettesLabel">
+              <button type="button" disabled data-hero-pal="" aria-pressed="true"><span class="hero-swatch" style="--swatch: #ff853d"></span><span data-i18n="r3.default">Default</span></button>
+              <button type="button" disabled data-hero-pal="arcane" aria-pressed="false"><span class="hero-swatch" style="--swatch: #be69ed"></span><span data-i18n="r3.arcane">Arcane</span></button>
+              <button type="button" disabled data-hero-pal="cyber" aria-pressed="false"><span class="hero-swatch" style="--swatch: #4ce8d8"></span><span data-i18n="r3.cyan">Cyan</span></button>
+              <button type="button" disabled data-hero-pal="poison" aria-pressed="false"><span class="hero-swatch" style="--swatch: #a8e04a"></span><span data-i18n="r3.venom">Venom</span></button>
+              <button type="button" disabled data-hero-pal="gold" aria-pressed="false"><span class="hero-swatch" style="--swatch: #ffcc63"></span><span data-i18n="r3.gold">Gold</span></button>
             </div>
           </div>
           <div class="bento-main-body">
@@ -89,7 +100,7 @@
             <p data-i18n="home.fxCardD">Recolor a skill effect and export a sprite sheet, GIF or sound. These are visual components, not the feel-recipe layers.</p>
             <div class="home-hero-actions">
               <a class="home-cta home-cta-primary" href="/effects/" data-i18n="home.heroCtaFx">Browse 244 effects</a>
-              <a class="home-cta" href="/editor/?fx=fire/fireball" data-i18n="home.heroCtaEditor">Open Fireball Editor</a>
+              <a class="home-cta" href="/editor/?fx=fire/fireball" data-hero-editor data-i18n="r3.editor">Open in editor →</a>
             </div>
           </div>
         </div>
@@ -262,7 +273,7 @@
         <b data-i18n="nav.templates">Templates</b>
         <span data-i18n="r2.homeTemplates">4 playable CC0 templates</span>
       </a>
-      <a class="home-entry" href="/assets/">
+      <a class="home-entry" href="/free-assets/">
         <div class="home-visual" aria-hidden="true">
           <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="320" height="200" fill="#0d0b14"/>

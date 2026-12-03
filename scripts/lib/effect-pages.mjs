@@ -221,7 +221,7 @@ export function buildModel(entry, lang, ctx) {
     url: `${site}${landingPath(f.id, lang)}`,
     editor: editorPath(f.id, lang),
     image: { url: `${site}/previews/fx/${f.slug}.png`, width: size.width, height: size.height },
-    title: tr("fxp.title", { name, cat: catAdj }),
+    title: tr(lang === "en" && [...name].length < 8 ? "fxp.titleShortName" : "fxp.title", { name }),
     description: tr("fxp.metaDesc", { name, w: f.w, h: f.h, n: f.n, fps: f.fps, type, cat: catAdj }),
     h1: tr("fxp.h1", { name }),
     lede: tr("fxp.lede", { desc: ctx.fxDesc(entry) || f.desc }),

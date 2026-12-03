@@ -143,7 +143,7 @@ function buildItems(): SearchItem[] {
       title: t("nav.assets"),
       subtitle: t("r2.assetsD"),
       badge: t("nav.assets"),
-      href: url("/assets/"),
+      href: url("/free-assets/"),
       keywords: "free assets sprites 3d models glb cc0 免费素材 素材 에셋 recursos",
       featured: true,
     },

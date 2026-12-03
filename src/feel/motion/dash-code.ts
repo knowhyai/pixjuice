@@ -122,6 +122,7 @@ public class DashGhost : MonoBehaviour
     const float Interval = ${p.interval / 1000}f, Fade = ${p.ghostFade / 1000}f, IFrames = ${p.invincible / 1000}f, Blink = ${p.blink}f;
     const int MaxGhosts = ${p.ghosts};
     readonly List<SpriteRenderer> ghosts = new List<SpriteRenderer>();
+    readonly HashSet<SpriteRenderer> effects = new HashSet<SpriteRenderer>();
     Coroutine dash;
     Color baseColor;
     public bool Invincible { get; private set; }
@@ -171,8 +172,10 @@ public class DashGhost : MonoBehaviour
     {
         while (ghosts.Count >= MaxGhosts)
         {
-            Destroy(ghosts[0].gameObject);
+            var oldest = ghosts[0];
             ghosts.RemoveAt(0);
+            effects.Remove(oldest);
+            if (oldest) Destroy(oldest.gameObject);
         }
         var ghost = NewSprite("Dash ghost", player.sprite, position);
         ghost.transform.rotation = player.transform.rotation;
@@ -199,7 +202,8 @@ public class DashGhost : MonoBehaviour
     SpriteRenderer NewSprite(string label, Sprite art, Vector3 position)
     {
         var image = new GameObject(label, typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
-        image.transform.SetParent(transform, true);
+        // World-space sprites stay where they were emitted, even if the player moves.
+        effects.Add(image);
         image.transform.position = position;
         image.sprite = art;
         image.sortingLayerID = player.sortingLayerID;
@@ -219,6 +223,7 @@ public class DashGhost : MonoBehaviour
             yield return null;
         }
         ghosts.Remove(image);
+        effects.Remove(image);
         if (image) Destroy(image.gameObject);
     }
 
@@ -228,8 +233,9 @@ public class DashGhost : MonoBehaviour
         if (dash != null && player) player.color = baseColor;
         dash = null;
         Invincible = false;
-        foreach (var effect in GetComponentsInChildren<SpriteRenderer>())
-            if (effect != player && (effect.name == "Dash dust" || effect.name == "Dash ghost")) Destroy(effect.gameObject);
+        foreach (var effect in effects)
+            if (effect) Destroy(effect.gameObject);
+        effects.Clear();
         ghosts.Clear();
     }
 }

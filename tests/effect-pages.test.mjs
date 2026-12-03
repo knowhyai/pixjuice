@@ -95,7 +95,7 @@ test("R4-B: effect facts come from the module meta, never from the template", ()
 test("R4-B: the English model for Fireball carries its real numbers, links and FAQ", () => {
   const m = buildModel(BY_ID["fire/fireball"], "en", context("en"));
   assert.equal(m.h1, "Fireball — Free Pixel Art Effect & Sprite Sheet");
-  assert.equal(m.title, "Fireball — Free Pixel Art Fire Effect & Sprite Sheet | PixelArtVFX");
+  assert.equal(m.title, "Fireball Pixel Art VFX — Free Sprite Sheet & GIF");
   assert.equal(
     m.description,
     "Fireball pixel effect: 136×56 px, 36 frames at 30 FPS, seamless loop. Free Fire VFX under MIT — recolor it and export sprite sheets, GIF and engine files.",
@@ -149,7 +149,7 @@ test("R4-B: the English model for Fireball carries its real numbers, links and F
 test("R4-B: the Chinese edition uses the translated name, description and wording", () => {
   const m = buildModel(BY_ID["fire/fireball"], "zh", context("zh"));
   assert.equal(m.h1, "火球 — 免费像素特效与精灵图");
-  assert.equal(m.title, "火球 — 免费火焰像素特效与精灵图 | PixelArtVFX");
+  assert.equal(m.title, "火球｜免费 Pixel Art VFX：可换色像素特效、PNG 精灵表、GIF 动画与游戏引擎导出指南");
   assert.ok(m.lede.startsWith("一颗向右飞行的火球"));
   assert.equal(m.url, "https://pixelartvfx.com/zh/effects/fireball/");
   assert.equal(m.editor, "/zh/editor/?fx=fire%2Ffireball");

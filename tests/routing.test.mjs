@@ -24,6 +24,7 @@ const pages = new Set([
   '/feel/spring/',
   '/templates/',
   '/free-assets/chest-wood/',
+  ...['', '/zh', '/ja', '/ko', '/es'].map(prefix => prefix + '/free-assets/'),
   '/zh/',
   '/zh/feel/',
   '/zh/feel/hit/',
@@ -272,4 +273,17 @@ test('routing: built _redirects keep asset 301s and add locale/slash rules', asy
   }
   // explicit rules must win over the catch-all splat
   assert.ok(rules.indexOf('/en/feel/hit /feel/hit/ 301') < rules.indexOf('/en/* /:splat 301'));
+});
+
+
+test("routing: legacy asset libraries redirect without capturing Vite bundles", () => {
+  for (const prefix of ["", "/zh", "/ja", "/ko", "/es", "/en"]) {
+    for (const suffix of ["", "/"]) {
+      assert.deepEqual(resolves(prefix + "/assets" + suffix), {
+        type: "redirect",
+        location: (prefix === "/en" ? "" : prefix) + "/free-assets/",
+      });
+    }
+  }
+  assert.deepEqual(resolves("/assets/index-123.js"), { type: "next" });
 });

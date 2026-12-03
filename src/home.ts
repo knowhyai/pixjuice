@@ -1,4 +1,5 @@
 import "./style.css";
+import { mountHeroPreview } from "./hero-preview";
 import { applyStaticText, getLocale, onLocaleChange } from "./lib/i18n";
 import { mountToolsMenu } from "./lib/navmenu";
 import { redirectLegacyEffects } from "./lib/effects-routes";
@@ -19,6 +20,8 @@ if (!redirectBookmark()) {
   applyStaticText();
   localizeLinks();
   mountToolsMenu();
+  const preview = document.querySelector<HTMLElement>("[data-hero-preview]");
+  if (preview) mountHeroPreview(preview);
   onLocaleChange(localizeLinks);
 }
 window.addEventListener("hashchange", redirectBookmark);

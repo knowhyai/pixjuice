@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
+import { guidePaths, tutorialPaths } from "./lib/r3-guides.mjs";
 import { SITE_URL as site } from "../src/lib/site-origin.mjs";
 
 const dist = "dist";
@@ -17,15 +18,15 @@ const llms = await readFile(join(dist, "llms.txt"), "utf8");
 assert.ok(llms.startsWith("# PixelArtVFX "));
 assert.ok(llms.includes(`[Home](${site}/)`));
 
-const pageCount = { html: 0, documents: 0 };
+const pageCount = { html: 0, documents: 0, effects: 0 };
 const content = (html, field) => {
   const meta = [...html.matchAll(new RegExp(`<meta (?:property|name)="${field}" content="([^"]*)">`, "g"))];
   assert.equal(meta.length, 1, field);
   return meta[0][1];
 };
-const noindex = /<meta name="robots" content="[^"]*noindex/;
+const noindex = /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*\bnoindex\b)[^>]*>/i;
 const languagePrefixes = ["", "zh/", "ja/", "ko/", "es/"];
-const r2 = ["assets/", "tools/", "damage-numbers/", "dash-ghost/", "templates/upgrade-draft/"];
+const r2 = [...guidePaths, "free-assets/", "tools/", "damage-numbers/", "dash-ghost/", "templates/upgrade-draft/"];
 for (const locale of languagePrefixes) {
   for (const path of r2) {
     const url = site + "/" + locale + path;
@@ -33,6 +34,11 @@ for (const locale of languagePrefixes) {
     assert.ok(llms.includes(`](${url})`), `llms.txt: ${url}`);
   }
 }
+const oldAssets = /\/(?:en\/|zh\/|ja\/|ko\/|es\/)?assets\/?$/;
+assert.ok([...sitemapUrls].every(url => !oldAssets.test(new URL(url).pathname)), "No legacy assets page in sitemap");
+assert.ok([...llms.matchAll(/\]\((https?:[^)]+)\)/g)].every(([, url]) =>
+  !oldAssets.test(new URL(url).pathname)), "No legacy assets page in llms.txt");
+const redirects = (await readFile(join(dist, "_redirects"), "utf8")).split("\n");
 const trust = ["about/", "contact/", "privacy/", "terms/"];
 
 async function checkDirectory(dir) {
@@ -78,28 +84,75 @@ async function checkDirectory(dir) {
         assert.ok(href.startsWith(site + "/") && href.endsWith("/"), file);
       }
     }
-    if (languagePrefixes.some(locale => ["assets/", "tools/", "game-feel/", "templates/"].some(slug => path === locale + slug))) {
+    if (languagePrefixes.some(locale => ["free-assets/", "tools/", "game-feel/", "templates/", ...guidePaths].some(slug => path === locale + slug))) {
       for (const [, asset] of html.matchAll(/(?:src|href)="(\/(?:previews|downloads)\/[^"]+)"/g)) {
         await readFile(join(dist, asset));
       }
     }
     if (noindex.test(html)) assert.ok(!sitemapUrls.has(url), file);
-    if (languagePrefixes.some((locale) => trust.some((slug) => path === locale + slug))) {
+    if (languagePrefixes.some((locale) => [...trust, "free-assets/"].some((slug) => path === locale + slug))) {
       assert.doesNotMatch(html, noindex, file);
       assert.ok(sitemapUrls.has(url), file);
+    }
+    assert.doesNotMatch(html, /href="\/(?:zh\/|ja\/|ko\/|es\/)?assets\/?(?:[?#][^"]*)?"/, file);
+    if (/^(?:zh\/)?effects\/[^/]+\/$/.test(path)) {
+      const effectTitle = html.match(/<title>(.*?)<\/title>/)?.[1] ?? "";
+      assert.ok(textLength(effectTitle) >= 48 && textLength(effectTitle) <= 59, `${file}: ${effectTitle}`);
+      pageCount.effects++;
     }
     for (const match of html.matchAll(/<footer\b[\s\S]*?<\/footer>/g)) {
       assert.doesNotMatch(match[0], /<a\b[^>]*href="(?:https?:)?\/\//, file);
     }
   }
 }
+for (const locale of languagePrefixes) {
+  for (const path of ["", "effects/", "game-feel/"]) {
+    const file = join(dist, locale, path, "index.html");
+    const html = await readFile(file, "utf8");
+    const nav = html.match(/<nav class="vfx-guide-links"[\s\S]*?<\/nav>/)?.[0];
+    const footer = html.match(/<div class="brand-footer"[\s\S]*?<\/div>/)?.[0];
+    for (const guide of guidePaths) {
+      const href = `href="/${locale}${guide}"`;
+      assert.ok(nav?.includes(href) && footer?.includes(href), `${file}: missing ${href}`);
+    }
+  }
+  const legacy = `/${locale}assets`;
+  const canonical = `/${locale}free-assets/`;
+  for (const suffix of ["", "/"]) assert.ok(redirects.includes(`${legacy}${suffix} ${canonical} 301`), legacy);
+  for (const path of [...tutorialPaths, ...guidePaths]) {
+    const file = join(dist, locale, path, "index.html");
+    const html = await readFile(file, "utf8");
+    const article = html.match(/<article class="vfx-tutorial" data-r3-tutorial[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    const faq = html.match(/data-r3-faq>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(article && faq, file);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const mainEntity = schema.find(node => node["@type"] === "FAQPage")?.mainEntity;
+    const faqCount = [...faq.matchAll(/<details>/g)].length;
+    assert.ok(faqCount >= 4 && faqCount <= 5, file);
+    assert.equal(mainEntity?.length, faqCount, file);
+    if (guidePaths.includes(path)) {
+      assert.equal(schema.find(node => node["@type"] === "BreadcrumbList")?.itemListElement.length, 3, file);
+      assert.ok(sitemapUrls.has(site + "/" + locale + path), file);
+      assert.doesNotMatch(html, noindex, file);
+    }
+    if (locale === "") {
+      const visible = article.replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<[^>]+>/g, " ");
+      const count = visible.trim().split(/\s+/).length;
+      assert.ok(count >= (guidePaths.includes(path) ? 500 : 350), `${file}: ${count} words`);
+    }
+  }
+}
+const textLength = (value) => [...value.replace(/&(?:amp|quot|lt|gt|#\d+);/g, " ")].length;
 await checkDirectory(dist);
+assert.equal(pageCount.effects, 488, "244 effect titles per landing locale");
 for (const url of sitemapUrls) {
   await readFile(join(dist, new URL(url).pathname, "index.html"));
 }
 
 const home = await readFile(join(dist, "index.html"), "utf8");
-const textLength = (value) => [...value.replace(/&(?:amp|quot|lt|gt|#\d+);/g, " ")].length;
+const credits = await readFile(join(dist, "credits/index.html"), "utf8");
+const creditsDescription = content(credits, "description");
+assert.ok(textLength(creditsDescription) >= 130 && textLength(creditsDescription) <= 155, creditsDescription);
 const title = home.match(/<title>(.*?)<\/title>/)?.[1] ?? "";
 const description = content(home, "description");
 assert.match(title, /^Pixel Art VFX\b/);
