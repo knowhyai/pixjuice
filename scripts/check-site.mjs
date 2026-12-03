@@ -26,12 +26,44 @@ const content = (html, field) => {
 };
 const noindex = /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*\bnoindex\b)[^>]*>/i;
 const languagePrefixes = ["", "zh/", "ja/", "ko/", "es/"];
-const r2 = [...guidePaths, "free-assets/", "tools/", "damage-numbers/", "dash-ghost/", "templates/upgrade-draft/"];
+const r2 = [...guidePaths, "vfx-generator/", "free-assets/", "tools/", "damage-numbers/", "dash-ghost/", "templates/upgrade-draft/"];
 for (const locale of languagePrefixes) {
   for (const path of r2) {
     const url = site + "/" + locale + path;
     assert.ok(sitemapUrls.has(url), `sitemap: ${url}`);
     assert.ok(llms.includes(`](${url})`), `llms.txt: ${url}`);
+  }
+}
+for (const locale of languagePrefixes) {
+  const page = await readFile(join(dist, locale, "vfx-generator/index.html"), "utf8");
+  const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(schema.find(x => x["@type"] === "FAQPage").mainEntity.length, 4);
+  assert.equal(schema.find(x => x["@type"] === "BreadcrumbList").itemListElement.at(-1).item,
+    site + "/" + locale + "vfx-generator/");
+  const guide = page.match(/data-vfx-generator-guide>([\s\S]*?)<section class="tpl-faq"/)?.[1];
+  assert.ok(guide, `Guide exists: ${locale || "en"}`);
+  const words = [...new Intl.Segmenter(locale.slice(0, -1) || "en", { granularity: "word" })
+    .segment(guide.replace(/<[^>]+>/g, " "))].filter(word => word.isWordLike);
+  assert.ok(words.length > 400, `Guide has over 400 words: ${locale || "en"} (${words.length})`);
+  if (!locale) {
+    const title = page.match(/<title>([^<]+)<\/title>/)[1].replaceAll("&amp;", "&");
+    assert.ok(title.length >= 50 && title.length <= 58);
+    const description = content(page, "description");
+    assert.ok(description.length >= 135 && description.length <= 155);
+  }
+  const href = `href="/${locale}vfx-generator/"`;
+  for (const [path, linkClass] of [
+    ["index.html", "home-entry"],
+    ["tools/index.html", "catalog-card"],
+    ["effects/index.html", "btn effects-generator-link"],
+  ]) {
+    const entry = await readFile(join(dist, locale, path), "utf8");
+    assert.ok(entry.includes(`class="${linkClass}" ${href}`), `Generator entry: ${locale}${path}`);
+    if (path === "tools/index.html") assert.equal([...entry.matchAll(/<a class="catalog-card" /g)].length, 8);
+  }
+  for (const region of ["header", "footer"]) {
+    const fragment = page.match(new RegExp(`<${region}\\b[\\s\\S]*?</${region}>`))?.[0];
+    assert.ok(fragment?.includes(href), `Generator link in ${region}: ${locale}`);
   }
 }
 const oldAssets = /\/(?:en\/|zh\/|ja\/|ko\/|es\/)?assets\/?$/;

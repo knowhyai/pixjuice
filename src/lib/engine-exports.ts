@@ -8,6 +8,7 @@ export interface EngineSheet {
   loop: boolean;
   pivot: readonly [number, number];
   image: string;
+  columns?: number;
 }
 
 function frameName(i: number): string {
@@ -15,7 +16,7 @@ function frameName(i: number): string {
 }
 
 export function godotSpriteFrames(sheet: EngineSheet): string {
-  const grid = sheetLayout(sheet.w, sheet.h, sheet.n);
+  const grid = sheetLayout(sheet.w, sheet.h, sheet.n, sheet.columns);
   const lines = [
     `[gd_resource type="SpriteFrames" load_steps=${sheet.n + 2} format=3]`,
     "",
@@ -38,7 +39,7 @@ export function godotSpriteFrames(sheet: EngineSheet): string {
 
 export function phaserAtlas(sheet: EngineSheet) {
   const { w, h, n, image } = sheet;
-  const grid = sheetLayout(w, h, n);
+  const grid = sheetLayout(w, h, n, sheet.columns);
   return {
     frames: Array.from({ length: n }, (_, i) => ({
       filename: frameName(i),
@@ -59,7 +60,7 @@ export function phaserAtlas(sheet: EngineSheet) {
 
 export function unitySliceSpec(sheet: EngineSheet) {
   const { w, h, n, image, fps, loop, pivot } = sheet;
-  const grid = sheetLayout(w, h, n);
+  const grid = sheetLayout(w, h, n, sheet.columns);
   return {
     image,
     width: grid.width,

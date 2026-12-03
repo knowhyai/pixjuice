@@ -42,3 +42,5 @@ import "./adsense.test.mjs";
 import "./r2.test.mjs";
 
 import "./dungeon-props.test.mjs";
+
+import "./vfx-generator.test.mjs";

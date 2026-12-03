@@ -55,6 +55,7 @@ export default defineConfig({
       input: {
         main: "index.html",
         effects: "effects/index.html",
+        vfxGenerator: "vfx-generator/index.html",
         editor: "editor/index.html",
         textfit: "text-fit/index.html",
         envelope: "audio-envelope/index.html",

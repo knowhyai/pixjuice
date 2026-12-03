@@ -2061,3 +2061,5 @@ a.home-cta-primary:hover {
 .effects-hero + .vfx-guide-links h2 { font-size: .875rem; }
 .effects-hero + .vfx-guide-links ul { gap: 4px 6px; margin: 0; }
 .effects-hero + .vfx-guide-links a { padding-inline: 7px; font-size: .8125rem; }
+
+.effects-generator-link { display: inline-flex; max-width: 100%; margin-top: 8px; color: var(--acc2); white-space: normal; text-wrap: pretty; }

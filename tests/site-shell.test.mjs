@@ -24,7 +24,7 @@ const loadTs = (file) => {
 test("localized pages have accurate license metadata, canonical links, and sitemap entries", async (t) => {
   const iconDirectory = "free-icons";
   const unlicensedPages = [
-    "effects", "credits", "editor", "text-fit", "audio-envelope", "camera-shake",
+    "effects", "credits", "editor", "vfx-generator", "text-fit", "audio-envelope", "camera-shake",
     "audio-scenes", "weapon-switch", "reload", "typewriter", "image-to-pixel-art",
     "normal-map", "pixel-art-upscaler", "sprite-sheet", "templates", "templates/gacha",
     "templates/save-load", "templates/settlement", "free-assets", iconDirectory, "feel", "feel/hit", "feel/boss-hp",
@@ -43,7 +43,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     ...assets.filter(({ product_id }) => product_id).map(({ product_id }) => `free-assets/${product_id}`),
   ]);
   const imageTools = ["image-to-pixel-art", "normal-map", "pixel-art-upscaler", "sprite-sheet"];
-  const sourceFixtures = new Set([...tutorialPaths.map(path => path.slice(0, -1)), "", "credits", ...compliancePages, iconDirectory, "free-assets", "free-resources", ...imageTools]);
+  const sourceFixtures = new Set([...tutorialPaths.map(path => path.slice(0, -1)), "", "credits", ...compliancePages, iconDirectory, "free-assets", "free-resources", "vfx-generator", ...imageTools]);
   for (const page of sourcePages) {
     const dir = join(outDir, page);
     fs.mkdirSync(dir, { recursive: true });
