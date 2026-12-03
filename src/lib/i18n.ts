@@ -16,14 +16,9 @@ import fxEs from "./locales/fx-es.json";
 
 export type Locale = "en" | "zh" | "ja" | "ko" | "es";
 
-/** The picker's entries — labels are each language's native name, identical in every locale. */
-export const LOCALES: { code: Locale; native: string }[] = [
-  { code: "en", native: "English" },
-  { code: "zh", native: "简体中文" },
-  { code: "ja", native: "日本語" },
-  { code: "ko", native: "한국어" },
-  { code: "es", native: "Español" },
-];
+import { SITE_LOCALES as LOCALES } from "./site-header";
+
+export { LOCALES };
 
 const DICTS: Record<Locale, Partial<Dict>> = { en: EN, zh: ZH, ja: JA, ko: KO, es: ES };
 
@@ -42,7 +37,7 @@ const PREFIXED_PAGES = /^\/(templates|free-assets|free-resources|free-icons|feel
 function detect(): Locale {
   const prefix = location.pathname.split("/")[1];
   if (["zh", "ja", "ko", "es"].includes(prefix)) return prefix as Locale;
-  if (PREFIXED_PAGES.test(location.pathname)) return "en";
+  if (location.pathname === "/" || PREFIXED_PAGES.test(location.pathname)) return "en";
   if (location.pathname === "/sprite-sheet/" || location.pathname === "/pixel-art-upscaler/") {
     const query = new URLSearchParams(location.search);
     const language = LOCALES.find(({ code }) => code === query.get("handoff-lang"));
@@ -125,6 +120,15 @@ export function setLocale(next: Locale): void {
     return;
   }
   const path = location.pathname.replace(/^\/(zh|ja|ko|es)(?=\/)/, "");
+  if (path === "/") {
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      /* Navigation still works with storage disabled. */
+    }
+    location.assign((next === "en" ? "" : "/" + next) + path + location.search + location.hash);
+    return;
+  }
   if (PREFIXED_PAGES.test(path)) {
     location.assign((next === "en" ? "" : "/" + next) + path + location.search + location.hash);
     return;

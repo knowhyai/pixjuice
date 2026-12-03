@@ -1,4 +1,4 @@
-/* PixJuice save/load template — demo UI (vanilla, zero deps).
+/* PixelArtVFX save/load template — demo UI (vanilla, zero deps).
    Ships in the ZIP as js/main.js (classic script); the site demo imports this
    same file and only adds localization + the source-code section on top.
    Builds into #app; expects globals PixSave (js/save-core.js) and PixSkins

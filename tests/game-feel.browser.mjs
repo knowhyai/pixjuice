@@ -135,7 +135,7 @@ test("desktop 1440: sliders rebuild Godot / Unity / Phaser code with the exact n
     assert.equal(await page.locator("[data-gf-file]").count(), 2, "Unity has two files");
     await page.locator('[data-gf-file="cs-flash"]').click();
     c = await code(page);
-    assert.ok(c.includes('Shader "PixJuice/HitFlash"') && c.includes("(1.000, 0.302, 0.427, 1)"), "the shader default follows the flash color");
+    assert.ok(c.includes('Shader "PixelArtVFX/HitFlash"') && c.includes("(1.000, 0.302, 0.427, 1)"), "the shader default follows the flash color");
     await page.locator('[data-gf-engine="phaser"]').click();
     c = await code(page);
     for (const s of ["this.hitstopMs = 120;", "this.shakeAmp = 18;", "this.shakeDecay = 6.5;", "this.flashFrames = 3;", "this.flashColor = 0xff4d6d;", "this.knockForce = 450;", "this.knockDamp = 5.5;", "this.squashAmount = 0.45;", "this.sparkCount = 26;", "setTintFill"]) {
@@ -600,7 +600,7 @@ test.after(async () => {
   await browser.close().catch(() => {});
   if (!out) return;
   const lines = [
-    "# PixJuice R4-C — Game Feel sandbox acceptance run",
+    "# PixelArtVFX R4-C — Game Feel sandbox acceptance run",
     "",
     `- Date: ${new Date().toISOString()}`,
     `- Site under test: \`${base}\` (vite preview of the local build)`,

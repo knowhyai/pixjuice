@@ -36,3 +36,5 @@ import "./editor-r4a.test.mjs";
 import "./effect-pages.test.mjs";
 import "./batch-export.test.mjs";
 import "./game-feel.test.mjs";
+
+import "./adsense.test.mjs";

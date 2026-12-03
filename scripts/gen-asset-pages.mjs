@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { SITE_URL as SITE } from "../src/lib/site-origin.mjs";
 // Generates one static detail page per asset: free-assets/<id>/index.html
 // (SEO title/description, FAQ JSON-LD, header/footer, then the shared
 // src/pages/asset-detail.ts module renders the interactive parts client-side).
@@ -13,7 +14,6 @@ const ROOT = join(HERE, "..");
 const MANIFEST = join(ROOT, "public/free-assets/manifest.json");
 const OUT = join(ROOT, "free-assets");
 
-const SITE = (process.env.VITE_SITE_URL || "https://pixjuice.knowhy.net").replace(/\/+$/, "");
 
 function faqFor(name, kind) {
   return [
@@ -43,7 +43,7 @@ function faqFor(name, kind) {
       name: `How do I download the ${name}?`,
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Use the per-file links or the Download-all button on this page. The asset is also linked from the PixJuice free asset library and used by the PixJuice game templates.",
+        text: "Use the per-file links or the Download-all button on this page. The asset is also linked from the PixelArtVFX free asset library and used by the PixelArtVFX game templates.",
       },
     },
   ];
@@ -51,7 +51,7 @@ function faqFor(name, kind) {
 
 const header = (crumb) => `  <header class="head">
     <div class="head-in">
-      <a class="brand" href="/" aria-label="Back to the PixJuice catalog">
+      <a class="brand" href="/" aria-label="Back to the PixelArtVFX catalog">
         <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-hidden="true">
           <rect width="16" height="16" fill="#0b0a10"/>
           <rect x="7" y="1" width="2" height="2" fill="#ff4d6d"/>
@@ -67,7 +67,7 @@ const header = (crumb) => `  <header class="head">
           <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
         </svg>
         <div>
-          <span class="brand-name">Pix<em>Juice</em></span>
+          <span class="brand-name">PixelArt<em>VFX</em></span>
           <p class="sub">free game assets</p>
         </div>
       </a>
@@ -104,7 +104,7 @@ const crumbBlock = `  <section class="tpl-hero" style="padding-bottom:0">
 
 const footer = `  <footer>
     <div class="foot-in">
-      <span data-i18n-html="foot.templates"><a href="/templates/">game templates</a> · <a href="/free-assets/">free assets</a> · part of the PixJuice free library for indie devs</span>
+      <span data-i18n-html="foot.templates"><a href="/templates/">game templates</a> · <a href="/free-assets/">free assets</a> · part of the PixelArtVFX free library for indie devs</span>
       <span data-i18n-html="foot.home2"><a href="/credits/">credits &amp; licenses</a> · made for indie game devs</span>
     </div>
   </footer>`;
@@ -116,8 +116,8 @@ for (const a of [...manifest.assets,...products]) {
   const name = a.name?.en ?? a.id;
   const kind = a.glb && a.sprites ? "2d3d" : a.glb ? "3d" : "2d";
   const desc = a.placeholder
-    ? `${name} — a free PixJuice game asset, coming soon. Preview and details on this page; part of the free-for-commercial-use asset library.`
-    : `${name} — free PixJuice game asset: ${
+    ? `${name} — a free PixelArtVFX game asset, coming soon. Preview and details on this page; part of the free-for-commercial-use asset library.`
+    : `${name} — free PixelArtVFX game asset: ${
         kind === "2d" ? "PNG sprite sheets" : kind === "3d" ? "high-detail GLB models" : "high-detail GLB models + PNG sprite sheets"
       }, free for commercial use. Preview, per-file downloads and license on this page.`;
   const jsonld = JSON.stringify(
@@ -147,11 +147,11 @@ for (const a of [...manifest.assets,...products]) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>${name} — Free Game Asset – PixJuice</title>
+  <title>${name} — Free Game Asset – PixelArtVFX</title>
   <meta name="description" content="${desc.replaceAll('"', "&quot;")}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="PixJuice">
+  <meta property="og:site_name" content="PixelArtVFX">
   <meta property="og:title" content="${name} — Free Game Asset">
   <meta property="og:description" content="${desc.replaceAll('"', "&quot;")}">
   <meta property="og:image" content="${SITE}/og.png">
@@ -166,7 +166,7 @@ for (const a of [...manifest.assets,...products]) {
 ${header(crumbBlock)}
 
   <main class="fa-detail">
-    <div id="asset-root"></div>
+    <div id="asset-root"><h1 data-asset-heading>${name.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</h1></div>
   </main>
 
 ${footer}

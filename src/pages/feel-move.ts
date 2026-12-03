@@ -198,7 +198,7 @@ shareButton.addEventListener("click", async () => {
 
 function localize(): void {
   applyStaticText(document);
-  document.title = `${t("move.h1")} – PixJuice`;
+  document.title = `${t("move.h1")} – PixelArtVFX`;
   render();
 }
 

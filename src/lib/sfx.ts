@@ -1,4 +1,4 @@
-// PixJuice SFX: 8-bit sounds generated per effect family with jsfxr
+// PixelArtVFX SFX: 8-bit sounds generated per effect family with jsfxr
 // (https://github.com/chr15m/jsfxr — a JavaScript port of sfxr by DrPetter, by
 // Eric Fredricksen, maintained by Chris McCormick — The Unlicense).
 // Every family maps to a hand-tuned sfxr preset; a seeded roll keeps each effect
@@ -151,7 +151,7 @@ function roll(base: SfxrParams, over: Partial<SfxrParams>): SfxrParams {
 
 type Preset = (r: Rng) => SfxrParams;
 
-/** jsfxr presets, tuned per PixJuice family. Ranges follow the upstream sfxr generators. */
+/** jsfxr presets, tuned per PixelArtVFX family. Ranges follow the upstream sfxr generators. */
 const PRESETS: Record<SfxFamily, Preset> = {
   // explosions: noise blast, pitch tumbling down, long boom, optional flanger (sfxr "explosion")
   boom(r) {

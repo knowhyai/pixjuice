@@ -24,7 +24,8 @@ const BY_ID = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 const { default: en } = await load("locales/en");
 const { default: zh } = await load("locales/zh");
 const { PIXELFX_LICENSE } = await load("pixelfx-license");
-const { renderKnowhyFooterBlock } = await load("knowhy");
+const { renderSiteHeader, SITE_LOCALES } = await load("site-header");
+const { renderSiteFooter } = await load("site-footer");
 const fxZh = JSON.parse(readFileSync(join(ROOT, "src/lib/locales/fx-zh.json"), "utf8"));
 const dicts = { en, zh };
 const lookup = (dict, key) => key.split(".").reduce((node, k) => (node && typeof node === "object" ? node[k] : undefined), dict);
@@ -40,11 +41,12 @@ function context(lang, extra = {}) {
     },
     fxName: (fx) => (lang === "zh" ? fxZh[fx.id]?.n ?? fx.name : fx.name),
     fxDesc: (fx) => (lang === "zh" ? fxZh[fx.id]?.d ?? fx.desc ?? "" : fx.desc ?? ""),
-    site: "https://pixjuice.knowhy.net",
+    site: "https://pixelartvfx.com",
     facts: FACTS,
     chained: [],
     imageSize: (slug) => pngSize(readFileSync(join(ROOT, "public/previews/fx", `${slug}.png`))),
-    knowhyFooter: (l) => renderKnowhyFooterBlock(l),
+    siteHeader: (l, path) => `<header class="head">${renderSiteHeader(l, path, (key) => lookup(dicts[l], key) ?? key, SITE_LOCALES)}</header>`,
+    siteFooter: (l) => renderSiteFooter(l, (key) => lookup(dicts[l], key) ?? lookup(dicts.en, key) ?? key),
     ...extra,
   };
 }
@@ -93,15 +95,15 @@ test("R4-B: effect facts come from the module meta, never from the template", ()
 test("R4-B: the English model for Fireball carries its real numbers, links and FAQ", () => {
   const m = buildModel(BY_ID["fire/fireball"], "en", context("en"));
   assert.equal(m.h1, "Fireball — Free Pixel Art Effect & Sprite Sheet");
-  assert.equal(m.title, "Fireball — Free Pixel Art Fire Effect & Sprite Sheet | PixJuice");
+  assert.equal(m.title, "Fireball — Free Pixel Art Fire Effect & Sprite Sheet | PixelArtVFX");
   assert.equal(
     m.description,
     "Fireball pixel effect: 136×56 px, 36 frames at 30 FPS, seamless loop. Free Fire VFX under MIT — recolor it and export sprite sheets, GIF and engine files.",
   );
   assert.ok(m.description.length <= 175, `${m.description.length} chars`);
-  assert.equal(m.url, "https://pixjuice.knowhy.net/effects/fireball/");
+  assert.equal(m.url, "https://pixelartvfx.com/effects/fireball/");
   assert.equal(m.editor, "/editor/?fx=fire%2Ffireball");
-  assert.deepEqual(m.image, { url: "https://pixjuice.knowhy.net/previews/fx/fireball.png", width: 1200, height: 630 });
+  assert.deepEqual(m.image, { url: "https://pixelartvfx.com/previews/fx/fireball.png", width: 1200, height: 630 });
   const spec = Object.fromEntries(m.specs);
   assert.equal(spec["Frame size"], "136 × 56 px");
   assert.equal(spec["Total frames"], "36");
@@ -136,7 +138,7 @@ test("R4-B: the English model for Fireball carries its real numbers, links and F
   assert.deepEqual(m.relatedAll, { href: "/effects/#fire", label: "All 12 Fire effects in the library →" });
   assert.equal(m.chained.length, 0);
   assert.match(m.license.text, /MIT License, Copyright © 2026 Patch and Hugo Duprez/);
-  assert.equal(m.license.file, "https://pixjuice.knowhy.net/licenses/pixelfx-LICENSE.txt");
+  assert.equal(m.license.file, "https://pixelartvfx.com/licenses/pixelfx-LICENSE.txt");
   // quick looks skip a preset identical to the effect's own ramp
   const ice = effectFacts(BY_ID["ice/frost-nova"]);
   assert.ok(lookPresets(ice).length >= 4);
@@ -146,9 +148,9 @@ test("R4-B: the English model for Fireball carries its real numbers, links and F
 test("R4-B: the Chinese edition uses the translated name, description and wording", () => {
   const m = buildModel(BY_ID["fire/fireball"], "zh", context("zh"));
   assert.equal(m.h1, "火球 — 免费像素特效与精灵图");
-  assert.equal(m.title, "火球 — 免费火焰像素特效与精灵图 | PixJuice");
+  assert.equal(m.title, "火球 — 免费火焰像素特效与精灵图 | PixelArtVFX");
   assert.ok(m.lede.startsWith("一颗向右飞行的火球"));
-  assert.equal(m.url, "https://pixjuice.knowhy.net/zh/effects/fireball/");
+  assert.equal(m.url, "https://pixelartvfx.com/zh/effects/fireball/");
   assert.equal(m.editor, "/zh/editor/?fx=fire%2Ffireball");
   assert.equal(m.cat, "火焰");
   assert.equal(m.looks[0].label, "默认配色");
@@ -205,20 +207,20 @@ test("R4-B: the document has one H1, canonical, the hreflang cluster, OG/Twitter
     assert.deepEqual(
       [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(([, l, h]) => [l, h]),
       [
-        ["en", "https://pixjuice.knowhy.net/effects/fireball/"],
-        ["zh", "https://pixjuice.knowhy.net/zh/effects/fireball/"],
-        ["x-default", "https://pixjuice.knowhy.net/effects/fireball/"],
+        ["en", "https://pixelartvfx.com/effects/fireball/"],
+        ["zh", "https://pixelartvfx.com/zh/effects/fireball/"],
+        ["x-default", "https://pixelartvfx.com/effects/fireball/"],
       ],
     );
-    assert.equal(/<link rel="canonical" href="([^"]+)"/.exec(html)[1], `https://pixjuice.knowhy.net/${lang === "zh" ? "zh/" : ""}effects/fireball/`);
+    assert.equal(/<link rel="canonical" href="([^"]+)"/.exec(html)[1], `https://pixelartvfx.com/${lang === "zh" ? "zh/" : ""}effects/fireball/`);
     for (const tag of ['property="og:title"', 'property="og:description"', 'property="og:url"', 'property="og:image"', 'property="og:image:width" content="1200"', 'property="og:image:height" content="630"', 'name="twitter:card" content="summary_large_image"', 'name="twitter:image"'])
       assert.ok(html.includes(tag), `${lang} head lacks ${tag}`);
     assert.equal(html.includes("pages.dev"), false);
     assert.equal(/\{[a-z]+\}/.test(html), false, "an interpolation placeholder leaked into the page");
     const ld = jsonLd(html);
     assert.deepEqual(ld.map((x) => x["@type"]), ["CreativeWork", "BreadcrumbList", "FAQPage"]);
-    assert.equal(ld[0].url, `https://pixjuice.knowhy.net/${lang === "zh" ? "zh/" : ""}effects/fireball/`);
-    assert.equal(ld[0].license, "https://pixjuice.knowhy.net/licenses/pixelfx-LICENSE.txt");
+    assert.equal(ld[0].url, `https://pixelartvfx.com/${lang === "zh" ? "zh/" : ""}effects/fireball/`);
+    assert.equal(ld[0].license, "https://pixelartvfx.com/licenses/pixelfx-LICENSE.txt");
     assert.equal(ld[0].isAccessibleForFree, true);
     assert.equal(ld[0].inLanguage, lang);
     assert.equal(ld[1].itemListElement.length, 4);
@@ -226,7 +228,7 @@ test("R4-B: the document has one H1, canonical, the hreflang cluster, OG/Twitter
     assert.equal(ld[2].mainEntity.length, 5);
       assert.ok(ld[2].mainEntity[0].acceptedAnswer.text.includes(lang === "zh" ? "36 帧，30 fps" : "36 frames at 30 fps"));
     // the body is a complete page without JavaScript: header, CTA, specs, guide, license, FAQ, footer
-    for (const part of ['class="head"', "fxp-cta\"", "fxp-spec\"", "fxp-engines\"", "fxp-license\"", "fxp-faq\"", "<footer", 'data-knowhy-footer="true"'])
+    for (const part of ['class="head"', "fxp-cta\"", "fxp-spec\"", "fxp-engines\"", "fxp-license\"", "fxp-faq\"", "<footer", 'data-site-footer="true"'])
       assert.ok(html.includes(part), `${lang} page lacks ${part}`);
     assert.match(html, /<img class="fxp-still" src="\/previews\/fx\/fireball\.png" width="1200" height="630" alt="[^"]+" decoding="async" fetchpriority="high">/);
     assert.ok(html.includes(`alt="${lang === "zh" ? "火球像素特效——136×56 精灵动画的四帧画面，深色背景" : "Fireball pixel effect — four frames of the 136×56 sprite animation on its dark backdrop"}"`));
@@ -250,7 +252,7 @@ test("R4-B: all 244 effects render both editions with their own numbers and a re
     for (const lang of LANDING_LANGS) {
       const html = page(entry.id, lang);
       assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${entry.id} ${lang}`);
-      assert.ok(html.includes(`<link rel="canonical" href="https://pixjuice.knowhy.net/${lang === "zh" ? "zh/" : ""}effects/${f.slug}/">`));
+      assert.ok(html.includes(`<link rel="canonical" href="https://pixelartvfx.com/${lang === "zh" ? "zh/" : ""}effects/${f.slug}/">`));
       assert.ok(html.includes(`href="${lang === "zh" ? "/zh" : ""}/editor/?fx=${encodeURIComponent(entry.id)}"`), `${entry.id} CTA`);
       const ld = jsonLd(html);
       assert.deepEqual(ld.map((x) => x["@type"]), ["CreativeWork", "BreadcrumbList", "FAQPage"]);
@@ -321,8 +323,8 @@ test("R4-B: the sitemap carries both editions of every landing page, slashed and
   assert.equal(locs.length, new Set(locs).size, "no duplicate URLs");
   assert.equal(locs.includes("pages.dev"), false);
   for (const e of ENTRIES) {
-    assert.ok(locs.includes(`https://pixjuice.knowhy.net/effects/${effectSlug(e.id)}/`), e.id);
-    assert.ok(locs.includes(`https://pixjuice.knowhy.net/zh/effects/${effectSlug(e.id)}/`), e.id);
+    assert.ok(locs.includes(`https://pixelartvfx.com/effects/${effectSlug(e.id)}/`), e.id);
+    assert.ok(locs.includes(`https://pixelartvfx.com/zh/effects/${effectSlug(e.id)}/`), e.id);
   }
   assert.equal(locs.filter((l) => /\/(zh\/)?effects\/[a-z0-9-]+\/$/.test(l)).length, 488);
   assert.equal(locs.filter((l) => /\/(zh\/)?effects\/[a-z0-9-]+$/.test(l)).length, 0, "every effect URL has a trailing slash");

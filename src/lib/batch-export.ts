@@ -197,7 +197,7 @@ export async function buildBatchZip(
   const manifest: BatchManifest = {
     manifest: "pixjuice-batch",
     version: 1,
-    generator: { name: "PixJuice", url: SITE_URL, source: PIXELFX_SOURCE, license: "MIT" },
+    generator: { name: "PixelArtVFX", url: SITE_URL, source: PIXELFX_SOURCE, license: "MIT" },
     created: new Date().toISOString(),
     locale: options.locale,
     palette: {

@@ -16,7 +16,7 @@ const en = {
   release: "Release", waveform: "Waveform", frequency: "Frequency", endFrequency: "End frequency",
   slide: "Enable frequency slide", gain: "Master volume",
   sine: "Sine", square: "Square", triangle: "Triangle", sawtooth: "Sawtooth", noise: "White noise",
-  footer: "PixJuice · Sound generated in your browser with the Web Audio API.",
+  footer: "PixelArtVFX · Sound generated in your browser with the Web Audio API.",
 };
 
 export type StringKey = keyof typeof en;
@@ -40,7 +40,7 @@ export const STRINGS: Record<Locale, Strings> = {
     release: "释音时间", waveform: "波形", frequency: "频率", endFrequency: "终止频率",
     slide: "启用滑音", gain: "主音量",
     sine: "正弦波", square: "方波", triangle: "三角波", sawtooth: "锯齿波", noise: "白噪声",
-    footer: "PixJuice · 音效由浏览器通过 Web Audio API 生成。",
+    footer: "PixelArtVFX · 音效由浏览器通过 Web Audio API 生成。",
   },
   ja: {
     title: "ゲーム UI の短い効果音を調整",
@@ -58,7 +58,7 @@ export const STRINGS: Record<Locale, Strings> = {
     release: "リリース", waveform: "波形", frequency: "周波数", endFrequency: "終了周波数",
     slide: "周波数スライドを有効にする", gain: "マスター音量",
     sine: "正弦波", square: "矩形波", triangle: "三角波", sawtooth: "のこぎり波", noise: "ホワイトノイズ",
-    footer: "PixJuice · Web Audio API を使ってブラウザー内で効果音を生成します。",
+    footer: "PixelArtVFX · Web Audio API を使ってブラウザー内で効果音を生成します。",
   },
   ko: {
     title: "짧은 게임 UI 효과음 조정",
@@ -76,7 +76,7 @@ export const STRINGS: Record<Locale, Strings> = {
     release: "릴리스", waveform: "파형", frequency: "주파수", endFrequency: "끝 주파수",
     slide: "주파수 슬라이드 사용", gain: "마스터 볼륨",
     sine: "사인파", square: "사각파", triangle: "삼각파", sawtooth: "톱니파", noise: "백색 소음",
-    footer: "PixJuice · Web Audio API로 브라우저에서 소리를 생성합니다.",
+    footer: "PixelArtVFX · Web Audio API로 브라우저에서 소리를 생성합니다.",
   },
   es: {
     title: "Ajusta sonidos breves para la interfaz de tu juego",
@@ -94,6 +94,6 @@ export const STRINGS: Record<Locale, Strings> = {
     release: "Liberación", waveform: "Forma de onda", frequency: "Frecuencia", endFrequency: "Frecuencia final",
     slide: "Activar el deslizamiento de frecuencia", gain: "Volumen general",
     sine: "Senoidal", square: "Cuadrada", triangle: "Triangular", sawtooth: "Diente de sierra", noise: "Ruido blanco",
-    footer: "PixJuice · Sonido generado en tu navegador con la API Web Audio.",
+    footer: "PixelArtVFX · Sonido generado en tu navegador con la API Web Audio.",
   },
 };

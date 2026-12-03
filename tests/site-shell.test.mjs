@@ -57,7 +57,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     else process.env.PIXJUICE_OUTDIR = previousOutDir;
   }
 
-  const site = (process.env.VITE_SITE_URL || "https://pixjuice.knowhy.net").replace(/\/+$/, "");
+  const site = "https://pixelartvfx.com";
   const langs = ["en", "zh", "ja", "ko", "es"];
   const pageUrlFor = (lang, page) => `${site}/${lang === "en" ? "" : `${lang}/`}${page}/`;
   const sitemap = fs.readFileSync(join(outDir, "sitemap.xml"), "utf8");
@@ -83,14 +83,14 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     assert.ok(creditsHtml.includes('href="/licenses/pixelfx-NOTICE.md"'), `credits ${lang} notice md`);
     assert.ok(!creditsHtml.includes(`href="/${lang}/licenses/`), `credits ${lang} must not prefix /licenses/`);
 
-    // Verify compliance pages exist, are indexed, have unique H1 and localized KNOWHY footer
+    // Verify compliance pages exist, are indexed, have unique H1 and localized site footer
     for (const cp of compliancePages) {
       const cpUrl = pageUrlFor(lang, cp);
       const cpHtml = fs.readFileSync(join(outDir, prefix, cp, "index.html"), "utf8");
       assert.ok(sitemapUrls.has(cpUrl), `sitemap missing ${cpUrl}`);
       assert.equal((cpHtml.match(/<h1\b/gi) || []).length, 1, `${cpUrl} unique h1`);
       assert.ok(cpHtml.includes(`rel="canonical" href="${cpUrl}"`), `${cpUrl} canonical`);
-      assert.ok(cpHtml.includes('data-knowhy-footer="true"'), `${cpUrl} KNOWHY footer`);
+      assert.ok(cpHtml.includes('data-site-footer="true"'), `${cpUrl} site footer`);
     }
     for (const page of [...unlicensedPages, "free-assets/wall-stone", assetPage]) {
       const html = fs.readFileSync(join(outDir, prefix, page, "index.html"), "utf8");
@@ -156,13 +156,13 @@ test("localized pages have accurate license metadata, canonical links, and sitem
 });
 
 test("shell: shared header lists real sections and a site tagline, not the assets-only subtitle", () => {
-  const src = fs.readFileSync("src/lib/navmenu.ts", "utf8");
-  assert.match(src, /t\("nav\.tagline"\)/, "brand sub uses nav.tagline");
-  assert.match(src, /t\("nav\.home"\)/);
-  assert.match(src, /t\("nav\.effects"\)/, "effects is a first-class nav item");
-  assert.match(src, /t\("nav\.feel"\)/);
-  assert.match(src, /t\("nav\.templates"\)/);
-  assert.match(src, /t\("nav\.assets"\)/);
+  const src = fs.readFileSync("src/lib/site-header.ts", "utf8");
+  assert.match(src, /label\("nav\.tagline"\)/, "brand sub uses nav.tagline");
+  assert.match(src, /label\("nav\.home"\)/);
+  assert.match(src, /label\("nav\.effects"\)/, "effects is a first-class nav item");
+  assert.match(src, /label\("nav\.feel"\)/);
+  assert.match(src, /label\("nav\.templates"\)/);
+  assert.match(src, /label\("nav\.assets"\)/);
   assert.match(src, /theme-toggle/, "light/dark control stays in the shared header");
   assert.match(src, /class="mark"/, "pixel mark is remounted, not dropped");
   assert.ok(!/Free game assets/.test(src), "hardcoded assets-only tagline is gone");
@@ -185,10 +185,15 @@ runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/effects-routes.ts", 
   },
 });
 
-const knowhyMod = {};
-runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/knowhy.ts", "utf8"), {
+const footerMod = {};
+runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/site-footer.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText, { exports: knowhyMod });
+}).outputText, { exports: footerMod });
+
+const headerMod = {};
+runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/site-header.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: headerMod });
 
 // the landing-page route helpers navmenu imports (pure module, no dependencies)
 const landing = {};
@@ -228,7 +233,8 @@ function mountHeader(pathname, hash, locale, dict, tools = null) {
     require: (id) => {
       if (id === "./effects-routes") return routes;
       if (id === "./effect-landing") return landing;
-      if (id === "./knowhy") return knowhyMod;
+      if (id === "./site-header") return headerMod;
+      if (id === "./site-footer") return footerMod;
       if (id === "./analytics") return { initAnalytics() {} };
       assert.equal(id, "./i18n");
       return {
@@ -361,7 +367,7 @@ test("shell: localized Home, Effects and brand links preserve locale roots and s
     const root = locale === "en" ? "/" : `/${locale}/`;
     assert.equal(dict.nav.home, label);
     const home = mountHeader(root, "", locale, dict);
-    assert.ok(home.html.includes(`<a class="brand" href="${root}" aria-label="PixJuice home">`));
+    assert.ok(home.html.includes(`<a class="brand" href="${root}" aria-label="PixelArtVFX home">`));
     assert.ok(home.html.includes(`<a href="${root}effects/">${dict.nav.effects}</a>`));
     home.assertCurrent(root);
     const library = mountHeader(root + "effects/", "#fire", locale, dict);

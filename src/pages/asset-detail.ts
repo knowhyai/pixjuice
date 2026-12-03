@@ -88,7 +88,7 @@ function extOf(path: string): string {
   cleanupModel?.();cleanupModel=undefined;
   if(spriteTimer)clearInterval(spriteTimer);
   root!.innerHTML='';
-  document.title = `${assetName(a)} — Free Game Asset – PixJuice`;
+  document.title = `${assetName(a)} — Free Game Asset – PixelArtVFX`;
 
   const grid = el("div", { className: "fa-detail-grid" });
 
@@ -227,7 +227,7 @@ function extOf(path: string): string {
   const crumb=document.getElementById('fa-crumb');if(crumb)crumb.textContent=assetName(a);
   const faq=document.querySelector('.tpl-faq');
   const variantText=[assetName(a),t(({realistic:'tpl.skin.realistic',stylized:'tpl.skin.stylized','clean-low-poly':'tpl.skin.lowpoly','pixel-art':'tpl.skin.pixel'} as Record<string,string>)[a.style_tier]||a.style_tier),t('v3.'+a.palette),t('v3.'+a.state)].join(' · ');
-  document.title=variantText+' – PixJuice';
+  document.title=variantText+' – PixelArtVFX';
   const canonical=document.querySelector<HTMLLinkElement>('link[rel=canonical]');if(canonical)canonical.href=location.href;
   if(faq){const summary=faq.querySelector('summary');if(summary)summary.textContent=variantText+' — '+t('v3.license');}
   const json=document.querySelector('script[type="application/ld+json"]');
@@ -240,7 +240,7 @@ function extOf(path: string): string {
 function readmeFor(a: FaAsset): string {
   return [
     `${a.name.en}${a.name.zh ? ` (${a.name.zh})` : ""}`,
-    `From the PixJuice free asset library: ${SITE_URL}/free-assets/${a.id}/`,
+    `From the PixelArtVFX free asset library: ${SITE_URL}/free-assets/${a.id}/`,
     `License: ${a.license.id} — commercial use, no attribution required (${a.license.file ?? "see the asset page"}).`,
     "",
     "Files in this ZIP are the asset's published files; the detail page above documents",

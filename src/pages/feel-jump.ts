@@ -226,7 +226,7 @@ document.querySelector("#jump-share")!.addEventListener("click", async () => {
 
 function localize(): void {
   applyStaticText(document);
-  document.title = `${t("jump.h1")} – PixJuice`;
+  document.title = `${t("jump.h1")} – PixelArtVFX`;
   updateHUD();
 }
 

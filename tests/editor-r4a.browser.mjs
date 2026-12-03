@@ -351,7 +351,7 @@ try {
       await layout("Spanish editor");
       await press("#send-sheet");
       await page.waitForURL("**/sprite-sheet/**");
-      await watch("#sh-handoff", "Del editor de PixJuice");
+      await watch("#sh-handoff", "Del editor de PixelArtVFX");
       const destinationLang = await page.locator("html").getAttribute("lang");
       check("handoff carries translation to the tool", () => assert.equal(destinationLang, "es"));
       await layout("Spanish sheet tool");

@@ -437,6 +437,6 @@ onLocaleChange(() => {
   setCompareUi(compareMode); // the static pass resets the Exporting label's text
   buildControls();
   renderCodebox();
-  document.title = `${t("feelBoss.h1")} – PixJuice`;
+  document.title = `${t("feelBoss.h1")} – PixelArtVFX`;
 });
-document.title = `${t("feelBoss.h1")} – PixJuice`;
+document.title = `${t("feelBoss.h1")} – PixelArtVFX`;

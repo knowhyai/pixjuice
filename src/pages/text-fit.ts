@@ -125,7 +125,7 @@ function localize(): void {
   const locale = getLocale();
   const copy = COPY[locale];
   document.documentElement.lang = locale;
-  document.title = `${copy.title} — PixJuice`;
+  document.title = `${copy.title} — PixelArtVFX`;
   for (const element of lab.querySelectorAll<HTMLElement>("[data-copy]")) {
     element.textContent = copy[element.dataset.copy as Exclude<keyof typeof copy, "modes">];
   }

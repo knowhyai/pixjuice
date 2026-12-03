@@ -75,7 +75,7 @@ export function godotHitFeel(p: FeelParams): string {
     : `	# Layer 6 — impact audio is switched off in the current preset.`;
 
   return `extends Node
-# Hit-impact recipe — exported from the PixJuice Game Feel Lab.
+# Hit-impact recipe — exported from the PixelArtVFX Game Feel Lab.
 # Six layers, each optional, all firing from one impact call.
 #
 # Hookup (Godot 4.x): attach to a Node in your combat scene and call
@@ -282,7 +282,7 @@ export function unityHitFeel(p: FeelParams): string {
   return `using System.Collections;
 using UnityEngine;
 
-// Hit-impact recipe — exported from the PixJuice Game Feel Lab.
+// Hit-impact recipe — exported from the PixelArtVFX Game Feel Lab.
 // Six layers, each optional, all firing from one Impact() call.
 // Hookup (Unity 6+; on older versions rename linearVelocity to velocity):
 // add HitFeel to a scene object and call Impact(...) from your hit detection;

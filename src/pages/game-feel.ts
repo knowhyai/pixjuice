@@ -26,8 +26,8 @@ import {
   type FlashColorId,
   type SandboxParams,
   type SandboxPresetId,
-  type SandboxSliderKey,
 } from "../feel/sandbox-params";
+import { formatValue, LAYERS, renderSandboxControls, statusParts } from "../feel/sandbox-controls";
 import { buildSandboxCodeTabs, type SandboxEngine } from "../feel/sandbox-codegen";
 import { buildRecipeUrl, parseSandbox, readRecipeParam, serializeSandbox } from "../feel/sandbox-share";
 import { createSandboxDemo, type SandboxDemo } from "../feel/sandbox-demo";
@@ -52,171 +52,59 @@ if (shared) Object.assign(params, shared.params);
 
 // ---- layer controls ------------------------------------------------------------------
 
-interface SliderSpec {
-  path: string;
-  key: SandboxSliderKey;
-  label: string; // i18n key
-  help: string; // i18n key
-}
-
-interface LayerSpec {
-  mount: HTMLElement;
-  toggle: string; // top-level switch, e.g. "hitStop.on"
-  sliders: SliderSpec[];
-  selects?: { path: string; label: string }[]; // enumerated values (flash color)
-}
-
-const LAYERS: LayerSpec[] = [
-  {
-    mount: q('[data-gf-controls="hitStop"]'),
-    toggle: "hitStop.on",
-    sliders: [{ path: "hitStop.hitstopMs", key: "hitstopMs", label: "gf.pHitstop", help: "gf.hHitstop" }],
-  },
-  {
-    mount: q('[data-gf-controls="shake"]'),
-    toggle: "shake.on",
-    sliders: [
-      { path: "shake.shakeAmp", key: "shakeAmp", label: "gf.pShakeAmp", help: "gf.hShakeAmp" },
-      { path: "shake.shakeDecay", key: "shakeDecay", label: "gf.pShakeDecay", help: "gf.hShakeDecay" },
-      { path: "shake.shakeFreq", key: "shakeFreq", label: "gf.pShakeFreq", help: "gf.hShakeFreq" },
-    ],
-  },
-  {
-    mount: q('[data-gf-controls="flash"]'),
-    toggle: "flash.on",
-    sliders: [{ path: "flash.flashFrames", key: "flashFrames", label: "gf.pFlashFrames", help: "gf.hFlashFrames" }],
-    selects: [{ path: "flash.flashColor", label: "gf.pFlashColor" }],
-  },
-  {
-    mount: q('[data-gf-controls="knockback"]'),
-    toggle: "knockback.on",
-    sliders: [
-      { path: "knockback.knockForce", key: "knockForce", label: "gf.pKnockForce", help: "gf.hKnockForce" },
-      { path: "knockback.knockDamp", key: "knockDamp", label: "gf.pKnockDamp", help: "gf.hKnockDamp" },
-    ],
-  },
-  {
-    mount: q('[data-gf-controls="squash"]'),
-    toggle: "squash.on",
-    sliders: [{ path: "squash.squashAmount", key: "squashAmount", label: "gf.pSquash", help: "gf.hSquash" }],
-  },
-  {
-    mount: q('[data-gf-controls="sparks"]'),
-    toggle: "sparks.on",
-    sliders: [{ path: "sparks.sparkCount", key: "sparkCount", label: "gf.pSparks", help: "gf.hSparks" }],
-  },
-];
-
-const digits = (step: number): number => {
-  const s = String(step);
-  const i = s.indexOf(".");
-  return i < 0 ? 0 : s.length - i - 1;
-};
-
-/** "70 ms", "4.5 /s", "18" — the number at its slider's precision plus its unit. */
-function formatValue(v: number, key: SandboxSliderKey): string {
-  const meta = SANDBOX_SLIDERS[key];
-  const d = digits(meta.step);
-  const num = d === 0 ? String(Math.round(v)) : String(Number(v.toFixed(d)));
-  return meta.unit ? `${num} ${meta.unit}` : num;
-}
+const controlMount = (id: string) => q<HTMLElement>(`[data-gf-controls="${id}"]`);
 
 function buildControls(): void {
   for (const layer of LAYERS) {
-    layer.mount.replaceChildren();
-    const box = el("input", { type: "checkbox", "data-gf-toggle": layer.toggle.split(".")[0], "aria-label": t("feel.layerOn") });
-    box.checked = Boolean(getPath(params, layer.toggle));
-    const head = el("label", { className: "feel-switch" }, [
-      box,
-      el("span", { className: "feel-switch-track", "aria-hidden": "true" }),
-    ]);
-    layer.mount.append(head);
-
-    const body = el("div", { className: "feel-layer-sliders" });
-    layer.mount.append(body);
-
-    const sync = (): void => {
-      const active = Boolean(getPath(params, layer.toggle));
-      body.classList.toggle("is-off", !active);
-      box.checked = active;
-    };
+    const mount = controlMount(layer.id);
+    mount.innerHTML = renderSandboxControls(layer, params, t, { getPath, SANDBOX_SLIDERS, FLASH_COLORS });
+    const box = mount.querySelector<HTMLInputElement>("[data-gf-toggle]")!;
     box.addEventListener("change", () => {
       setPath(params, layer.toggle, box.checked);
+      refreshControlValues();
       onParamsChanged();
-      sync();
     });
 
-    for (const sel of layer.selects ?? []) {
-      const select = el("select", { "data-gf-select": sel.path }, [
-        ...FLASH_COLORS.map((c) => el("option", { value: c.id, text: t(`gf.color.${c.id}`) })),
-      ]);
-      select.value = String(getPath(params, sel.path));
-      const swatch = el("span", { className: "gf-swatch", "aria-hidden": "true" });
-      const paint = (): void => {
-        swatch.style.background = flashColorById(getPath(params, sel.path) as FlashColorId).hex;
-      };
-      paint();
+    mount.querySelectorAll<HTMLSelectElement>("[data-gf-select]").forEach((select) => {
       select.addEventListener("change", () => {
-        setPath(params, sel.path, select.value);
-        paint();
+        setPath(params, select.dataset.gfSelect!, select.value);
+        refreshControlValues();
         onParamsChanged();
         attack();
       });
-      body.append(el("label", { className: "feel-sub gf-color" }, [el("span", { text: t(sel.label) }), swatch, select]));
-    }
+    });
 
-    for (const spec of layer.sliders) {
-      const meta = SANDBOX_SLIDERS[spec.key];
-      const value = Number(getPath(params, spec.path));
-      const helpId = `gf-help-${spec.path.replace(".", "-")}`;
-      const out = el("output", { text: formatValue(value, spec.key) });
-      const input = el("input", {
-        type: "range",
-        min: String(meta.min),
-        max: String(meta.max),
-        step: String(meta.step),
-        value: String(value),
-        "data-gf-slider": spec.path,
-        "aria-label": t(spec.label),
-        "aria-describedby": helpId,
-      });
+    mount.querySelectorAll<HTMLInputElement>("[data-gf-slider]").forEach((input) => {
       input.addEventListener("input", () => {
-        setPath(params, spec.path, Number(input.value));
-        out.textContent = formatValue(Number(input.value), spec.key);
+        setPath(params, input.dataset.gfSlider!, Number(input.value));
+        refreshControlValues();
         onParamsChanged();
       });
-      // releasing the slider replays the hit, so the new value is seen at once
+      // Releasing the slider replays the hit.
       input.addEventListener("change", () => attack());
-      body.append(
-        el("div", { className: "feel-slider" }, [
-          el("div", { className: "feel-slider-top" }, [el("span", { text: t(spec.label) }), out]),
-          input,
-          el("p", { className: "gf-help", id: helpId, text: t(spec.help) }),
-        ]),
-      );
-    }
-    sync();
+    });
   }
 }
 
 function refreshControlValues(): void {
   for (const layer of LAYERS) {
-    const box = layer.mount.querySelector<HTMLInputElement>("[data-gf-toggle]");
+    const mount = controlMount(layer.id);
+    const box = mount.querySelector<HTMLInputElement>("[data-gf-toggle]");
     if (box) box.checked = Boolean(getPath(params, layer.toggle));
-    layer.mount.querySelectorAll<HTMLSelectElement>("[data-gf-select]").forEach((s) => {
+    mount.querySelectorAll<HTMLSelectElement>("[data-gf-select]").forEach((s) => {
       s.value = String(getPath(params, s.dataset.gfSelect!));
       const swatch = s.closest("label")?.querySelector<HTMLElement>(".gf-swatch");
       if (swatch) swatch.style.background = flashColorById(getPath(params, s.dataset.gfSelect!) as FlashColorId).hex;
     });
-    layer.mount.querySelectorAll<HTMLInputElement>("[data-gf-slider]").forEach((i) => {
+    mount.querySelectorAll<HTMLInputElement>("[data-gf-slider]").forEach((i) => {
       const spec = layer.sliders.find((s) => s.path === i.dataset.gfSlider);
       if (!spec) return;
       const v = Number(getPath(params, spec.path));
       i.value = String(v);
       const out = i.closest(".feel-slider")?.querySelector("output");
-      if (out) out.textContent = formatValue(v, spec.key);
+      if (out) out.textContent = formatValue(v, spec.key, SANDBOX_SLIDERS);
     });
-    layer.mount.querySelector<HTMLElement>(".feel-layer-sliders")?.classList.toggle(
+    mount.querySelector<HTMLElement>(".feel-layer-sliders")?.classList.toggle(
       "is-off",
       !Boolean(getPath(params, layer.toggle)),
     );
@@ -255,39 +143,9 @@ q<HTMLButtonElement>(".gf-reset").addEventListener("click", () => applyPreset(DE
 const statusEl = q<HTMLElement>("#gf-status");
 const canvas = q<HTMLCanvasElement>("#gf-canvas");
 
-function statusParts(): string {
-  const p = params;
-  const parts = [
-    p.hitStop.on
-      ? t("gf.st.hitstop", { v: formatValue(p.hitStop.hitstopMs, "hitstopMs") })
-      : t("gf.st.off", { layer: t("gf.l1t") }),
-    p.shake.on
-      ? t("gf.st.shake", {
-          amp: formatValue(p.shake.shakeAmp, "shakeAmp"),
-          decay: formatValue(p.shake.shakeDecay, "shakeDecay"),
-          freq: formatValue(p.shake.shakeFreq, "shakeFreq"),
-        })
-      : t("gf.st.off", { layer: t("gf.l2t") }),
-    p.flash.on
-      ? t("gf.st.flash", { frames: formatValue(p.flash.flashFrames, "flashFrames"), color: t(`gf.color.${p.flash.flashColor}`) })
-      : t("gf.st.off", { layer: t("gf.l3t") }),
-    p.knockback.on
-      ? t("gf.st.knock", {
-          force: formatValue(p.knockback.knockForce, "knockForce"),
-          damp: formatValue(p.knockback.knockDamp, "knockDamp"),
-        })
-      : t("gf.st.off", { layer: t("gf.l4t") }),
-    p.squash.on ? t("gf.st.squash", { v: formatValue(p.squash.squashAmount, "squashAmount") }) : t("gf.st.off", { layer: t("gf.l5t") }),
-    p.sparks.on ? t("gf.st.sparks", { n: formatValue(p.sparks.sparkCount, "sparkCount") }) : t("gf.st.off", { layer: t("gf.l6t") }),
-  ];
-  return parts.join(" · ");
-}
-
 function showStatus(template: string): void {
-  // once JS is running the line is live — drop the static key so the static
-  // text pass never overwrites it again
   delete statusEl.dataset.i18n;
-  statusEl.textContent = t(template, { parts: statusParts() });
+  statusEl.textContent = t(template, { parts: statusParts(params, t, SANDBOX_SLIDERS) });
 }
 
 // ---- demo ------------------------------------------------------------------------------
@@ -547,6 +405,6 @@ onLocaleChange(() => {
   syncPresetUi();
   renderCodebox();
   showStatus(hits ? "gf.statusHit" : "gf.statusReady");
-  document.title = `${t("gf.h1")} – PixJuice`;
+  document.title = t("title.gameFeel");
 });
-document.title = `${t("gf.h1")} – PixJuice`;
+document.title = t("title.gameFeel");

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pixjuice.knowhy.net/sitemap.xml
+Sitemap: https://pixelartvfx.com/sitemap.xml

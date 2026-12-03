@@ -16,6 +16,6 @@
 
 整套导出在浏览器内使用 gltf-transform，读取 base 与已选部件。保留主动画、socket 层级、UV/法线/材质/贴图，蒙皮 joint 引用按名字转到主骨骼，删除副本骨架；不焊接、不减面。单件链接直接下载原 GLB。组合导出不保存当前动画瞬时姿态，而保留原动画剪辑和绑定姿态。
 
-站点可访问说明：`/guides/outfits-unity.html`、`/guides/outfits-godot.html`，`?lang=zh` 等切换五语，换装区直接链接。
+站点可访问说明：`/guides/outfits-unity/`、`/guides/outfits-godot/`，`?lang=zh` 等切换五语，换装区直接链接。
 
 验证：`pnpm test && pnpm build`；浏览器验收源 `scripts/verify-outfits.mjs`。正式宝箱/骑士按同一 schema 交付后放置文件并接入 manifest，无需第二种结构。旧宝箱 LOD0 不改，也不给旧文件补部件。

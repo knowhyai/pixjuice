@@ -1,4 +1,4 @@
-/* PixJuice Stage Results demo. The standalone page and site share this UI. */
+/* PixelArtVFX Stage Results demo. The standalone page and site share this UI. */
 (function () {
   "use strict";
 

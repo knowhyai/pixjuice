@@ -1,3 +1,4 @@
+import { AD_BOOTSTRAP } from "./site-head.mjs";
 // Effect landing pages — /effects/<slug>/ (English) and /zh/effects/<slug>/ (简体中文), one per effect.
 // A single static HTML file per effect and language, built from the effect's real metadata
 // (scripts/gen-effect-pages.mjs). Everything a crawler needs is in the markup: one h1, the frame
@@ -115,21 +116,9 @@ export function relatedEffects(facts, allFacts, limit = 6) {
     .slice(0, limit);
 }
 
-export const TOOL_LINKS = [
-  ["/image-to-pixel-art/", "nav.pixel"],
-  ["/normal-map/", "nav.normal"],
-  ["/pixel-art-upscaler/", "nav.upscale"],
-  ["/sprite-sheet/", "nav.sheet"],
-  ["/editor/", "nav.editor"],
-  ["/templates/", "nav.templates"],
-  ["/free-assets/", "nav.assets"],
-  ["/free-resources/", "fr.h1"],
-];
-const LANG_NAMES = { en: "English", zh: "简体中文", ja: "日本語", ko: "한국어", es: "Español" };
-
 /**
  * The page as data, with every string resolved for `lang`.
- * ctx: { t(key, vars), fxName(fx), fxDesc(fx), site, facts (every effect), chained (ids), imageSize(slug), knowhyFooter }
+ * ctx: { t(key, vars), fxName(fx), fxDesc(fx), site, facts (every effect), chained (ids), imageSize(slug), siteHeader, siteFooter }
  */
 export function buildModel(entry, lang, ctx) {
   const f = effectFacts(entry);
@@ -278,59 +267,13 @@ export function buildModel(entry, lang, ctx) {
     backLibrary: tr("fxp.backLibrary"),
     typeLoop, typeOnce, frameWord: tr("fxp.frameWord"),
     entryName: (x) => ctx.fxName(x),
-    header: renderHeader(lang, ctx.t),
-    footer: renderFooter(lang, ctx.t, ctx.knowhyFooter?.(lang)),
+    header: ctx.siteHeader(lang, landingPath(entry.id, "en")),
+    footer: renderFooter(lang, ctx.t, ctx.siteFooter?.(lang)),
   };
 }
 
-const MARK = `<svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-hidden="true">
-          <rect width="16" height="16" fill="#0b0a10"/>
-          <rect x="7" y="1" width="2" height="2" fill="#ff4d6d"/>
-          <rect x="6" y="3" width="4" height="2" fill="#ff4d6d"/>
-          <rect x="5" y="5" width="6" height="1" fill="#ff4d6d"/>
-          <rect x="4" y="6" width="8" height="3" fill="#ff4d6d"/>
-          <rect x="5" y="9" width="6" height="1" fill="#d63a58"/>
-          <rect x="6" y="10" width="4" height="1" fill="#d63a58"/>
-          <rect x="7" y="11" width="2" height="1" fill="#d63a58"/>
-          <rect x="6" y="5" width="2" height="2" fill="#ffd9e0"/>
-          <rect x="12" y="2" width="2" height="2" fill="#4cd7ff"/>
-          <rect x="11" y="1" width="1" height="1" fill="#4cd7ff"/>
-          <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
-        </svg>`;
-
-/** The site header as static HTML (the same links as /effects/), so no-JS visitors can navigate. */
-export function renderHeader(lang, t) {
-  const p = lang === "en" ? "" : `/${lang}`;
-  const tr = (key) => esc(String(t(key)).trim());
-  return `  <header class="head">
-    <div class="head-in">
-      <a class="brand" href="${p}/" aria-label="PixJuice home">${MARK}
-        <div>
-          <span class="brand-name">Pix<em>Juice</em></span>
-          <p class="sub">${tr("nav.tagline")}</p>
-        </div>
-      </a>
-      <nav class="nav" aria-label="Main">
-        <a href="${p}/">${tr("nav.home")}</a>
-        <a href="${p}/effects/" class="cur" aria-current="page">${tr("nav.effects")}</a>
-        <a href="${p}/feel/">${tr("nav.feel")}</a>
-        <select id="lang" class="lang" aria-label="${tr("lang.aria")}">
-${["en", "zh", "ja", "ko", "es"].map((l) => `          <option value="${l}"${l === lang ? " selected" : ""}>${LANG_NAMES[l]}</option>`).join("\n")}
-        </select>
-        <details class="tools">
-          <summary>${tr("nav.tools")}</summary>
-          <div class="tools-menu">
-${TOOL_LINKS.map(([href, key]) => `            <a href="${p}${href}">${tr(key)}</a>`).join("\n")}
-          </div>
-        </details>
-        <a href="${p}/credits/">${tr("nav.credits")}</a>
-      </nav>
-    </div>
-  </header>`;
-}
-
-/** The site footer: the pixelfx credit, the credits link and the localized KNOWHY block. */
-export function renderFooter(lang, t, knowhyFooter = "") {
+/** The site footer: the pixelfx credit, the credits link and the localized site block. */
+export function renderFooter(lang, t, siteFooter = "") {
   const p = lang === "en" ? "" : `/${lang}`;
   // the dictionary's rich strings hold root-relative links; prefix them for non-English pages
   const rich = (key) => String(t(key)).trim().replaceAll('href="/', `href="${p}/`);
@@ -339,7 +282,7 @@ export function renderFooter(lang, t, knowhyFooter = "") {
       <span>${rich("foot.credit")}</span>
       <span>${rich("foot.home2")}</span>
     </div>
-    ${knowhyFooter}
+    ${siteFooter}
   </footer>`;
 }
 
@@ -373,13 +316,13 @@ export function renderPage(m, assetTags = "") {
       width: { "@type": "QuantitativeValue", value: f.w, unitText: "px" },
       height: { "@type": "QuantitativeValue", value: f.h, unitText: "px" },
       author: [{ "@type": "Person", name: "Patch" }, { "@type": "Person", name: "Hugo Duprez" }],
-      publisher: { "@type": "Organization", name: "KNOWHY", url: "https://knowhy.net" },
+      publisher: { "@type": "Organization", name: "PixelArtVFX", url: `${m.site}/` },
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "PixJuice", item: `${m.site}${m.prefix}/` },
+        { "@type": "ListItem", position: 1, name: "PixelArtVFX", item: `${m.site}${m.prefix}/` },
         { "@type": "ListItem", position: 2, name: m.crumbs[1], item: `${m.site}${m.prefix}/effects/` },
         { "@type": "ListItem", position: 3, name: m.cat, item: `${m.site}${m.prefix}/effects/#${f.cat}` },
         { "@type": "ListItem", position: 4, name, item: m.url },
@@ -388,6 +331,7 @@ export function renderPage(m, assetTags = "") {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      url: m.url,
       inLanguage: m.lang,
       mainEntity: m.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     },
@@ -406,7 +350,7 @@ export function renderPage(m, assetTags = "") {
 ${LANDING_LANGS.map(alternate).join("\n")}
 ${alternate("x-default")}
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PixJuice">
+  <meta property="og:site_name" content="PixelArtVFX">
   <meta property="og:locale" content="${m.lang === "zh" ? "zh_CN" : "en_US"}">
   <meta property="og:title" content="${escAttr(m.title)}">
   <meta property="og:description" content="${escAttr(m.description)}">
@@ -418,9 +362,11 @@ ${alternate("x-default")}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escAttr(m.title)}">
   <meta name="twitter:description" content="${escAttr(m.description)}">
+  <meta name="twitter:url" content="${m.url}">
   <meta name="twitter:image" content="${m.image.url}">
   <meta name="twitter:image:alt" content="${escAttr(m.previewAlt)}">
   <meta name="theme-color" content="#0b0a10">
+${AD_BOOTSTRAP}
 ${assetTags}
   <script type="application/ld+json">${ld}</script>
 </head>

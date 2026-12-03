@@ -118,16 +118,16 @@ try {
         assert.equal((await context.request.get(site + src)).status(), 200);
     });
     await check("landing: head metadata, canonical, hreflang and JSON-LD", async () => {
-      assert.equal(await page.title(), "Fireball — Free Pixel Art Fire Effect & Sprite Sheet | PixJuice");
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://pixjuice.knowhy.net/effects/fireball/");
+      assert.equal(await page.title(), "Fireball — Free Pixel Art Fire Effect & Sprite Sheet | PixelArtVFX");
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://pixelartvfx.com/effects/fireball/");
       assert.equal(await page.locator('link[rel="canonical"]').count(), 1);
       const alternates = await page.locator("link[hreflang]").evaluateAll((ls) => ls.map((l) => [l.getAttribute("hreflang"), l.getAttribute("href")]));
       assert.deepEqual(alternates, [
-        ["en", "https://pixjuice.knowhy.net/effects/fireball/"],
-        ["zh", "https://pixjuice.knowhy.net/zh/effects/fireball/"],
-        ["x-default", "https://pixjuice.knowhy.net/effects/fireball/"],
+        ["en", "https://pixelartvfx.com/effects/fireball/"],
+        ["zh", "https://pixelartvfx.com/zh/effects/fireball/"],
+        ["x-default", "https://pixelartvfx.com/effects/fireball/"],
       ]);
-      assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), "https://pixjuice.knowhy.net/previews/fx/fireball.png");
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), "https://pixelartvfx.com/previews/fx/fireball.png");
       assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary_large_image");
       assert.equal((await page.locator('meta[name="description"]').getAttribute("content")).includes("{"), false);
       assert.deepEqual(await jsonLd(), ["CreativeWork", "BreadcrumbList", "FAQPage"]);
@@ -145,7 +145,7 @@ try {
       assert.equal(await page.locator("html").getAttribute("lang"), "zh");
       assert.equal(await page.locator("h1").innerText(), "火球 — 免费像素特效与精灵图");
       assert.match(await text(".fxp-caption"), /实时播放中 · 136 × 56 px · 36 帧 · 30 fps · 无缝循环/);
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://pixjuice.knowhy.net/zh/effects/fireball/");
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://pixelartvfx.com/zh/effects/fireball/");
       assert.equal(await page.locator(".fxp-cta").getAttribute("href"), "/zh/editor/?fx=fire%2Ffireball");
       assert.match(await text(".fxp-looks"), /编辑器快捷外观/);
       assert.match(await text(".fxp-crumbs"), /火焰/);

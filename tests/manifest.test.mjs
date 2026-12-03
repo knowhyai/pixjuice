@@ -49,7 +49,7 @@ test('four broad categories expose vehicles only after a finished visible vehicl
 
 test('sitemap lists the library index but omits unpublished chest and placeholder pages',()=>{
  const xml=readFileSync('public/sitemap.xml','utf8');
- assert.ok(xml.includes('https://pixjuice.knowhy.net/free-assets/'));
+ assert.ok(xml.includes('https://pixelartvfx.com/free-assets/'));
  assert.equal((xml.match(/free-assets\/chest-wood/g)||[]).length,0);
  assert.equal((xml.match(/free-assets\/(wall-stone|gold-pile|barrel-wood)\//g)||[]).length,0);
 });

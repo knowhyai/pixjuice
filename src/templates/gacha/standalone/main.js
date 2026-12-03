@@ -1,4 +1,4 @@
-/* PixJuice gacha template — demo UI (vanilla, zero deps).
+/* PixelArtVFX gacha template — demo UI (vanilla, zero deps).
    Ships in the ZIP as js/main.js (classic script) and is imported by the site
    demo page, which only adds localization + the source-code section on top.
    Builds the whole demo into #app; expects the globals PixGacha (js/gacha-core.js)
@@ -509,7 +509,7 @@ function formatGachaLabSummary(out, multiPulls, translate) {
     });
   }
 
-  // ---- chest sprite animation (art from the PixJuice free asset library) -------
+  // ---- chest sprite animation (art from the PixelArtVFX free asset library) -------
 
   var sheetCache = Object.create(null);
   function loadSheet(url, cb) {

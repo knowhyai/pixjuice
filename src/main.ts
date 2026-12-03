@@ -572,9 +572,9 @@ mountToolsMenu();
 syncHeaderOffset();
 syncSidebarToggle();
 filter();
-document.title = t("effects.h1") + " – PixJuice";
+document.title = t("title.effects");
 onLocaleChange(() => {
-  document.title = t("effects.h1") + " – PixJuice";
+  document.title = t("title.effects");
   for (const s of sections) {
     s.head.textContent = catLabel(s.id);
     s.blurb.textContent = t(`blurb.${s.id}`);

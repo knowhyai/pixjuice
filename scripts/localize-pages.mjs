@@ -1,10 +1,12 @@
+import { GUIDE_REDIRECTS } from "./preview-routing.mjs";
+import { AD_BOOTSTRAP } from "./lib/site-head.mjs";
+import { SITE_URL as SITE } from "../src/lib/site-origin.mjs";
 // Produce crawlable static pages in five languages after Vite, without runtime SSR.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import ts from 'typescript';
 await import('../src/templates/gacha/strings.js');
 await import('../src/templates/settlement/strings.js');
-const SITE=(process.env.VITE_SITE_URL || 'https://pixjuice.knowhy.net').replace(/\/+$/,'');
 const outDir=process.env.PIXJUICE_OUTDIR || 'dist';
 const langs=['en','zh','ja','ko','es'];
 const seo=JSON.parse(await readFile('src/templates/seo.json','utf8'));
@@ -14,7 +16,10 @@ async function readDictionary(path) {
  return import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
 }
 for(const lang of langs) dicts[lang]=(await readDictionary(`src/lib/locales/${lang}.ts`)).default;
-const { renderKnowhyFooterBlock } = await readDictionary('src/lib/knowhy.ts');
+const { renderSiteFooter } = await readDictionary('src/lib/site-footer.ts');
+const { renderSiteHeader, SITE_LOCALES } = await readDictionary('src/lib/site-header.ts');
+const sandbox = await readDictionary('src/feel/sandbox-params.ts');
+const { LAYERS, renderSandboxControls, statusParts } = await readDictionary('src/feel/sandbox-controls.ts');
 const lookup=(d,k)=>k.split('.').reduce((v,k)=>v?.[k],d);
 const translate=(l,k)=>globalThis.PixStrings[l]?.[k]??lookup(dicts[l],k)??lookup(dicts.en,k)??k;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -60,11 +65,11 @@ const TOOL_SEO = {
     title: 'title.typewriter',
     desc: 'title.typewriterDesc',
   },
-  'image-to-pixel-art/': { title: 'title.pa', desc: 'pa.lede' },
-  'normal-map/': { title: 'title.nm', desc: 'nm.lede' },
-  'pixel-art-upscaler/': { title: 'title.up', desc: 'up.lede' },
-  'sprite-sheet/': { title: 'title.sheet', desc: 'sheet.lede' },
-  'editor/': { title: 'title.editor' },
+  'image-to-pixel-art/': { title: 'title.pa', desc: 'title.paDesc' },
+  'normal-map/': { title: 'title.nm', desc: 'title.nmDesc' },
+  'pixel-art-upscaler/': { title: 'title.up', desc: 'title.upDesc' },
+  'sprite-sheet/': { title: 'title.sheet', desc: 'title.sheetDesc' },
+  'editor/': { title: 'title.editor', desc: 'title.editorDesc' },
   'credits/': { title: 'title.credits' },
   'about/': { title: 'title.about', desc: 'title.aboutDesc' },
   'privacy/': { title: 'title.privacy', desc: 'title.privacyDesc' },
@@ -97,7 +102,7 @@ function insertBeforeLastFooter(html, snippet) {
 }
 
 function injectIntoLastFooter(html, snippet) {
-  if (!snippet || html.includes('data-knowhy-footer="true"')) return html;
+  if (!snippet || html.includes('data-site-footer="true"')) return html;
   const idx = html.lastIndexOf('</footer>');
   if (idx === -1) return html;
   return html.slice(0, idx) + '\n  ' + snippet + '\n  ' + html.slice(idx);
@@ -120,18 +125,20 @@ for(const path of paths) {
   if (key === "tplIndex") title = translate(lang, "title.templates");
   let desc=asset?`${name} — ${d.assetDesc}`:strip(translate(lang,['gx','sv','se'].includes(key)?key+'.hero.lede':key+'.lede'));
   if (key === "tplIndex") desc = translate(lang, "home.entryTplD");
-  if(path===''){title=translate(lang,'title.home');desc=strip(translate(lang,'home.heroLede'));}
+  if(path===''){title=translate(lang,'title.home');desc=translate(lang,'title.homeDesc');}
+  if(key==='effects'){title=translate(lang,'title.effects');desc=translate(lang,'title.effectsDesc');}
+  if(key==='gf'){title=translate(lang,'title.gameFeel');desc=translate(lang,'title.gameFeelDesc');}
   if(key==='fi'){title=translate(lang,'title.freeIcons');desc=translate(lang,'title.freeIconsDesc');}
   if(TOOL_SEO[path]){
     title=translate(lang,TOOL_SEO[path].title);
-    if(path==='audio-scenes/') title+=' — PixJuice';
+    if(path==='audio-scenes/') title+=' — PixelArtVFX';
     if(TOOL_SEO[path].desc) desc=strip(translate(lang,TOOL_SEO[path].desc));
     if(path==='weapon-switch/' || path==='reload/') {
-      title=tool.copy[lang].title+' — PixJuice';
+      title=tool.copy[lang].title+' — PixelArtVFX';
       desc=strip(tool.copy[lang].lede);
     }
     if(path==='typewriter/') {
-      title=tool.copy[lang].title+' — PixJuice';
+      title=tool.copy[lang].title+' — PixelArtVFX';
       desc=strip(tool.copy[lang].lede);
     }
   }
@@ -163,21 +170,22 @@ for(const path of paths) {
       html=html.replace(marked,(all,tag,attrs,k)=>`<${tag}${attrs}>${esc(tool.copy[lang][k])}</${tag}>`);
     }
   }
-  html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}${(path===''||TOOL_SEO[path]||/PixJuice/i.test(title))?'':' – PixJuice'}</title>`)
+  title += path==='' || key==='effects' || key==='gf' || TOOL_SEO[path] || /PixelArtVFX/i.test(title) ? '' : ' – PixelArtVFX';
+  const imagePath=html.match(/<meta property="og:image" content="https:\/\/pixelartvfx\.com([^"]+)"/)?.[1] ?? '/og.png';
+  const image=SITE+imagePath;
+  html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`)
    .replace(/(<meta name="description" content=")[^"]*(")/,`$1${esc(desc)}$2`)
-   .replace(/(<meta property="og:title" content=")[^"]*(")/,`$1${esc(title)}$2`)
-   .replace(/(<meta property="og:description" content=")[^"]*(")/,`$1${esc(desc)}$2`)
-   .replace(/(<meta property="og:image" content=")[^"]*(")/,`$1${SITE}/og.png$2`)
-   .replaceAll('https://pixjuice.pages.dev',SITE)
+   .replace(/<meta\b(?=[^>]*\s(?:name|property)="(?:og:(?:title|description|image|url|site_name)|twitter:(?:card|title|description|image|url))")[^>]*>\s*/gi,'')
    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'')
    .replace(/<link\b(?=[^>]*\srel="canonical")[^>]*>|<link\b(?=[^>]*\srel="alternate")(?=[^>]*\shreflang=")[^>]*>/gi,'');
   const questions=isCompliance?[]:path===''?[[translate(lang,'homeFaq.q1'),translate(lang,'homeFaq.a1')],[translate(lang,'homeFaq.q2'),translate(lang,'homeFaq.a2')],[translate(lang,'homeFaq.q3'),translate(lang,'homeFaq.a3')]]:key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2],[translate(lang,'tplIndex.faqNextQ'),translate(lang,'tplIndex.faqNextA')]]:key==='lab'||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='gf'?[[translate(lang,'gf.faq1q'),translate(lang,'gf.faq1a')],[translate(lang,'gf.faq2q'),translate(lang,'gf.faq2a')],[translate(lang,'gf.faq3q'),translate(lang,'gf.faq3a')],[translate(lang,'gf.faq4q'),translate(lang,'gf.faq4a')],[translate(lang,'gf.faq5q'),translate(lang,'gf.faq5a')],[translate(lang,'gf.faq6q'),translate(lang,'gf.faq6a')],[translate(lang,'gf.faq7q'),translate(lang,'gf.faq7a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]];
   const json=[{'@context':'https://schema.org','@type':path===''||key==='fr'||key==='fi'?'CollectionPage':'CreativeWork',name:title,description:desc,url:url(lang,path),inLanguage:lang,isAccessibleForFree:true,license:asset?.license.file?`${SITE}/free-assets/${asset.license.file}`:undefined}];
+  if(path==='') json.push({'@context':'https://schema.org','@type':'WebSite',name:'PixelArtVFX',url:url(lang,path),inLanguage:lang});
   if(SOFTWARE_APP_PATHS.has(path)) {
     json.push({
       '@context':'https://schema.org',
       '@type':'SoftwareApplication',
-      name:path===''?'PixJuice':title,
+      name:path===''?'PixelArtVFX':title,
       description:desc,
       applicationCategory:'DeveloperApplication',
       operatingSystem:'Web Browser',
@@ -185,29 +193,63 @@ for(const path of paths) {
       inLanguage:lang,
       isAccessibleForFree:true,
       offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},
-      publisher:{'@type':'Organization',name:'KNOWHY',url:'https://knowhy.net'},
+      publisher:{'@type':'Organization',name:'PixelArtVFX',url:`${SITE}/`},
     });
   }
-  if(questions.length) json.push({'@context':'https://schema.org','@type':'FAQPage',inLanguage:lang,mainEntity:questions.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
+  if(questions.length) json.push({'@context':'https://schema.org','@type':'FAQPage',url:url(lang,path),inLanguage:lang,mainEntity:questions.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
   const unpublished=asset? !isPublicListing(asset) && !(path===`free-assets/${asset.product_id}/` && manifest.assets.some(a=>a.product_id===asset.product_id&&isPublicListing(a))) : path.startsWith('free-assets/') && path!=='free-assets/' && !listedPaths.includes(path);
-  const head=`${unpublished?'<meta name="robots" content="noindex, nofollow">\n':''}<meta property="og:url" content="${url(lang,path)}">\n<link rel="canonical" href="${url(lang,path)}">\n${langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l,path)}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${url('en',path)}">\n<script type="application/ld+json">${JSON.stringify(json).replaceAll('<','\\u003c')}</script>`;
-  html=html.replace('</head>',head+'\n</head>');
+  const head=`${unpublished?'<meta name="robots" content="noindex, nofollow">\n':''}<meta property="og:url" content="${url(lang,path)}">
+<meta property="og:site_name" content="PixelArtVFX">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${esc(image)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(image)}">
+<meta name="twitter:url" content="${url(lang,path)}">
+<link rel="canonical" href="${url(lang,path)}">\n${langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l,path)}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${url('en',path)}">\n<script type="application/ld+json">${JSON.stringify(json).replaceAll('<','\\u003c')}</script>`;
+  const homeLocale=path==='' && lang==='en' ? '<script src="/home-locale.js"></script>\n' : '';
+  html=html.replace('<head>', '<head>\n'+homeLocale+AD_BOOTSTRAP).replace('</head>',head+'\n</head>');
   if(/<meta\b(?=[^>]*\sname="robots")(?=[^>]*\scontent="[^"]*\bnoindex\b)[^>]*>/i.test(html)) noindexUrls.add(url(lang,path));
   const faqClass=path===''?'tpl-faq home-faq':'tpl-faq';
   const faq=questions.length?`<section class="${faqClass}"><h2>${esc(d.faq)}</h2>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>\n`:'';
   if(key==='fi') html=html.replace('</main>',faq+'</main>');
   else html=insertBeforeLastFooter(html,faq);
+  if(path==='game-feel/'){
+    const t=(key,vars={})=>Object.entries(vars).reduce((value,[name,replacement])=>
+      value.replaceAll(`{${name}}`,String(replacement)),translate(lang,key));
+    for(const layer of LAYERS){
+      const empty=`<div class="feel-layer-controls" data-gf-controls="${layer.id}"></div>`;
+      const controls=renderSandboxControls(layer,sandbox.DEFAULT_PARAMS,t,sandbox);
+      html=html.replace(empty,()=>empty.slice(0,-6)+controls+'</div>');
+    }
+    html=html.replace(/(id="gf-status" role="status") data-i18n="gf.statusIdle">[^<]*/,(_,attrs)=>
+      attrs+'>'+esc(t('gf.statusReady',{parts:statusParts(sandbox.DEFAULT_PARAMS,t,sandbox.SANDBOX_SLIDERS)})));
+  }
   if(lang!=='en') html=prefixLocalizedHrefs(html, lang);
-  // Inject localized KNOWHY & compliance footer block (already carries locale-prefixed internal paths)
-  html=injectIntoLastFooter(html, renderKnowhyFooterBlock(lang));
+  html=html.replace(/(<header class="head">)[\s\S]*?(<\/header>)/, (_,open,close)=>
+    open+renderSiteHeader(lang, '/'+path, (key)=>translate(lang,key), SITE_LOCALES)+close);
+  if(asset) html=html.replace(/(<h1 data-asset-heading>).*?(<\/h1>)/, (_,open,close)=>open+esc(name)+close);
+  // Inject localized site footer (already carries locale-prefixed internal paths)
+  html=injectIntoLastFooter(html, renderSiteFooter(lang, (key) => translate(lang, key)));
   const folder=join(outDir,lang==='en'?'':lang,path);
   await mkdir(folder,{recursive:true});await writeFile(join(folder,'index.html'),html);
  }
 }
+const notFoundPath=join(outDir,'404.html');
+const notFound=await readFile(notFoundPath,'utf8').catch((error) => {
+  if (error.code !== 'ENOENT') throw error;
+  return null;
+});
+if(notFound) {
+  const html=notFound.replace('<head>', '<head>\n'+AD_BOOTSTRAP)
+    .replace(/(<header class="head">)[\s\S]*?(<\/header>)/, (_,open,close)=>
+      open+renderSiteHeader('en','/404.html',(key)=>translate('en',key),SITE_LOCALES)+close);
+  await writeFile(notFoundPath,injectIntoLastFooter(html,renderSiteFooter('en',(key)=>translate('en',key))));
+}
 // Keep existing tool URLs and add all language alternatives for the library.
-let sitemap=(await readFile('public/sitemap.xml','utf8'))
-  .replaceAll('https://pixjuice.pages.dev',SITE)
-  .replaceAll('https://pixjuice.knowhy.net',SITE);
+let sitemap=await readFile('public/sitemap.xml','utf8');
 sitemap=sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g,(entry,loc)=>noindexUrls.has(loc)?'':entry);
 // Every effect's landing page (English + 简体中文), stamped by scripts/gen-effect-pages.mjs.
 const {LANDING_LANGS,effectSlug}=await import('./lib/effect-pages.mjs');
@@ -217,24 +259,10 @@ const localizedUrls=[...listedPaths.flatMap(p=>langs.map(l=>url(l,p))),...effect
 sitemap=sitemap.replace('</urlset>',localizedUrls.map(loc=>`  <url><loc>${loc}</loc></url>`).join('\n')+'\n</urlset>');
 await writeFile(join(outDir,'sitemap.xml'),sitemap);
 
-// Sync robots.txt & llms.txt to SITE so VITE_SITE_URL overrides propagate everywhere.
-try {
-  const robots=(await readFile('public/robots.txt','utf8'))
-    .replaceAll('https://pixjuice.pages.dev',SITE)
-    .replaceAll('https://pixjuice.knowhy.net',SITE);
-  await writeFile(join(outDir,'robots.txt'),robots);
-} catch { /* optional in test temp dirs */ }
-try {
-  const llms=(await readFile('public/llms.txt','utf8'))
-    .replaceAll('https://pixjuice.pages.dev',SITE)
-    .replaceAll('https://pixjuice.knowhy.net',SITE);
-  await writeFile(join(outDir,'llms.txt'),llms);
-} catch { /* optional in test temp dirs */ }
-
 console.log(`Localized ${paths.length} library pages × ${langs.length} languages, with canonical/hreflang, FAQ, SoftwareApplication and sitemap.`);
 
 // Pages redirects run before static files; retain old source assets on disk.
-const redirects=[];
+const redirects=[...GUIDE_REDIRECTS].map(([oldPath,newPath])=>`${oldPath} ${newPath} 301`);
 for(const a of manifest.assets.filter(a=>['stylized','clean-low-poly','pixel-art'].includes(a.style_tier))){
  const target=manifest.assets.find(b=>b.style_tier==='realistic'&&b.product_id===a.product_id&&b.palette===a.palette&&b.state===a.state);
  for(const lang of langs){const prefix=lang==='en'?'':'/'+lang;redirects.push(`${prefix}/free-assets/${a.id}/ ${prefix}/free-assets/${target?target.id+'/':''} 301`);}

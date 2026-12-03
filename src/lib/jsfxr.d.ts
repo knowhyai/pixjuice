@@ -1,5 +1,5 @@
 // Ambient types for the `jsfxr` npm package (github.com/chr15m/jsfxr, The Unlicense),
-// which ships no TypeScript definitions. Only the pieces PixJuice uses are declared.
+// which ships no TypeScript definitions. Only the pieces PixelArtVFX uses are declared.
 
 declare module "jsfxr" {
   /** The full sfxr parameter set, as produced by the sfxr.me "serialize" button. */

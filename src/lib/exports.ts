@@ -165,9 +165,9 @@ export function sheetJson(
       columns: grid.cols,
       ...(act ? { act } : {}),
     },
-    // what PixJuice had dialed in when the sheet was exported
+    // what PixelArtVFX had dialed in when the sheet was exported
     pixjuice: {
-      app: "PixJuice",
+      app: "PixelArtVFX",
       url: SITE_URL,
       category: entry.cat,
       palette: style.palette ?? entry.meta.options?.palette ?? null,

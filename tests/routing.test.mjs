@@ -87,7 +87,7 @@ test('routing: effects library has canonical paths in all five locales', () => {
   }
   assert.deepEqual(resolves('/en/effects/'), { type: 'redirect', location: '/effects/' });
   assert.deepEqual(resolves('/en/effects'), { type: 'redirect', location: '/effects/' });
-  assert.match(readFileSync('public/sitemap.xml', 'utf8'), /https:\/\/pixjuice\.knowhy\.net\/effects\//);
+  assert.match(readFileSync('public/sitemap.xml', 'utf8'), /https:\/\/pixelartvfx\.com\/effects\//);
 });
 
 test('routing: camera and spring labs have canonical paths in all five locales', () => {
@@ -98,7 +98,7 @@ test('routing: camera and spring labs have canonical paths in all five locales',
       assert.deepEqual(resolves(path.slice(0, -1)), { type: 'redirect', location: path });
     }
     assert.deepEqual(resolves(`/en/feel/${slug}/`), { type: 'redirect', location: `/feel/${slug}/` });
-    assert.ok(readFileSync('public/sitemap.xml', 'utf8').includes(`https://pixjuice.knowhy.net/feel/${slug}/`));
+    assert.ok(readFileSync('public/sitemap.xml', 'utf8').includes(`https://pixelartvfx.com/feel/${slug}/`));
   }
 });
 
@@ -109,7 +109,7 @@ test('routing: movement lab has canonical paths in all five locales', () => {
     assert.deepEqual(resolves(path.slice(0, -1)), { type: 'redirect', location: path });
   }
   assert.deepEqual(resolves('/en/feel/move/'), { type: 'redirect', location: '/feel/move/' });
-  assert.match(readFileSync('public/sitemap.xml', 'utf8'), /https:\/\/pixjuice\.knowhy\.net\/feel\/move\//);
+  assert.match(readFileSync('public/sitemap.xml', 'utf8'), /https:\/\/pixelartvfx\.com\/feel\/move\//);
 });
 
 test('routing: jump lab uses canonical paths in all five locales', () => {
@@ -221,8 +221,8 @@ test('routing: sitemap keeps English unprefixed with the feel pages in it', asyn
   for (const sitemap of ['public/sitemap.xml', 'dist/sitemap.xml']) {
     if (!existsSync(sitemap)) continue; // dist only exists after a build
     const xml = readFileSync(sitemap, 'utf8');
-    assert.ok(xml.includes('https://pixjuice.knowhy.net/feel/hit/'), `${sitemap} feel/hit`);
-    assert.ok(xml.includes('https://pixjuice.knowhy.net/feel/boss-hp/'), `${sitemap} feel/boss-hp`);
+    assert.ok(xml.includes('https://pixelartvfx.com/feel/hit/'), `${sitemap} feel/hit`);
+    assert.ok(xml.includes('https://pixelartvfx.com/feel/boss-hp/'), `${sitemap} feel/boss-hp`);
     assert.ok(!xml.includes('/en/'), `${sitemap} must not contain /en/ URLs`);
     assert.ok(!xml.includes('pages.dev'), `${sitemap} must not contain pages.dev`);
   }
@@ -255,9 +255,9 @@ test('routing: built _redirects keep asset 301s and add locale/slash rules', asy
     const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
     for (const prefix of ['', '/zh', '/ja', '/ko', '/es']) {
       assert.ok(rules.includes(`${prefix}/effects ${prefix}/effects/ 301`));
-      assert.ok(sitemap.includes(`https://pixjuice.knowhy.net${prefix}/effects/`));
+      assert.ok(sitemap.includes(`https://pixelartvfx.com${prefix}/effects/`));
       const page = readFileSync(`dist${prefix}/effects/index.html`, 'utf8');
-      assert.ok(page.includes(`rel="canonical" href="https://pixjuice.knowhy.net${prefix}/effects/"`));
+      assert.ok(page.includes(`rel="canonical" href="https://pixelartvfx.com${prefix}/effects/"`));
     }
     assert.ok(rules.includes('/en/effects/ /effects/ 301'));
   }
@@ -265,7 +265,7 @@ test('routing: built _redirects keep asset 301s and add locale/slash rules', asy
     const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
     for (const prefix of ['', '/zh', '/ja', '/ko', '/es']) {
       assert.ok(rules.includes(`${prefix}/typewriter ${prefix}/typewriter/ 301`));
-      assert.ok(sitemap.includes(`https://pixjuice.knowhy.net${prefix}/typewriter/`));
+      assert.ok(sitemap.includes(`https://pixelartvfx.com${prefix}/typewriter/`));
     }
     assert.ok(rules.includes('/en/typewriter /typewriter/ 301'));
     assert.ok(rules.includes('/en/typewriter/ /typewriter/ 301'));

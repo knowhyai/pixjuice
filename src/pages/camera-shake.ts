@@ -241,7 +241,7 @@ function advance(now: number): void {
 
 function localize(): void {
   const copy = STRINGS[getLocale()];
-  document.title = copy.title + " — PixJuice";
+  document.title = copy.title + " — PixelArtVFX";
   document.querySelectorAll<HTMLElement>("[data-shake]").forEach(element => {
     element.textContent = copy[element.dataset.shake as ShakeString];
   });

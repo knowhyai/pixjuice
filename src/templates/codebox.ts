@@ -21,7 +21,7 @@ export function mountCodeBox(container: HTMLElement, files: CodeFile[], zipName:
   // Keep downloadable art links usable on branch previews as well as production.
   files = files.map((file) => ({
     ...file,
-    code: file.code.replaceAll("https://pixjuice.knowhy.net", location.origin),
+    code: file.code.replaceAll("https://pixelartvfx.com", location.origin),
   }));
   container.innerHTML = "";
   const wrap = el("div", { className: "codebox" });

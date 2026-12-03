@@ -26,13 +26,13 @@ const gdBool = (b: boolean) => (b ? "true" : "false");
 const csBool = (b: boolean) => (b ? "true" : "false");
 const jsBool = (b: boolean) => (b ? "true" : "false");
 
-const SITE = "https://pixjuice.knowhy.net/game-feel/";
+const SITE = "https://pixelartvfx.com/game-feel/";
 
 export function godotHitFeel(p: SandboxParams): string {
   const c = flashColorById(p.flash.flashColor);
   return `class_name HitFeel
 extends Node
-# Hit feel — exported from the PixJuice Game Feel sandbox (${SITE}).
+# Hit feel — exported from the PixelArtVFX Game Feel sandbox (${SITE}).
 # Six layers on one impact() call. Every number below is the current sandbox tune.
 #
 # Hookup (Godot 4.x): attach to a Node in your combat scene, assign the node
@@ -200,7 +200,7 @@ export function unityHitFeel(p: SandboxParams): string {
   return `using System.Collections;
 using UnityEngine;
 
-// Hit feel — exported from the PixJuice Game Feel sandbox (${SITE}).
+// Hit feel — exported from the PixelArtVFX Game Feel sandbox (${SITE}).
 // Six layers on one Impact() call. Every number below is the current sandbox tune.
 //
 // Hookup (Unity 2021.2+): add HitFeel to a scene object, assign the references,
@@ -383,11 +383,11 @@ public sealed class HitFeel : MonoBehaviour {
 /** The flash shader HitFeel.cs can use: a stock sprite shader only tints, it cannot go white. */
 export function unityHitFlashShader(p: SandboxParams): string {
   const c = flashColorById(p.flash.flashColor);
-  return `// Hit flash shader — exported from the PixJuice Game Feel sandbox (${SITE}).
+  return `// Hit flash shader — exported from the PixelArtVFX Game Feel sandbox (${SITE}).
 // Built-in Render Pipeline. Use it on the struck sprite's material; HitFeel.cs
 // drives _FlashAmount and _FlashColor. On URP, rebuild it as a Shader Graph with
 // the same two properties: lerp(texture rgb, FlashColor, FlashAmount), keep alpha.
-Shader "PixJuice/HitFlash"
+Shader "PixelArtVFX/HitFlash"
 {
     Properties
     {
@@ -454,7 +454,7 @@ Shader "PixJuice/HitFlash"
 export function phaserHitFeel(p: SandboxParams): string {
   const c = flashColorById(p.flash.flashColor);
   const hex = `0x${c.hex.slice(1)}`;
-  return `// Hit feel — exported from the PixJuice Game Feel sandbox (${SITE}).
+  return `// Hit feel — exported from the PixelArtVFX Game Feel sandbox (${SITE}).
 // Six layers on one impact() call. Every number below is the current sandbox tune.
 //
 // Hookup (Phaser 3.60+, with \`Phaser\` as a global): create it from a scene that

@@ -257,7 +257,7 @@ downloadButton.addEventListener("click", () => {
 
 function localize(): void {
   const dictionary = STRINGS[getLocale()];
-  document.title = dictionary.title + " — PixJuice";
+  document.title = dictionary.title + " — PixelArtVFX";
   const number = new Intl.NumberFormat(getLocale());
   const vars = {
     graphemes: number.format(INPUT_CAPS.graphemes), units: number.format(INPUT_CAPS.utf16Units),

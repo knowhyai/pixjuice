@@ -1,5 +1,5 @@
 // A minimal ZIP writer (store method, no compression) — enough for "sheet + JSON in one click".
-// ASCII filenames only, which is all PixJuice produces.
+// ASCII filenames only, which is all PixelArtVFX produces.
 
 import { crc32 } from "./crc32";
 

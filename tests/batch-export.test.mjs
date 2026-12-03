@@ -60,7 +60,7 @@ test("R4-B: one folder per effect with the ticked formats, a truthful manifest a
   const progress = [];
   const { blob, manifest, filename, files } = await buildBatchZip(
     [fireball, blast],
-    options({ ramp: PAL.ice, paletteTag: "ice", paletteName: "ice", formats: { aseprite: true, godot: true, phaser: true }, readme: "PixJuice batch export" }),
+    options({ ramp: PAL.ice, paletteTag: "ice", paletteName: "ice", formats: { aseprite: true, godot: true, phaser: true }, readme: "PixelArtVFX batch export" }),
     { onProgress: (p) => progress.push(p), tick: instant },
   );
   assert.equal(blob.type, "application/zip");
@@ -80,7 +80,7 @@ test("R4-B: one folder per effect with the ticked formats, a truthful manifest a
     assert.deepEqual(zip.subarray(e.dataStart, e.dataStart + e.size), entries[e.name]);
   }
   assert.equal(decode(entries["LICENSE.txt"]), PIXELFX_LICENSE);
-  assert.equal(decode(entries["README.txt"]), "PixJuice batch export");
+  assert.equal(decode(entries["README.txt"]), "PixelArtVFX batch export");
 
   assert.equal(manifest.manifest, "pixjuice-batch");
   assert.deepEqual(manifest.palette, { mode: "preset", name: "ice", ramp: PAL.ice });

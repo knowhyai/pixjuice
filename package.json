@@ -1,12 +1,12 @@
 {
-  "name": "pixjuice",
+  "name": "pixelartvfx",
   "version": "0.1.0",
   "private": true,
   "description": "Recolor, preview, and export pixel skill effects for games.",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-outfit-demo.mjs && node scripts/gen-asset-pages.mjs && node scripts/render-fx-previews.mjs && tsc --noEmit && node scripts/check-sfx-presets.mjs && vite build && node scripts/gen-effect-pages.mjs && node scripts/localize-pages.mjs",
+    "build": "node scripts/generate-outfit-demo.mjs && node scripts/gen-asset-pages.mjs && node scripts/render-fx-previews.mjs && tsc --noEmit && node scripts/check-sfx-presets.mjs && vite build && node scripts/gen-effect-pages.mjs && node scripts/localize-pages.mjs && node scripts/check-site.mjs",
     "preview": "vite preview",
     "test": "node --test tests/index.mjs",
     "check": "tsc --noEmit",

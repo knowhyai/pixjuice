@@ -238,7 +238,7 @@ export function sparrowXml(
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with PixJuice — ${SITE_URL}/sprite-sheet/ -->
+<!-- Created with PixelArtVFX — ${SITE_URL}/sprite-sheet/ -->
 <TextureAtlas imagePath="${xmlEscape(imageName)}" width="${w}" height="${h}">
 ${subs}
 </TextureAtlas>

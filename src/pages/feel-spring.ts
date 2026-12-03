@@ -102,7 +102,7 @@ function render(): void {
 
 function localize(): void {
   applyStaticText(document);
-  document.title = `${t("spring.h1")} – PixJuice`;
+  document.title = `${t("spring.h1")} – PixelArtVFX`;
   render();
 }
 

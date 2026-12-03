@@ -256,8 +256,8 @@ test("game-feel share: malformed, off-grid and out-of-range tokens are rejected 
 });
 
 test("game-feel share: URL helpers replace ?recipe= and keep everything else", () => {
-  assert.equal(buildRecipeUrl("https://pixjuice.knowhy.net", "/game-feel/", "?recipe=old&v=1", "#layers", "heavy"), "https://pixjuice.knowhy.net/game-feel/?v=1&recipe=heavy#layers");
-  assert.equal(buildRecipeUrl("https://pixjuice.knowhy.net", "/zh/game-feel/", "", "", ""), "https://pixjuice.knowhy.net/zh/game-feel/");
+  assert.equal(buildRecipeUrl("https://pixelartvfx.com", "/game-feel/", "?recipe=old&v=1", "#layers", "heavy"), "https://pixelartvfx.com/game-feel/?v=1&recipe=heavy#layers");
+  assert.equal(buildRecipeUrl("https://pixelartvfx.com", "/zh/game-feel/", "", "", ""), "https://pixelartvfx.com/zh/game-feel/");
   assert.equal(readRecipeParam("?recipe=heavy"), "heavy");
   assert.equal(readRecipeParam("?recipe=1-abc-70-10"), "1-abc-70-10");
   for (const q of ["", "?recipe=", "?recipe=a%20b", "?recipe=" + "x".repeat(200), "?recipe=<script>", "?tune=heavy"]) assert.equal(readRecipeParam(q), null, q);
@@ -369,7 +369,7 @@ test("game-feel codegen: no placeholders survive and every snippet is structural
     for (const tab of tabs) {
       for (const re of PLACEHOLDERS) assert.doesNotMatch(tab.code, re, `${tab.label}: placeholder ${re}`);
       assert.ok(tab.code.endsWith("\n"), `${tab.label} ends cleanly`);
-      assert.ok(tab.code.includes("https://pixjuice.knowhy.net/game-feel/"), `${tab.label} credits the sandbox`);
+      assert.ok(tab.code.includes("https://pixelartvfx.com/game-feel/"), `${tab.label} credits the sandbox`);
     }
     const [gd, cs, shader, js] = tabs.map((t) => t.code);
 
@@ -388,7 +388,7 @@ test("game-feel codegen: no placeholders survive and every snippet is structural
       assert.fail(`C# line does not close: ${t}`);
     }
     assert.equal(balanced(shader, { block: true }), null, "shader brackets balance");
-    assert.ok(shader.includes('Shader "PixJuice/HitFlash"'));
+    assert.ok(shader.includes('Shader "PixelArtVFX/HitFlash"'));
 
     // JavaScript: really parse it — a data: URL import compiles and evaluates the module
     const mod = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
@@ -452,7 +452,7 @@ const DIST = "dist";
 const hasDist = existsSync(join(DIST, "game-feel/index.html"));
 const LANGS = ["en", "zh", "ja", "ko", "es"];
 const prefixOf = (lang) => (lang === "en" ? "" : `${lang}/`);
-const SITE = (process.env.VITE_SITE_URL || "https://pixjuice.knowhy.net").replace(/\/+$/, "");
+const SITE = "https://pixelartvfx.com";
 
 const decode = (s) =>
   s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ");
@@ -475,7 +475,7 @@ test("game-feel dist: five static pages with unique H1, canonical, hreflang, FAQ
     assert.ok(html.startsWith(`<html lang="${lang}">`) || html.includes(`<html lang="${lang}">`), `${lang} lang attribute`);
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${url}: exactly one h1`);
     assert.ok(!html.includes("pages.dev"), `${url}: no pages.dev`);
-    assert.match(html, new RegExp(`<title>${t("gf.h1").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} – PixJuice</title>`), `${lang} title`);
+    assert.ok(html.includes(`<title>${t("title.gameFeel").replaceAll("&", "&amp;")}</title>`), `${lang} title`);
     assert.ok(html.includes(`<h1 data-i18n="gf.h1">${t("gf.h1").replace(/&/g, "&amp;")}</h1>`), `${lang} h1 is translated in the static HTML`);
     assert.ok(html.includes('rel="canonical"'), `${url} canonical`);
     assert.ok(html.includes(`rel="canonical" href="${url}">`), `${url} canonical URL`);

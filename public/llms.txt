@@ -1,70 +1,58 @@
-# PixJuice — Pixel Effects, Game Feel Lab, CC0 Assets & Browser Game-Dev Tools
+# PixelArtVFX — Pixel Effects, Game Feel Lab, CC0 Assets & Browser Game-Dev Tools
 
-> PixJuice (https://pixjuice.knowhy.net) is a free, browser-local game-development workshop in the KNOWHY tool suite. It offers 244 pixel skill effects (pixelfx, MIT) with live recoloring and sprite-sheet/GIF/SFX export, interactive Game Feel recipes with Godot 4 and Unity reference code, playable CC0 UI templates, CC0 2D/3D game assets, and zero-upload browser art, audio, and timing utilities.
+> PixelArtVFX (https://pixelartvfx.com/) is a free, browser-local game-development workshop. It offers 244 pixel skill effects (pixelfx, MIT) with live recoloring and sprite-sheet/GIF/SFX export, interactive Game Feel recipes with Godot 4 and Unity reference code, playable CC0 UI templates, CC0 2D/3D game assets, and zero-upload browser art, audio, and timing utilities.
 
 ## Core Sections
 
-- [Home](https://pixjuice.knowhy.net/): Overview of live feel recipes, 244 pixel effects, playable UI templates, CC0 assets, and browser tools.
-- [Pixel Effects Library](https://pixjuice.knowhy.net/effects/): Browse and search 244 pixel VFX across 21 categories (fire, explosions, ice, melee, impacts, arcane, UI, etc.).
-- [Effects Editor](https://pixjuice.knowhy.net/editor/): Recolor any effect with custom palettes, seed, flip, angle, and glow; export PNG sprite sheets, Aseprite-style JSON, GIFs, JS source, and jsfxr WAV/OGG/MP3 audio.
-- [Effect landing pages](https://pixjuice.knowhy.net/effects/): One static page per effect at `/effects/<slug>/` (for example [Fireball](https://pixjuice.knowhy.net/effects/fireball/), [Sword slash](https://pixjuice.knowhy.net/effects/sword-slash/), [Level up](https://pixjuice.knowhy.net/effects/level-up/)) with the real frame size, frame count, FPS, loop type, sheet grid, pivot, default ramp, quick recolor links, Godot 4 / Phaser 3 / Unity notes, the MIT license and an FAQ; 简体中文 editions live at `/zh/effects/<slug>/`. The library also batch-exports up to 24 effects as one ZIP with a single palette.
-- [Game Feel Lab](https://pixjuice.knowhy.net/feel/): Interactive feel recipes with baseline comparison and copyable Godot 4 / Unity / Web code:
-  - [Game Feel Sandbox](https://pixjuice.knowhy.net/game-feel/): Tune hit stop, screen shake, hit flash, knockback, squash and directional sparks on a live 2D demo with Subtle / Crisp / Heavy presets, share the recipe as a URL, and paste Godot 4 GDScript, Unity C# or Phaser 3 JavaScript that carries the exact slider values.
-  - [Hit Feel Recipe](https://pixjuice.knowhy.net/feel/hit/): Hit stop, screen shake, flash, knockback, damage numbers, sparks, and layered impact SFX.
-  - [Boss HP Bar Recipe](https://pixjuice.knowhy.net/feel/boss-hp/): Delayed white damage bar, layered HP bars, hit shake, and low-health warning.
-  - [Jump Forgiveness Lab](https://pixjuice.knowhy.net/feel/jump/): Coyote time, jump buffering, and variable jump height with input replay.
-  - [Movement Feel Lab](https://pixjuice.knowhy.net/feel/move/): Acceleration, braking, turn boost, and air control tuning.
-  - [Camera Follow Lab](https://pixjuice.knowhy.net/feel/camera/): Smooth follow, deadzone, look-ahead, and bounds.
-  - [UI Spring Lab](https://pixjuice.knowhy.net/feel/spring/): Spring stiffness and damping presets for game UI motion.
+- [Home](https://pixelartvfx.com/): Overview of live feel recipes, 244 pixel effects, playable UI templates, CC0 assets, and browser tools.
+- [Pixel Effects Library](https://pixelartvfx.com/effects/): Browse and search 244 pixel VFX across 21 categories (fire, explosions, ice, melee, impacts, arcane, UI, etc.).
+- [Effects Editor](https://pixelartvfx.com/editor/): Recolor any effect with custom palettes, seed, flip, angle, and glow; export PNG sprite sheets, Aseprite-style JSON, GIFs, JS source, and jsfxr WAV/OGG/MP3 audio.
+- [Effect landing pages](https://pixelartvfx.com/effects/): One static page per effect at `/effects/<slug>/` (for example [Fireball](https://pixelartvfx.com/effects/fireball/), [Sword slash](https://pixelartvfx.com/effects/sword-slash/), [Level up](https://pixelartvfx.com/effects/level-up/)) with the real frame size, frame count, FPS, loop type, sheet grid, pivot, default ramp, quick recolor links, Godot 4 / Phaser 3 / Unity notes, the MIT license and an FAQ; 简体中文 editions live at `/zh/effects/<slug>/`. The library also batch-exports up to 24 effects as one ZIP with a single palette.
+- [Game Feel Lab](https://pixelartvfx.com/feel/): Interactive feel recipes with baseline comparison and copyable Godot 4 / Unity / Web code:
+  - [Game Feel Sandbox](https://pixelartvfx.com/game-feel/): Tune hit stop, screen shake, hit flash, knockback, squash and directional sparks on a live 2D demo with Subtle / Crisp / Heavy presets, share the recipe as a URL, and paste Godot 4 GDScript, Unity C# or Phaser 3 JavaScript that carries the exact slider values.
+  - [Hit Feel Recipe](https://pixelartvfx.com/feel/hit/): Hit stop, screen shake, flash, knockback, damage numbers, sparks, and layered impact SFX.
+  - [Boss HP Bar Recipe](https://pixelartvfx.com/feel/boss-hp/): Delayed white damage bar, layered HP bars, hit shake, and low-health warning.
+  - [Jump Forgiveness Lab](https://pixelartvfx.com/feel/jump/): Coyote time, jump buffering, and variable jump height with input replay.
+  - [Movement Feel Lab](https://pixelartvfx.com/feel/move/): Acceleration, braking, turn boost, and air control tuning.
+  - [Camera Follow Lab](https://pixelartvfx.com/feel/camera/): Smooth follow, deadzone, look-ahead, and bounds.
+  - [UI Spring Lab](https://pixelartvfx.com/feel/spring/): Spring stiffness and damping presets for game UI motion.
 
 ## Playable Game UI Templates & Free Assets (CC0 1.0)
 
-- [Game UI Templates](https://pixjuice.knowhy.net/templates/): Standalone vanilla HTML/CSS/JS CC0 templates with ZIP download.
-  - [Gacha & Lucky Wheel](https://pixjuice.knowhy.net/templates/gacha/): Configurable prize pool, rates, soft/hard pity, and multi-ring lucky wheel.
-  - [Save / Load System](https://pixjuice.knowhy.net/templates/save-load/): Slot management, autosave, export/import, and switchable journal/codex/waystation looks.
-  - [Stage Results / Settlement](https://pixjuice.knowhy.net/templates/settlement/): Victory/defeat screens with ranks, stats, rewards, and switchable rite/honor/report looks.
-- [Free CC0 Assets](https://pixjuice.knowhy.net/free-assets/): 2D sprite sheets and 3D GLB models free for commercial use.
-- [More Free Game Assets](https://pixjuice.knowhy.net/free-resources/): Curated directory of external CC0 and indie game asset sources.
-- [Open-Source Icon Libraries](https://pixjuice.knowhy.net/free-icons/): Filterable directory of MIT / CC0 / CC BY animated, game, and UI icon sets.
+- [Game UI Templates](https://pixelartvfx.com/templates/): Standalone vanilla HTML/CSS/JS CC0 templates with ZIP download.
+  - [Gacha & Lucky Wheel](https://pixelartvfx.com/templates/gacha/): Configurable prize pool, rates, soft/hard pity, and multi-ring lucky wheel.
+  - [Save / Load System](https://pixelartvfx.com/templates/save-load/): Slot management, autosave, export/import, and switchable journal/codex/waystation looks.
+  - [Stage Results / Settlement](https://pixelartvfx.com/templates/settlement/): Victory/defeat screens with ranks, stats, rewards, and switchable rite/honor/report looks.
+- [Free CC0 Assets](https://pixelartvfx.com/free-assets/): 2D sprite sheets and 3D GLB models free for commercial use.
+- [More Free Game Assets](https://pixelartvfx.com/free-resources/): Curated directory of external CC0 and indie game asset sources.
+- [Open-Source Icon Libraries](https://pixelartvfx.com/free-icons/): Filterable directory of MIT / CC0 / CC BY animated, game, and UI icon sets.
 
 ## Browser Tools (100% Client-Side, No Upload)
 
-- [Image to Pixel Art Converter](https://pixjuice.knowhy.net/image-to-pixel-art/): Pixelation, palette reduction, dithering, Lospec palettes, background removal, and outlines.
-- [Normal Map Generator](https://pixjuice.knowhy.net/normal-map/): Sobel normal maps for 2D sprites with live light preview (Unity, Godot, DirectX).
-- [Pixel Art Upscaler](https://pixjuice.knowhy.net/pixel-art-upscaler/): Nearest, Scale2x, Scale3x, and xBR upscaling at 2x–8x.
-- [Sprite Sheet Cutter & GIF Maker](https://pixjuice.knowhy.net/sprite-sheet/): Grid or auto-detect slicing, animation preview, GIF/ZIP/XML/JSON export.
-- [UI Text Fit Lab](https://pixjuice.knowhy.net/text-fit/): Check UI labels across 5 languages and export CSS/JSON overflow settings.
-- [UI Sounds Lab](https://pixjuice.knowhy.net/audio-envelope/): Tune short Web Audio UI cues (click, coin, alert) and export WAV/JSON.
-- [Camera Shake Lab](https://pixjuice.knowhy.net/camera-shake/): Tune event-triggered camera shake amplitude, frequency, and decay.
-- [Game Sound Effects by Scene](https://pixjuice.knowhy.net/audio-scenes/): Preview and download original CC0 OGG game sound effects by scene.
-- [Weapon Switch Timing Lab](https://pixjuice.knowhy.net/weapon-switch/): Test holster/draw interrupts, cancel windows, and input buffering.
-- [Reload Checkpoint Lab](https://pixjuice.knowhy.net/reload/): Test reload cancel rules and magazine commit checkpoints.
-- [Dialogue Typewriter Lab](https://pixjuice.knowhy.net/typewriter/): Compare character reveal speed, punctuation pauses, and skip-to-complete.
+- [Image to Pixel Art Converter](https://pixelartvfx.com/image-to-pixel-art/): Pixelation, palette reduction, dithering, Lospec palettes, background removal, and outlines.
+- [Normal Map Generator](https://pixelartvfx.com/normal-map/): Sobel normal maps for 2D sprites with live light preview (Unity, Godot, DirectX).
+- [Pixel Art Upscaler](https://pixelartvfx.com/pixel-art-upscaler/): Nearest, Scale2x, Scale3x, and xBR upscaling at 2x–8x.
+- [Sprite Sheet Cutter & GIF Maker](https://pixelartvfx.com/sprite-sheet/): Grid or auto-detect slicing, animation preview, GIF/ZIP/XML/JSON export.
+- [UI Text Fit Lab](https://pixelartvfx.com/text-fit/): Check UI labels across 5 languages and export CSS/JSON overflow settings.
+- [UI Sounds Lab](https://pixelartvfx.com/audio-envelope/): Tune short Web Audio UI cues (click, coin, alert) and export WAV/JSON.
+- [Camera Shake Lab](https://pixelartvfx.com/camera-shake/): Tune event-triggered camera shake amplitude, frequency, and decay.
+- [Game Sound Effects by Scene](https://pixelartvfx.com/audio-scenes/): Preview and download original CC0 OGG game sound effects by scene.
+- [Weapon Switch Timing Lab](https://pixelartvfx.com/weapon-switch/): Test holster/draw interrupts, cancel windows, and input buffering.
+- [Reload Checkpoint Lab](https://pixelartvfx.com/reload/): Test reload cancel rules and magazine commit checkpoints.
+- [Dialogue Typewriter Lab](https://pixelartvfx.com/typewriter/): Compare character reveal speed, punctuation pauses, and skip-to-complete.
 
 ## Languages
 
-- English: https://pixjuice.knowhy.net/
-- 简体中文: https://pixjuice.knowhy.net/zh/
-- 日本語: https://pixjuice.knowhy.net/ja/
-- 한국어: https://pixjuice.knowhy.net/ko/
-- Español: https://pixjuice.knowhy.net/es/
+- English: https://pixelartvfx.com/
+- 简体中文: https://pixelartvfx.com/zh/
+- 日本語: https://pixelartvfx.com/ja/
+- 한국어: https://pixelartvfx.com/ko/
+- Español: https://pixelartvfx.com/es/
 
 ## Compliance & Attribution
 
-- [About](https://pixjuice.knowhy.net/about/)
-- [Privacy Policy](https://pixjuice.knowhy.net/privacy/)
-- [Terms of Use](https://pixjuice.knowhy.net/terms/)
-- [Contact](https://pixjuice.knowhy.net/contact/)
-- [Credits & Licenses](https://pixjuice.knowhy.net/credits/)
-
-## KNOWHY Ecosystem
-
-- [Curated Directory](https://knowhy.net)
-- [UI Design Techniques](https://design.knowhy.net)
-- [AI News Flashes](https://news.knowhy.net)
-- [AI Tutorials](https://lab.knowhy.net)
-- [AI Model Specs & Pricing](https://models.knowhy.net)
-- [Startup & Funding Radar](https://scope.knowhy.net)
-- [Extensions & Utility Apps](https://apps.knowhy.net)
-- [AI Text Cleaner](https://noaitell.com)
-- [Mini Web Games](https://game.knowhy.net)
+- [About](https://pixelartvfx.com/about/)
+- [Privacy Policy](https://pixelartvfx.com/privacy/)
+- [Terms of Use](https://pixelartvfx.com/terms/)
+- [Contact](https://pixelartvfx.com/contact/)
+- [Credits & Licenses](https://pixelartvfx.com/credits/)

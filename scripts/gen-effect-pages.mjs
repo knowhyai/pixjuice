@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { SITE_URL as SITE } from "../src/lib/site-origin.mjs";
 // Stamps one static landing page per effect into dist/ after `vite build`:
 //   dist/effects/<slug>/index.html       English   (244 pages)
 //   dist/zh/effects/<slug>/index.html    简体中文    (244 pages)
@@ -16,7 +17,6 @@ import { pngSize } from "./lib/png.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, process.env.PIXJUICE_OUTDIR || "dist");
-const SITE = (process.env.VITE_SITE_URL || "https://pixjuice.knowhy.net").replace(/\/+$/, "");
 const SHELL = join(DIST, "src/pages/effect-page.shell.html");
 const PREVIEWS = join(ROOT, "public/previews/fx");
 
@@ -31,7 +31,8 @@ const lookup = (dict, key) => key.split(".").reduce((node, k) => (node && typeof
 const dicts = {};
 for (const lang of ["en", "zh"]) dicts[lang] = (await importTs(`src/lib/locales/${lang}.ts`)).default;
 const fxZh = JSON.parse(await readFile(join(ROOT, "src/lib/locales/fx-zh.json"), "utf8"));
-const { renderKnowhyFooterBlock } = await importTs("src/lib/knowhy.ts");
+const { renderSiteFooter } = await importTs("src/lib/site-footer.ts");
+const { renderSiteHeader, SITE_LOCALES } = await importTs("src/lib/site-header.ts");
 const translate = (lang) => (key, vars) => {
   let s = lookup(dicts[lang], key) ?? lookup(dicts.en, key) ?? key;
   if (typeof s !== "string") throw new Error(`gen-effect-pages: missing string ${lang}:${key}`);
@@ -82,7 +83,8 @@ for (const lang of ["en", "zh"]) {
     facts,
     chained: [],
     imageSize: (slug) => imageSizes.get(slug),
-    knowhyFooter: (l) => renderKnowhyFooterBlock(l),
+    siteHeader: (l, path) => `<header class="head">${renderSiteHeader(l, path, translate(l), SITE_LOCALES)}</header>`,
+    siteFooter: (l) => renderSiteFooter(l, translate(l)),
     fxName: (fx) => (lang === "zh" ? fxZh[fx.id]?.n ?? fx.name : fx.name),
     fxDesc: (fx) => (lang === "zh" ? fxZh[fx.id]?.d ?? fx.desc ?? "" : fx.desc ?? ""),
   };

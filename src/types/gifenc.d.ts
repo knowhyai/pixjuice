@@ -1,4 +1,4 @@
-// Ambient types for gifenc (ships without declarations). Only the API PixJuice uses.
+// Ambient types for gifenc (ships without declarations). Only the API PixelArtVFX uses.
 
 declare module "gifenc" {
   export interface QuantizeOptions {

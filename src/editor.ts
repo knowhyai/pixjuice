@@ -1056,9 +1056,9 @@ function runEditor(entry: CatalogEntry): void {
   function settingsHeader(): string {
     const ramp = style.palette ?? defaultPalette(entry);
     return [
-      `PixJuice export — ${meta.name} (${entry.id})`,
+      `PixelArtVFX export — ${meta.name} (${entry.id})`,
       `Module source: pixelfx by Patch & Hugo Duprez, MIT — https://github.com/patch-gg/pixelfx`,
-      `Dials in PixJuice when exported:`,
+      `Dials in PixelArtVFX when exported:`,
       `  palette: ${ramp ? ramp.join(" ") : "default"}`,
       `  seed: ${style.seed ?? "default"}`,
       `  flip: ${flipWord()}`,
@@ -1104,7 +1104,7 @@ function runEditor(entry: CatalogEntry): void {
         meta.loop ? "looping" : "one-shot"
       }, ${frameCount(meta)} frames`,
       "",
-      "Current look (dialed in PixJuice):",
+      "Current look (dialed in PixelArtVFX):",
       `- palette: ${ramp ? ramp.join(" ") : "the effect's own default ramp"}`,
       `- seed: ${style.seed ?? "default (the effect's own variation)"}`,
       `- flip: ${flipWord()}`,

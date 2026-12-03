@@ -23,7 +23,7 @@ export function initAnalytics(): void {
 
     const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
     w.dataLayer = w.dataLayer || [];
-    w.gtag = function gtag(...args: unknown[]) {
+    w.gtag ||= function gtag(...args: unknown[]) {
       w.dataLayer!.push(args);
     };
     w.gtag("js", new Date());

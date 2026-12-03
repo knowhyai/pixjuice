@@ -13,6 +13,6 @@ mountLangSwitcher();
 applyStaticText(document);
 onLocaleChange(() => {
   applyStaticText(document);
-  document.title = `${t("feelIndex.h1")} – PixJuice`;
+  document.title = `${t("feelIndex.h1")} – PixelArtVFX`;
 });
-document.title = `${t("feelIndex.h1")} – PixJuice`;
+document.title = `${t("feelIndex.h1")} – PixelArtVFX`;
