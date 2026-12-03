@@ -52,13 +52,10 @@ test("icon directory ships 12 visible, categorized cards with official and licen
     }
   }
   const nav = read("src/lib/site-header.ts");
-  assert.match(nav, /"\/free-resources\/",\s*"\/free-icons\/"/);
-  assert.match(nav, /"fr.h1", "nav.freeIcons"/);
-  for (const page of ["free-assets", "free-resources"]) {
-    const source = read(`${page}/index.html`);
-    assert.match(source, /class="tools-menu"[\s\S]*?href="\/free-icons\/"/);
-    assert.match(source, /class="tpl-hero"(?:(?!<\/section>)[\s\S])*href="\/free-icons\/"/);
-  }
+  assert.doesNotMatch(nav.split("export const TOOL_GROUPS")[1].split("export const TOOL_PATHS")[0], /free-icons|free-resources/);
+  const catalog = read("scripts/lib/r2-catalog.mjs");
+  assert.match(catalog, /href: "\/free-icons\/"/);
+  assert.match(read("free-resources/index.html"), /href="\/free-icons\/"/);
 });
 
 test("each tray leads with its own local, licensed samples", () => {
@@ -191,6 +188,8 @@ test("icon filters change visible cards and announce the count in the current la
   }));
   runInNewContext(transpile("src/pages/free-icons.ts", ts.ModuleKind.CommonJS), {
     exports: {},
+    URLSearchParams,
+    location: { search: "" },
     document: {
       querySelector: (selector) => ({ ".fi-filters": toolbar, ".fi-count": count })[selector],
       querySelectorAll: (selector) => selector.includes("data-category") ? elements : [],

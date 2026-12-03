@@ -404,6 +404,7 @@ test("game-feel codegen: no placeholders survive and every snippet is structural
 
 // ---- five-language copy and the static page ---------------------------------------------------
 
+const { r2Text } = await loadTs("src/data/r2-copy.ts");
 const EN = (await loadTs("src/lib/locales/en.ts")).default;
 const HTML = readFileSync("game-feel/index.html", "utf8");
 
@@ -419,7 +420,11 @@ test("game-feel i18n: zh, ja, ko and es carry every gf.* key English has", async
   }
   // every key the page markup asks for exists (a typo in data-i18n would leak a raw key)
   const used = new Set([...HTML.matchAll(/data-i18n(?:-html|-aria|-alt|-href)?="([^"]+)"/g)].map((m) => m[1]));
-  for (const key of used) assert.equal(typeof lookup(EN, key), "string", `en is missing ${key}`);
+  for (const key of used) {
+    if (key.startsWith("r2.")) {
+      for (const locale of ["en", "zh", "ja", "ko", "es"]) assert.equal(typeof r2Text(locale, key.slice(3)), "string");
+    } else assert.equal(typeof lookup(EN, key), "string", `en is missing ${key}`);
+  }
   for (const key of ["gf.l1t", "gf.l2t", "gf.l3t", "gf.l4t", "gf.l5t", "gf.l6t", "gf.hHitstop", "gf.hShakeAmp", "gf.hShakeDecay", "gf.hShakeFreq", "gf.hFlashFrames", "gf.hKnockForce", "gf.hKnockDamp", "gf.hSquash", "gf.hSparks", "gf.pFlashColor", "gf.trigger", "gf.reset", "gf.share", "gf.copy", "gf.statusReady", "gf.statusHit"]) {
     assert.equal(typeof lookup(EN, key), "string", `en is missing ${key}`);
   }
@@ -475,8 +480,8 @@ test("game-feel dist: five static pages with unique H1, canonical, hreflang, FAQ
     assert.ok(html.startsWith(`<html lang="${lang}">`) || html.includes(`<html lang="${lang}">`), `${lang} lang attribute`);
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${url}: exactly one h1`);
     assert.ok(!html.includes("pages.dev"), `${url}: no pages.dev`);
-    assert.ok(html.includes(`<title>${t("title.gameFeel").replaceAll("&", "&amp;")}</title>`), `${lang} title`);
-    assert.ok(html.includes(`<h1 data-i18n="gf.h1">${t("gf.h1").replace(/&/g, "&amp;")}</h1>`), `${lang} h1 is translated in the static HTML`);
+    assert.ok(html.includes(`<title>${r2Text(lang, "feelH").replaceAll("&", "&amp;")} – PixelArtVFX</title>`), `${lang} title`);
+    assert.ok(html.includes(`<h1 data-i18n="r2.feelH">${r2Text(lang, "feelH").replaceAll("&", "&amp;")}</h1>`), `${lang} h1 is translated in the static HTML`);
     assert.ok(html.includes('rel="canonical"'), `${url} canonical`);
     assert.ok(html.includes(`rel="canonical" href="${url}">`), `${url} canonical URL`);
     const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => m[1]);
@@ -521,4 +526,38 @@ test("game-feel dist: redirects and sitemap know the sandbox in every locale", {
   assert.ok(redirects.includes("/en/game-feel /game-feel/ 301") && redirects.includes("/en/game-feel/ /game-feel/ 301"));
   const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
   for (const prefix of ["", "/zh", "/ja", "/ko", "/es"]) assert.ok(sitemap.includes(`<loc>${SITE}${prefix}/game-feel/</loc>`), `${prefix} sitemap`);
+});
+
+
+test("sandbox share rejects inherited property names", () => {
+  for (const recipe of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+    assert.equal(parseSandbox(recipe), null, recipe);
+  }
+});
+
+test("Unity hit flash shader outputs premultiplied RGB with premultiplied blending", () => {
+  const shader = unityHitFlashShader(PRESETS.subtle);
+  assert.match(shader, /Blend One OneMinusSrcAlpha/);
+  assert.match(shader, /return fixed4\(lerp\(base.rgb, flash, _FlashAmount\) \* base.a, base.a\)/);
+});
+
+test("Unity releases a pending time freeze when the component is disabled or destroyed", () => {
+  const code = unityHitFeel(PRESETS.subtle);
+  assert.match(code, /void OnDisable\(\)[\s\S]*?if \(_freeze != null\)[\s\S]*?StopCoroutine\(_freeze\);\s*Time.timeScale = 1f/);
+  assert.match(code, /void OnDestroy\(\)[\s\S]*?if \(_freeze != null\) Time.timeScale = 1f/);
+});
+
+test("Unity squash caches and restores scale without replacing signed axes", () => {
+  const code = unityHitFeel(PRESETS.subtle);
+  assert.match(code, /else _squashBase = victim.localScale/);
+  assert.match(code, /Vector3 rest = _squashBase;\s*Vector3 peak = Vector3.Scale\(rest,/);
+  assert.match(code, /node.localScale = rest;/);
+  assert.doesNotMatch(code, /Vector3 rest = Vector3.one/);
+});
+
+test("Unity renders a one-frame flash before advancing the frame counter", () => {
+  const code = unityHitFeel(PRESETS.subtle);
+  assert.match(code, /int flashFrames = 1;/);
+  assert.match(code, /_flashLeft = flashFrames;\s*_flashFrame = Time.frameCount;\s*SetFlash\(1f\);/);
+  assert.match(code, /if \(_flashLeft > 0 && Time.frameCount != _flashFrame\) \{\s*_flashFrame = Time.frameCount;\s*if \(--_flashLeft == 0\) SetFlash\(0f\);/);
 });

@@ -22,7 +22,7 @@ try{
   await p.locator('#app').screenshot({path:join(out,`templates-v3-case-${skin}-win.png`)});
   await p.locator('[data-i18n="cx.close"]').click();
  }
- await p.goto(base+'/zh/free-assets/');await p.locator('#fa-grid .fa-card').first().waitFor();await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:join(out,'templates-v3-grid-after.png'),fullPage:true});
+ await p.goto(base+'/zh/assets/');await p.locator('[data-asset-category="props"]').first().waitFor();await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:join(out,'templates-v3-grid-after.png'),fullPage:true});
  await p.goto(base+'/zh/free-assets/chest-wood-realistic-wood-intact/');await p.waitForFunction(()=>document.querySelector('[data-triangles]'));
  const shots=[];
  for(const [ratio,label] of [[1,'100%'],[.1,'10%']]){

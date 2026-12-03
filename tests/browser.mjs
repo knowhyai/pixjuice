@@ -89,14 +89,14 @@ await p.screenshot({path:join(out,'templates-save.png'),fullPage:true});
  await downloadCode('save-load');await p.clock.resume();
  for(const lang of ['en','zh','ja','ko','es']){
   const prefix=lang==='en'?'':'/'+lang;
-  for(const route of ['/templates/','/templates/gacha/','/templates/save-load/','/free-assets/','/free-resources/','/feel/','/feel/hit/']){
+  for(const route of ['/templates/','/templates/gacha/','/templates/save-load/','/assets/','/free-resources/','/feel/','/feel/hit/']){
    const seoPage=await ctx.newPage();
    const res=await seoPage.goto(base+prefix+route);assert.equal(res.status(),200);
    assert.equal(await seoPage.locator('html').getAttribute('lang'),lang);
    assert.equal(await seoPage.locator('link[rel=canonical]').count(),1);
    assert.equal(await seoPage.locator('link[hreflang]').count(),6);
    assert.ok((await seoPage.title()).length>8);
-   assert.ok(await seoPage.locator('.tpl-faq details').count()>0);
+   if(route!=='/assets/') assert.ok(await seoPage.locator('.tpl-faq details').count()>0);
    assert.ok(!/\{(n|max|item)\}/.test(await seoPage.locator('body').innerText()));
    await seoPage.close();
   }
@@ -107,11 +107,9 @@ await p.screenshot({path:join(out,'templates-save.png'),fullPage:true});
  await p.screenshot({path:join(out,'free-resources.png'),fullPage:true});
  await p.locator('#lang').selectOption('zh');await p.waitForURL('**/zh/free-resources/');
  assert.equal(await p.locator('html').getAttribute('lang'),'zh');
- await p.goto(base+'/free-assets/');await p.locator('#fa-empty:not([hidden])').waitFor();
- // the legacy chest is unpublished (product_hidden), so the grid shows the
- // "in production" empty state; detail pages stay reachable below
- assert.equal(await p.locator('.fa-card').count(),0);
- assert.ok(await p.locator('#fa-filters').isHidden());
+ await p.goto(base+'/assets/');await p.locator('[data-asset-category="props"]').first().waitFor();
+ assert.equal(await p.locator('[data-asset-category="props"]').count(),1);
+ assert.ok(await p.locator('[data-filter="props"]').isVisible());
  await p.goto(base+'/free-assets/chest-wood-realistic-wood-intact/');await p.locator('.fa-file').first().waitFor();
  assert.ok(await p.locator('.fa-file').count()>=7);
  assert.equal(await p.locator('[data-variant=style]').count(),0);
@@ -201,7 +199,7 @@ await p.screenshot({path:join(out,'templates-save.png'),fullPage:true});
  await p.waitForSelector('.feel-dmg',{timeout:15000});
  await p.screenshot({path:join(out,'juice-hit-zh.png'),fullPage:true});
 
- for(const route of ['/templates/','/templates/gacha/','/templates/save-load/','/free-assets/','/free-resources/','/feel/','/feel/hit/']){
+ for(const route of ['/templates/','/templates/gacha/','/templates/save-load/','/assets/','/free-resources/','/feel/','/feel/hit/']){
   await p.setViewportSize({width:390,height:844});await p.goto(base+route);await p.waitForTimeout(200);await noOverflow();
   await p.screenshot({path:join(out,'mobile-'+route.split('/').filter(Boolean).join('-')+'.png'),fullPage:true});
  }

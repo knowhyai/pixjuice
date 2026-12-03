@@ -218,6 +218,8 @@ async function loadCatalog() {
   }
 
   catalog = data;
+  const scene = new URLSearchParams(location.search).get("scene");
+  if (scene && data.filters.some(filter => filter.id === scene)) selected = scene;
   buildLibrary(data);
   updateLocale();
 }

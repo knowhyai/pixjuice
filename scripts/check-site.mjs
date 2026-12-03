@@ -25,6 +25,14 @@ const content = (html, field) => {
 };
 const noindex = /<meta name="robots" content="[^"]*noindex/;
 const languagePrefixes = ["", "zh/", "ja/", "ko/", "es/"];
+const r2 = ["assets/", "tools/", "damage-numbers/", "dash-ghost/", "templates/upgrade-draft/"];
+for (const locale of languagePrefixes) {
+  for (const path of r2) {
+    const url = site + "/" + locale + path;
+    assert.ok(sitemapUrls.has(url), `sitemap: ${url}`);
+    assert.ok(llms.includes(`](${url})`), `llms.txt: ${url}`);
+  }
+}
 const trust = ["about/", "contact/", "privacy/", "terms/"];
 
 async function checkDirectory(dir) {
@@ -34,14 +42,20 @@ async function checkDirectory(dir) {
       await checkDirectory(file);
       continue;
     }
+    const bytes = await readFile(file);
+    assert.doesNotMatch(bytes.toString("latin1"), formerBrand, file);
     if (!/\.(html|xml|txt|json)$/i.test(file) && !entry.name.startsWith("manifest")) continue;
-    const html = await readFile(file, "utf8");
-    assert.doesNotMatch(html, formerBrand, file);
+    const html = bytes.toString("utf8");
     assert.doesNotMatch(html, /\bPIXJUICE\s*\//, file);
     pageCount.documents++;
     if (!file.endsWith(".html")) continue;
     pageCount.html++;
     assert.equal([...html.matchAll(/<h1\b/gi)].length, 1, file);
+    if (dir === join(dist, "downloads")) {
+      assert.match(html, noindex, file);
+      assert.doesNotMatch(html, /<script\b[^>]*src=|<link[^>]*rel="stylesheet"/i, file);
+      continue;
+    }
     assert.equal([...html.matchAll(/<script src="\/adsense\.js"><\/script>/g)].length, 1, file);
     assert.doesNotMatch(html, /<script\b[^>]+src="[^"]+adsbygoogle\.js/i, file);
     if (entry.name === "404.html") {
@@ -62,6 +76,11 @@ async function checkDirectory(dir) {
       assert.ok(html.includes('data-site-footer="true"'), file);
       for (const [, href] of [...html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)">/g)]) {
         assert.ok(href.startsWith(site + "/") && href.endsWith("/"), file);
+      }
+    }
+    if (languagePrefixes.some(locale => ["assets/", "tools/", "game-feel/", "templates/"].some(slug => path === locale + slug))) {
+      for (const [, asset] of html.matchAll(/(?:src|href)="(\/(?:previews|downloads)\/[^"]+)"/g)) {
+        await readFile(join(dist, asset));
       }
     }
     if (noindex.test(html)) assert.ok(!sitemapUrls.has(url), file);

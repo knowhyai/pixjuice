@@ -27,10 +27,11 @@ try{
   assert.equal(await p.locator('[data-variant=color]').inputValue(),a.palette);
   assert.equal(await p.locator('[data-variant=state]').inputValue(),a.state);
  }
- await p.goto(base+'/zh/free-assets/?tag=gold');await p.locator('#fa-empty').waitFor();assert.equal(await p.locator('#fa-grid .fa-card').count(),0);assert.ok((await p.locator('#fa-empty').innerText()).includes('第一批半写实素材制作中'));
+ await p.goto(base+'/zh/assets/');await p.locator('[data-filter="props"]').click();
+ assert.equal(await p.locator('.catalog-card:visible').count(),1);
  for(const lang of ['en','zh','ja','ko','es']){
   await p.goto(base+(lang==='en'?'':'/'+lang)+'/templates/gacha/');await p.locator('.cx-contents .cx-card').first().waitFor();
   const names=await p.locator('.cx-contents .cx-card b').allTextContents();assert.equal(names.length,7);if(lang!=='en')assert.ok(!names.includes('Wooden Sword'));
  }
- assert.deepEqual(errors,[]);console.log('PASS: full motion / quick / skip / sound / resized center alignment / 10 variant URLs / unpublished grid empty state / five-language item names.');
+ assert.deepEqual(errors,[]);console.log('PASS: full motion / quick / skip / sound / resized center alignment / 10 variant URLs / published chest catalog and filters / five-language item names.');
 }finally{await b.close();}

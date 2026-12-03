@@ -14,7 +14,7 @@ for(const [name,url] of [['home','/zh/'],['templates','/zh/templates/'],['assets
  if(name==='credits') assert.ok(current.some(t=>/致谢/.test(t)));
  if(name==='normal') assert.ok(await p.locator('.head summary.cur').count());
  await p.locator('.head').screenshot({path:out+'site-v3-nav-'+name+'.png'});
- if(name==='assets') {await p.locator('#fa-empty').waitFor();assert.equal(await p.locator('#fa-grid .fa-card').count(),0);assert.ok((await p.locator('#fa-empty').innerText()).includes('第一批半写实素材制作中'));assert.ok(!(await p.locator('#fa-empty').evaluate(e=>e.querySelector('img'))));await p.screenshot({path:out+'site-v3-assets-empty.png',fullPage:true});}
+ if(name==='assets') {await p.locator('[data-asset-category="props"]').first().waitFor();assert.equal(await p.locator('[data-asset-category="props"]').count(),1);await p.screenshot({path:out+'site-v3-assets.png',fullPage:true});}
  if(name==='home')await p.waitForTimeout(1200);
  if(name==='home')for(const theme of ['dark','light']){await p.evaluate(t=>{localStorage.setItem('pixjuice-theme',t);document.documentElement.dataset.theme=t},theme);await p.screenshot({path:out+'site-v3-home-'+theme+'.png',fullPage:true});}
  if(name==='case'){assert.equal(await p.locator('[data-skin-id]').count(),0);await p.locator('[data-i18n="cx.open"]').click();await p.locator('.cx-modal').waitFor();}

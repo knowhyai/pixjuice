@@ -32,6 +32,7 @@ import {
 import { fetchLospecPalette, isLospecSlug } from "./lib/lospec";
 import { HANDOFF_PATHS, storeToolHandoff, type HandoffTarget } from "./lib/tool-handoff";
 import { makeZip, type ZipEntry } from "./lib/zip";
+import { restoreSoundVariant } from "./lib/sfx-url";
 import { familyForCategory, sfx, type SfxDials, type SfxFamily } from "./lib/sfx";
 import { encodeSfx, oggSupported, SFX_LICENSE, type SfxFormat } from "./lib/sfxenc";
 import { applyStaticText, fxDesc, fxName, getLocale, mountLangSwitcher, onLocaleChange, t } from "./lib/i18n";
@@ -693,6 +694,7 @@ function runEditor(entry: CatalogEntry): void {
     }
     quietRefresh();
     syncLookControls();
+    writeSfxUrl();
     lookSay(t("ed.noteReset"));
   });
 
@@ -781,8 +783,7 @@ function runEditor(entry: CatalogEntry): void {
   // restore any sound state carried by the link that opened this page
   {
     const q = new URLSearchParams(location.search);
-    const qSeed = q.get("sfxseed");
-    if (qSeed && Number.isFinite(+qSeed)) sfx.setVariantSeed(Math.max(0, Math.round(+qSeed)));
+    sfx.setVariantSeed(restoreSoundVariant(q.get("sfxseed"), style.seed));
     for (const [inp, val, key, fmt] of sfxDials) {
       const v = q.get(DIAL_URL[key]);
       if (v !== null && v !== "" && Number.isFinite(+v)) {
@@ -1139,7 +1140,7 @@ function runEditor(entry: CatalogEntry): void {
   // ---- keys: Esc returns to the effects library
 
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
+    if (e.key !== "Escape" || e.defaultPrevented || document.documentElement.classList.contains("cmdk-open")) return;
     const t = e.target as HTMLElement | null;
     if (t && /^(input|textarea|select)$/i.test(t.tagName)) return;
     location.replace(libraryReturnUrl());
