@@ -1,4 +1,4 @@
-/* PixJuice gacha template — core rules engine (vanilla, zero deps, DOM-free).
+/* PixelArtVFX gacha template — core rules engine (vanilla, zero deps, DOM-free).
    Ships inside the downloadable ZIP as js/gacha-core.js (classic script), and is
    imported as a side-effect module by the site demo, so the site and the ZIP run
    the exact same tested code. Exposes one global: PixGacha.

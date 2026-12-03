@@ -3,6 +3,7 @@
 // never lands in the entry bundle).
 
 import { encodeWav } from "./sfx";
+import { SITE_URL } from "./site";
 
 export type SfxFormat = "wav" | "ogg" | "mp3";
 
@@ -134,7 +135,7 @@ async function encodeOgg(buffer: AudioBuffer): Promise<Blob> {
   head[11] = OPUS_PRESKIP >> 8;
   new DataView(head.buffer).setUint32(12, sr, true);
   // OpusTags: magic, one vendor string, zero user comments
-  const vendor = new TextEncoder().encode("PixJuice (jsfxr)");
+  const vendor = new TextEncoder().encode("PixelArtVFX (jsfxr)");
   const tags = new Uint8Array(8 + 4 + vendor.length + 4);
   tags.set([0x4f, 0x70, 0x75, 0x73, 0x54, 0x61, 0x67, 0x73], 0);
   new DataView(tags.buffer).setUint32(8, vendor.length, true);
@@ -152,7 +153,7 @@ async function encodeOgg(buffer: AudioBuffer): Promise<Blob> {
 
 /** Ships inside every batch ZIP: what the sounds are, and that they're free to use. */
 export const SFX_LICENSE = [
-  "PixJuice sound effects — license",
+  "PixelArtVFX sound effects — license",
   "=================================",
   "",
   "These sound effects were generated in your browser with jsfxr",
@@ -166,6 +167,6 @@ export const SFX_LICENSE = [
   "MP3 files in this archive (if any) were encoded with lamejs",
   "(https://github.com/breezystack/lamejs, LGPL-3.0), used as an unmodified library.",
   "",
-  "Generated with PixJuice — https://pixjuice.pages.dev",
+  `Generated with PixelArtVFX — ${SITE_URL}`,
   "",
 ].join("\n");

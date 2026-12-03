@@ -10,7 +10,7 @@
     "assetTitle": "Free Game Asset",
     "assetDesc": "Preview, 2D sprite and 3D model downloads, tags and original license. Free for commercial use; check the license before redistributing source assets.",
     "assetQ": "Which license applies to this asset?",
-    "assetA": "PixJuice game assets, including wooden chest art, and template code use CC0 1.0 Universal: commercial use, modification, redistribution and resale are allowed, without attribution. Planned assets have no downloads yet."
+    "assetA": "PixelArtVFX game assets, including wooden chest art, and template code use CC0 1.0 Universal: commercial use, modification, redistribution and resale are allowed, without attribution. Planned assets have no downloads yet."
   },
   "zh": {
     "faq": "常见问题",
@@ -23,7 +23,7 @@
     "assetTitle": "免费游戏素材",
     "assetDesc": "查看预览、2D 精灵和 3D 模型下载、标签及原始授权。可免费商用，重新分发源素材前请阅读许可。",
     "assetQ": "这个素材采用什么授权？",
-    "assetA": "PixJuice 自有游戏素材（含木宝箱美术）及模板代码均采用 CC0 1.0 Universal，可商用、修改、分发和转售，无需署名。规划中的素材暂无下载。"
+    "assetA": "PixelArtVFX 自有游戏素材（含木宝箱美术）及模板代码均采用 CC0 1.0 Universal，可商用、修改、分发和转售，无需署名。规划中的素材暂无下载。"
   },
   "ja": {
     "faq": "よくある質問",
@@ -36,7 +36,7 @@
     "assetTitle": "無料ゲーム素材",
     "assetDesc": "プレビュー、2D スプライトと 3D モデルのダウンロード、タグ、元のライセンス。商用利用は無料です。素材の再配布前にライセンスを確認してください。",
     "assetQ": "この素材のライセンスは？",
-    "assetA": "PixJuice のゲーム素材（木の宝箱を含む）とテンプレートコードは CC0 1.0 Universal。商用利用、改変、再配布、販売が可能で、表記は不要です。予定素材はまだダウンロードできません。"
+    "assetA": "PixelArtVFX のゲーム素材（木の宝箱を含む）とテンプレートコードは CC0 1.0 Universal。商用利用、改変、再配布、販売が可能で、表記は不要です。予定素材はまだダウンロードできません。"
   },
   "ko": {
     "faq": "자주 묻는 질문",
@@ -49,7 +49,7 @@
     "assetTitle": "무료 게임 소재",
     "assetDesc": "미리보기, 2D 스프라이트와 3D 모델 다운로드, 태그, 원본 라이선스. 상업용으로 무료이며 원본 재배포 전에 라이선스를 확인하세요.",
     "assetQ": "이 소재에는 어떤 라이선스가 적용되나요?",
-    "assetA": "나무 보물상자를 포함한 PixJuice 게임 소재와 템플릿 코드는 CC0 1.0 Universal입니다. 상업적 사용, 수정, 재배포, 재판매가 가능하며 출처 표시가 필요 없습니다. 예정 소재는 아직 다운로드할 수 없습니다."
+    "assetA": "나무 보물상자를 포함한 PixelArtVFX 게임 소재와 템플릿 코드는 CC0 1.0 Universal입니다. 상업적 사용, 수정, 재배포, 재판매가 가능하며 출처 표시가 필요 없습니다. 예정 소재는 아직 다운로드할 수 없습니다."
   },
   "es": {
     "faq": "Preguntas frecuentes",
@@ -62,6 +62,6 @@
     "assetTitle": "Recurso gratuito para juegos",
     "assetDesc": "Vista previa, descargas de sprites 2D y modelos 3D, etiquetas y licencia original. Gratis para uso comercial; consulta la licencia antes de redistribuir los archivos originales.",
     "assetQ": "¿Qué licencia tiene este recurso?",
-    "assetA": "Los recursos propios de PixJuice, incluido el cofre de madera, y el código de plantillas usan CC0 1.0 Universal: uso comercial, modificación, redistribución y reventa sin atribución. Los recursos previstos aún no tienen descarga."
+    "assetA": "Los recursos propios de PixelArtVFX, incluido el cofre de madera, y el código de plantillas usan CC0 1.0 Universal: uso comercial, modificación, redistribución y reventa sin atribución. Los recursos previstos aún no tienen descarga."
   }
 }

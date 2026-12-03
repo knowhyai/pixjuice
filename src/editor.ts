@@ -12,22 +12,33 @@ import {
   normalizeEntry,
   type CatalogEntry,
 } from "./lib/fxinfo";
-import { Player, defaultStyle } from "./lib/player";
+import { Player, defaultStyle, type PlayerStyle } from "./lib/player";
 import {
+  buildApng,
   buildGif,
   canvasToBlob,
   download,
-  renderBareFrameAt,
+  exportCurrentFrame,
   renderBareFrames,
   sheetCanvas,
   sheetJson,
 } from "./lib/exports";
+import { godotSpriteFrames, phaserAtlas, unitySliceSpec, type EngineSheet } from "./lib/engine-exports";
+import { sheetLayout } from "./lib/sheet-layout";
+import {
+  PALETTE_MAX_STOPS, PALETTE_NAME_LIMIT, PALETTE_PREFIX, deletePalette, importedRamp,
+  parsePastedPalette, readPalettes, savePalette, type PersonalPalette,
+} from "./lib/editor-palettes";
+import { fetchLospecPalette, isLospecSlug } from "./lib/lospec";
+import { HANDOFF_PATHS, storeToolHandoff, type HandoffTarget } from "./lib/tool-handoff";
 import { makeZip, type ZipEntry } from "./lib/zip";
 import { familyForCategory, sfx, type SfxDials, type SfxFamily } from "./lib/sfx";
 import { encodeSfx, oggSupported, SFX_LICENSE, type SfxFormat } from "./lib/sfxenc";
 import { applyStaticText, fxDesc, fxName, getLocale, mountLangSwitcher, onLocaleChange, t } from "./lib/i18n";
 import { effectCategory } from "./lib/effects-routes";
 import { mountToolsMenu } from "./lib/navmenu";
+import { isFav, onFavChange, toggleFav } from "./lib/favorites";
+import { PRESETS } from "./lib/presets";
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T;
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -53,17 +64,7 @@ const fxSources = import.meta.glob("/node_modules/pixelfx/src/fx/**/*.js", {
 // (the home page's catalog loads them all — see lib/catalog.ts).
 const fxMods = import.meta.glob("/node_modules/pixelfx/src/fx/**/*.js", { exhaustive: true });
 
-// Palette presets: upstream ramps, two renamed for the menu ("poison" → toxic, "stone" → mono).
-const PRESETS: { value: string; label: string }[] = (
-  [
-    ["fire", "fire"], ["ember", "ember"], ["lava", "lava"], ["ice", "ice"], ["water", "water"],
-    ["electric", "electric"], ["volt", "volt"], ["poison", "toxic"], ["holy", "holy"], ["heal", "heal"],
-    ["arcane", "arcane"], ["shadow", "shadow"], ["blood", "blood"], ["gold", "gold"], ["leaf", "leaf"],
-    ["wood", "wood"], ["earth", "earth"], ["stone", "mono"], ["metal", "metal"], ["bone", "bone"],
-    ["neon", "neon"], ["cyber", "cyber"], ["matrix", "matrix"], ["candy", "candy"], ["smoke", "smoke"],
-    ["dust", "dust"], ["night", "night"],
-  ] as [string, string][]
-).map(([value, label]) => ({ value, label }));
+// Palette presets (lib/presets.ts, shared with the library's batch export).
 
 function hexToRgb(h: string): [number, number, number] {
   const v = parseInt(h.replace("#", "").slice(0, 6), 16);
@@ -100,11 +101,52 @@ function hashSeed(s: string): number {
   return h >>> 0;
 }
 
+// ---- shareable look: the Look dials ride in the query string (?pal / ramp / seed / flip / ang /
+//      glow / spd / bg / actor), defaults omitted, next to the sound's sfx* params
+
+const HEX6 = /^[0-9a-f]{6}$/i;
+const PRESET_KEYS = new Set(PRESETS.map((p) => p.value));
+
+/** Apply any look carried by the URL onto `style`; returns the palette menu value to show. */
+function readLookUrl(style: PlayerStyle, entry: CatalogEntry): string {
+  const q = new URLSearchParams(location.search);
+  const num = (k: string, lo: number, hi: number): number | null => {
+    const v = q.get(k);
+    if (v === null || v === "" || !Number.isFinite(+v)) return null;
+    return Math.min(hi, Math.max(lo, +v));
+  };
+  let palKey = "";
+  const pal = q.get("pal");
+  const ramp = q.get("ramp")?.split("-") ?? [];
+  if (pal && PRESET_KEYS.has(pal) && PAL[pal]) {
+    style.palette = PAL[pal];
+    palKey = pal;
+  } else if (ramp.length >= 2 && ramp.length <= PALETTE_MAX_STOPS && ramp.every((h) => HEX6.test(h))) {
+    style.palette = ramp.map((h) => `#${h.toLowerCase()}`);
+    palKey = "custom";
+  }
+  const seed = num("seed", 0, 999_999);
+  if (seed !== null) style.seed = Math.round(seed);
+  const flip = q.get("flip") ?? "";
+  style.flipH = flip.includes("h");
+  style.flipV = flip.includes("v");
+  style.angle = Math.round(num("ang", 0, 360) ?? style.angle);
+  style.light = num("glow", 0, 2) ?? style.light;
+  const spd = num("spd", 0.25, 3);
+  if (spd !== null) style.speed = Math.round(spd * 4) / 4; // the slider's 0.25 steps
+  const bg = q.get("bg");
+  if (bg && (bg === "none" || (BACKDROPS as readonly string[]).includes(bg))) style.backdrop = bg;
+  if (q.get("actor") === "0" && (entry.mod.act || entry.meta.actor)) style.actor = false;
+  return palKey;
+}
+
 function syncEditorHeading(entry: CatalogEntry): void {
   const name = fxName(entry);
   document.title = t("title.fx", { name });
   const crumb = document.querySelector("#ed-crumb");
   if (crumb) crumb.textContent = t("ed.crumbFx", { name });
+  const heading = document.querySelector("#ed-heading");
+  if (heading) heading.textContent = name;
 }
 
 function runEditor(entry: CatalogEntry): void {
@@ -155,6 +197,36 @@ function runEditor(entry: CatalogEntry): void {
   // ---- stage
 
   const style = defaultStyle(entry);
+  const homeStyle = defaultStyle(entry); // what "reset look" returns to
+  const lookPreset = readLookUrl(style, entry); // a shared look link restores its dials
+
+  // the look is mirrored into the URL as it changes (debounced: browsers cap replaceState rates)
+  let lookTimer = 0;
+  function writeLookUrl(): void {
+    clearTimeout(lookTimer);
+    lookTimer = window.setTimeout(flushLookUrl, 160);
+  }
+  function flushLookUrl(): void {
+    clearTimeout(lookTimer);
+    const u = new URL(location.href);
+    const set = (k: string, v: string | null) => (v === null ? u.searchParams.delete(k) : u.searchParams.set(k, v));
+    const palSel = document.querySelector<HTMLSelectElement>("#pal")?.value ?? "";
+    const preset = style.palette && PRESET_KEYS.has(palSel) ? palSel : null;
+    set("pal", preset);
+    set("ramp", style.palette && !preset ? style.palette.map((h) => h.replace("#", "").slice(0, 6)).join("-") : null);
+    set("seed", style.seed === null ? null : String(style.seed));
+    set("flip", style.flipH || style.flipV ? `${style.flipH ? "h" : ""}${style.flipV ? "v" : ""}` : null);
+    set("ang", style.angle ? String(style.angle) : null);
+    set("glow", style.light !== homeStyle.light ? style.light.toFixed(2) : null);
+    set("spd", style.speed !== 1 ? String(style.speed) : null);
+    set("bg", style.backdrop !== homeStyle.backdrop ? style.backdrop : null);
+    set("actor", style.actor ? null : "0");
+    try {
+      history.replaceState(null, "", u);
+    } catch {
+      /* rate-limited — the next change writes it again */
+    }
+  }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) style.playing = false;
   const stage = $<HTMLCanvasElement>("#stage");
@@ -167,9 +239,20 @@ function runEditor(entry: CatalogEntry): void {
   // the column). Phone keeps the CSS letterbox (object-fit) instead of inline sizes.
   document.documentElement.style.setProperty("--ed-head", `${$(".head").offsetHeight}px`);
   const desktop = matchMedia("(min-width: 941px)");
+  // preview zoom: "fit" (largest whole-pixel scale) or a fixed 1×/2×/4× to judge the art at game size
+  const ZOOMS = ["fit", "1", "2", "4"] as const;
+  let zoom: (typeof ZOOMS)[number] = "fit";
   function fitStage(): void {
     // the pane owns all scrolling on desktop — the page (and its footer) can't intrude
     document.body.classList.toggle("ed-fixed", desktop.matches);
+    stagewrap.classList.toggle("zoomed", zoom !== "fit");
+    if (zoom !== "fit") {
+      const k = +zoom;
+      stage.style.width = `${player.W * k}px`;
+      stage.style.height = `${player.H * k}px`;
+      stage.style.imageRendering = "pixelated";
+      return;
+    }
     if (!desktop.matches) {
       stage.style.width = stage.style.height = stage.style.imageRendering = "";
       return;
@@ -182,12 +265,16 @@ function runEditor(entry: CatalogEntry): void {
   const homeSeed = hashSeed(entry.id);
   const sfxSeed = () => style.seed ?? homeSeed;
 
-  /** Recreate the effect instance without firing the synced SFX (palette tweaks aren't restarts). */
+  /** Recreate the effect instance without firing the synced SFX (palette tweaks aren't restarts).
+   *  It stays on the same moment, so a paused frame can be recolored without jumping to 0. */
   function quietRefresh() {
     const cb = player.onRestart;
     player.onRestart = null;
+    const keep = shownT();
     player.refresh();
+    player.seek(keep);
     player.onRestart = cb;
+    writeLookUrl();
   }
 
   // ---- transport
@@ -202,14 +289,36 @@ function runEditor(entry: CatalogEntry): void {
     return meta.loop ? ((player.t % to) + to) % to : Math.min(Math.max(player.t, from), to);
   }
 
+  const FPS = meta.fps ?? 30;
+  const frameLbl = $("#frame-lbl");
+  /** The frame grid of the current span (act wind-up included), and where the playhead sits on it. */
+  function frameInfo(): { from: number; total: number; idx: number } {
+    const { from, to } = player.span();
+    const total = Math.max(1, Math.round((to - from) * FPS) + (meta.loop ? 0 : 1));
+    const idx = Math.min(total - 1, Math.max(0, Math.round((shownT() - from) * FPS)));
+    return { from, total, idx };
+  }
   function syncTransport() {
     const { from, to } = player.span();
     timeLbl.textContent = `${shownT().toFixed(2)}s / ${to.toFixed(2)}s`;
     if (!scrubbing) scrub.value = String(Math.round(((shownT() - from) / (to - from || 1)) * 1000));
+    const { total, idx } = frameInfo();
+    frameLbl.textContent = t("ed.frameOf", { i: idx + 1, n: total });
   }
+  /** Pause and move the playhead by whole frames (loops wrap, one-shots clamp). */
+  function stepFrame(d: number): void {
+    setPlaying(false);
+    const { from, total, idx } = frameInfo();
+    const n = meta.loop ? (((idx + d) % total) + total) % total : Math.min(total - 1, Math.max(0, idx + d));
+    player.seek(from + n / FPS);
+  }
+  $("#step-prev").addEventListener("click", () => stepFrame(-1));
+  $("#step-next").addEventListener("click", () => stepFrame(1));
 
-  scrub.addEventListener("focus", () => (scrubbing = true));
-  scrub.addEventListener("blur", () => (scrubbing = false));
+  // only a live drag holds the thumb; a focused-but-idle scrubber keeps following playback
+  scrub.addEventListener("pointerdown", () => (scrubbing = true));
+  for (const ev of ["pointerup", "pointercancel", "change", "blur"])
+    scrub.addEventListener(ev, () => (scrubbing = false));
   scrub.addEventListener("input", () => {
     const { from, to } = player.span();
     player.seek(from + ((to - from) * +scrub.value) / 1000);
@@ -309,8 +418,112 @@ function runEditor(entry: CatalogEntry): void {
     pal.value = "";
     applyPalette(null);
   });
+  pal.value = lookPreset;
   paintSwatches();
   syncCustomInputs();
+
+  const paletteInput = $<HTMLTextAreaElement>("#palette-input");
+  const paletteName = $<HTMLInputElement>("#palette-name");
+  const paletteSaved = $<HTMLSelectElement>("#palette-saved");
+  const paletteApply = $<HTMLButtonElement>("#palette-apply");
+  const paletteDelete = $<HTMLButtonElement>("#palette-delete");
+  const paletteImport = $<HTMLButtonElement>("#palette-import");
+  const paletteNote = $("#palette-note");
+  let savedPalettes: PersonalPalette[] = [];
+
+  function paletteStatus(message: string, ok = false): void {
+    paletteNote.textContent = message;
+    paletteNote.classList.toggle("export-ok", ok);
+  }
+
+  function syncSavedPalettes(preferred = paletteSaved.value): void {
+    try {
+      savedPalettes = readPalettes(localStorage);
+    } catch {
+      savedPalettes = [];
+      paletteStatus(t("r4.paletteStorageFail"));
+    }
+    paletteSaved.replaceChildren(
+      ...savedPalettes.map(({ name }) => el("option", { value: name, textContent: name })),
+    );
+    if (savedPalettes.some(({ name }) => name === preferred)) paletteSaved.value = preferred;
+    if (!savedPalettes.length) {
+      paletteSaved.append(el("option", { value: "", textContent: t("r4.paletteEmpty") }));
+    }
+    paletteSaved.disabled = paletteApply.disabled = paletteDelete.disabled = !savedPalettes.length;
+  }
+  syncSavedPalettes();
+  addEventListener("storage", (event) => {
+    if (event.key === null || event.key.startsWith(PALETTE_PREFIX)) syncSavedPalettes();
+  });
+
+  function selectRamp(ramp: string[]): void {
+    pal.value = "custom";
+    applyPalette(ramp);
+    flushLookUrl();
+  }
+  $("#palette-save-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = paletteName.value.trim();
+    const ramp = currentRamp();
+    if (!name || !ramp || ramp.length < 2 || ramp.length > PALETTE_MAX_STOPS) {
+      paletteStatus(t("r4.paletteSaveInvalid"));
+      return;
+    }
+    try {
+      savePalette(localStorage, name, ramp);
+      syncSavedPalettes(name);
+      paletteStatus(t("r4.paletteSavedNote", { name }), true);
+    } catch {
+      paletteStatus(t("r4.paletteStorageFail"));
+    }
+  });
+  paletteApply.addEventListener("click", () => {
+    const saved = savedPalettes.find(({ name }) => name === paletteSaved.value);
+    if (!saved) return;
+    selectRamp(saved.ramp);
+    paletteName.value = saved.name;
+    paletteStatus(t("r4.paletteApplied", { name: saved.name }), true);
+  });
+  paletteDelete.addEventListener("click", () => {
+    const name = paletteSaved.value;
+    if (!name) return;
+    try {
+      deletePalette(localStorage, name);
+      syncSavedPalettes();
+      if (paletteName.value === name) paletteName.value = "";
+      paletteStatus(t("r4.paletteDeleted", { name }), true);
+    } catch {
+      paletteStatus(t("r4.paletteStorageFail"));
+    }
+  });
+  $("#palette-import-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (paletteImport.disabled) return;
+    const text = paletteInput.value.trim();
+    let colors = parsePastedPalette(text);
+    let name = t("r4.paletteHexName");
+    if (!colors.length && isLospecSlug(text)) {
+      paletteImport.disabled = true;
+      paletteStatus(t("pa.lospecFetching"));
+      try {
+        ({ name, colors } = await fetchLospecPalette(text));
+      } catch {
+        paletteStatus(t("pa.lospecFail"));
+        return;
+      } finally {
+        paletteImport.disabled = false;
+      }
+    }
+    const ramp = importedRamp(colors);
+    if (!ramp.length) {
+      paletteStatus(t("r4.paletteInputInvalid"));
+      return;
+    }
+    selectRamp(ramp);
+    paletteName.value = name.slice(0, PALETTE_NAME_LIMIT);
+    paletteStatus(t("r4.paletteImported", { name, count: ramp.length }), true);
+  });
 
   // ---- look: seed, mirror, angle, glow
 
@@ -328,9 +541,11 @@ function runEditor(entry: CatalogEntry): void {
     writeSfxUrl();
   });
 
+  const flipHBtn = $<HTMLButtonElement>("#flip-h");
+  const flipVBtn = $<HTMLButtonElement>("#flip-v");
   for (const [btn, key] of [
-    [$<HTMLButtonElement>("#flip-h"), "flipH"],
-    [$<HTMLButtonElement>("#flip-v"), "flipV"],
+    [flipHBtn, "flipH"],
+    [flipVBtn, "flipV"],
   ] as [HTMLButtonElement, "flipH" | "flipV"][]) {
     btn.addEventListener("click", () => {
       style[key] = !style[key];
@@ -376,6 +591,13 @@ function runEditor(entry: CatalogEntry): void {
     [...bgs.children].forEach((b, i) =>
       (b as HTMLButtonElement).setAttribute("aria-pressed", String(BG_KINDS[i] === style.backdrop)),
     );
+    // no backdrop = real transparency: show it as a checkerboard, not as a dark fill
+    stagewrap.classList.toggle("checker", style.backdrop === "none");
+    writeLookUrl();
+  }
+  function cycleBg(): void {
+    player.setBg(BG_KINDS[(BG_KINDS.indexOf(style.backdrop) + 1) % BG_KINDS.length]);
+    syncBg();
   }
   syncBg();
 
@@ -391,6 +613,7 @@ function runEditor(entry: CatalogEntry): void {
     syncActor();
     player.layout(ASPECT, PAD); // acting vs. lone fx changes the stage geometry
     fitStage(); // …and the new bitmap needs to re-fit the box at a whole-pixel scale
+    writeLookUrl();
   });
   syncActor();
 
@@ -404,20 +627,98 @@ function runEditor(entry: CatalogEntry): void {
     replayBtn.textContent = style.replay ? t("ed.autoOn") : t("ed.off");
   });
 
-  const speed = el("input", { type: "range", min: "0.25", max: "3", step: "0.25", value: "1" });
+  const speed = el("input", { type: "range", id: "speed", className: "grow", min: "0.25", max: "3", step: "0.25", value: "1" });
   const speedVal = el("span", { className: "val", textContent: "1.00×" });
-  const speedLabel = el("label", { textContent: t("ed.speed") });
-  speed.addEventListener("input", () => {
-    style.speed = +speed.value;
-    speedVal.textContent = `${(+speed.value).toFixed(2)}×`;
+  const speedLabel = el("label", { htmlFor: "speed", textContent: t("ed.speed") });
+  const speedBtns = [...document.querySelectorAll<HTMLButtonElement>("#speed-seg [data-speed]")];
+  function setSpeed(v: number): void {
+    style.speed = Math.min(3, Math.max(0.25, v));
+    speed.value = String(style.speed);
+    speedVal.textContent = `${style.speed.toFixed(2)}×`;
+    for (const b of speedBtns) b.setAttribute("aria-pressed", String(+b.dataset.speed! === style.speed));
+    writeLookUrl();
+  }
+  speed.addEventListener("input", () => setSpeed(+speed.value));
+  for (const b of speedBtns) b.addEventListener("click", () => setSpeed(+b.dataset.speed!));
+  $("#speed-row").append(speedLabel, speed, speedVal);
+
+  // ---- preview zoom
+  const zoomBtns = [...document.querySelectorAll<HTMLButtonElement>("#zoom-seg [data-zoom]")];
+  function setZoom(z: (typeof ZOOMS)[number]): void {
+    zoom = z;
+    for (const b of zoomBtns) b.setAttribute("aria-pressed", String(b.dataset.zoom === z));
+    fitStage();
+  }
+  for (const b of zoomBtns) b.addEventListener("click", () => setZoom(b.dataset.zoom as (typeof ZOOMS)[number]));
+  function cycleZoom(): void {
+    setZoom(ZOOMS[(ZOOMS.indexOf(zoom) + 1) % ZOOMS.length]);
+  }
+
+  // ---- look: every control mirrors `style` (after a shared link or a reset)
+
+  function syncLookControls(): void {
+    seedIn.value = style.seed === null ? "" : String(style.seed);
+    flipHBtn.setAttribute("aria-pressed", String(style.flipH));
+    flipVBtn.setAttribute("aria-pressed", String(style.flipV));
+    angle.value = String(style.angle);
+    angleVal.textContent = `${style.angle}°`;
+    glow.value = String(style.light);
+    glowVal.textContent = style.light.toFixed(2);
+    paintSwatches();
+    syncCustomInputs();
+    syncBg();
+    syncActor();
+    setSpeed(style.speed);
+  }
+  syncLookControls();
+
+  const lookNote = $("#look-note");
+  function lookSay(msg: string): void {
+    lookNote.textContent = msg;
+    lookNote.hidden = false;
+    lookNote.classList.add("export-ok");
+  }
+
+  $("#look-reset").addEventListener("click", () => {
+    const relayout = style.actor !== homeStyle.actor;
+    Object.assign(style, {
+      palette: null, seed: null, flipH: false, flipV: false, angle: 0,
+      light: homeStyle.light, speed: 1, actor: homeStyle.actor,
+    });
+    pal.value = "";
+    player.setBg(homeStyle.backdrop);
+    if (relayout) {
+      player.layout(ASPECT, PAD);
+      fitStage();
+    }
+    quietRefresh();
+    syncLookControls();
+    lookSay(t("ed.noteReset"));
   });
-  $("#look-panel").append(
-    el("div", { className: "row" }, [
-      speedLabel,
-      speed,
-      speedVal,
-    ]),
-  );
+
+  $("#look-link").addEventListener("click", async () => {
+    flushLookUrl();
+    try {
+      await copyText(location.href);
+      lookSay(t("ed.noteLook"));
+    } catch (err) {
+      lookNote.hidden = false;
+      lookNote.classList.remove("export-ok");
+      lookNote.textContent = t("ed.noteFail", { msg: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  // ---- favorite (shared with the library's ★ filter, stored in this browser)
+
+  const favBtn = $<HTMLButtonElement>("#fav");
+  function syncFav(): void {
+    const on = isFav(entry.id);
+    favBtn.setAttribute("aria-pressed", String(on));
+    favBtn.textContent = on ? t("ed.favOn") : t("ed.favAdd");
+  }
+  favBtn.addEventListener("click", () => toggleFav(entry.id));
+  onFavChange(syncFav);
+  syncFav();
 
   // ---- sound
 
@@ -537,11 +838,36 @@ function runEditor(entry: CatalogEntry): void {
     "#exp-src",
     "#copy-src",
     "#copy-prompt",
+    "#exp-apng",
+    "#exp-godot",
+    "#exp-phaser",
+    "#exp-unity",
+    "#send-sheet",
+    "#send-upscaler",
   ].map((s) => $<HTMLButtonElement>(s));
   // the sound downloads live in the Sound panel, but are guarded (disabled) like exports too
   const sfxBtns = ["#sfx-wav", "#sfx-batch", "#sfx-share"].map((s) => $<HTMLButtonElement>(s));
   const gifScale = $<HTMLSelectElement>("#gif-scale");
   let busy = false;
+
+  // what an export will actually contain, before you click: grid, pixel size, frames, GIF size
+  const expSpec = $("#exp-spec");
+  function renderSpec(): void {
+    const n = frameCount(meta);
+    const [w, h] = meta.size;
+    const { cols, rows, width, height } = sheetLayout(w, h, n);
+    const k = +gifScale.value || 2;
+    const parts = [
+      t("ed.specSheet", { cols, rows, sw: width, sh: height }),
+      t("ed.specFrames", { n, w, h, fps: FPS }),
+      t("ed.specGif", { gw: w * k, gh: h * k, k }),
+      t("r4.specApng", { aw: w * k, ah: h * k, k }),
+    ];
+    expSpec.replaceChildren(...parts.map((p) => el("span", { textContent: p })));
+    if (Math.max(width, height) > 4096) expSpec.append(el("span", { className: "warn", textContent: t("ed.specBig") }));
+  }
+  gifScale.addEventListener("change", renderSpec);
+  renderSpec();
 
   function note(msg: string, ok = false) {
     expNote.textContent = msg;
@@ -598,16 +924,74 @@ function runEditor(entry: CatalogEntry): void {
       done(`${base}.gif`, await buildGif(r, +gifScale.value || 2, (i, n) => note(t("ed.noteGif", { i, n }))));
     }),
   );
+  function describeCurrentFrame(): void {
+    if (entry.mod.act) expBtns[4].title = t("r4.actFrameTitle");
+  }
+  describeCurrentFrame();
   expBtns[4].addEventListener("click", () =>
+    guarded(async () => done(`${base}-frame.png`, await exportCurrentFrame(player, shownT()))),
+  );
+
+  $("#exp-apng").addEventListener("click", () =>
     guarded(async () => {
-      const [w, h] = meta.size;
-      const cv = document.createElement("canvas");
-      cv.width = w;
-      cv.height = h;
-      cv.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(renderBareFrameAt(entry, style, shownT())), w, h), 0, 0);
-      done(`${base}-frame.png`, await canvasToBlob(cv));
+      const r = renderBareFrames(entry, style);
+      note(t("r4.noteApng", { i: 0, n: r.n }));
+      const apng = await buildApng(r, +gifScale.value || 2, !!meta.loop, (i, n) => note(t("r4.noteApng", { i, n })));
+      done(`${base}.apng`, apng);
     }),
   );
+
+  const encoder = new TextEncoder();
+  const engineExports = {
+    godot: (sheet: EngineSheet) => ({
+      name: `${base}.tres`,
+      config: godotSpriteFrames(sheet),
+      guide: t("r4.godotGuide"),
+    }),
+    phaser: (sheet: EngineSheet) => ({
+      name: `${base}.json`,
+      config: JSON.stringify(phaserAtlas(sheet), null, 2),
+      guide: t("r4.phaserGuide", { base, fps: sheet.fps }),
+    }),
+    unity: (sheet: EngineSheet) => ({
+      name: "slice-spec.json",
+      config: JSON.stringify(unitySliceSpec(sheet), null, 2),
+      guide: t("r4.unityGuide"),
+    }),
+  };
+  for (const [engine, build] of Object.entries(engineExports)) {
+    $(`#exp-${engine}`).addEventListener("click", () => guarded(async () => {
+      const r = renderBareFrames(entry, style);
+      note(t("ed.notePacking", { n: r.n }));
+      const image = `${base}.png`;
+      const png = new Uint8Array(await (await canvasToBlob(sheetCanvas(r))).arrayBuffer());
+      const { name, config, guide } = build({ ...r, image, loop: !!meta.loop, pivot: meta.origin });
+      done(`${base}-${engine}.zip`, makeZip([
+        { name: image, data: png },
+        { name, data: encoder.encode(config) },
+        { name: "README.txt", data: encoder.encode(guide + "\n") },
+      ]));
+    }));
+  }
+
+  for (const target of ["sheet", "upscaler"] as const satisfies readonly HandoffTarget[]) {
+    $(`#send-${target}`).addEventListener("click", () => guarded(async () => {
+      note(t("handoff.sending"));
+      const r = renderBareFrames(entry, style);
+      const { cols, rows } = sheetLayout(r.w, r.h, r.n);
+      const blob = await canvasToBlob(sheetCanvas(r));
+      try {
+        const id = await storeToolHandoff(target, {
+          blob, filename: `${base}.png`, effectName: fxName(entry), cellW: r.w, cellH: r.h,
+          cols, rows, frameCount: r.n, fps: r.fps, loop: !!meta.loop,
+        });
+        const query = new URLSearchParams({ handoff: id, "handoff-lang": getLocale() });
+        location.assign(`${HANDOFF_PATHS[target]}?${query}`);
+      } catch {
+        note(t("handoff.unavailable"));
+      }
+    }));
+  }
 
   // ---- the Sound panel's downloads: WAV / OGG / MP3 picker, batch ZIP, share link
 
@@ -672,9 +1056,9 @@ function runEditor(entry: CatalogEntry): void {
   function settingsHeader(): string {
     const ramp = style.palette ?? defaultPalette(entry);
     return [
-      `PixJuice export — ${meta.name} (${entry.id})`,
+      `PixelArtVFX export — ${meta.name} (${entry.id})`,
       `Module source: pixelfx by Patch & Hugo Duprez, MIT — https://github.com/patch-gg/pixelfx`,
-      `Dials in PixJuice when exported:`,
+      `Dials in PixelArtVFX when exported:`,
       `  palette: ${ramp ? ramp.join(" ") : "default"}`,
       `  seed: ${style.seed ?? "default"}`,
       `  flip: ${flipWord()}`,
@@ -720,7 +1104,7 @@ function runEditor(entry: CatalogEntry): void {
         meta.loop ? "looping" : "one-shot"
       }, ${frameCount(meta)} frames`,
       "",
-      "Current look (dialed in PixJuice):",
+      "Current look (dialed in PixelArtVFX):",
       `- palette: ${ramp ? ramp.join(" ") : "the effect's own default ramp"}`,
       `- seed: ${style.seed ?? "default (the effect's own variation)"}`,
       `- flip: ${flipWord()}`,
@@ -761,6 +1145,35 @@ function runEditor(entry: CatalogEntry): void {
     location.replace(libraryReturnUrl());
   });
 
+  // ---- keys: transport + look shortcuts (never while typing, never over the quick-search dialog)
+
+  const keysBox = $<HTMLDetailsElement>("#keys");
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    if (document.documentElement.classList.contains("cmdk-open")) return;
+    const tg = e.target as HTMLElement | null;
+    if (tg && (/^(input|textarea|select)$/i.test(tg.tagName) || tg.isContentEditable)) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === " ") {
+      if (tg && /^(button|summary|a)$/i.test(tg.tagName)) return; // Space still presses a focused control
+      setPlaying(!style.playing);
+    } else if (k === "ArrowLeft" || k === "ArrowRight") {
+      stepFrame((k === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 10 : 1));
+    } else if (k === "r") {
+      setPlaying(true);
+      player.restart();
+    } else if (k === "f") {
+      toggleFav(entry.id);
+    } else if (k === "z") {
+      cycleZoom();
+    } else if (k === "b") {
+      cycleBg();
+    } else if (k === "?") {
+      keysBox.open = !keysBox.open;
+    } else return;
+    e.preventDefault();
+  });
+
   // ---- i18n: relabel every dynamic control in place (the static chrome is data-i18n)
 
   onLocaleChange(() => {
@@ -775,6 +1188,12 @@ function runEditor(entry: CatalogEntry): void {
     syncActor();
     replayBtn.textContent = style.replay ? t("ed.autoOn") : t("ed.off");
     speedLabel.textContent = t("ed.speed");
+    syncFav();
+    syncTransport();
+    renderSpec();
+    describeCurrentFrame();
+    syncSavedPalettes();
+    lookNote.hidden = true;
     $("#sfx-family").textContent = famText();
     syncSfxBtns();
     syncSfxDl();
@@ -797,7 +1216,7 @@ function runEditor(entry: CatalogEntry): void {
 function libraryReturnUrl(): string {
   const locale = getLocale();
   const prefix = locale === "en" ? "" : `/${locale}`;
-  const category = effectCategory(location.hash);
+  const category = location.hash === "#fav" ? "fav" : effectCategory(location.hash);
   return `${prefix}/effects/${category === "all" ? "" : location.hash}`;
 }
 

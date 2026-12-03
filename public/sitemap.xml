@@ -1,68 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pixjuice.pages.dev/</loc>
+    <loc>https://pixelartvfx.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://pixelartvfx.com/sprite-sheet/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/sprite-sheet/</loc>
+    <loc>https://pixelartvfx.com/editor/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/editor/</loc>
+    <loc>https://pixelartvfx.com/image-to-pixel-art/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/image-to-pixel-art/</loc>
+    <loc>https://pixelartvfx.com/normal-map/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/normal-map/</loc>
+    <loc>https://pixelartvfx.com/pixel-art-upscaler/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/pixel-art-upscaler/</loc>
+    <loc>https://pixelartvfx.com/templates/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/templates/</loc>
+    <loc>https://pixelartvfx.com/templates/gacha/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/templates/gacha/</loc>
+    <loc>https://pixelartvfx.com/templates/save-load/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/templates/save-load/</loc>
+    <loc>https://pixelartvfx.com/templates/settlement/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/templates/settlement/</loc>
+    <loc>https://pixelartvfx.com/free-assets/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
+  <url><loc>https://pixelartvfx.com/free-resources/</loc></url>
   <url>
-    <loc>https://pixjuice.pages.dev/free-assets/</loc>
-    <lastmod>2026-11-10</lastmod>
-  </url>
-  <url><loc>https://pixjuice.pages.dev/free-resources/</loc></url>
-  <url>
-    <loc>https://pixjuice.pages.dev/feel/</loc>
+    <loc>https://pixelartvfx.com/feel/</loc>
     <lastmod>2026-11-11</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/feel/hit/</loc>
+    <loc>https://pixelartvfx.com/feel/hit/</loc>
     <lastmod>2026-11-11</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/feel/boss-hp/</loc>
+    <loc>https://pixelartvfx.com/game-feel/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://pixelartvfx.com/feel/boss-hp/</loc>
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
-    <loc>https://pixjuice.pages.dev/feel/jump/</loc>
+    <loc>https://pixelartvfx.com/feel/jump/</loc>
   </url>
-  <url><loc>https://pixjuice.pages.dev/effects/</loc></url>
-  <url><loc>https://pixjuice.pages.dev/feel/move/</loc></url>
-  <url><loc>https://pixjuice.pages.dev/feel/camera/</loc></url>
-  <url><loc>https://pixjuice.pages.dev/feel/spring/</loc></url>
-  <url><loc>https://pixjuice.pages.dev/free-icons/</loc></url>
+  <url><loc>https://pixelartvfx.com/effects/</loc></url>
+  <url><loc>https://pixelartvfx.com/feel/move/</loc></url>
+  <url><loc>https://pixelartvfx.com/feel/camera/</loc></url>
+  <url><loc>https://pixelartvfx.com/feel/spring/</loc></url>
+  <url><loc>https://pixelartvfx.com/free-icons/</loc></url>
+  <url><loc>https://pixelartvfx.com/about/</loc></url>
+  <url><loc>https://pixelartvfx.com/privacy/</loc></url>
+  <url><loc>https://pixelartvfx.com/terms/</loc></url>
+  <url><loc>https://pixelartvfx.com/contact/</loc></url>
 </urlset>

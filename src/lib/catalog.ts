@@ -1,4 +1,4 @@
-// The PixJuice catalog: every pixelfx effect, normalized, in gallery order.
+// The PixelArtVFX catalog: every pixelfx effect, normalized, in gallery order.
 // (The pure helpers/types live in fxinfo.ts, which the editor imports without this module.)
 
 import { effects as mods, categories as cats } from "pixelfx/fx/index";

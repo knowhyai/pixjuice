@@ -14,6 +14,8 @@ import {
 } from "./lib/pixels";
 import { applyStaticText, getLocale, mountLangSwitcher, onLocaleChange, t } from "./lib/i18n";
 import { mountToolsMenu } from "./lib/navmenu";
+import { mountIncomingHandoff } from "./lib/tool-handoff-ui";
+import type { HandoffImage } from "./lib/tool-handoff";
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T;
 
@@ -37,7 +39,10 @@ function scalesFor(algo: UpscaleAlgo): number[] {
 
 function refreshTexts(): void {
   document.title = t("title.up");
-  if (img) updateCaption();
+  if (img) {
+    updateCaption();
+    if (!result) setNote(t("r4.upscaleLimit"));
+  }
 }
 
 // ---- upload ----
@@ -56,24 +61,30 @@ function flashDropError(key: string): void {
   }, 4000);
 }
 
-async function loadFile(file: File): Promise<void> {
+let fileLoad = 0;
+async function loadFile(file: File, handoff?: HandoffImage): Promise<boolean> {
+  if (handoff && fileLoad > 0) return false;
+  const load = ++fileLoad;
+  if (!handoff) $("#up-handoff").hidden = true;
   if (!file.type.startsWith("image/")) {
     flashDropError("sheet.dropBadType");
-    return;
+    return false;
   }
   let decoded: DecodedImage;
   try {
     decoded = await loadImageFile(file);
   } catch {
     flashDropError("sheet.dropBadDecode");
-    return;
+    return false;
   }
+  if (load !== fileLoad) return false;
   img = decoded;
   base = sanitizeBase(file.name, "sprite");
   drop.hidden = true;
   $("#up-tool").hidden = false;
   syncScaleOptions();
   renderNow();
+  return true;
 }
 
 $("#up-browse").addEventListener("click", () => fileInput.click());
@@ -139,12 +150,14 @@ function syncScaleOptions(): void {
       return o;
     }),
   );
-  inScale.value = String(ok.includes(want) ? want : (ok[ok.length - 1] ?? 2));
+  inScale.disabled = !ok.length;
+  inScale.value = ok.includes(want) ? String(want) : String(ok.at(-1) ?? "");
 }
 
 function updateCaption(): void {
-  if (!img || !result) return;
+  if (!img) return;
   $("#up-cap").textContent = t("up.imgInfo", { w: img.cv.width, h: img.cv.height });
+  if (!result) return;
   $("#up-out-cap").textContent = t("up.outInfo", {
     algo: inAlgo.selectedOptions[0]?.textContent ?? inAlgo.value,
     k: Math.round(result.width / img.cv.width),
@@ -160,13 +173,25 @@ const outCv = $<HTMLCanvasElement>("#up-out");
 
 function renderNow(): void {
   if (!img) return;
-  const k = Math.max(1, Math.round(Number(inScale.value) || 2));
-  result = upscale(img.data, algo(), k);
-
+  const hadResult = !!result;
+  const k = Number(inScale.value);
   srcCv.width = img.cv.width;
   srcCv.height = img.cv.height;
   srcCv.getContext("2d")!.putImageData(img.data, 0, 0);
+  if (!k) {
+    result = null;
+    outCv.width = outCv.height = 0;
+    outCv.parentElement!.hidden = true;
+    $<HTMLButtonElement>("#up-exp").disabled = true;
+    setNote(t("r4.upscaleLimit"));
+    updateCaption();
+    return;
+  }
 
+  result = upscale(img.data, algo(), k);
+  outCv.parentElement!.hidden = false;
+  $<HTMLButtonElement>("#up-exp").disabled = false;
+  if (!hadResult) setNote(t("up.expNote"));
   outCv.width = result.width;
   outCv.height = result.height;
   outCv.getContext("2d")!.putImageData(result, 0, 0);
@@ -216,3 +241,5 @@ mountLangSwitcher();
 mountToolsMenu();
 if (getLocale() !== "en") document.title = t("title.up");
 onLocaleChange(refreshTexts);
+
+mountIncomingHandoff("upscaler", $("#up-handoff"), loadFile);

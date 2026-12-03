@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pixel Art Upscaler — Scale2x, xBR &amp; Nearest – PixJuice</title>
+  <title>Pixel Art Upscaler — Scale2x, xBR &amp; Nearest – PixelArtVFX</title>
   <meta name="description" content="Free pixel art upscaler: enlarge sprites and pixel art 2×–8× with nearest-neighbor, Scale2x, Scale3x or xBR-style smoothing — crisp edges, no blur, side-by-side preview, PNG export. Runs in your browser, no upload.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://pixjuice.pages.dev/pixel-art-upscaler/">
-  <link rel="alternate" hreflang="en" href="https://pixjuice.pages.dev/pixel-art-upscaler/">
-  <link rel="alternate" hreflang="x-default" href="https://pixjuice.pages.dev/pixel-art-upscaler/">
+  <link rel="canonical" href="https://pixelartvfx.com/pixel-art-upscaler/">
+  <link rel="alternate" hreflang="en" href="https://pixelartvfx.com/pixel-art-upscaler/">
+  <link rel="alternate" hreflang="x-default" href="https://pixelartvfx.com/pixel-art-upscaler/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="PixJuice">
-  <meta property="og:title" content="Pixel Art Upscaler — Scale2x, xBR &amp; Nearest – PixJuice">
+  <meta property="og:site_name" content="PixelArtVFX">
+  <meta property="og:title" content="Pixel Art Upscaler — Scale2x, xBR &amp; Nearest – PixelArtVFX">
   <meta property="og:description" content="Upscale pixel art 2×–8× with nearest, Scale2x, Scale3x or xBR — sharp pixels, no blur, PNG export. Free, in your browser.">
-  <meta property="og:image" content="/og.png">
+  <meta property="og:image" content="https://pixelartvfx.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0a10">
   <script type="application/ld+json">
@@ -21,8 +21,8 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "PixJuice Pixel Art Upscaler",
-      "url": "https://pixjuice.pages.dev/pixel-art-upscaler/",
+      "name": "PixelArtVFX Pixel Art Upscaler",
+      "url": "https://pixelartvfx.com/pixel-art-upscaler/",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any (web browser)",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -65,7 +65,7 @@
 <body>
   <header class="head">
     <div class="head-in">
-      <a class="brand" href="/" aria-label="Back to the PixJuice catalog">
+      <a class="brand" href="/" aria-label="Back to the PixelArtVFX catalog">
         <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-hidden="true">
           <rect width="16" height="16" fill="#0b0a10"/>
           <rect x="7" y="1" width="2" height="2" fill="#ff4d6d"/>
@@ -81,7 +81,7 @@
           <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
         </svg>
         <div>
-          <h1>Pix<em>Juice</em></h1>
+          <span class="brand-name">PixelArt<em>VFX</em></span>
           <p class="sub" data-i18n="up.crumb">pixel art upscaler</p>
         </div>
       </a>
@@ -118,6 +118,7 @@
       <p class="lede" data-i18n-html="up.lede">Enlarge sprites and pixel art 2×–8× with crisp integer scaling: nearest-neighbor keeps perfect squares, Scale2x/Scale3x smooth only the stair-step corners, and xBR-style blending rounds out curves — compare side by side and export a sharp PNG. Free, no upload.</p>
     </section>
 
+    <p class="handoff-notice" id="up-handoff" role="status" hidden></p>
     <div class="dropzone" id="up-drop">
       <div class="dz-in">
         <svg class="dz-art" viewBox="0 0 48 48" shape-rendering="crispEdges" role="img" aria-hidden="true">
@@ -223,14 +224,14 @@
         <p data-i18n-html="up.faq5a">Yes — all algorithms (nearest, Scale2x, Scale3x, xBR-style) and PNG export up to 8× are free, with no account. Everything runs locally in your browser.</p>
       </details>
 
-      <h2 data-i18n="tools.moreH">More PixJuice tools</h2>
+      <h2 data-i18n="tools.moreH">More PixelArtVFX tools</h2>
       <p class="more-tools" data-i18n-html="up.more">Turn photos into sprites with the <a href="/image-to-pixel-art/">image to pixel art converter</a>, add 2D lighting with a <a href="/normal-map/">normal map generator</a>, <a href="/sprite-sheet/">slice a sprite sheet</a>, or browse the <a href="/editor/">pixel VFX editor</a> with 244 free game effects.</p>
     </section>
   </main>
 
   <footer>
     <div class="foot-in">
-      <span data-i18n-html="foot.credit">Effects from <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">pixelfx</a> by Patch and Hugo Duprez, MIT License.</span>
+      <span data-i18n-html="foot.credit">Effects from pixelfx by Patch and Hugo Duprez, MIT License.</span>
       <span data-i18n-html="foot.credits2"><a href="/credits/">credits &amp; licenses</a></span>
     </div>
   </footer>

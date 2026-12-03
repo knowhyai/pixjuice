@@ -65,7 +65,7 @@ export function godotBossHp(p: BossHpParams): string {
     : "";
 
   return `extends Control
-# Boss HP bar recipe — exported from the PixJuice Game Feel Lab.
+# Boss HP bar recipe — exported from the PixelArtVFX Game Feel Lab.
 # Five independent layers: delayed white bar, hit shake + flash, scale ticks,
 # layered HP colors, low-HP alarm. All timings are tunable defaults — retune them for your project.
 #
@@ -261,7 +261,7 @@ export function webBossHp(p: BossHpParams): string {
   const markers = p.ticks.markers && p.ticks.on ? [25, 50, 75].map((v) => `  <i class="mark" style="left:${v}%"></i>`).join("\n") : "";
 
   return `<!doctype html>
-<!-- Boss HP bar recipe — exported from the PixJuice Game Feel Lab.
+<!-- Boss HP bar recipe — exported from the PixelArtVFX Game Feel Lab.
      One self-contained file: CSS custom properties carry the live recipe
      values; the script runs the same state machine as the demo page.
      Hookup: open as-is, or lift the BossBar class and drive it with

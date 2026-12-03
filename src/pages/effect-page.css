@@ -1,0 +1,204 @@
+/* Effect landing pages (/effects/<slug>/, /zh/effects/<slug>/) — the dark pixel-lab tokens from style.css. */
+
+.fxp {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 20px 30px;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.fxp h2 { font-size: 21px; margin: 0 0 10px; letter-spacing: 0.2px; }
+
+.fxp-crumbs ol {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font: 600 12.5px/1.5 var(--mono);
+  color: var(--dim);
+}
+.fxp-crumbs li + li::before { content: "/"; color: var(--faint); margin-right: 8px; }
+.fxp-crumbs a { color: var(--dim); }
+.fxp-crumbs a:hover { color: var(--text); text-decoration: none; }
+.fxp-crumbs [aria-current="page"] { color: var(--text); }
+
+.fxp-head h1 { font-size: clamp(24px, 3.4vw, 36px); line-height: 1.12; margin: 0 0 10px; letter-spacing: 0.2px; }
+.fxp-lede { max-width: 78ch; color: var(--dim); font-size: 16px; margin: 0 0 20px; }
+
+/* hero: the preview still (or live canvas) beside the CTA and the spec card */
+.fxp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.fxp-stage {
+  margin: 0;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.fxp-still,
+.fxp-live {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b0a10;
+  image-rendering: pixelated;
+}
+.fxp-live { aspect-ratio: 1200 / 630; object-fit: contain; }
+.fxp-caption {
+  padding: 8px 12px;
+  border-top: 2px solid var(--line);
+  font: 600 11.5px/1.5 var(--mono);
+  color: var(--dim);
+}
+
+.fxp-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.fxp-cta { display: block; text-align: center; font-size: 15px; padding: 13px 16px; }
+.fxp-cta-text { margin: -4px 0 0; color: var(--dim); font-size: 13.5px; }
+.fxp-looks h2,
+.fxp-spec h2 {
+  font: 700 11.5px/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--dim);
+  margin: 0 0 6px;
+}
+.fxp-look-links { margin: 0; font-size: 14px; line-height: 1.7; }
+.fxp-look-links a { white-space: nowrap; }
+
+.fxp-spec {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+/* two label/value pairs per row; the ramp spans the full width */
+.fxp-spec dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, auto minmax(0, 1fr));
+  gap: 7px 18px;
+  font-size: 13.5px;
+}
+.fxp-spec dl > div { display: contents; }
+.fxp-spec dl > .fxp-wide > * { grid-column: 1 / -1; }
+.fxp-spec dt { color: var(--dim); font-weight: 600; white-space: nowrap; }
+.fxp-spec dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fxp-ramp {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 3px;
+}
+.fxp-ramp li {
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid #000;
+  position: relative;
+  overflow: hidden;
+}
+.fxp-ramp span {
+  position: absolute;
+  left: 3px;
+  bottom: 2px;
+  font: 600 8.5px/1 var(--mono);
+  color: #fff;
+  text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 3px #000;
+}
+.fxp-tags { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; }
+.fxp-tags-label { color: var(--dim); margin-right: 2px; font-weight: 600; }
+.fxp-tags span:not(.fxp-tags-label) {
+  font: 600 11px/1 var(--mono);
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--dim);
+  background: var(--bg2);
+}
+
+.fxp-guide,
+.fxp-license,
+.fxp-related { margin-top: 30px; }
+.fxp-guide > p,
+.fxp-license p { font-size: 15px; max-width: 90ch; }
+.fxp-guide > p { color: var(--dim); }
+.fxp-engines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fxp-engine {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.fxp-engine h3 { font-size: 16px; margin: 0 0 6px; }
+.fxp-engine p { color: var(--dim); font-size: 13.5px; margin: 0 0 8px; }
+.fxp-engine pre {
+  margin: 0;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font: 12px/1.55 var(--mono);
+  color: var(--text);
+}
+.fxp-license p a { font-weight: 600; }
+
+.fxp-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fxp-card {
+  display: block;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  color: inherit;
+  transition: border-color 0.1s ease, transform 0.05s ease;
+}
+.fxp-card:hover { border-color: var(--acc2); text-decoration: none; transform: translateY(-1px); }
+.fxp-card:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.fxp-card img { display: block; width: 100%; height: auto; background: #0b0a10; }
+.fxp-card b { display: block; padding: 7px 10px 0; font-size: 13px; }
+.fxp-card small { display: block; padding: 2px 10px 8px; color: var(--faint); font: 600 11px/1.5 var(--mono); }
+.fxp-more { margin: 12px 0 0; font-size: 14px; }
+.fxp-back { margin: 26px 0 0; font-size: 14px; }
+
+/* the FAQ reuses the homepage accordion, inside this page's own gutters */
+.fxp .home-faq { max-width: none; padding: 0; margin: 0; }
+
+@media (max-width: 940px) {
+  .fxp-hero { grid-template-columns: 1fr; }
+  .fxp-side { order: 1; } /* the action first on phones, the picture right below it */
+  .fxp-stage { order: 2; }
+  .fxp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .fxp { padding-top: 10px; }
+  .fxp-head h1 { font-size: 24px; }
+  .fxp-lede { font-size: 15px; }
+  .fxp-grid { gap: 10px; }
+  .fxp-spec dl { grid-template-columns: auto minmax(0, 1fr); gap: 5px 14px; }
+  .fxp-ramp { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+  .fxp-cta-text { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fxp-card { transition: none; }
+}

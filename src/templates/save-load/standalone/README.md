@@ -69,9 +69,9 @@ LICENSE             CC0 — do anything, no attribution required
 
 This ZIP contains no art — the demo renders its own shapes on canvas, so it runs
 fully offline. If you want matching art (chest sprites, icons, tiles), grab it
-from the PixJuice free asset library:
+from the PixelArtVFX free asset library:
 
-- <https://pixjuice.pages.dev/free-assets/> — 2D & 3D assets, free for
+- <https://pixelartvfx.com/free-assets/> — 2D & 3D assets, free for
   commercial use (license on each asset page).
 
 ## License
@@ -80,4 +80,4 @@ Template code: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) —
 public domain, use in commercial games, no attribution required.
 
 Typography: Cinzel and Cormorant (Latin, weight 500), bundled in fonts/ for offline use. Font software remains SIL OFL 1.1; see fonts/Cinzel-OFL.txt and fonts/Cormorant-OFL.txt. Sources: https://github.com/google/fonts/tree/main/ofl/cinzel and https://github.com/google/fonts/tree/main/ofl/cormorant .
-PixJuice wooden chest art is CC0 1.0 Universal, commercial use without attribution.
+PixelArtVFX wooden chest art is CC0 1.0 Universal, commercial use without attribution.

@@ -148,10 +148,10 @@ async function buildChestEntry([style, palette, variant, withFbx]) {
   }
   const license = `chest-wood/${style}/LICENSE.txt`;
   await mkdir(dirname(join(OUT, license)), {recursive:true});
-  await writeFile(join(OUT, license), `PixJuice Free Assets — Wooden Chest #1
+  await writeFile(join(OUT, license), `PixelArtVFX Free Assets — Wooden Chest #1
 CC0 1.0 Universal
 
-To the extent possible under law, PixJuice has waived all copyright and
+To the extent possible under law, PixelArtVFX has waived all copyright and
 related or neighboring rights to this work worldwide under CC0 1.0 Universal.
 You may copy, modify, distribute and sell this work, including for commercial
 purposes, without asking permission or providing attribution.

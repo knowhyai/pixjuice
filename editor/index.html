@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Editor — PixJuice</title>
+  <title>Editor — PixelArtVFX</title>
   <meta name="description" content="Recolor a pixel effect, preview it live, and export sprite sheets, Aseprite-style JSON, GIF and WAV/OGG/MP3 sound — all in the browser.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="PixJuice">
-  <meta property="og:title" content="PixJuice editor — pixel VFX, recolored and exported">
+  <meta property="og:site_name" content="PixelArtVFX">
+  <meta property="og:title" content="PixelArtVFX editor — pixel VFX, recolored and exported">
   <meta property="og:description" content="Live pixel effect editor: palette, seed, flip, angle, speed, sprite sheet + JSON + GIF + WAV/OGG/MP3 sound export.">
-  <meta property="og:image" content="https://pixjuice.pages.dev/og.png">
+  <meta property="og:image" content="https://pixelartvfx.com/og.png">
   <meta name="theme-color" content="#0b0a10">
 </head>
 <body>
   <header class="head">
     <div class="head-in">
-      <a class="brand" href="/" aria-label="PixJuice home">
+      <a class="brand" href="/" aria-label="PixelArtVFX home">
         <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-hidden="true">
           <rect width="16" height="16" fill="#0b0a10"/>
           <rect x="7" y="1" width="2" height="2" fill="#ff4d6d"/>
@@ -32,7 +32,7 @@
           <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
         </svg>
         <div>
-          <h1>Pix<em>Juice</em></h1>
+          <span class="brand-name">PixelArt<em>VFX</em></span>
           <p class="sub" id="ed-crumb">editor</p>
         </div>
       </a>
@@ -65,7 +65,7 @@
 
   <main class="editor-main wrap">
     <div id="ed-error" class="center-box" hidden>
-      <h1>4<span>0</span>4</h1>
+      <h2 class="err-code">4<span>0</span>4</h2>
       <p id="ed-error-msg" data-i18n="ed.err404">That effect doesn't exist.</p>
       <p><a class="btn primary" href="/effects/" data-i18n="ed.backBtn">Back to the catalog</a></p>
     </div>
@@ -79,10 +79,46 @@
           <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Scrub timeline" data-i18n-aria="ed.scrubAria">
           <span class="time" id="time">0.00s</span>
         </div>
+        <div class="transport-tools" role="toolbar" aria-label="Preview tools" data-i18n-aria="ed.toolsAria">
+          <div class="seg" role="group" aria-label="Step frames" data-i18n-aria="ed.stepAria">
+            <button class="btn seg-btn" id="step-prev" type="button" aria-label="Previous frame (←)" data-i18n-aria="ed.prevFrame">◀︎▮</button>
+            <button class="btn seg-btn" id="step-next" type="button" aria-label="Next frame (→)" data-i18n-aria="ed.nextFrame">▮▶︎</button>
+            <span class="frame-lbl" id="frame-lbl">1 / 1</span>
+          </div>
+          <div class="seg" id="speed-seg" role="group" aria-label="Playback speed" data-i18n-aria="ed.speedAria">
+            <span class="seg-lbl" data-i18n="ed.speed">speed</span>
+            <button class="btn seg-btn" type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+            <button class="btn seg-btn" type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button class="btn seg-btn" type="button" data-speed="2" aria-pressed="false">2×</button>
+          </div>
+          <div class="seg" id="zoom-seg" role="group" aria-label="Preview zoom" data-i18n-aria="ed.zoomAria">
+            <span class="seg-lbl" data-i18n="ed.zoom">zoom</span>
+            <button class="btn seg-btn" type="button" data-zoom="fit" aria-pressed="true" data-i18n="ed.zoomFit">fit</button>
+            <button class="btn seg-btn" type="button" data-zoom="1" aria-pressed="false">1×</button>
+            <button class="btn seg-btn" type="button" data-zoom="2" aria-pressed="false">2×</button>
+            <button class="btn seg-btn" type="button" data-zoom="4" aria-pressed="false">4×</button>
+          </div>
+        </div>
+        <details class="keys" id="keys">
+          <summary data-i18n="ed.keys">⌨ keyboard shortcuts</summary>
+          <dl class="keys-list">
+            <div><dt><kbd>Space</kbd></dt><dd data-i18n="ed.kPlay">play / pause</dd></div>
+            <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-i18n="ed.kStep">step one frame (Shift: 10)</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd data-i18n="ed.kReplay">replay from the start</dd></div>
+            <div><dt><kbd>B</kbd></dt><dd data-i18n="ed.kBg">next backdrop</dd></div>
+            <div><dt><kbd>Z</kbd></dt><dd data-i18n="ed.kZoom">next zoom level</dd></div>
+            <div><dt><kbd>F</kbd></dt><dd data-i18n="ed.kFav">favorite / unfavorite</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd data-i18n="ed.kBack">back to the effects library</dd></div>
+          </dl>
+        </details>
       </div>
 
       <aside>
         <div class="ed-meta">
+          <div class="ed-title-row">
+            <h1 class="ed-heading" id="ed-heading" data-i18n="nav.editor">Effects editor</h1>
+            <button class="btn fav-btn" id="fav" type="button" aria-pressed="false" title="Keep this effect in your favorites (saved in this browser)" data-i18n-title="ed.favTitle">☆ favorite</button>
+          </div>
           <p class="desc" id="fx-desc"></p>
           <button class="more" id="fx-more" type="button" hidden aria-expanded="false">more</button>
           <dl id="fx-facts"></dl>
@@ -100,6 +136,31 @@
             <input type="color" id="c0" value="#1a0b16"> <input type="color" id="c1" value="#a8304a"> <input type="color" id="c2" value="#ffe2ea">
             <button class="btn" id="pal-reset" type="button" title="Back to the effect's own palette" data-i18n="ed.reset" data-i18n-title="ed.resetTitle">reset</button>
           </div>
+          <details class="workflow-palette" id="palette-library">
+            <summary data-i18n="r4.paletteLibrary">Personal palettes</summary>
+            <form class="workflow-form" id="palette-import-form">
+              <label for="palette-input" data-i18n="r4.paletteInput">Lospec slug or hex colors</label>
+              <textarea id="palette-input" rows="2" maxlength="8192" spellcheck="false" aria-describedby="palette-note"
+                placeholder="pico-8 / #1a0b16, #a8304a, #ffe2ea"></textarea>
+              <button class="btn" id="palette-import" type="submit" data-i18n="r4.paletteImport">Import and preview</button>
+            </form>
+            <form class="workflow-form" id="palette-save-form">
+              <label for="palette-name" data-i18n="r4.paletteName">Palette name</label>
+              <div class="btnrow">
+                <input class="grow" id="palette-name" type="text" maxlength="60" required>
+                <button class="btn" id="palette-save" type="submit" data-i18n="r4.paletteSave">Save current palette</button>
+              </div>
+            </form>
+            <div class="workflow-form">
+              <label for="palette-saved" data-i18n="r4.paletteSaved">Saved palettes</label>
+              <select id="palette-saved"></select>
+              <div class="btnrow">
+                <button class="btn" id="palette-apply" type="button" disabled data-i18n="r4.paletteApply">Apply</button>
+                <button class="btn" id="palette-delete" type="button" disabled data-i18n="r4.paletteDelete">Delete</button>
+              </div>
+            </div>
+            <p class="export-note" id="palette-note" role="status"></p>
+          </details>
           <div class="row">
             <label for="seed" data-i18n="ed.seed">seed</label>
             <input type="number" id="seed" min="0" max="999999" step="1" style="width: 90px" placeholder="auto" data-i18n-ph="ed.auto">
@@ -127,6 +188,7 @@
             <label data-i18n="ed.backdrop">backdrop</label>
             <div class="btnrow" id="bgs"></div>
           </div>
+          <p class="hint" data-i18n="ed.bgHint">transparent shows a checkerboard, so you can judge alpha and glow edges before export.</p>
           <div class="row" id="actor-row">
             <label data-i18n="ed.character">character</label>
             <button class="btn" id="actor" type="button" aria-pressed="true">✓ shown</button>
@@ -135,19 +197,27 @@
             <label data-i18n="ed.replayLabel">replay</label>
             <button class="btn" id="replay" type="button" aria-pressed="true">✓ auto</button>
           </div>
+          <div class="row" id="speed-row"></div>
+          <div class="btnrow look-actions">
+            <button class="btn" id="look-reset" type="button" title="Put every Look dial back to this effect's defaults" data-i18n="ed.resetLook" data-i18n-title="ed.resetLookTitle">↺ reset look</button>
+            <button class="btn" id="look-link" type="button" title="Copy a link that reopens this effect with your palette, seed, mirror, angle, glow, speed and backdrop" data-i18n="ed.lookLink" data-i18n-title="ed.lookLinkTitle">⧉ copy look link</button>
+          </div>
+          <p class="export-note" id="look-note" role="status" hidden></p>
         </section>
 
-        <section class="panel">
+        <section class="panel" id="export-panel">
           <h3 data-i18n="ed.export">Export</h3>
+          <p class="export-spec" id="exp-spec"></p>
           <div class="btnrow ex-grid" style="margin-bottom: 10px;">
             <button class="btn primary" id="exp-zip" type="button" data-i18n="ed.expZip">⬇ sheet + JSON (.zip)</button>
             <button class="btn" id="exp-sheet" type="button" data-i18n="ed.expSheet">PNG sheet</button>
             <button class="btn" id="exp-json" type="button" data-i18n="ed.expJson">JSON</button>
           </div>
           <div class="btnrow ex-grid">
+            <button class="btn" id="exp-gif" type="button">GIF</button>
+            <button class="btn" id="exp-apng" type="button" title="Lossless RGBA animation" data-i18n-title="r4.apngTitle">APNG</button>
             <span class="gif-group">
-              <button class="btn" id="exp-gif" type="button">GIF</button>
-              <label class="gif-scale" for="gif-scale" data-i18n="ed.gifScale">GIF scale</label>
+              <label class="gif-scale" for="gif-scale" data-i18n="r4.animationScale">GIF / APNG scale</label>
               <select id="gif-scale" style="width: 74px">
                 <option value="1">1×</option>
                 <option value="2" selected>2×</option>
@@ -156,18 +226,33 @@
             </span>
             <button class="btn" id="exp-frame" type="button" data-i18n="ed.expFrame">current frame PNG</button>
           </div>
+          <div class="workflow-exports" role="group" aria-labelledby="engine-exports-label">
+            <p id="engine-exports-label" data-i18n="r4.engineExports">Game engine ZIPs</p>
+            <div class="btnrow">
+              <button class="btn" id="exp-godot" type="button">Godot 4</button>
+              <button class="btn" id="exp-phaser" type="button">Phaser 3</button>
+              <button class="btn" id="exp-unity" type="button">Unity</button>
+            </div>
+          </div>
+          <div class="workflow-exports" role="group" aria-labelledby="tool-handoff-label">
+            <p id="tool-handoff-label" data-i18n="r4.sendSheet">Send sheet to</p>
+            <div class="btnrow">
+              <button class="btn" id="send-sheet" type="button" data-i18n="r4.spriteTool">Sprite Sheet Tool</button>
+              <button class="btn" id="send-upscaler" type="button" data-i18n="r4.upscalerTool">Pixel Art Upscaler</button>
+            </div>
+          </div>
           <div class="btnrow ex-grid" style="margin-top: 10px;">
             <button class="btn" id="exp-src" type="button" title="This effect's pixelfx module, with your palette/seed/flip/angle noted in a header comment" data-i18n="ed.expSrc" data-i18n-title="ed.expSrcTitle">⬇ JS source</button>
             <button class="btn" id="copy-src" type="button" data-i18n="ed.copySrc">⧉ copy source</button>
             <button class="btn" id="copy-prompt" type="button" title="Name, description, tags and your current dials — written so any model can recreate or vary this effect" data-i18n="ed.copyPrompt" data-i18n-title="ed.copyPromptTitle">⧉ copy prompt</button>
           </div>
-          <p class="export-note" id="exp-note" data-i18n="ed.expNote">Sprite sheets are transparent PNGs with an Aseprite-style JSON sidecar (frame rects, durations, fps, loop, columns, pivot).</p>
+          <p class="export-note" id="exp-note" role="status" data-i18n="ed.expNote">Sprite sheets are transparent PNGs with an Aseprite-style JSON sidecar (frame rects, durations, fps, loop, columns, pivot).</p>
         </section>
 
         <section class="panel">
           <h3 data-i18n="ed.sound">Sound</h3>
           <div class="row">
-            <label for="speed2" data-i18n="ed.family">family</label>
+            <label data-i18n="ed.family">family</label>
             <span class="grow" id="sfx-family" style="font: 600 13px var(--mono); color: var(--acc2);">—</span>
           </div>
           <div class="row">
@@ -226,7 +311,7 @@
 
   <footer>
     <div class="foot-in">
-      <span data-i18n-html="foot.credit">Effects from <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">pixelfx</a> by Patch and Hugo Duprez, MIT License.</span>
+      <span data-i18n-html="foot.credit">Effects from pixelfx by Patch and Hugo Duprez, MIT License.</span>
       <span data-i18n-html="foot.credits2"><a href="/credits/">credits &amp; licenses</a></span>
     </div>
   </footer>

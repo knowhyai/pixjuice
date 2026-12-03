@@ -169,8 +169,8 @@ test('advisor: malformed or out-of-range ?tune= tokens are rejected whole', () =
 });
 
 test('advisor: share URL replaces only the tune param and keeps hash and others', () => {
-  const url = buildShareUrl('https://pixjuice.pages.dev', '/feel/hit/', '?fx=slash&tune=old', '#screen-shake', '1-abc-4');
-  assert.equal(url, 'https://pixjuice.pages.dev/feel/hit/?fx=slash&tune=1-abc-4#screen-shake');
+  const url = buildShareUrl('https://pixelartvfx.com', '/feel/hit/', '?fx=slash&tune=old', '#screen-shake', '1-abc-4');
+  assert.equal(url, 'https://pixelartvfx.com/feel/hit/?fx=slash&tune=1-abc-4#screen-shake');
   const cleared = buildShareUrl('https://x.dev', '/feel/', '?tune=zzz', '', '');
   assert.equal(cleared, 'https://x.dev/feel/', 'empty token drops the param');
   assert.equal(TUNE_PARAM, 'tune');
@@ -234,12 +234,13 @@ test('advisor: generated code carries the demo side of the compare (repro tunes)
 
 // ---- problem entry links only to live routes --------------------------------------------
 
-test('advisor: /feel/ catalog cards link only to the six live recipes', () => {
+test('advisor: /feel/ catalog cards link only to the seven live recipes', () => {
   const html = fs.readFileSync('feel/index.html', 'utf8');
   const catalog = html.slice(html.indexOf('id="recipes"'), html.indexOf('feel-more'));
   assert.ok(catalog.length > 0, 'recipe catalog exists before the folded section');
   const hrefs = [...catalog.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs.sort(), ['/feel/boss-hp/', '/feel/camera/', '/feel/hit/', '/feel/jump/', '/feel/move/', '/feel/spring/'], 'exactly the six live recipes are linked');
+  // the six feel recipes plus the /game-feel/ sandbox (R4-C) — nothing invented
+  assert.deepEqual(hrefs.sort(), ['/feel/boss-hp/', '/feel/camera/', '/feel/hit/', '/feel/jump/', '/feel/move/', '/feel/spring/', '/game-feel/'], 'exactly the seven live recipes are linked');
   const upcoming = html.slice(html.indexOf('feel-upcoming'), html.indexOf('feel-domains'));
   assert.ok(upcoming.length > 0, 'notes remain below the live catalog');
   assert.equal(upcoming.indexOf('<a '), -1, 'not-yet-live problems must not link anywhere');

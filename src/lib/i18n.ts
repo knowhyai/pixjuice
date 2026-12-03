@@ -16,14 +16,9 @@ import fxEs from "./locales/fx-es.json";
 
 export type Locale = "en" | "zh" | "ja" | "ko" | "es";
 
-/** The picker's entries — labels are each language's native name, identical in every locale. */
-export const LOCALES: { code: Locale; native: string }[] = [
-  { code: "en", native: "English" },
-  { code: "zh", native: "简体中文" },
-  { code: "ja", native: "日本語" },
-  { code: "ko", native: "한국어" },
-  { code: "es", native: "Español" },
-];
+import { SITE_LOCALES as LOCALES } from "./site-header";
+
+export { LOCALES };
 
 const DICTS: Record<Locale, Partial<Dict>> = { en: EN, zh: ZH, ja: JA, ko: KO, es: ES };
 
@@ -37,12 +32,17 @@ const FX: Partial<Record<Locale, Record<string, FxEntry>>> = {
 };
 
 const STORAGE_KEY = "pixjuice-lang";
-const PREFIXED_PAGES = /^\/(templates|free-assets|free-resources|free-icons|feel|effects|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter)(\/|$)/;
+const PREFIXED_PAGES = /^\/(templates|free-assets|free-resources|free-icons|feel|game-feel|effects|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact)(\/|$)/;
 
 function detect(): Locale {
   const prefix = location.pathname.split("/")[1];
   if (["zh", "ja", "ko", "es"].includes(prefix)) return prefix as Locale;
-  if (PREFIXED_PAGES.test(location.pathname)) return "en";
+  if (location.pathname === "/" || PREFIXED_PAGES.test(location.pathname)) return "en";
+  if (location.pathname === "/sprite-sheet/" || location.pathname === "/pixel-art-upscaler/") {
+    const query = new URLSearchParams(location.search);
+    const language = LOCALES.find(({ code }) => code === query.get("handoff-lang"));
+    if (query.has("handoff") && language) return language.code;
+  }
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && saved in DICTS) return saved as Locale;
@@ -104,10 +104,31 @@ export function onLocaleChange(fn: Listener): void {
   listeners.add(fn);
 }
 
+/** Pages that exist in fewer languages than the picker offers can send the other picks somewhere
+ *  useful instead of a 404: return a URL to go to, or null to keep the default behaviour. */
+let localeFallback: ((next: Locale) => string | null) | null = null;
+export function setLocaleFallback(fn: (next: Locale) => string | null): void {
+  localeFallback = fn;
+}
+
 /** Navigate localized pages, preserving the query and hash, or translate in place. */
 export function setLocale(next: Locale): void {
   if (!(next in DICTS) || next === locale) return;
+  const fallback = localeFallback?.(next);
+  if (fallback) {
+    location.assign(fallback);
+    return;
+  }
   const path = location.pathname.replace(/^\/(zh|ja|ko|es)(?=\/)/, "");
+  if (path === "/") {
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      /* Navigation still works with storage disabled. */
+    }
+    location.assign((next === "en" ? "" : "/" + next) + path + location.search + location.hash);
+    return;
+  }
   if (PREFIXED_PAGES.test(path)) {
     location.assign((next === "en" ? "" : "/" + next) + path + location.search + location.hash);
     return;
@@ -157,6 +178,13 @@ export function applyStaticText(root: ParentNode = document): void {
   });
   root.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((e) => {
     e.setAttribute("aria-label", t(e.dataset.i18nAria!));
+  });
+  root.querySelectorAll<HTMLImageElement>("img[data-i18n-alt]").forEach((img) => {
+    img.setAttribute("alt", t(img.dataset.i18nAlt!));
+  });
+  // per-locale link targets, e.g. an effect landing page (en + zh) vs. the localized editor
+  root.querySelectorAll<HTMLElement>("[data-i18n-href]").forEach((e) => {
+    e.setAttribute("href", t(e.dataset.i18nHref!));
   });
   root.querySelectorAll<HTMLImageElement>("img[data-preview]").forEach((img) => {
     const name = img.dataset.preview;

@@ -16,6 +16,9 @@ import { createRoutingMiddleware } from "./scripts/preview-routing.mjs";
 //   /templates/<slug>/    one template demo page (gacha, save-load, settlement)
 //   /free-assets/         2D/3D asset library (free-assets/index.html)
 //   /free-assets/<id>/    one asset detail page per manifest entry (generated)
+//   /game-feel/           Game Feel sandbox: live hit-stop/shake/flash sliders + Godot/Unity/Phaser code
+//   /effects/<slug>/      one landing page per effect (stamped into dist/ after the build by
+//                         scripts/gen-effect-pages.mjs from the fxshell entry below; en + zh)
 //   /404.html             served by Cloudflare Pages for unknown routes
 
 // asset detail pages are generated from the manifest — pick them up dynamically
@@ -65,6 +68,10 @@ export default defineConfig({
         normalmap: "normal-map/index.html",
         upscaler: "pixel-art-upscaler/index.html",
         credits: "credits/index.html",
+        about: "about/index.html",
+        privacy: "privacy/index.html",
+        terms: "terms/index.html",
+        contact: "contact/index.html",
         templates: "templates/index.html",
         gacha: "templates/gacha/index.html",
         save: "templates/save-load/index.html",
@@ -73,6 +80,7 @@ export default defineConfig({
         resources: "free-resources/index.html",
         freeicons: "free-icons/index.html",
         feel: "feel/index.html",
+        gamefeel: "game-feel/index.html",
         feelhit: "feel/hit/index.html",
         feelcamera: "feel/camera/index.html",
         feelspring: "feel/spring/index.html",
@@ -80,6 +88,8 @@ export default defineConfig({
         feeljump: "feel/jump/index.html",
         feelboss: "feel/boss-hp/index.html",
         ...assetDetailInputs(),
+        // build shell for the 488 generated effect pages: carries the page module's hashed asset tags
+        fxshell: "src/pages/effect-page.shell.html",
         notfound: "404.html",
       },
       output: {

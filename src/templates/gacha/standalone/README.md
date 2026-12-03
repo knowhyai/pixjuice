@@ -103,7 +103,7 @@ The card pool and wheel keep their separate configuration and rules.
 All crate icons are original inline SVG. The ZIP bundles the matching chest
 sprites under `assets/chest-wood/` for the Semi-Realistic dark gold interface. Unzip and open index.html:
 no network connection is needed. Use the language selector for five languages.
-The source library remains at https://pixjuice.pages.dev/free-assets/ .
+The source library remains at https://pixelartvfx.com/free-assets/ .
 
 ## License
 
@@ -112,4 +112,4 @@ public domain, use in commercial games, no attribution required. The demo art
 is also CC0 1.0 Universal: commercial use, redistribution and resale without attribution.
 
 Typography: Cinzel and Cormorant (Latin, weight 500), bundled in fonts/ for offline use. Font software remains SIL OFL 1.1; see fonts/Cinzel-OFL.txt and fonts/Cormorant-OFL.txt. Sources: https://github.com/google/fonts/tree/main/ofl/cinzel and https://github.com/google/fonts/tree/main/ofl/cormorant .
-PixJuice wooden chest art is CC0 1.0 Universal, commercial use without attribution.
+PixelArtVFX wooden chest art is CC0 1.0 Universal, commercial use without attribution.

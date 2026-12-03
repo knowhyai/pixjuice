@@ -1,4 +1,4 @@
-/* PixJuice Stage Results engine. Vanilla JavaScript, CC0. */
+/* PixelArtVFX Stage Results engine. Vanilla JavaScript, CC0. */
 (function (root) {
   "use strict";
 

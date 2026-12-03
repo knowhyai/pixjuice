@@ -265,7 +265,7 @@ function edit(...field: MineFieldEdit) {
 }
 
 function translate() {
-  document.title = `${copy("title")} — PixJuice`;
+  document.title = `${copy("title")} — PixelArtVFX`;
   for (const element of document.querySelectorAll<HTMLElement>("[data-copy]")) {
     setText(element, copy(element.dataset.copy as CopyKey));
   }

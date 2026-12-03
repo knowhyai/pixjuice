@@ -31,7 +31,7 @@ type Copy = {
   names?: readonly string[];
 };
 
-export const BRAND = "PixJuice";
+export const BRAND = "PixelArtVFX";
 export const CC0 = "CC0 1.0";
 export const CREDIT_SITE = "www.kenney.nl";
 

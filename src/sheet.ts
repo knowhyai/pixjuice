@@ -22,6 +22,8 @@ import {
 } from "./lib/sheetlib";
 import { applyStaticText, getLocale, mountLangSwitcher, onLocaleChange, t } from "./lib/i18n";
 import { mountToolsMenu } from "./lib/navmenu";
+import { mountIncomingHandoff } from "./lib/tool-handoff-ui";
+import type { HandoffImage } from "./lib/tool-handoff";
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T;
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -105,17 +107,29 @@ function flashDropError(key: string): void {
   }, 4000);
 }
 
-async function loadFile(file: File): Promise<void> {
+let fileLoad = 0;
+async function loadFile(file: File, handoff?: HandoffImage): Promise<boolean> {
+  if (handoff && fileLoad > 0) return false;
+  const load = ++fileLoad;
+  if (!handoff) $("#sh-handoff").hidden = true;
   if (!file.type.startsWith("image/")) {
     flashDropError("sheet.dropBadType");
-    return;
+    return false;
   }
   let bmp: ImageBitmap;
   try {
     bmp = await createImageBitmap(file);
   } catch {
     flashDropError("sheet.dropBadDecode");
-    return;
+    return false;
+  }
+  if (load !== fileLoad) {
+    bmp.close();
+    return false;
+  }
+  if (handoff && (bmp.width !== handoff.cols * handoff.cellW || bmp.height !== handoff.rows * handoff.cellH)) {
+    bmp.close();
+    return false;
   }
   const cv = el("canvas", { width: bmp.width, height: bmp.height });
   const ctx = cv.getContext("2d", { willReadFrequently: true })!;
@@ -125,28 +139,37 @@ async function loadFile(file: File): Promise<void> {
   srcCtx = ctx;
   base = sanitizeBase(file.name);
 
-  const imgData = ctx.getImageData(0, 0, cv.width, cv.height);
-  const det = detectGrid(imgData);
-  if (det.grid) {
-    grid = det.grid;
-    setSliceNote(t("sheet.autoOk", { cols: det.grid.cols, rows: det.grid.rows, w: det.grid.cellW, h: det.grid.cellH }));
-  } else {
+  let packCols: number;
+  if (handoff) {
     grid = {
-      mode: "cells",
-      cellW: cv.width,
-      cellH: cv.height,
-      cols: 1,
-      rows: 1,
-      offsetX: 0,
-      offsetY: 0,
-      spacingX: 0,
-      spacingY: 0,
+      mode: "cells", cellW: handoff.cellW, cellH: handoff.cellH, cols: handoff.cols, rows: handoff.rows,
+      offsetX: 0, offsetY: 0, spacingX: 0, spacingY: 0,
     };
-    setSliceNote(t("sheet.autoFail"));
+    packCols = grid.cols;
+    setSliceNote("");
+    fpsIn.value = String(handoff.fps);
+    fpsIn.dispatchEvent(new Event("input"));
+    loop = handoff.loop;
+    $("#sh-loop").setAttribute("aria-pressed", String(loop));
+    pingpong = false;
+    $("#sh-pp").setAttribute("aria-pressed", "false");
+  } else {
+    const imgData = ctx.getImageData(0, 0, cv.width, cv.height);
+    const det = detectGrid(imgData);
+    if (det.grid) {
+      grid = det.grid;
+      setSliceNote(t("sheet.autoOk", { cols: grid.cols, rows: grid.rows, w: grid.cellW, h: grid.cellH }));
+    } else {
+      grid = {
+        mode: "cells", cellW: cv.width, cellH: cv.height, cols: 1, rows: 1,
+        offsetX: 0, offsetY: 0, spacingX: 0, spacingY: 0,
+      };
+      setSliceNote(t("sheet.autoFail"));
+    }
+    packCols = det.grid?.cols ?? 8;
   }
 
-  // sensible starting dials for the detected cell size
-  $<HTMLInputElement>("#sh-packcols").value = String(Math.max(1, Math.min(24, det.grid?.cols ?? 8)));
+  $<HTMLInputElement>("#sh-packcols").value = String(Math.max(1, Math.min(24, packCols)));
   smallCells = grid.cellW <= 48 && grid.cellH <= 48;
   $<HTMLSelectElement>("#sh-scale").value = smallCells ? "4" : "2";
   $<HTMLSelectElement>("#sh-gscale").value = smallCells ? "2" : "1";
@@ -156,9 +179,11 @@ async function loadFile(file: File): Promise<void> {
   $("#sh-tool").hidden = false;
   drawSheet();
   syncInputsFromGrid();
-  reslice();
+  reslice(handoff?.frameCount);
   playing = true;
   playBtn.textContent = t("ed.pause");
+  playBtn.setAttribute("aria-pressed", "true");
+  return true;
 }
 
 $("#sh-browse").addEventListener("click", () => fileInput.click());
@@ -549,9 +574,10 @@ $("#sh-scale").addEventListener("change", function (this: HTMLSelectElement) {
 
 // ---- re-slice (the single funnel that rebuilds frames after any grid change) ----
 
-function reslice(): void {
+function reslice(limit?: number): void {
   if (!src) return;
-  items = sliceSheet(src.width, src.height, grid).map((frame) => ({ frame, on: true }));
+  const frames = sliceSheet(src.width, src.height, grid);
+  items = frames.slice(0, limit ?? frames.length).map((frame) => ({ frame, on: true }));
   order = items.map((_, i) => i);
   rebuildSeq();
   pos = 0;
@@ -716,3 +742,5 @@ mountLangSwitcher();
 mountToolsMenu();
 if (getLocale() !== "en") document.title = t("title.sheet");
 onLocaleChange(refreshTexts);
+
+mountIncomingHandoff("sheet", $("#sh-handoff"), loadFile);

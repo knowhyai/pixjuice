@@ -179,7 +179,7 @@ function localize(): void {
   document.querySelectorAll<HTMLElement>("[data-envelope]").forEach((node) => {
     node.textContent = strings[node.dataset.envelope as StringKey];
   });
-  document.title = `${strings.title} — PixJuice`;
+  document.title = `${strings.title} — PixelArtVFX`;
   setStatus(status);
   refresh();
 }

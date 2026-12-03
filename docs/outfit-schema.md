@@ -1,4 +1,4 @@
-# PixJuice 自动换装数据格式（meta.json）
+# PixelArtVFX 自动换装数据格式（meta.json）
 
 版本：`schema_version: 1`
 状态：已冻结，供网站实现、占位演示，以及宝箱 / 骑士产线按此出数。若要改字段，升到 v2，不要静默破坏 v1。

@@ -29,3 +29,12 @@ import './weapon-switch.test.mjs';
 import './reload.test.mjs';
 import './typewriter.test.mjs';
 import './free-icons.test.mjs';
+import './editor-r3.test.mjs';
+
+import "./editor-r4a.test.mjs";
+
+import "./effect-pages.test.mjs";
+import "./batch-export.test.mjs";
+import "./game-feel.test.mjs";
+
+import "./adsense.test.mjs";

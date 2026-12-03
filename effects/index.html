@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pixel effects library – PixJuice</title>
+  <title>Pixel effects library – PixelArtVFX</title>
   <meta name="description" content="Browse 244 pixel effects from pixelfx (MIT). Open an effect to preview, recolor and export sprite sheets, GIFs or sound.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="PixJuice">
+  <meta property="og:site_name" content="PixelArtVFX">
   <meta property="og:title" content="Pixel effects library">
   <meta property="og:description" content="Browse 244 pixel effects from pixelfx (MIT). Open an effect to preview, recolor and export sprite sheets, GIFs or sound.">
-  <meta property="og:image" content="https://pixjuice.pages.dev/og.png">
+  <meta property="og:image" content="https://pixelartvfx.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0a10">
 </head>
 <body>
   <header class="head">
     <div class="head-in">
-      <a class="brand" href="/" aria-label="PixJuice home">
+      <a class="brand" href="/" aria-label="PixelArtVFX home">
         <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-hidden="true">
           <rect width="16" height="16" fill="#0b0a10"/>
           <rect x="7" y="1" width="2" height="2" fill="#ff4d6d"/>
@@ -33,7 +33,7 @@
           <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
         </svg>
         <div>
-          <h1>Pix<em>Juice</em></h1>
+          <span class="brand-name">PixelArt<em>VFX</em></span>
           <p class="sub" data-i18n-html="home.subtitle"><b>Pixel Art VFX Maker</b> — recolor, preview &amp; export sprite sheets for 244 game effects. Free, in your browser.</p>
         </div>
       </a>
@@ -49,42 +49,109 @@
           <option value="es">Español</option>
         </select>
         <details class="tools">
-          <summary data-i18n="nav.tools">tools ▾</summary>
+          <summary data-i18n="nav.tools">Tools ▾</summary>
           <div class="tools-menu">
-            <a href="/image-to-pixel-art/" data-i18n="nav.pixel">image → pixel art</a>
-            <a href="/normal-map/" data-i18n="nav.normal">normal map</a>
-            <a href="/pixel-art-upscaler/" data-i18n="nav.upscale">upscaler</a>
-            <a href="/sprite-sheet/" data-i18n="nav.sheet">sprite sheet</a>
-            <a href="/editor/" data-i18n="nav.editor">effects editor</a>
-            <a href="/templates/" data-i18n="nav.templates">game templates</a>
-            <a href="/free-assets/" data-i18n="nav.assets">free assets</a>
+            <a href="/image-to-pixel-art/" data-i18n="nav.pixel">Image → Pixel Art</a>
+            <a href="/normal-map/" data-i18n="nav.normal">Normal Map</a>
+            <a href="/pixel-art-upscaler/" data-i18n="nav.upscale">Pixel Upscaler</a>
+            <a href="/sprite-sheet/" data-i18n="nav.sheet">Sprite Sheet &amp; GIF</a>
+            <a href="/editor/" data-i18n="nav.editor">Effects Editor</a>
+            <a href="/templates/" data-i18n="nav.templates">Templates</a>
+            <a href="/free-assets/" data-i18n="nav.assets">Free Assets</a>
             <a href="/free-resources/" data-i18n="fr.h1">More free game assets</a>
           </div>
         </details>
-        <a href="/credits/" data-i18n="nav.credits">credits</a>
+        <a href="/credits/" data-i18n="nav.credits">Credits</a>
       </nav>
     </div>
   </header>
 
-  <section class="home-band" aria-labelledby="effects-title">
-    <h1 id="effects-title" data-i18n="effects.h1">Pixel effects library</h1>
-    <p class="lede" data-i18n="effects.lede">Browse 244 pixel effects from pixelfx (MIT). Open an effect to preview, recolor and export sprite sheets, GIFs or sound.</p>
+  <section class="effects-hero" aria-labelledby="effects-title">
+    <div class="effects-hero-in">
+      <div class="effects-hero-copy">
+        <h1 id="effects-title" data-i18n="effects.h1">Pixel effects library</h1>
+        <p class="lede" data-i18n="effects.lede">Browse 244 pixel effects from pixelfx (MIT). Open an effect to preview, recolor and export sprite sheets, GIFs or sound.</p>
+      </div>
+      <div class="effects-hero-controls">
+        <button id="sidebar-toggle" class="btn sidebar-toggle" type="button" aria-expanded="true" aria-controls="effects">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M7.5 3.5v13"/></svg>
+          <span id="sidebar-toggle-label" data-i18n="effects.sidebarHide">Hide sidebar</span>
+        </button>
+      </div>
+    </div>
   </section>
-  <div class="bar" id="effects">
-    <div class="bar-in">
-      <div class="chips" id="chips" role="toolbar" aria-label="Effect categories" data-i18n-aria="home.catsAria"></div>
-      <input id="q" type="search" placeholder="search 244 effects…  ( / )" aria-label="Search effects" data-i18n-ph="home.searchPh" data-i18n-aria="home.searchAria" autocomplete="off">
-      <button id="cat-toggle" class="cat-toggle" type="button" aria-expanded="false" aria-controls="chips">categories ▾</button>
+
+  <div class="effects-shell" id="effects-shell">
+    <aside class="bar effects-sidebar" id="effects" aria-label="Effect categories" data-i18n-aria="home.catsAria">
+      <div class="bar-in">
+        <div class="effects-search-row">
+          <input id="q" type="search" placeholder="search 244 effects…  ( / )" aria-label="Search effects" data-i18n-ph="home.searchPh" data-i18n-aria="home.searchAria" autocomplete="off">
+          <button id="cat-toggle" class="cat-toggle" type="button" aria-expanded="false" aria-controls="chips">categories ▾</button>
+        </div>
+        <div class="chips" id="chips" role="toolbar" aria-label="Effect categories" data-i18n-aria="home.catsAria"></div>
+      </div>
+    </aside>
+
+    <div class="effects-content">
+      <div class="effects-status" id="effects-status">
+        <span id="effects-count" class="effects-count" role="status"></span>
+        <span class="effects-status-tools">
+          <button id="batch-toggle" class="effects-reset batch-toggle" type="button" aria-pressed="false" aria-controls="batch-bar" data-i18n="batch.toggle">Batch export</button>
+          <button id="effects-reset" class="effects-reset" type="button" hidden data-i18n="effects.clearFilter">Reset</button>
+        </span>
+      </div>
+      <div class="batch-bar" id="batch-bar" hidden aria-label="Batch export" data-i18n-aria="batch.title">
+        <span class="batch-count" id="batch-count" role="status"></span>
+        <span class="batch-actions">
+          <button id="batch-select-filtered" class="btn" type="button" data-i18n="batch.selectFiltered">Select all filtered</button>
+          <button id="batch-select-fav" class="btn" type="button" data-i18n="batch.selectFav">Select favorites</button>
+          <button id="batch-clear" class="btn" type="button" data-i18n="batch.clear">Clear</button>
+          <button id="batch-open" class="btn primary" type="button" data-i18n="batch.export">Export ZIP…</button>
+        </span>
+        <span class="batch-note" id="batch-note" role="status"></span>
+      </div>
+      <main class="grid-main" id="grid"></main>
+      <p class="empty" id="none" hidden data-i18n-html="home.empty">Nothing matches that. Try <b>fire</b>, <b>slash</b> or <b>loop</b>.</p>
     </div>
   </div>
 
-
-  <main class="grid-main" id="grid"></main>
-  <p class="empty" id="none" hidden data-i18n-html="home.empty">Nothing matches that. Try <b>fire</b>, <b>slash</b> or <b>loop</b>.</p>
+  <dialog class="batch-dialog" id="batch-dialog" aria-labelledby="batch-title">
+    <div class="batch-dialog-in">
+      <h2 id="batch-title" data-i18n="batch.title">Batch export</h2>
+      <p class="batch-summary" id="batch-summary"></p>
+      <fieldset class="batch-group">
+        <legend data-i18n="batch.palette">Palette</legend>
+        <label><input type="radio" name="batch-pal" value="default" checked><span data-i18n="batch.palDefault">Keep each effect's own colors</span></label>
+        <label><input type="radio" name="batch-pal" value="preset"><span data-i18n="batch.palPreset">Preset ramp</span>
+          <select id="batch-preset" class="batch-select" aria-label="Preset ramp" data-i18n-aria="batch.palPreset"></select></label>
+        <label id="batch-personal-label"><input type="radio" name="batch-pal" value="personal"><span data-i18n="batch.palPersonal">Personal palette</span>
+          <select id="batch-personal" class="batch-select" aria-label="Personal palette" data-i18n-aria="batch.palPersonal"></select></label>
+        <p class="batch-note" id="batch-pal-empty" hidden><span data-i18n="batch.palEmpty">No saved palettes yet — save one in the editor.</span> <a id="batch-pal-save" href="/editor/" data-i18n="batch.palSave">Open the editor</a></p>
+        <div class="batch-swatches" id="batch-swatches" hidden aria-hidden="true"></div>
+      </fieldset>
+      <fieldset class="batch-group">
+        <legend data-i18n="batch.formats">Include</legend>
+        <label><input type="checkbox" id="batch-fmt-png" checked disabled><span data-i18n="batch.fmtPng">PNG sprite sheet (always)</span></label>
+        <label><input type="checkbox" id="batch-fmt-aseprite" checked><span data-i18n="batch.fmtAseprite">Aseprite JSON</span></label>
+        <label><input type="checkbox" id="batch-fmt-godot"><span data-i18n="batch.fmtGodot">Godot 4 .tres</span></label>
+        <label><input type="checkbox" id="batch-fmt-phaser"><span data-i18n="batch.fmtPhaser">Phaser 3 atlas JSON</span></label>
+      </fieldset>
+      <p class="batch-note" id="batch-move-note" hidden></p>
+      <div class="batch-progress" id="batch-progress" hidden>
+        <progress id="batch-progress-bar" max="100" value="0"></progress>
+        <span id="batch-progress-text" role="status" aria-live="polite"></span>
+      </div>
+      <p class="batch-status" id="batch-status" role="status" aria-live="polite"></p>
+      <div class="batch-buttons">
+        <button class="btn" id="batch-cancel" type="button" data-i18n="batch.close">Close</button>
+        <button class="btn primary" id="batch-run" type="button" data-i18n="batch.run">Export ZIP</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer>
     <div class="foot-in">
-      <span data-i18n-html="foot.credit">Effects from <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">pixelfx</a> by Patch and Hugo Duprez, MIT License.</span>
+      <span data-i18n-html="foot.credit">Effects from pixelfx by Patch and Hugo Duprez, MIT License.</span>
       <span data-i18n-html="foot.home2"><a href="/credits/">credits &amp; licenses</a> · made for indie game devs</span>
     </div>
   </footer>

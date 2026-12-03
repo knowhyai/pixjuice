@@ -198,7 +198,7 @@ function localize() {
   for (const item of document.querySelectorAll<HTMLElement>("[data-reload]")) {
     item.textContent = copy[item.dataset.reload as ReloadString];
   }
-  document.title = copy.title + " — PixJuice";
+  document.title = copy.title + " — PixelArtVFX";
   renderRecipe();
   renderStatus();
   renderPlayhead();

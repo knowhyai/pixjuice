@@ -1,0 +1,31 @@
+const tools = [
+  ["/effects/", "legal.footerEffects"],
+  ["/game-feel/", "legal.footerFeel"],
+  ["/sprite-sheet/", "nav.sheet"],
+  ["/image-to-pixel-art/", "nav.pixel"],
+  ["/pixel-art-upscaler/", "nav.upscale"],
+  ["/normal-map/", "nav.normal"],
+];
+
+const legal = [
+  ["/about/", "legal.about.h1"],
+  ["/contact/", "legal.contact.h1"],
+  ["/privacy/", "legal.privacy.h1"],
+  ["/terms/", "legal.terms.h1"],
+  ["/credits/", "nav.credits"],
+];
+
+function escapeHtml(text: string): string {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
+export function renderSiteFooter(locale: string, t: (key: string) => string): string {
+  const prefix = locale === "en" ? "" : `/${locale}`;
+  const links = (items: string[][]) =>
+    items.map(([path, key]) => `<a href="${prefix}${path}">${escapeHtml(t(key))}</a>`).join("");
+  return `<div class="brand-footer" data-site-footer="true">
+    <a class="foot-wordmark" href="${prefix}/">PixelArt<span>VFX</span></a>
+    <nav class="foot-tools" aria-label="${escapeHtml(t("nav.tools"))}">${links(tools)}</nav>
+    <nav class="foot-legal" aria-label="${escapeHtml(t("legal.footerLabel"))}">${links(legal)}</nav>
+  </div>`;
+}

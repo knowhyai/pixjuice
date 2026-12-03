@@ -13,7 +13,7 @@ from PIL import Image
 W, H = 1200, 630
 BG = "#0b0a10"        # site background
 INK = "#f4f2fb"       # near-white text
-ACCENT = "#ff4d6d"    # brand accent (PixJuice half of the logo)
+ACCENT = "#ff4d6d"    # brand accent (PixelArtVFX half of the logo)
 ACCENT_DARK = "#d63a58"
 PINK_HI = "#ffd9e0"   # droplet highlight
 CYAN = "#4cd7ff"      # sparkle cyan (favicon sparks)
@@ -21,7 +21,7 @@ DIM = "#a9a4bd"       # subtitle gray
 FAINT = "#6f6a85"     # footer-line gray
 TEXTURE = "#12101a"   # background dither
 
-# The PixJuice mark from the header SVG / favicon (16x16): (x, y, w, h, color).
+# The PixelArtVFX mark from the header SVG / favicon (16x16): (x, y, w, h, color).
 MARK = [
     (7, 1, 2, 2, ACCENT),
     (6, 3, 4, 2, ACCENT),
@@ -138,9 +138,9 @@ def main():
 
     # Right block: title / subtitle / tagline, left-aligned at x=500.
     tx = 500
-    # PIXJUICE — PIX in ink, JUICE in accent; scale 12 (60x84 per glyph).
-    text(img, tx, 190, 12, "PIX", lambda _: INK)
-    text(img, tx + text_width(12, 3) + 12 * 2, 190, 12, "JUICE", lambda _: ACCENT)
+    # PIXELARTVFX, split at the accent.
+    text(img, tx, 190, 9, "PIXELART", lambda _: INK)
+    text(img, tx + text_width(9, 8) + 9, 190, 9, "VFX", lambda _: ACCENT)
     # Accent underline tucked under the title.
     img.paste(ACCENT, (tx, 296, tx + 36, 299))
     img.paste(ACCENT_DARK, (tx + 36, 296, tx + 48, 299))

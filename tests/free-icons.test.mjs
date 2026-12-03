@@ -51,7 +51,7 @@ test("icon directory ships 12 visible, categorized cards with official and licen
       assert.equal(license, "https://kenney.nl/support");
     }
   }
-  const nav = read("src/lib/navmenu.ts");
+  const nav = read("src/lib/site-header.ts");
   assert.match(nav, /"\/free-resources\/",\s*"\/free-icons\/"/);
   assert.match(nav, /"fr.h1", "nav.freeIcons"/);
   for (const page of ["free-assets", "free-resources"]) {

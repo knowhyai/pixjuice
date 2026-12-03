@@ -10,6 +10,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Keep old links to the outfit guides working after canonicalizing their URLs.
+export const GUIDE_REDIRECTS = new Map(["godot", "unity"].map((engine) => [
+  `/guides/outfits-${engine}.html`, `/guides/outfits-${engine}/`,
+]));
+
 const hasExtension = (pathname) => pathname.split('/').pop().includes('.');
 
 // Resolve a URL path against a dist tree. `exists` takes a slashed directory
@@ -19,6 +24,8 @@ const hasExtension = (pathname) => pathname.split('/').pop().includes('.');
 export function resolveRoute(pathname, exists) {
   // English is the unprefixed default locale: every /en URL is a mistaken
   // prefix and canonicalizes in a single hop, slash included.
+  const guide = GUIDE_REDIRECTS.get(pathname);
+  if (guide && exists(guide)) return { type: 'redirect', location: guide };
   const isEn = pathname === '/en' || pathname.startsWith('/en/');
   const target = isEn ? pathname.slice(3) || '/' : pathname;
   const needsSlash = target !== '/' && !target.endsWith('/') && exists(`${target}/`);

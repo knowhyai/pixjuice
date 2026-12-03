@@ -1,5 +1,5 @@
 // Ambient declarations for the pixelfx library (plain JS, no upstream types).
-// Mirrors the parts of https://github.com/patch-gg/pixelfx that PixJuice uses.
+// Mirrors the parts of https://github.com/patch-gg/pixelfx that PixelArtVFX uses.
 
 declare module "pixelfx" {
   /** An effect's metadata block: every file in src/fx exports one. */

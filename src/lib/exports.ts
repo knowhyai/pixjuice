@@ -3,10 +3,14 @@
 
 import { createFrame, clearFrame, createFx, composite, actTiming } from "pixelfx";
 import type { Frame, FxOptions } from "pixelfx";
+import { zlibSync } from "fflate";
+import { crc32 } from "./crc32";
+import { sheetFrame, sheetLayout } from "./sheet-layout";
 import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { frameCount, isScreen, type CatalogEntry } from "./fxinfo";
 import type { PlayerStyle } from "./player";
-import { placement } from "./player";
+import { placement, type Player } from "./player";
+import { SITE_URL } from "./site";
 
 export interface RenderedFrames {
   w: number;
@@ -53,8 +57,10 @@ function edgeFade(f: Frame, E = 8) {
   }
 }
 
-/** The effect alone on transparency, like upstream renderFrames with margin 0. */
-export function renderBareFrames(entry: CatalogEntry, style: PlayerStyle): RenderedFrames {
+/** The effect alone on transparency, frame by frame, like upstream renderFrames with margin 0 —
+ *  the one renderer behind the sheet, GIF, APNG, engine and batch exports. Draining it gives
+ *  RenderedFrames (renderBareFrames); the batch export pulls it with awaits so the page stays responsive. */
+export function* bareFrames(entry: CatalogEntry, style: PlayerStyle): Generator<Uint8ClampedArray, RenderedFrames> {
   const meta = entry.meta;
   const [w, h] = meta.size;
   const [ox, oy] = meta.origin;
@@ -69,9 +75,19 @@ export function renderBareFrames(entry: CatalogEntry, style: PlayerStyle): Rende
     clearFrame(bare);
     inst.draw(bare);
     if (fade) edgeFade(bare);
-    frames.push(composite(bare, new Uint8ClampedArray(w * h * 4), null) as Uint8ClampedArray);
+    const rgba = composite(bare, new Uint8ClampedArray(w * h * 4), null) as Uint8ClampedArray;
+    frames.push(rgba);
+    yield rgba;
   }
   return { w, h, fps, n, frames };
+}
+
+/** The effect alone on transparency, every frame at once. */
+export function renderBareFrames(entry: CatalogEntry, style: PlayerStyle): RenderedFrames {
+  const frames = bareFrames(entry, style);
+  let step = frames.next();
+  while (!step.done) step = frames.next();
+  return step.value;
 }
 
 /** One bare frame at a given effect time (snapped to the frame grid), for the single-frame export. */
@@ -91,6 +107,18 @@ export function renderBareFrameAt(entry: CatalogEntry, style: PlayerStyle, t: nu
   return composite(bare, new Uint8ClampedArray(w * h * 4), null) as Uint8ClampedArray;
 }
 
+/** Action previews include wind-up, hit stops, shake, and the actor. Export the actual displayed bitmap. */
+export function exportCurrentFrame(player: Player, effectTime: number): Promise<Blob> {
+  if (player.entry.mod.act) return canvasToBlob(player.canvas);
+  const cv = document.createElement("canvas");
+  const [w, h] = player.entry.meta.size;
+  cv.width = w;
+  cv.height = h;
+  const pixels = renderBareFrameAt(player.entry, player.style, effectTime);
+  cv.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(pixels), w, h), 0, 0);
+  return canvasToBlob(cv);
+}
+
 /** Aseprite-style JSON sidecar, the same shape as upstream tools/render.mjs --sheet. */
 export function sheetJson(
   entry: CatalogEntry,
@@ -99,8 +127,7 @@ export function sheetJson(
   style: PlayerStyle,
 ): unknown {
   const { w, h, fps, n, frames } = r;
-  const cols = Math.min(n, Math.max(1, Math.ceil(Math.sqrt((n * h) / w))));
-  const rows = Math.ceil(n / cols);
+  const grid = sheetLayout(w, h, n);
   const m = entry.meta;
   const tag = entry.id.split("/")[1];
   const json: {
@@ -108,11 +135,9 @@ export function sheetJson(
     meta: Record<string, unknown>;
   } = { frames: [], meta: {} };
   frames.forEach((_, i) => {
-    const x = (i % cols) * w;
-    const y = Math.floor(i / cols) * h;
     json.frames.push({
       filename: `${tag} ${i}`,
-      frame: { x, y, w, h },
+      frame: sheetFrame(grid, i),
       rotated: false,
       trimmed: false,
       spriteSourceSize: { x: 0, y: 0, w, h },
@@ -126,7 +151,7 @@ export function sheetJson(
     version: "1",
     image: imageName,
     format: "RGBA8888",
-    size: { w: cols * w, h: rows * h },
+    size: { w: grid.width, h: grid.height },
     scale: "1",
     frameTags: [{ name: tag, from: 0, to: n - 1, direction: "forward" }],
     pixelfx: {
@@ -137,13 +162,13 @@ export function sheetJson(
       frames: n,
       frameSize: [w, h],
       pivot: m.origin,
-      columns: cols,
+      columns: grid.cols,
       ...(act ? { act } : {}),
     },
-    // what PixJuice had dialed in when the sheet was exported
+    // what PixelArtVFX had dialed in when the sheet was exported
     pixjuice: {
-      app: "PixJuice",
-      url: "https://pixjuice.pages.dev",
+      app: "PixelArtVFX",
+      url: SITE_URL,
       category: entry.cat,
       palette: style.palette ?? entry.meta.options?.palette ?? null,
       seed: style.seed ?? entry.meta.options?.seed ?? null,
@@ -157,15 +182,15 @@ export function sheetJson(
 /** Pack rendered frames into a transparent sprite-sheet canvas. */
 export function sheetCanvas(r: RenderedFrames): HTMLCanvasElement {
   const { w, h, n, frames } = r;
-  const cols = Math.min(n, Math.max(1, Math.ceil(Math.sqrt((n * h) / w))));
-  const rows = Math.ceil(n / cols);
+  const grid = sheetLayout(w, h, n);
   const cv = document.createElement("canvas");
-  cv.width = cols * w;
-  cv.height = rows * h;
+  cv.width = grid.width;
+  cv.height = grid.height;
   const ctx = cv.getContext("2d")!;
   frames.forEach((f, i) => {
     const img = new ImageData(new Uint8ClampedArray(f), w, h);
-    ctx.putImageData(img, (i % cols) * w, Math.floor(i / cols) * h);
+    const { x, y } = sheetFrame(grid, i);
+    ctx.putImageData(img, x, y);
   });
   return cv;
 }
@@ -223,6 +248,74 @@ export async function buildGif(
   }
   gif.finish();
   return new Blob([gif.bytes() as unknown as BlobPart], { type: "image/gif" });
+}
+
+function pngChunk(name: string, data: Uint8Array): Uint8Array<ArrayBuffer> {
+  const bytes = new Uint8Array(12 + data.length);
+  const view = new DataView(bytes.buffer);
+  view.setUint32(0, data.length);
+  bytes.set(new TextEncoder().encode(name), 4);
+  bytes.set(data, 8);
+  view.setUint32(8 + data.length, crc32(bytes.subarray(4, 8 + data.length)));
+  return bytes;
+}
+
+/** Full-frame APNG in RGBA8. SOURCE blending replaces every pixel, including transparency. */
+export async function buildApng(
+  r: RenderedFrames,
+  scale = 2,
+  loop = true,
+  onProgress?: (done: number, total: number) => void,
+): Promise<Blob> {
+  const width = r.w * scale;
+  const height = r.h * scale;
+  const header = new Uint8Array(13);
+  const ihdr = new DataView(header.buffer);
+  ihdr.setUint32(0, width);
+  ihdr.setUint32(4, height);
+  header.set([8, 6], 8); // 8 bits per channel, truecolor + alpha
+  const animation = new Uint8Array(8);
+  const actl = new DataView(animation.buffer);
+  actl.setUint32(0, r.n);
+  actl.setUint32(4, loop ? 0 : 1);
+  const chunks = [
+    Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10),
+    pngChunk("IHDR", header),
+    pngChunk("acTL", animation),
+  ];
+
+  let sequence = 0;
+  const rowBytes = width * 4;
+  const scanlines = new Uint8Array((rowBytes + 1) * height);
+  for (let i = 0; i < r.n; i++) {
+    const control = new Uint8Array(26);
+    const fctl = new DataView(control.buffer);
+    fctl.setUint32(0, sequence++);
+    fctl.setUint32(4, width);
+    fctl.setUint32(8, height);
+    // Use exact fractional seconds at the catalog's integer frame rates.
+    fctl.setUint16(20, 1);
+    fctl.setUint16(22, r.fps);
+    chunks.push(pngChunk("fcTL", control));
+
+    const rgba = upscale(r.frames[i], r.w, r.h, scale);
+    for (let y = 0; y < height; y++) {
+      scanlines.set(rgba.subarray(y * rowBytes, (y + 1) * rowBytes), y * (rowBytes + 1) + 1);
+    }
+    const compressed = zlibSync(scanlines, { level: 3 });
+    if (i === 0) {
+      chunks.push(pngChunk("IDAT", compressed));
+    } else {
+      const frame = new Uint8Array(4 + compressed.length);
+      new DataView(frame.buffer).setUint32(0, sequence++);
+      frame.set(compressed, 4);
+      chunks.push(pngChunk("fdAT", frame));
+    }
+    onProgress?.(i + 1, r.n);
+    if (i % 4 === 3) await new Promise((res) => setTimeout(res, 0));
+  }
+  chunks.push(pngChunk("IEND", new Uint8Array(0)));
+  return new Blob(chunks, { type: "image/png" });
 }
 
 /** Save a blob as a download. */

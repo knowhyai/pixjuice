@@ -128,7 +128,7 @@ function render(): void {
 
 function localize(): void {
   applyStaticText(document);
-  document.title = `${t("camera.h1")} – PixJuice`;
+  document.title = `${t("camera.h1")} – PixelArtVFX`;
   render();
 }
 

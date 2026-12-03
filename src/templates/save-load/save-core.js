@@ -1,4 +1,4 @@
-/* PixJuice save/load template — core engine (vanilla, zero deps, DOM-free).
+/* PixelArtVFX save/load template — core engine (vanilla, zero deps, DOM-free).
    Ships inside the downloadable ZIP as js/save-core.js (classic script) and is
    side-effect imported by the site demo, so site and ZIP run the same tested
    code. Exposes one global: PixSave.
@@ -126,7 +126,7 @@
       return { ok: false, error: "not valid JSON" };
     }
     var clean = sanitize(parsed);
-    if (!clean) return { ok: false, error: "not a PixJuice save (wrong shape or version)" };
+    if (!clean) return { ok: false, error: "not a PixelArtVFX save (wrong shape or version)" };
     return { ok: true, entry: clean };
   }
 
