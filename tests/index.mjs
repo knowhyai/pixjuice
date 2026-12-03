@@ -40,3 +40,5 @@ import "./game-feel.test.mjs";
 import "./adsense.test.mjs";
 
 import "./r2.test.mjs";
+
+import "./dungeon-props.test.mjs";

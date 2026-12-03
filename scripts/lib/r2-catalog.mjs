@@ -71,8 +71,8 @@ export function renderCatalog(kind, { lang, lookup, esc, manifest, isPublicListi
     const path = asset.glb?.lod0 || Object.values(asset.sprites || {})[0];
     props.push(card({
       category: "props", href: `/free-assets/${id}/`, title: isChest ? t("v3.product") : asset.titleKey ? t(asset.titleKey) : esc(asset.name[lang] || asset.name.en),
-      description: isChest ? t("r2.chestInfo") : asset.descriptionKey ? t(asset.descriptionKey) : t("r2.props"),
-      picture: media(`/free-assets/${asset.thumb}`, "sprite"),
+      description: isChest ? t("r2.chestInfo") : asset.icon ? esc(asset.summary[lang]) : asset.descriptionKey ? t(asset.descriptionKey) : t("r2.props"),
+      picture: media(`/free-assets/${asset.catalog_thumb || asset.thumb}`, (asset.icon || asset.catalog_thumb) ? "" : "sprite"),
       meta: [esc(asset.license.id), ...(asset.glb ? ["GLB"] : []), ...(asset.sprites ? ["PNG"] : [])],
       inline: true, cta: t("r2.preview"), download: path ? `/free-assets/${path}` : "",
     }));

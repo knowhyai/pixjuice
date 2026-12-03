@@ -49,6 +49,36 @@ function extOf(path: string): string {
 (async () => {
   const root = document.getElementById("asset-root");
   if (!root) return;
+  const propHost = root.querySelector<HTMLElement>("[data-prop-model]");
+  if (propHost) {
+    const zip = root.querySelector<HTMLButtonElement>("[data-prop-zip]");
+    const status = root.querySelector<HTMLElement>(".prop-download-status");
+    if (zip && status) {
+      zip.disabled = false;
+      zip.onclick = async () => {
+        zip.disabled = true;
+        status.textContent = "";
+        try {
+          const entries = await Promise.all([...root.querySelectorAll<HTMLAnchorElement>("a[data-bytes], a[data-prop-license]")].map(async link => {
+            const response = await fetch(link.href);
+            if (!response.ok) throw Error(`Download failed: ${response.status}`);
+            const path = new URL(link.href).pathname.split("/realistic/")[1];
+            return { name: path, data: new Uint8Array(await response.arrayBuffer()) };
+          }));
+          const url = URL.createObjectURL(makeZip(entries));
+          el("a", { href: url, download: `${zip.dataset.propZip}.zip` }).click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch {
+          status.textContent = t("fa.loadErr");
+        } finally {
+          zip.disabled = false;
+        }
+      };
+    }
+    const { mountPropPreview } = await import("../lib/assets/prop-preview");
+    await mountPropPreview(propHost);
+    return;
+  }
   const id = decodeURIComponent(location.pathname.replace(/\/+$/, "").split("/").pop() || "");
 
   let assets: FaAsset[];
