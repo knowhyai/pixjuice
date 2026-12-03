@@ -1,0 +1,7 @@
+{
+ "en": ["Roguelike Upgrade Draft","Level","Choose one upgrade","Attack","Health","Speed","Common","Rare","Epic","Legendary","Tempered Blade","Bulwark","Fleet Step","Blood Moon","Iron Heart","Comet Boots","Glass Edge","Titan Plate","Reroll","Ban","Lock","Unlock","Next draft","Reset run","Upgrade applied","No more replacements","Card locked","Card unlocked"],
+ "zh": ["肉鸽三选一升级卡片","等级","选择一项升级","攻击","生命","速度","普通","稀有","史诗","传奇","淬火之刃","堡垒","迅步","血月","钢铁之心","彗星靴","玻璃锋刃","泰坦护甲","重随","禁用","锁定","解锁","下一轮","重置本局","升级已生效","没有更多替换卡牌","卡牌已锁定","卡牌已解锁"],
+ "ja": ["ローグライクの3択アップグレード","レベル","強化を1つ選択","攻撃","体力","速度","コモン","レア","エピック","レジェンダリー","鍛えた刃","防壁","疾風の歩み","血の月","鉄の心臓","彗星のブーツ","ガラスの刃","巨人の装甲","引き直す","除外","固定","解除","次の選択","リセット","強化を適用しました","交換できるカードがありません","カードを固定しました","固定を解除しました"],
+ "ko": ["로그라이크 업그레이드 3지선다","레벨","강화 하나 선택","공격력","체력","속도","일반","희귀","영웅","전설","단련된 칼날","보루","재빠른 발걸음","핏빛 달","강철 심장","혜성 장화","유리 칼날","거인의 갑옷","다시 뽑기","제외","고정","해제","다음 선택","다시 시작","강화가 적용되었습니다","교체할 카드가 없습니다","카드를 고정했습니다","카드 고정을 해제했습니다"],
+ "es": ["Selección de mejoras roguelike","Nivel","Elige una mejora","Ataque","Salud","Velocidad","Común","Rara","Épica","Legendaria","Hoja templada","Baluarte","Paso veloz","Luna sangrienta","Corazón de hierro","Botas cometa","Filo de cristal","Armadura titán","Volver a tirar","Vetar","Bloquear","Desbloquear","Siguiente ronda","Reiniciar partida","Mejora aplicada","No quedan cartas de reemplazo","Carta bloqueada","Carta desbloqueada"]
+}

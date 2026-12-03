@@ -3,7 +3,7 @@
    the sandbox needs: the pixel stage, the help lines, the guide, the ranges
    table and the related-effect cards. Site variables only; no new fonts. */
 
-.game-feel .tpl-hero h1 {
+.game-feel .tpl-hero h2 {
   font-size: clamp(26px, 3.6vw, 40px);
   max-width: 34ch;
 }

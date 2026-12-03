@@ -562,6 +562,7 @@ onFavChange(() => {
   for (const tile of tiles) syncTileFav(tile);
   if (favCountEl) favCountEl.textContent = String(favCount());
   filter();
+  syncBatch();
 });
 
 // ---- i18n: static chrome now, dynamic bits re-render on switch (no reload — ?fx survives)

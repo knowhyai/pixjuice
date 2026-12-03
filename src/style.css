@@ -1979,3 +1979,18 @@ a.home-cta-primary:hover {
 }
 
 .fa-parts{margin-top:28px;padding-top:20px;border-top:1px solid #625333}.fa-parts h2{color:#dfc181}.fa-part{display:flex;gap:14px;margin:18px 0;align-items:center}.fa-part img{width:76px;height:76px;object-fit:cover;border:1px solid #625333;border-radius:8px}.fa-part>div{display:grid;gap:8px;min-width:0;flex:1}.fa-part select{width:100%;padding:8px;background:#19171a;color:#eadfc6;border:1px solid #625333;border-radius:5px}.fa-part a{font-size:12px;text-align:center}
+
+/* Grouped production tools. Shared by static and runtime headers. */
+.head .tools-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(376px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  gap: 6px;
+}
+.tools-group { display: flex; flex-direction: column; min-width: 0; }
+.tools-group b { color: var(--dim); padding: 7px 10px 4px; line-height: 1.25; font-size: .72rem; }
+.head .tools-menu a { white-space: normal; overflow-wrap: anywhere; padding-block: 6px; }
+.tools-all { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 3px; }
+.tools-all a { display: block; color: var(--acc2); }
+.home-hero-top .lede { text-wrap: pretty; }

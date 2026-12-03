@@ -1,0 +1,48 @@
+:root { color-scheme: dark; font: 15px/1.35 system-ui, sans-serif; color: #eeedf8; background: #141323; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 940px; margin: auto; padding: 20px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border: 1px solid #504660; border-radius: 8px; background: #1e1c30; padding: 8px; gap: 8px; }
+.stat { display: grid; text-align: center; gap: 2px; color: #c2bad7; font-size: .78rem; overflow-wrap: anywhere; }
+.stat strong { font-size: 1.35rem; color: #fff; }
+.bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: 14px 0; }
+h1 { margin: 0; line-height: 1.1; font-size: clamp(1.1rem, 4vw, 1.65rem); }
+button { font: inherit; color: inherit; border: 1px solid #645e7d; border-radius: 6px; background: #29253c; cursor: pointer; padding: 5px 10px; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+button:disabled { opacity: .53; cursor: default; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.card { --rare: #a7abbf; border: 1px solid var(--rare); border-radius: 10px; box-shadow: inset 0 0 24px color-mix(in srgb, var(--rare) 14%, transparent); background: #1b192d; min-width: 0; overflow: hidden; }
+.card[data-tier="1"] { --rare: #7ec9ff; }
+.card[data-tier="2"] { --rare: #d4a4ff; }
+.card[data-tier="3"] { --rare: #ffc46a; }
+.card.is-picked { background: color-mix(in srgb, var(--rare) 24%, #161426); }
+.pick { width: 100%; border: 0; border-radius: 0; background: none; text-align: left; padding: 10px; min-height: 154px; display: grid; align-content: start; gap: 4px; }
+.pick:focus-visible { outline-offset: -3px; }
+.pick:disabled { opacity: 1; }
+.pick kbd { justify-self: start; font: 11px/1 monospace; border: 1px solid #67617d; border-radius: 3px; padding: 3px; }
+.pick small { text-transform: uppercase; color: var(--rare); font-size: .7rem; font-weight: 800; letter-spacing: .06em; }
+.pick b { font-size: 1rem; overflow-wrap: anywhere; }
+.pick span { color: var(--rare); font-weight: 700; }
+.sigil { color: var(--rare); font-size: 2rem; line-height: 1; text-shadow: 0 0 16px var(--rare); }
+.card-actions { display: flex; justify-content: space-between; gap: 4px; padding: 6px; border-top: 1px solid #4d4561; }
+.card-actions button { padding: 4px 5px; font-size: .76rem; overflow-wrap: anywhere; min-width: 0; }
+.card-actions button[aria-pressed="true"] { border-color: var(--rare); color: var(--rare); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.actions p { flex: 1 0 100%; min-height: 1.35em; margin: 0; color: #ddd5f6; font-size: .85rem; }
+#next { background: #4a3473; }
+@media (max-width: 460px) {
+  main { padding: 12px; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(62px, 24%); }
+  .pick { min-height: 63px; display: grid; grid-template-columns: 17px 24px minmax(0, 1fr); gap: 0 5px; padding: 5px 7px; align-items: center; }
+  .pick kbd { grid-area: 1 / 1 / 4 / 2; }
+  .sigil { grid-area: 1 / 2 / 4 / 3; font-size: 1.25rem; }
+  .pick small, .pick b, .pick span { grid-column: 3; }
+  .pick small { font-size: .6rem; }
+  .pick b, .pick span { font-size: .8rem; }
+  .card-actions { display: grid; padding: 4px; border-top: 0; border-left: 1px solid #4d4561; }
+}
+.card:focus-within .sigil { text-shadow: 0 0 22px var(--rare), 0 0 5px var(--rare); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .sigil { text-shadow: 0 0 22px var(--rare), 0 0 5px var(--rare); }
+}

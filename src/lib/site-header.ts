@@ -15,24 +15,22 @@ const MARK = `<svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges"
   <rect x="14" y="4" width="1" height="1" fill="#4cd7ff"/>
 </svg>`;
 
-export const TOOL_PATHS = [
-  "/image-to-pixel-art/",
-  "/normal-map/",
-  "/pixel-art-upscaler/",
-  "/sprite-sheet/",
-  "/editor/",
-  "/free-resources/",
-  "/free-icons/",
-  "/text-fit/",
-  "/audio-envelope/",
-  "/camera-shake/",
-  "/audio-scenes/",
-  "/weapon-switch/",
-  "/reload/",
-  "/typewriter/",
+export const TOOL_GROUPS = [
+  { title: "r2.pixelGroup", tools: [
+    ["/editor/", "nav.editor", "r2.editorD", "editor", "?fx=fire/fireball"],
+    ["/image-to-pixel-art/", "nav.pixel", "home.toolPaD", "pixel"],
+    ["/sprite-sheet/", "nav.sheet", "home.toolShD", "sheet"],
+    ["/pixel-art-upscaler/", "nav.upscale", "home.toolUpD", "upscale"],
+    ["/normal-map/", "nav.normal", "home.toolNmD", "normal"],
+  ] },
+  { title: "r2.audioGroup", tools: [
+    ["/audio-envelope/", "nav.uiSounds", "home.toolUiSoundsD", "audio-envelope"],
+    ["/text-fit/", "nav.textFit", "home.toolTextFitD", "text-fit"],
+  ] },
 ] as const;
-
-const TOOL_KEYS = ["nav.pixel", "nav.normal", "nav.upscale", "nav.sheet", "nav.editor", "fr.h1", "nav.freeIcons", "nav.textFit", "nav.uiSounds", "nav.cameraShake", "nav.audioScenes", "nav.weaponSwitch", "nav.reload", "nav.typewriter"] as const;
+export const TOOL_PATHS = TOOL_GROUPS.flatMap(group => group.tools.map(([path]) => path));
+const FEEL_PATHS = ["/game-feel/", "/camera-shake/", "/weapon-switch/", "/reload/", "/typewriter/", "/damage-numbers/", "/dash-ghost/"];
+const ASSET_PATHS = ["/assets/", "/free-assets/", "/free-icons/", "/free-resources/", "/audio-scenes/"];
 
 export function renderSiteHeader(
   locale: string,
@@ -44,11 +42,14 @@ export function renderSiteHeader(
   const prefix = locale === "en" ? "" : `/${locale}`;
   const atRoot = path === "/";
   const editor = path === "/editor/";
-  const inTools = TOOL_PATHS.some((tool) => path === tool);
+  const inTools = path === "/tools/" || TOOL_PATHS.some((tool) => path === tool);
   const label = (key: string) => t(key).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   const link = (href: string, text: string, current: boolean): string =>
     `<a href="${prefix}${href}"${current ? ' aria-current="page" class="cur"' : ""}>${text}</a>`;
-  return `<div class="head-in"><div class="brand-cluster"><a class="brand" href="${prefix}/" aria-label="PixelArtVFX home">${MARK}<div><span class="brand-name">PixelArt<em>VFX</em></span><p class="sub"${editor ? ' id="ed-crumb"' : ""}>${label("nav.tagline")}</p></div></a></div><nav class="nav" aria-label="Main">${link("/", label("nav.home"), atRoot && !redirecting)}${link("/effects/", label("nav.effects"), effects)}${link("/feel/", label("nav.feel"), path.startsWith("/feel/") || path === "/game-feel/")}${link("/templates/", label("nav.templates"), path.startsWith("/templates/"))}${link("/free-assets/", label("nav.assets"), path.startsWith("/free-assets/"))}<details class="tools"><summary${inTools ? ' class="cur" aria-current="true"' : ""}>${label("nav.tools")}</summary><div class="tools-menu">${TOOL_PATHS.map((p, i) => link(p, label(TOOL_KEYS[i]), path === p)).join("")}</div></details>${link("/credits/", label("nav.credits"), path === "/credits/")}<button class="cmdk-trigger" type="button" aria-label="${label("cmdk.aria")}" title="${label("cmdk.aria")} (⌘K / /)"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span class="cmdk-trigger-label">${label("nav.search")}</span><kbd class="cmdk-kbd">⌘K</kbd></button><select data-shared-lang="true" id="lang" class="lang" aria-label="${label("lang.aria")}">${locales.map((x) => `<option value="${x.code}"${x.code === locale ? " selected" : ""}>${x.native}</option>`).join("")}</select><button class="btn theme-toggle" type="button" aria-label="${label("nav.theme")}" title="${label("nav.theme")}"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7 7 0 1 0 19 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></nav></div>`;
+  const toolGroups = TOOL_GROUPS.map(({title, tools}) =>
+    `<div class="tools-group"><b>${label(title)}</b>${tools.map(([href, key, , , query]) => link(href + (query ?? ""), label(key), path === href)).join("")}</div>`
+  ).join("");
+  return `<div class="head-in"><div class="brand-cluster"><a class="brand" href="${prefix}/" aria-label="PixelArtVFX home">${MARK}<div><span class="brand-name">PixelArt<em>VFX</em></span><p class="sub"${editor ? ' id="ed-crumb"' : ""}>${label("nav.tagline")}</p></div></a></div><nav class="nav" aria-label="Main">${link("/", label("nav.home"), atRoot && !redirecting)}${link("/effects/", label("nav.effects"), effects)}${link("/game-feel/", label("nav.feel"), path.startsWith("/feel/") || FEEL_PATHS.includes(path))}${link("/templates/", label("nav.templates"), path.startsWith("/templates/"))}${link("/assets/", label("nav.assets"), path.startsWith("/free-assets/") || ASSET_PATHS.includes(path))}<details class="tools"><summary${inTools ? ' class="cur" aria-current="true"' : ""}>${label("nav.tools")}</summary><div class="tools-menu">${toolGroups}<div class="tools-all">${link("/tools/", label("r2.allTools"), path === "/tools/")}</div></div></details>${link("/credits/", label("nav.credits"), path === "/credits/")}<button class="cmdk-trigger" type="button" aria-label="${label("cmdk.aria")}" title="${label("cmdk.aria")} (⌘K / /)"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span class="cmdk-trigger-label">${label("nav.search")}</span><kbd class="cmdk-kbd">⌘K</kbd></button><select data-shared-lang="true" id="lang" class="lang" aria-label="${label("lang.aria")}">${locales.map((x) => `<option value="${x.code}"${x.code === locale ? " selected" : ""}>${x.native}</option>`).join("")}</select><button class="btn theme-toggle" type="button" aria-label="${label("nav.theme")}" title="${label("nav.theme")}"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7 7 0 1 0 19 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></nav></div>`;
 }
 
 // The same picker entries are used in runtime and in generated static headers.

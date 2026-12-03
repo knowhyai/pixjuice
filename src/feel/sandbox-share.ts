@@ -87,7 +87,7 @@ export interface SandboxState {
 
 export function parseSandbox(raw: string): SandboxState | null {
   const token = raw.trim();
-  if (token in PRESETS) return { params: cloneParams(PRESETS[token as SandboxPresetId]), preset: token as SandboxPresetId };
+  if (Object.prototype.hasOwnProperty.call(PRESETS, token)) return { params: cloneParams(PRESETS[token as SandboxPresetId]), preset: token as SandboxPresetId };
   const parts = token.split("-");
   // version + flags + 9 sliders + the flash color index
   if (parts.length !== 2 + SANDBOX_SLIDER_PATHS.length + 1 || parts[0] !== "1") return null;

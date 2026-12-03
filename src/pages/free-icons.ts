@@ -9,7 +9,8 @@ const filters = document.querySelector<HTMLElement>(".fi-filters")!;
 const buttons = [...filters.querySelectorAll<HTMLButtonElement>(".fa-chip[data-filter]")];
 const cards = [...document.querySelectorAll<HTMLElement>(".fi-page .resource-card[data-category]")];
 const count = document.querySelector<HTMLElement>(".fi-count")!;
-let category = "all";
+const initialFilter = new URLSearchParams(location.search).get("category");
+let category = buttons.some(button => button.dataset.filter === initialFilter) ? initialFilter! : "all";
 
 function renderFilter(): void {
   let visible = 0;

@@ -254,6 +254,7 @@ public sealed class HitFeel : MonoBehaviour {
     const float StopSpeed = 12f;
 
     Material _flashMaterial;
+    Material _originalMaterial;
     MaterialPropertyBlock _flashBlock;
     Color _baseSpriteColor = Color.white;
     Vector3 _cameraHome;
@@ -261,14 +262,17 @@ public sealed class HitFeel : MonoBehaviour {
     Coroutine _squash;
     float _shakeT = -1f;
     int _flashLeft;
+    int _flashFrame;
+    Vector3 _squashBase;
 
     void Awake() {
         if (cameraTransform != null) _cameraHome = cameraTransform.localPosition;
         // A true white flash needs a shader that can ignore the texture; make
         // one material instance up front so nothing is allocated per hit.
         if (victimSprite != null && flashShader != null) {
+            _originalMaterial = victimSprite.sharedMaterial;
             _flashMaterial = new Material(flashShader);
-            victimSprite.material = _flashMaterial;
+            victimSprite.sharedMaterial = _flashMaterial;
             _flashBlock = new MaterialPropertyBlock();
         } else if (victimSprite != null) {
             _baseSpriteColor = victimSprite.color;
@@ -281,9 +285,10 @@ public sealed class HitFeel : MonoBehaviour {
         if (hitstopOn && hitstopMs > 0) Freeze(hitstopMs / 1000f);
         // 2 - screen shake: real time, so it keeps breathing through the freeze
         if (shakeOn) _shakeT = 0f;
-        // 3 - hit flash: one real frame per Update
+        // 3 - count frames after the impact frame has rendered
         if (flashOn && flashFrames > 0) {
             _flashLeft = flashFrames;
+            _flashFrame = Time.frameCount;
             SetFlash(1f);
         }
         // 4 - knockback: one impulse, then exponential damping in FixedUpdate
@@ -314,9 +319,37 @@ public sealed class HitFeel : MonoBehaviour {
         _freeze = null;
     }
 
+    void OnDisable() {
+        if (_freeze != null) {
+            StopCoroutine(_freeze);
+            Time.timeScale = 1f;
+            _freeze = null;
+        }
+        if (_squash != null) {
+            StopCoroutine(_squash);
+            if (victim != null) victim.localScale = _squashBase;
+            _squash = null;
+        }
+        if (_flashLeft > 0) SetFlash(0f);
+        _flashLeft = 0;
+        if (_shakeT >= 0f && cameraTransform != null) cameraTransform.localPosition = _cameraHome;
+        _shakeT = -1f;
+    }
+
+    void OnDestroy() {
+        if (_freeze != null) Time.timeScale = 1f;
+        if (_flashMaterial != null) {
+            if (victimSprite != null && victimSprite.sharedMaterial == _flashMaterial)
+                victimSprite.sharedMaterial = _originalMaterial;
+            Destroy(_flashMaterial);
+        }
+    }
+
     void Update() {
-        // 3 - hit flash: one real frame per tick, so it is visible during the hit stop
-        if (_flashLeft > 0 && --_flashLeft == 0) SetFlash(0f);
+        if (_flashLeft > 0 && Time.frameCount != _flashFrame) {
+            _flashFrame = Time.frameCount;
+            if (--_flashLeft == 0) SetFlash(0f);
+        }
 
         // 2 - screen shake: unscaled time, smooth sines under an exponential envelope
         if (_shakeT < 0f || cameraTransform == null) return;
@@ -343,12 +376,13 @@ public sealed class HitFeel : MonoBehaviour {
     void Squash() {
         if (victim == null) return;
         if (_squash != null) StopCoroutine(_squash);
+        else _squashBase = victim.localScale;
         _squash = StartCoroutine(SquashRoutine(victim));
     }
 
     IEnumerator SquashRoutine(Transform node) {
-        Vector3 rest = Vector3.one;
-        Vector3 peak = new Vector3(1f + 0.4f * squashAmount, 1f - 0.5f * squashAmount, 1f);
+        Vector3 rest = _squashBase;
+        Vector3 peak = Vector3.Scale(rest, new Vector3(1f + 0.4f * squashAmount, 1f - 0.5f * squashAmount, 1f));
         float t = 0f;
         const float Duration = 0.36f;
         node.localScale = peak;
@@ -370,10 +404,14 @@ public sealed class HitFeel : MonoBehaviour {
     void SetFlash(float amount) {
         if (victimSprite == null) return;
         if (_flashBlock != null) {
+            victimSprite.GetPropertyBlock(_flashBlock);
+            _flashBlock.SetColor(FlashColorId, flashColor);
             _flashBlock.SetFloat(FlashAmountId, amount);
             victimSprite.SetPropertyBlock(_flashBlock);
         } else {
-            victimSprite.color = Color.Lerp(_baseSpriteColor, flashColor, amount);
+            Color tint = Color.Lerp(_baseSpriteColor, flashColor, amount);
+            tint.a = _baseSpriteColor.a;
+            victimSprite.color = tint;
         }
     }
 }
@@ -442,7 +480,7 @@ Shader "PixelArtVFX/HitFlash"
             {
                 fixed4 base = tex2D(_MainTex, i.texcoord) * i.color;
                 fixed3 flash = _FlashColor.rgb * _FlashColor.a + base.rgb * (1.0 - _FlashColor.a);
-                return fixed4(lerp(base.rgb, flash, _FlashAmount), base.a);
+                return fixed4(lerp(base.rgb, flash, _FlashAmount) * base.a, base.a);
             }
             ENDCG
         }

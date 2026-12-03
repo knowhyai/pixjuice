@@ -180,7 +180,7 @@ export function buildModel(entry, lang, ctx) {
   ].join("\n");
   const phaser = [
     "// preload(): keep both files together",
-    `this.load.atlas("${f.slug}", "${base}.png", "${base}.phaser.json");`,
+    `this.load.atlas("${f.slug}", "${base}.png", "${base}.json");`,
     "// create(): the atlas names its frames frame_0000 … frame_" + last,
     "this.anims.create({",
     `  key: "${f.slug}",`,

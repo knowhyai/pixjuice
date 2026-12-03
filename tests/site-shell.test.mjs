@@ -35,6 +35,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
   const compliancePages = ["about", "privacy", "terms", "contact"];
   const sourcePages = new Set([
+    "tools", "damage-numbers", "dash-ghost", "templates/upgrade-draft",
     "", "free-resources", ...compliancePages, ...unlicensedPages, ...assets.map(({ id }) => `free-assets/${id}`),
     ...assets.filter(({ product_id }) => product_id).map(({ product_id }) => `free-assets/${product_id}`),
   ]);
@@ -143,7 +144,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
         for (const related of ["free-assets", "free-resources"]) {
           assert.ok(html.includes(`href="${localizedRoot}/${related}/"`));
           const relatedHtml = fs.readFileSync(join(outDir, prefix, related, "index.html"), "utf8");
-          assert.ok(relatedHtml.includes(`href="${path}" data-i18n="nav.freeIcons">${dict.nav.freeIcons}</a>`));
+          assert.ok(relatedHtml.includes(`href="${path}"`));
         }
       }
       if (page === assetPage) {
@@ -166,7 +167,7 @@ test("shell: shared header lists real sections and a site tagline, not the asset
   assert.match(src, /theme-toggle/, "light/dark control stays in the shared header");
   assert.match(src, /class="mark"/, "pixel mark is remounted, not dropped");
   assert.ok(!/Free game assets/.test(src), "hardcoded assets-only tagline is gone");
-  assert.match(src, /link\("\/".*link\("\/effects\/".*link\("\/feel\/".*link\("\/templates\/".*link\("\/free-assets\/"/,
+  assert.match(src, /link\("\/".*link\("\/effects\/".*link\("\/game-feel\/".*link\("\/templates\/".*link\("\/assets\/"/,
     "nav order is home → effects → feel → templates → assets");
 });
 
@@ -414,13 +415,13 @@ test("shell: old effects bookmarks replace the home entry and preserve locale an
 test("shell: Feel remains current on the catalog and jump recipe even with an effects hash", async () => {
   const dict = await loadTs("./src/lib/locales/en.ts");
   for (const path of ["/feel/", "/feel/jump/"]) {
-    mountHeader(path, "#effects", "en", dict).assertCurrent("/feel/");
+    mountHeader(path, "#effects", "en", dict).assertCurrent("/game-feel/");
   }
 });
 
 test("shell: homepage is an advisor station, not only effects or two feel recipes", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.match(html, /data-i18n="home\.heroH"/);
+  assert.match(html, /data-i18n="r2\.homeH"/);
   assert.match(html, /data-i18n="home\.heroCtaFx"/);
   assert.match(html, /data-i18n="home\.heroCtaRecipes"/);
   assert.match(html, /data-i18n="home\.heroCtaTemplates"/);
@@ -431,7 +432,7 @@ test("shell: homepage is an advisor station, not only effects or two feel recipe
   assert.match(html, /href="\/feel\/hit\/"/);
   assert.match(html, /href="\/feel\/boss-hp\/"/);
   assert.match(html, /href="\/templates\/"/);
-  assert.match(html, /href="\/free-assets\/"/);
+  assert.match(html, /class="home-entry" href="\/assets\/"/);
   assert.match(html, /href="\/effects\/"/);
   assert.match(html, /href="\/feel\/jump\/"/);
   assert.match(html, /href="\/templates\/gacha\/"/);

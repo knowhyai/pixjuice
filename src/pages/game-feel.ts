@@ -8,6 +8,7 @@ import "../style.css";
 import "../templates/templates.css";
 import "./feel.css";
 import "./game-feel.css";
+import "./catalog.css";
 import { applyStaticText, mountLangSwitcher, onLocaleChange, t } from "../lib/i18n";
 import { mountToolsMenu } from "../lib/navmenu";
 import { syncHeaderOffset } from "../lib/header-offset";
@@ -405,6 +406,11 @@ onLocaleChange(() => {
   syncPresetUi();
   renderCodebox();
   showStatus(hits ? "gf.statusHit" : "gf.statusReady");
-  document.title = t("title.gameFeel");
+  document.title = `${t("r2.feelH")} – PixelArtVFX`;
 });
-document.title = t("title.gameFeel");
+document.title = `${t("r2.feelH")} – PixelArtVFX`;
+
+// Recipe links keep opening on the sandbox even with the catalog above it.
+if (readRecipeParam(location.search) && !location.hash) {
+  requestAnimationFrame(() => document.getElementById("hit-sandbox")?.scrollIntoView());
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a10">
+  <title>Damage Numbers &amp; Crit Pop Lab – PixelArtVFX</title>
+  <meta name="description" content="Stack hits and tune the arc, scale punch, critical jitter, spread and fade.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="head"></header>
+  <main class="catalog-page">
+    <h1 data-i18n="r2.damageH">Damage Numbers &amp; Crit Pop Lab</h1>
+    <p class="catalog-intro" data-i18n="r2.damageD">Stack hits and tune the arc, scale punch, critical jitter, spread and fade.</p>
+    <div class="lab-layout" data-motion-lab="damage">
+      <section class="lab-preview">
+        <h2 data-i18n="r2.live">Live preview</h2>
+        <canvas width="480" height="270" aria-describedby="lab-hint"></canvas>
+        <div class="lab-actions">
+          <button type="button" class="btn primary" data-trigger data-i18n="r2.normalHit">Normal hit</button>
+          <button type="button" class="btn" data-critical data-i18n="r2.criticalHit">Critical hit</button>
+        </div>
+        <p id="lab-hint" data-i18n="r2.damageHint"></p>
+      </section>
+      <section class="lab-parameters">
+        <h2 data-i18n="r2.controls">Parameters</h2>
+        <div class="lab-actions" data-presets></div>
+        <div class="lab-sliders" data-controls></div>
+      </section>
+      <section class="lab-code">
+        <h2 data-i18n="r2.code">Engine code</h2>
+        <div class="lab-actions">
+          <label><select aria-label="Engine code" data-i18n-aria="r2.code" data-engine><option value="godot">Godot 4</option><option value="unity">Unity C#</option><option value="phaser">Phaser 3</option></select></label>
+          <button type="button" class="btn" data-copy-code data-i18n="r2.copy">Copy code</button>
+          <span data-copy-status role="status"></span>
+        </div>
+        <pre tabindex="0"><code data-snippet></code></pre>
+      </section>
+    </div>
+    <a class="catalog-cta catalog-also" href="/game-feel/" data-i18n="r2.feelH">Game Feel Lab</a>
+  </main>
+  <footer></footer>
+  <script type="module" src="/src/pages/motion-lab.ts"></script>
+</body>
+</html>

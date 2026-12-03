@@ -1,3 +1,4 @@
+import { searchKeyAction } from "./quick-search-keys";
 import fxIndex from "./fx-search-index.json";
 import { fxName, getLocale, t } from "./i18n";
 
@@ -20,6 +21,12 @@ function buildItems(): SearchItem[] {
   const url = (path: string) => `${prefix}${path}`;
 
   const feel: SearchItem[] = [
+    ...(["damage-numbers", "dash-ghost"] as const).map((id, index): SearchItem => ({
+      id, group: "feel", title: t(index ? "r2.dashH" : "r2.damageH"),
+      subtitle: t(index ? "r2.dashD" : "r2.damageD"),
+      badge: t("gf.badgeEngines"), href: url(`/${id}/`),
+      keywords: index ? "dash afterimage invincibility 冲刺 残影 无敌" : "damage numbers crit 伤害 飘字 暴击",
+    })),
     {
       id: "game-feel",
       group: "feel",
@@ -90,6 +97,8 @@ function buildItems(): SearchItem[] {
   ];
 
   const templates: SearchItem[] = [
+    { id: "upgrade-draft", group: "templates", title: t("r2.draftH"), subtitle: t("r2.draftD"),
+      badge: "CC0", href: url("/templates/upgrade-draft/"), keywords: "roguelike upgrade 肉鸽 三选一" },
     {
       id: "tpl-gacha",
       group: "templates",
@@ -129,12 +138,12 @@ function buildItems(): SearchItem[] {
       keywords: "templates ui gacha save settlement 游戏模板 テンプレート 템플릿 plantillas",
     },
     {
-      id: "assets-cc0",
+      id: "assets",
       group: "templates",
       title: t("nav.assets"),
-      subtitle: t("home.entryAssetsD"),
-      badge: "2D / 3D CC0",
-      href: url("/free-assets/"),
+      subtitle: t("r2.assetsD"),
+      badge: t("nav.assets"),
+      href: url("/assets/"),
       keywords: "free assets sprites 3d models glb cc0 免费素材 素材 에셋 recursos",
       featured: true,
     },
@@ -159,6 +168,8 @@ function buildItems(): SearchItem[] {
   ];
 
   const tools: SearchItem[] = [
+    { id: "tools", group: "tools", title: t("r2.toolsH"), subtitle: t("r2.toolsD"),
+      badge: t("nav.tools"), href: url("/tools/"), keywords: "browser tools 工具" },
     {
       id: "tool-editor",
       group: "tools",
@@ -435,21 +446,31 @@ function ensureModal(): HTMLElement {
   });
 
   el.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      closeQuickSearch();
-    } else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActive(activeIdx + 1);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActive(activeIdx - 1);
-    } else if (e.key === "Enter") {
-      const target = visible[activeIdx];
-      if (target) {
+    const focusable = [...el.querySelectorAll<HTMLElement>("input, button, a[href]")];
+    const focused = focusable.findIndex(element => element === document.activeElement);
+    switch (searchKeyAction(e.key, focused, focusable.length, e.shiftKey)) {
+      case "close":
+        e.preventDefault();
+        e.stopPropagation();
+        closeQuickSearch();
+        break;
+      case "first-focus":
+      case "last-focus":
+        e.preventDefault();
+        focusable[e.shiftKey ? focusable.length - 1 : 0].focus();
+        break;
+      case "next":
+      case "previous":
+        e.preventDefault();
+        setActive(activeIdx + (e.key === "ArrowDown" ? 1 : -1));
+        break;
+      case "open": {
+        const target = visible[activeIdx];
+        if (!target) break;
         e.preventDefault();
         closeQuickSearch();
         location.assign(target.href);
+        break;
       }
     }
   });
@@ -478,7 +499,7 @@ export function openQuickSearch(): void {
   renderList("");
   el.hidden = false;
   document.documentElement.classList.add("cmdk-open");
-  requestAnimationFrame(() => input.focus());
+  input.focus();
 }
 
 export function closeQuickSearch(): void {

@@ -122,6 +122,7 @@ test("R4-B: the English model for Fireball carries its real numbers, links and F
   assert.deepEqual(m.looks.map((l) => l.label), ["Default colors", "ice", "toxic", "holy", "shadow", "neon"]);
   assert.match(m.engine.godot.code, /SpriteFrames with 36 AtlasTexture frames of 136x56, 30 fps, loop true/);
   assert.ok(!m.engine.godot.code.includes("animation_finished"), "a loop has no end to await");
+  assert.match(m.engine.phaser.code, /load.atlas\("fireball", "pixjuice-fire-fireball.png", "pixjuice-fire-fireball.json"\)/);
   assert.match(m.engine.phaser.code, /end: 35, zeroPad: 4/);
   assert.match(m.engine.phaser.code, /frameRate: 30,/);
   assert.match(m.engine.phaser.code, /repeat: -1,/);
