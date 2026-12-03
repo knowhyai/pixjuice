@@ -125,7 +125,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
       assert.ok(cpHtml.includes(`rel="canonical" href="${cpUrl}"`), `${cpUrl} canonical`);
       assert.ok(cpHtml.includes('data-site-footer="true"'), `${cpUrl} site footer`);
     }
-    for (const page of [...unlicensedPages, "free-assets/wall-stone", assetPage]) {
+    for (const page of [...unlicensedPages, assetPage]) {
       const html = fs.readFileSync(join(outDir, prefix, page, "index.html"), "utf8");
       const [, json] = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
       const pageUrl = pageUrlFor(lang, page);

@@ -1,8 +1,14 @@
 {
   "version": 1,
-  "generated": "2026-11-10",
+  "categories": [
+    "props",
+    "characters",
+    "vehicles",
+    "environment"
+  ],
+  "generated": "2026-12-03",
   "base": "/free-assets/",
-  "note": "The downloadable semi-realistic chest set is published. Placeholder entries stay unpublished.",
+  "note": "Downloadable CC0 dungeon props and wooden chest variants.",
   "assets": [
     {
       "id": "chest-wood-realistic-wood-intact",
@@ -81,7 +87,8 @@
       "product_id": "chest-wood",
       "state": "intact",
       "hidden": false,
-      "product_hidden": false
+      "product_hidden": false,
+      "catalog_thumb": "chest-wood/realistic/catalog-thumb.png"
     },
     {
       "id": "chest-wood-realistic-gold-intact",
@@ -768,160 +775,279 @@
       "product_hidden": false
     },
     {
-      "id": "wall-stone",
-      "procedural": "wall",
-      "category": "environment",
-      "palette": "stone",
-      "name": {
-        "en": "Dungeon Stone Wall",
-        "zh": "地下城石墙"
-      },
-      "tags": [
-        "wall",
-        "dungeon",
-        "stone",
-        "structure"
-      ],
-      "style_tier": "procedural",
-      "placeholder": true,
-      "animations": [],
-      "glb": null,
-      "fbx": [],
-      "sprites": null,
-      "thumb": null,
-      "license": {
-        "id": "CC0 1.0",
-        "file": null,
-        "commercial_use": true
-      },
-      "dimensions_m": null,
-      "polycount_lod0": null
-    },
-    {
-      "id": "floor-stone",
-      "procedural": "floor",
-      "category": "environment",
-      "palette": "stone",
-      "name": {
-        "en": "Dungeon Stone Floor",
-        "zh": "地下城石地板"
-      },
-      "tags": [
-        "floor",
-        "dungeon",
-        "stone",
-        "structure"
-      ],
-      "style_tier": "procedural",
-      "placeholder": true,
-      "animations": [],
-      "glb": null,
-      "fbx": [],
-      "sprites": null,
-      "thumb": null,
-      "license": {
-        "id": "CC0 1.0",
-        "file": null,
-        "commercial_use": true
-      },
-      "dimensions_m": null,
-      "polycount_lod0": null
-    },
-    {
-      "id": "torch-wall",
-      "procedural": "torch",
-      "category": "props",
-      "palette": "iron",
-      "name": {
-        "en": "Wall Torch",
-        "zh": "墙上火把"
-      },
-      "tags": [
-        "torch",
-        "fire",
-        "lighting",
-        "dungeon"
-      ],
-      "style_tier": "procedural",
-      "placeholder": true,
-      "animations": [],
-      "glb": null,
-      "fbx": [],
-      "sprites": null,
-      "thumb": null,
-      "license": {
-        "id": "CC0 1.0",
-        "file": null,
-        "commercial_use": true
-      },
-      "dimensions_m": null,
-      "polycount_lod0": null
-    },
-    {
       "id": "barrel-wood",
-      "procedural": "barrel",
-      "category": "props",
-      "palette": "wood",
       "name": {
-        "en": "Wooden Barrel",
-        "zh": "木桶"
+        "en": "Wooden Dungeon Barrel",
+        "zh": "铁箍木桶",
+        "ja": "鉄帯付き木樽",
+        "ko": "쇠테 나무통",
+        "es": "Barril de madera con aros de hierro"
       },
+      "summary": {
+        "en": "Iron-banded wood with weathered staves.",
+        "zh": "风化木板与铁箍。",
+        "ja": "使い込まれた木板と鉄の帯。",
+        "ko": "오래된 나무 판재와 쇠테.",
+        "es": "Duelas envejecidas con aros de hierro."
+      },
+      "category": "props",
+      "style_tier": "realistic",
+      "palette": "wood",
       "tags": [
+        "dungeon",
         "barrel",
         "wood",
-        "props",
-        "dungeon"
+        "storage"
       ],
-      "style_tier": "procedural",
-      "placeholder": true,
+      "placeholder": false,
       "animations": [],
-      "glb": null,
+      "glb": {
+        "lod0": "barrel-wood/realistic/barrel-wood_LOD0.glb",
+        "lod1": null
+      },
       "fbx": [],
-      "sprites": null,
-      "thumb": null,
+      "sprites": {
+        "idle": "barrel-wood/realistic/sprites/idle.png",
+        "turntable": "barrel-wood/realistic/sprites/turntable-8dir.png",
+        "pixel": "barrel-wood/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "barrel-wood/realistic/icon.png",
+      "thumb": "barrel-wood/realistic/thumb.png",
       "license": {
         "id": "CC0 1.0",
-        "file": null,
+        "file": "barrel-wood/realistic/LICENSE.txt",
         "commercial_use": true
       },
-      "dimensions_m": null,
-      "polycount_lod0": null
+      "file_bytes": {
+        "barrel-wood/realistic/barrel-wood_LOD0.glb": 1592928,
+        "barrel-wood/realistic/sprites/idle.png": 56671,
+        "barrel-wood/realistic/sprites/turntable-8dir.png": 117574,
+        "barrel-wood/realistic/sprites/pixel-sheet.png": 7345,
+        "barrel-wood/realistic/icon.png": 14177,
+        "barrel-wood/realistic/thumb.png": 522578,
+        "barrel-wood/realistic/LICENSE.txt": 470
+      },
+      "polycount_lod0": 11990
     },
     {
       "id": "gold-pile",
-      "procedural": "gold-pile",
-      "category": "props",
-      "palette": "gold",
       "name": {
-        "en": "Gold Coin Pile",
-        "zh": "金币堆"
+        "en": "Dungeon Gold & Gem Pile",
+        "zh": "地牢金币与宝石堆",
+        "ja": "地下迷宮の金貨と宝石の山",
+        "ko": "던전 금화와 보석 더미",
+        "es": "Montón de oro y gemas de mazmorra"
       },
+      "summary": {
+        "en": "A low mound of dungeon loot.",
+        "zh": "适合放在地面的小堆战利品。",
+        "ja": "床に置ける低い戦利品の山。",
+        "ko": "바닥에 놓는 낮은 전리품 더미.",
+        "es": "Un montón bajo de botín para el suelo."
+      },
+      "category": "props",
+      "style_tier": "realistic",
+      "palette": "gold",
       "tags": [
-        "gold",
+        "dungeon",
         "coins",
-        "loot",
-        "props"
+        "gems",
+        "loot"
       ],
-      "style_tier": "procedural",
-      "placeholder": true,
+      "placeholder": false,
       "animations": [],
-      "glb": null,
+      "glb": {
+        "lod0": "gold-pile/realistic/gold-pile_LOD0.glb",
+        "lod1": null
+      },
       "fbx": [],
-      "sprites": null,
-      "thumb": null,
+      "sprites": {
+        "idle": "gold-pile/realistic/sprites/idle.png",
+        "turntable": "gold-pile/realistic/sprites/turntable-8dir.png",
+        "pixel": "gold-pile/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "gold-pile/realistic/icon.png",
+      "thumb": "gold-pile/realistic/thumb.png",
       "license": {
         "id": "CC0 1.0",
-        "file": null,
+        "file": "gold-pile/realistic/LICENSE.txt",
         "commercial_use": true
       },
-      "dimensions_m": null,
-      "polycount_lod0": null
+      "file_bytes": {
+        "gold-pile/realistic/gold-pile_LOD0.glb": 1352336,
+        "gold-pile/realistic/sprites/idle.png": 43034,
+        "gold-pile/realistic/sprites/turntable-8dir.png": 90596,
+        "gold-pile/realistic/sprites/pixel-sheet.png": 5979,
+        "gold-pile/realistic/icon.png": 10723,
+        "gold-pile/realistic/thumb.png": 539792,
+        "gold-pile/realistic/LICENSE.txt": 470
+      },
+      "polycount_lod0": 11986
+    },
+    {
+      "id": "torch-wall",
+      "name": {
+        "en": "Forged Iron Wall Torch",
+        "zh": "黑铁墙面火把",
+        "ja": "鍛鉄の壁掛け松明",
+        "ko": "단철 벽걸이 횃불",
+        "es": "Antorcha mural de hierro forjado"
+      },
+      "summary": {
+        "en": "An unlit forged-iron wall fixture.",
+        "zh": "未点燃的黑铁壁挂火把。",
+        "ja": "火のついていない鍛鉄の壁掛け松明。",
+        "ko": "불이 붙지 않은 단철 벽걸이 횃불.",
+        "es": "Un soporte mural de hierro forjado sin encender."
+      },
+      "category": "props",
+      "style_tier": "realistic",
+      "palette": "iron",
+      "tags": [
+        "dungeon",
+        "torch",
+        "iron",
+        "lighting"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "torch-wall/realistic/torch-wall_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "torch-wall/realistic/sprites/idle.png",
+        "turntable": "torch-wall/realistic/sprites/turntable-8dir.png",
+        "pixel": "torch-wall/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "torch-wall/realistic/icon.png",
+      "thumb": "torch-wall/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "torch-wall/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "file_bytes": {
+        "torch-wall/realistic/torch-wall_LOD0.glb": 1343608,
+        "torch-wall/realistic/sprites/idle.png": 28440,
+        "torch-wall/realistic/sprites/turntable-8dir.png": 58044,
+        "torch-wall/realistic/sprites/pixel-sheet.png": 3682,
+        "torch-wall/realistic/icon.png": 7625,
+        "torch-wall/realistic/thumb.png": 462223,
+        "torch-wall/realistic/LICENSE.txt": 470
+      },
+      "polycount_lod0": 11996
+    },
+    {
+      "id": "potion-health",
+      "name": {
+        "en": "Ruby Health Potion",
+        "zh": "红宝石生命药水瓶",
+        "ja": "ルビー色の回復薬",
+        "ko": "루비빛 체력 물약",
+        "es": "Poción de salud rubí"
+      },
+      "summary": {
+        "en": "A ruby flask with a cork and metal collar.",
+        "zh": "带软木塞与金属瓶颈的红色药水。",
+        "ja": "コルク栓と金属の首飾りが付いた赤い薬瓶。",
+        "ko": "코르크 마개와 금속 띠가 있는 루비빛 병.",
+        "es": "Frasco rubí con tapón de corcho y cuello metálico."
+      },
+      "category": "props",
+      "style_tier": "realistic",
+      "palette": "red",
+      "tags": [
+        "dungeon",
+        "potion",
+        "health",
+        "inventory"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "potion-health/realistic/potion-health_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "potion-health/realistic/sprites/idle.png",
+        "turntable": "potion-health/realistic/sprites/turntable-8dir.png",
+        "pixel": "potion-health/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "potion-health/realistic/icon.png",
+      "thumb": "potion-health/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "potion-health/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "file_bytes": {
+        "potion-health/realistic/potion-health_LOD0.glb": 1135292,
+        "potion-health/realistic/sprites/idle.png": 37641,
+        "potion-health/realistic/sprites/turntable-8dir.png": 80512,
+        "potion-health/realistic/sprites/pixel-sheet.png": 6084,
+        "potion-health/realistic/icon.png": 10001,
+        "potion-health/realistic/thumb.png": 469300,
+        "potion-health/realistic/LICENSE.txt": 470
+      },
+      "polycount_lod0": 11996
+    },
+    {
+      "id": "knight-shield",
+      "name": {
+        "en": "Oak & Iron Knight Shield",
+        "zh": "铁边橡木骑士盾",
+        "ja": "鉄縁のオーク製騎士盾",
+        "ko": "쇠테 참나무 기사 방패",
+        "es": "Escudo de caballero de roble y hierro"
+      },
+      "summary": {
+        "en": "A pointed oak shield with a riveted iron rim.",
+        "zh": "铆接铁边的尖底橡木盾。",
+        "ja": "リベット留めの鉄縁を持つ尖ったオークの盾。",
+        "ko": "리벳을 박은 쇠테와 뾰족한 참나무 방패.",
+        "es": "Escudo de roble con punta y borde de hierro remachado."
+      },
+      "category": "props",
+      "style_tier": "realistic",
+      "palette": "iron",
+      "tags": [
+        "dungeon",
+        "shield",
+        "oak",
+        "equipment"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "knight-shield/realistic/knight-shield_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "knight-shield/realistic/sprites/idle.png",
+        "turntable": "knight-shield/realistic/sprites/turntable-8dir.png",
+        "pixel": "knight-shield/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "knight-shield/realistic/icon.png",
+      "thumb": "knight-shield/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "knight-shield/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "file_bytes": {
+        "knight-shield/realistic/knight-shield_LOD0.glb": 1607352,
+        "knight-shield/realistic/sprites/idle.png": 41350,
+        "knight-shield/realistic/sprites/turntable-8dir.png": 66895,
+        "knight-shield/realistic/sprites/pixel-sheet.png": 4391,
+        "knight-shield/realistic/icon.png": 10460,
+        "knight-shield/realistic/thumb.png": 494088,
+        "knight-shield/realistic/LICENSE.txt": 470
+      },
+      "polycount_lod0": 11994
     }
-  ],
-  "categories": [
-    "props",
-    "characters",
-    "vehicles",
-    "environment"
   ]
 }

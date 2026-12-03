@@ -7,13 +7,14 @@
 // LOD0/LOD1 GLB, the 128px 1-direction sprite sheets and a preview thumbnail — every file
 // must stay under Cloudflare Pages' 25MB cap. FBX files are huge (8.5MB each, textures
 // embedded), so by default only the flagship chest ships its FBX pair; the scene ZIP
-// fetches whatever the manifest lists. Everything else (wall, floor, torch, barrel, gold
-// pile) ships as `placeholder: true` procedural entries — swap in real files by editing
-// CHESTS below and re-running, no page code changes needed.
+// fetches whatever the manifest lists. --props-only refreshes the dungeon props
+// from the optimized files already in public/free-assets, without chest sources.
 
-import { cp, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { cp, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { dungeonProps, MAX_PROP_BYTES } from "../src/data/dungeon-props.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -25,8 +26,12 @@ const flag = (name, dflt) => {
   return i >= 0 ? args[i + 1] : dflt;
 };
 const ASSETS = flag("--assets-dir", "/workspace/pixjuice-assets");
-const OUT = join(ROOT, flag("--out", "public/free-assets"));
-const previous = await readFile(join(OUT, "manifest.json"), "utf8").then(JSON.parse).catch(()=>({assets:[]}));
+const OUT = resolve(ROOT, flag("--out", "public/free-assets"));
+const propsOnly = args.includes("--props-only");
+const previous = await readFile(join(OUT, "manifest.json"), "utf8").then(JSON.parse).catch(error => {
+  if (!propsOnly && error.code === "ENOENT") return { assets: [] };
+  throw error;
+});
 const CHEST_ROOT = join(ASSETS, "chest-wood");
 
 // [style, palette, variant, withFbx] — the flagship wood chest carries the FBX pair.
@@ -41,50 +46,6 @@ const CHESTS = [
   ["clean-low-poly", "gold", "intact", false],
   ["pixel-art", "wood", "intact", false],
   ["pixel-art", "gold", "intact", false],
-];
-
-// Placeholder entries rendered procedurally in three.js / canvas until real assets land.
-const PLACEHOLDERS = [
-  {
-    id: "wall-stone",
-    procedural: "wall",
-    category: "environment",
-    palette: "stone",
-    name: { en: "Dungeon Stone Wall", zh: "地下城石墙" },
-    tags: ["wall", "dungeon", "stone", "structure"],
-  },
-  {
-    id: "floor-stone",
-    procedural: "floor",
-    category: "environment",
-    palette: "stone",
-    name: { en: "Dungeon Stone Floor", zh: "地下城石地板" },
-    tags: ["floor", "dungeon", "stone", "structure"],
-  },
-  {
-    id: "torch-wall",
-    procedural: "torch",
-    category: "props",
-    palette: "iron",
-    name: { en: "Wall Torch", zh: "墙上火把" },
-    tags: ["torch", "fire", "lighting", "dungeon"],
-  },
-  {
-    id: "barrel-wood",
-    procedural: "barrel",
-    category: "props",
-    palette: "wood",
-    name: { en: "Wooden Barrel", zh: "木桶" },
-    tags: ["barrel", "wood", "props", "dungeon"],
-  },
-  {
-    id: "gold-pile",
-    procedural: "gold-pile",
-    category: "props",
-    palette: "gold",
-    name: { en: "Gold Coin Pile", zh: "金币堆" },
-    tags: ["gold", "coins", "loot", "props"],
-  },
 ];
 
 const SPRITE_CLIPS = ["idle", "open", "close", "locked_shake", "open_burst"];
@@ -183,47 +144,59 @@ https://creativecommons.org/publicdomain/zero/1.0/
   };
 }
 
-// ---- go ---------------------------------------------------------------------------------
-
-const styleGuide = await readFile(join(ASSETS, "taxonomy.md"), "utf8").catch(() => "");
-if (!styleGuide) console.warn("(note) taxonomy.md not found — continuing anyway");
-
-// Existing files stay available to old links and template demos.
-await mkdir(OUT, { recursive: true });
-
-const chestEntries = [];
-for (const c of CHESTS) {
-  const entry = await buildChestEntry(c);
-  if (entry.glb.lod0) chestEntries.push(entry);
+async function buildDungeonProp({ id, palette, name, summary, tags }) {
+  const base = `${id}/realistic`;
+  const glb = { lod0: `${base}/${id}_LOD0.glb`, lod1: null };
+  const sprites = {
+    idle: `${base}/sprites/idle.png`,
+    turntable: `${base}/sprites/turntable-8dir.png`,
+    pixel: `${base}/sprites/pixel-sheet.png`,
+  };
+  const icon = `${base}/icon.png`, thumb = `${base}/thumb.png`;
+  const license = { id: "CC0 1.0", file: `${base}/LICENSE.txt`, commercial_use: true };
+  const file_bytes = Object.fromEntries(await Promise.all(
+    [glb.lod0, ...Object.values(sprites), icon, thumb, license.file].map(async path => [
+      path, (await stat(join(OUT, path))).size,
+    ])
+  ));
+  if (file_bytes[glb.lod0] > MAX_PROP_BYTES) throw Error(`GLB exceeds limit: ${glb.lod0}`);
+  const bytes = await readFile(join(OUT, glb.lod0));
+  const data = JSON.parse(bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)));
+  const polycount_lod0 = data.meshes.flatMap(mesh => mesh.primitives)
+    .reduce((total, primitive) => total + data.accessors[primitive.indices].count / 3, 0);
+  return {
+    id, name, summary, category: "props", style_tier: "realistic", palette, tags,
+    placeholder: false, animations: [], glb, fbx: [], sprites, icon, thumb, license,
+    file_bytes, polycount_lod0,
+  };
 }
 
-const placeholderEntries = PLACEHOLDERS.map((p) => ({
-  ...p,
-  style_tier: "procedural",
-  placeholder: true,
-  animations: [],
-  glb: null,
-  fbx: [],
-  sprites: null,
-  thumb: null,
-  license: { id: "CC0 1.0", file: null, commercial_use: true },
-  dimensions_m: null,
-  polycount_lod0: null,
-}));
+await mkdir(OUT, { recursive: true });
+const existing = previous.assets.filter(a => !a.placeholder && !dungeonProps.some(prop => prop.id === a.id));
+let entries = existing;
+if (!propsOnly) {
+  entries = existing.filter(a => a.product_id !== "chest-wood");
+  for (const variant of CHESTS) {
+    const entry = await buildChestEntry(variant);
+    if (entry.glb.lod0) entries.push(entry);
+  }
+}
+const props = [];
+for (const prop of dungeonProps) props.push(await buildDungeonProp(prop));
+
+const chest = entries.find(a => a.id === "chest-wood-realistic-wood-intact");
+const chestCatalogThumb = "chest-wood/realistic/catalog-thumb.png";
+if (chest && await stat(join(OUT, chestCatalogThumb)).then(file => file.isFile(), () => false)) {
+  chest.catalog_thumb = chestCatalogThumb;
+}
 
 const manifest = {
   version: 1,
   categories: ["props", "characters", "vehicles", "environment"],
   generated: new Date().toISOString().slice(0, 10),
   base: "/free-assets/",
-  note: "The downloadable semi-realistic chest set is published. Placeholder entries stay unpublished.",
-  assets: [...chestEntries, ...placeholderEntries],
+  note: "Downloadable CC0 dungeon props and wooden chest variants.",
+  assets: [...entries, ...props],
 };
-
 await writeFile(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
-
-const byId = Object.groupBy(copied, (f) => f.split("/")[1]);
-console.log(`manifest.json: ${manifest.assets.length} entries (${chestEntries.length} chest + ${placeholderEntries.length} placeholder)`);
-for (const [style, files] of Object.entries(byId ?? {}))
-  console.log(`  ${style}: ${files.length} files`);
-console.log(`copied ${copied.length} files, ${fmt(total)} total -> ${OUT}`);
+console.log(`manifest.json: ${manifest.assets.length} entries, ${copied.length} files copied (${fmt(total)})`);

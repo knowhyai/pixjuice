@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { renderDungeonPropPage } from "./lib/dungeon-prop-page.mjs";
 import { SITE_URL as SITE } from "../src/lib/site-origin.mjs";
 // Generates one static detail page per asset: free-assets/<id>/index.html
 // (SEO title/description, FAQ JSON-LD, header/footer, then the shared
@@ -114,6 +115,7 @@ let n = 0;
 const products = [...new Set(manifest.assets.map(a=>a.product_id).filter(Boolean))].map(id=>({...manifest.assets.find(a=>a.product_id===id), id}));
 for (const a of [...manifest.assets,...products]) {
   const name = a.name?.en ?? a.id;
+  const safeName = name.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
   const kind = a.glb && a.sprites ? "2d3d" : a.glb ? "3d" : "2d";
   const desc = a.placeholder
     ? `${name} — a free PixelArtVFX game asset, coming soon. Preview and details on this page; part of the free-for-commercial-use asset library.`
@@ -142,19 +144,20 @@ for (const a of [...manifest.assets,...products]) {
     2,
   ).replaceAll("\n", "\n  ");
 
+  const staticProp = a.icon ? renderDungeonPropPage(a, "en", key => key === "fa.downloadAll" ? "Download all (ZIP)" : "CC0 1.0 allows commercial use and modification without attribution.", text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;")) : "";
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>${name} — Free Game Asset – PixelArtVFX</title>
+  <title>${safeName} — Free Game Asset – PixelArtVFX</title>
   <meta name="description" content="${desc.replaceAll('"', "&quot;")}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PixelArtVFX">
-  <meta property="og:title" content="${name} — Free Game Asset">
+  <meta property="og:title" content="${safeName} — Free Game Asset">
   <meta property="og:description" content="${desc.replaceAll('"', "&quot;")}">
-  <meta property="og:image" content="${SITE}/og.png">
+  <meta property="og:image" content="${SITE}${a.icon && a.thumb ? `/free-assets/${a.thumb}` : "/og.png"}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0a10">
 ${a.placeholder || a.hidden || a.product_hidden || a.style_tier !== "realistic" ? '  <meta name="robots" content="noindex, nofollow">\n' : ""}  <script type="application/ld+json">
@@ -162,10 +165,10 @@ ${a.placeholder || a.hidden || a.product_hidden || a.style_tier !== "realistic" 
   </script>
 </head>
 <body>
-${header(crumbBlock)}
+${header(a.icon ? crumbBlock.replace(/\s*<a href="\/free-resources\/"[^>]*>[^<]*<\/a>/, "") : crumbBlock)}
 
   <main class="fa-detail">
-    <div id="asset-root"><h1 data-asset-heading>${name.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</h1></div>
+    <div id="asset-root">${a.icon ? `<!-- prop:start -->${staticProp}<!-- prop:end -->` : `<h1 data-asset-heading>${safeName}</h1>`}</div>
   </main>
 
 ${footer}
