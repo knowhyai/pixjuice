@@ -64,7 +64,10 @@ for (const locale of languagePrefixes) {
   ]) {
     const entry = await readFile(join(dist, locale, path), "utf8");
     assert.ok(entry.includes(`class="${linkClass}" ${href}`), `Generator entry: ${locale}${path}`);
-    if (path === "tools/index.html") assert.equal([...entry.matchAll(/<a class="catalog-card" /g)].length, 8);
+    if (path === "tools/index.html") {
+      assert.equal([...entry.matchAll(/<a class="catalog-card" /g)].length, 9);
+      assert.ok(entry.includes(`class="catalog-card" href="/${locale}tree-generator/"`));
+    }
   }
   for (const region of ["header", "footer"]) {
     const fragment = page.match(new RegExp(`<${region}\\b[\\s\\S]*?</${region}>`))?.[0];

@@ -2,6 +2,7 @@ import { readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import { createRoutingMiddleware } from "./scripts/preview-routing.mjs";
+import { treeBundle } from "./scripts/lib/tree-bundle.mjs";
 
 // Multi-page static build for Cloudflare Pages:
 //   /                      homepage (index.html)
@@ -38,6 +39,7 @@ function assetDetailInputs(): Record<string, string> {
 
 export default defineConfig({
   plugins: [
+    treeBundle,
     {
       name: "static-home-dev",
       async configureServer(server) {
@@ -63,6 +65,7 @@ export default defineConfig({
         main: "index.html",
         effects: "effects/index.html",
         vfxGenerator: "vfx-generator/index.html",
+        treeGenerator: "tree-generator/index.html",
         editor: "editor/index.html",
         textfit: "text-fit/index.html",
         envelope: "audio-envelope/index.html",

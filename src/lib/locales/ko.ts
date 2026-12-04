@@ -69,6 +69,7 @@ const ko: Partial<Dict> = {
     aria: "언어",
   },
   nav: {
+    treeGenerator: "나무 생성기",
     main: "주 탐색",
     menu: "메뉴",
     effectLibrary: "픽셀 이펙트 244종",
@@ -169,6 +170,7 @@ const ko: Partial<Dict> = {
     nmDesc: "스프라이트나 텍스처로 노멀 맵을 만드세요. 조명을 미리 보고 평활화, 가장자리, 녹색 채널을 조정할 수 있습니다.",
   },
   home: {
+    toolTreeD: "사계절 나무를 픽셀 스프라이트, 6개 시점 또는 3D GLB로 내보내세요.",
     toolTextFitD: "번역한 UI 문구를 확인하고 CSS 또는 JSON 설정을 복사하세요.",
     toolUiSoundsD: "UI 효과음을 조정하고 WAV 또는 JSON을 다운로드하세요.",
     toolCameraShakeD: "타격 시 카메라가 얼마나 세게, 얼마나 오래 흔들릴지 조정하세요.",
@@ -774,6 +776,8 @@ LICENSE.txt는 pixelfx의 MIT 라이선스(Copyright (c) 2026 Patch, Hugo Duprez
     fallback: "기본 삑",
   },
   credits: {
+    treeLicense: "tree.js MIT 라이선스 읽기",
+    treeTitle: "나무 생성기",
     assets: "나무 보물상자를 포함한 CC0 카탈로그의 게임 소재와 템플릿 코드는 CC0 1.0 Universal입니다. 상업적 사용, 수정, 재배포, 재판매가 가능하며 출처 표시가 필요 없습니다. 예정 소재는 아직 다운로드할 수 없습니다. <a href=\"/free-assets/\">CC0</a> · <a href=\"/free-resources/\">더 많은 무료 게임 에셋</a>",
 
     sub: "크레딧 및 라이선스",

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import ts from 'typescript';
 import '../src/templates/settlement/settle-core.js';
+import '../src/templates/gacha/strings.js';
 import '../src/templates/settlement/strings.js';
 
 const P = globalThis.PixSettle;

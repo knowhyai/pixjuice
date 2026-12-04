@@ -1,3 +1,7 @@
+import { treeCopy } from "../src/tree-gen/copy.mjs";
+import { treeGuides } from "../src/tree-gen/guides.mjs";
+import { renderTreePage } from "./lib/tree-page.mjs";
+import { copyTreeTextures } from "./lib/tree-textures.mjs";
 import { seedRecipeControls, seedReloadControls } from "./lib/lab-initial-layout.mjs";
 import { renderPageGuides } from "./lib/guide-sections.mjs";
 import { renderFaqItems } from "./lib/guide-cards.mjs";
@@ -27,6 +31,7 @@ import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises';
 import {join} from 'node:path';
 const outDir=process.env.PIXJUICE_OUTDIR || 'dist';
 const langs=['en','zh','ja','ko','es'];
+await copyTreeTextures(outDir);
 const seo=JSON.parse(await readFile('src/templates/seo.json','utf8'));
 const translate = await loadSiteTranslation(langs);
 const { renderSiteFooter } = await readDictionary('src/lib/site-footer.ts');
@@ -75,7 +80,7 @@ const r2Pages = {
 };
 const products=[...new Set(manifest.assets.map(a=>a.product_id).filter(Boolean))];
 const COMPLIANCE_PATHS=['about/','privacy/','terms/','contact/'];
-const paths=['','effects/','credits/',...COMPLIANCE_PATHS,...guidePaths,'vfx-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,...sfxCategoryPaths,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
+const paths=['','effects/','credits/',...COMPLIANCE_PATHS,...guidePaths,'vfx-generator/','tree-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,...sfxCategoryPaths,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
 const listedPaths=paths.filter(path=>{
   if(!path.startsWith('free-assets/')||path==='free-assets/'||assetGuidePaths.includes(path)||sfxCategories.has(path))return true;
   const id=path.slice('free-assets/'.length).replace(/\/$/,'');
@@ -130,7 +135,7 @@ const TOOL_FAQ = { 'image-to-pixel-art/': 'pa', 'sprite-sheet/': 'sheet', 'pixel
 const SOFTWARE_APP_PATHS = new Set([
   '', 'effects/', 'editor/', 'text-fit/', 'audio-envelope/', 'camera-shake/', 'audio-scenes/',
   'weapon-switch/', 'reload/', 'typewriter/', 'image-to-pixel-art/', 'normal-map/',
-  'pixel-art-upscaler/', 'vfx-generator/', 'sprite-sheet/', 'templates/', 'templates/gacha/',
+  'pixel-art-upscaler/', 'vfx-generator/', 'tree-generator/', 'sprite-sheet/', 'templates/', 'templates/gacha/',
   'templates/save-load/', 'templates/settlement/', 'feel/', 'feel/hit/', 'feel/boss-hp/',
   'feel/jump/', 'feel/move/', 'feel/camera/', 'feel/spring/', 'game-feel/',
 ]);
@@ -163,6 +168,7 @@ for(const path of paths) {
  for(const lang of langs) {
   const guide = guides[lang].get(path);
   const assetGuide = assetGuides[lang].get(path);
+  const treePage = path === 'tree-generator/';
   const generatorGuide = path === 'vfx-generator/' ? vfxGuides[lang] : undefined;
   const d=seo[lang],key=path==='templates/gacha/'?'gx':path==='templates/save-load/'?'sv':path==='templates/settlement/'?'se':path==='templates/'?'tplIndex':path==='free-resources/'?'fr':path==='free-icons/'?'fi':path==='game-feel/'?'gf':path==='feel/'?'feelIndex':path==='feel/hit/'?'feelHit':path==='feel/boss-hp/'?'feelBoss':path==='feel/jump/'?'jump':path==='feel/move/'?'move':path==='feel/camera/'?'camera':path==='feel/spring/'?'spring':path==='effects/'?'effects':tool?.copy?'lab':'fa';
   const asset=manifest.assets.find(a=>path===`free-assets/${a.id}/`) || manifest.assets.find(a=>path===`free-assets/${a.product_id}/`);
@@ -199,7 +205,12 @@ for(const path of paths) {
     if(key==='gf') title+=' – PixelArtVFX';
   }
   if (isGuide || assetGuide) ({ title, description: desc } = guide ?? assetGuide);
+  if(treePage){
+    title=treeCopy[lang].title+' — PixelArtVFX';
+    desc=treeCopy[lang].intro;
+  }
   let html=original.replace('<html lang="en">',`<html lang="${lang}">`);
+  if(treePage) html=html.replace('data-tree-page></main>',()=>`data-tree-page>${renderTreePage(lang,key=>translate(lang,key),d.faq)}</main>`);
   html=html.replace(/<div data-catalog="([^"]+)"><\/div>/g, (_,kind) =>
     renderCatalog(kind,{ lang, lookup:translate, esc, products:dungeon, downloads, groups:TOOL_GROUPS, sfxPacks }));
   if (path === "") html = html.replace('<main class="home-page" data-home-content></main>', () =>
@@ -264,7 +275,7 @@ for(const path of paths) {
     if(!q||!a||q===`${toolFaq}.faq${n}q`||a===`${toolFaq}.faq${n}a`)throw new Error(`Missing tool FAQ: ${lang}/${toolFaq}.faq${n}`);
     return [strip(q).trim(),strip(a).trim()];
   }):[];
-  const questions=assetGuide?.faq ?? generatorGuide?.faq ?? (asset?.icon ? [[`${name} — ${translate(lang,'v3.license')}`,d.assetA],[propCopy[lang].formats,propCopy[lang].formatAnswer]] : null) ?? guide?.faq ?? (isCompliance||(r2Pages[path]&&!['game-feel/','templates/'].includes(path))?[]:path===''?homeCopy[lang].faq:key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2]]:key==='lab'||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='gf'?[[translate(lang,'gf.faq1q'),translate(lang,'gf.faq1a')],[translate(lang,'gf.faq2q'),translate(lang,'gf.faq2a')],[translate(lang,'gf.faq3q'),translate(lang,'gf.faq3a')],[translate(lang,'gf.faq4q'),translate(lang,'gf.faq4a')],[translate(lang,'gf.faq5q'),translate(lang,'gf.faq5a')],[translate(lang,'gf.faq6q'),translate(lang,'gf.faq6a')],[translate(lang,'gf.faq7q'),translate(lang,'gf.faq7a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?toolQuestions:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]);
+  const questions=(treePage ? treeGuides[lang].faq : null) ?? assetGuide?.faq ?? generatorGuide?.faq ?? (asset?.icon ? [[`${name} — ${translate(lang,'v3.license')}`,d.assetA],[propCopy[lang].formats,propCopy[lang].formatAnswer]] : null) ?? guide?.faq ?? (isCompliance||(r2Pages[path]&&!['game-feel/','templates/'].includes(path))?[]:path===''?homeCopy[lang].faq:key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2]]:key==='lab'||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='gf'?[[translate(lang,'gf.faq1q'),translate(lang,'gf.faq1a')],[translate(lang,'gf.faq2q'),translate(lang,'gf.faq2a')],[translate(lang,'gf.faq3q'),translate(lang,'gf.faq3a')],[translate(lang,'gf.faq4q'),translate(lang,'gf.faq4a')],[translate(lang,'gf.faq5q'),translate(lang,'gf.faq5a')],[translate(lang,'gf.faq6q'),translate(lang,'gf.faq6a')],[translate(lang,'gf.faq7q'),translate(lang,'gf.faq7a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?toolQuestions:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]);
   const json=[{'@context':'https://schema.org','@type':path===''||assetGuide||key==='fr'||key==='fi'||['free-assets/','tools/'].includes(path)?'CollectionPage':isGuide?'Article':'CreativeWork',name:title,description:desc,url:url(lang,path),inLanguage:lang,isAccessibleForFree:true,license:asset?.license.file?`${SITE}/free-assets/${asset.license.file}`:undefined}];
   if(path==='') json.push({'@context':'https://schema.org','@type':'WebSite',name:'PixelArtVFX',url:url(lang,path),inLanguage:lang});
   if(SOFTWARE_APP_PATHS.has(path)) {
@@ -380,7 +391,7 @@ for(const path of paths) {
   const homeLocale=path==='' && lang==='en' ? '<script src="/home-locale.js"></script>\n' : '';
   html=html.replace('<head>', '<head>\n'+homeLocale+AD_BOOTSTRAP).replace('</head>',head+'\n</head>');
   if(/<meta\b(?=[^>]*\sname="robots")(?=[^>]*\scontent="[^"]*\bnoindex\b)[^>]*>/i.test(html)) noindexUrls.add(url(lang,path));
-  const faq=path !== "" && questions.length && !toolFaq?`<section class="tpl-faq"${guide ? " data-r3-faq" : ""}><h2>${esc(d.faq)}</h2>${renderFaqItems(questions)}</section>\n`:'';
+  const faq=path !== "" && !treePage && questions.length && !toolFaq?`<section class="tpl-faq"${guide ? " data-r3-faq" : ""}><h2>${esc(d.faq)}</h2>${renderFaqItems(questions)}</section>\n`:'';
   if(generatorGuide) html=html.replace('<!-- generator-faq -->',()=>faq);
   else if(isGuide) html=html.replace('<!-- vfx-guide-faq -->',()=>faq);
   else if(assetGuide || key==='fi') html=html.replace('</main>',faq+'</main>');

@@ -69,6 +69,7 @@ const zh: Partial<Dict> = {
     aria: "语言",
   },
   nav: {
+    treeGenerator: "树木生成器",
     main: "主导航",
     menu: "菜单",
     effectLibrary: "244 个像素特效",
@@ -169,6 +170,7 @@ const zh: Partial<Dict> = {
     nmDesc: "从精灵或纹理生成法线贴图，预览光照并调整平滑、边缘和绿色通道，再导出 PNG。",
   },
   home: {
+    toolTreeD: "生成四季树木，导出像素精灵、六大游戏视角和 3D GLB。",
     toolTextFitD: "检查翻译后的界面文案，并复制 CSS 或 JSON 配置。",
     toolUiSoundsD: "调试界面音效并下载 WAV 或 JSON。",
     toolCameraShakeD: "调节命中时镜头震动的幅度和时长。",
@@ -869,6 +871,8 @@ LICENSE.txt 为 pixelfx 的 MIT 许可证（版权所有 (c) 2026 Patch、Hugo D
     fallback: "兜底哔声",
   },
   credits: {
+    treeLicense: "阅读 tree.js 的 MIT 许可",
+    treeTitle: "树木生成器",
     assets: "CC0 目录中的游戏素材（含木宝箱美术）及模板代码均采用 CC0 1.0 Universal，可商用、修改、分发和转售，无需署名。规划中的素材暂无下载。 <a href=\"/free-assets/\">CC0</a> · <a href=\"/free-resources/\">更多免费游戏素材</a>",
 
     sub: "致谢与许可",

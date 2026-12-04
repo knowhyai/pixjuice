@@ -69,6 +69,7 @@ const en = {
     aria: "Language",
   },
   nav: {
+    treeGenerator: "Tree Generator",
     main: "Main navigation",
     menu: "Menu",
     effectLibrary: "244 Pixel Effects",
@@ -169,6 +170,7 @@ const en = {
     nmDesc: "Generate a normal map from a sprite or texture. Preview the lighting, adjust smoothing and bevels, and set the green channel for your engine.",
   },
   home: {
+    toolTreeD: "Create seasonal trees as pixel sprites, six game views or a 3D GLB.",
     toolTextFitD: "Check translated UI text and copy a CSS or JSON config.",
     toolUiSoundsD: "Tune UI sounds and download WAV or JSON.",
     toolCameraShakeD: "Tune how hard and how long the camera shakes on a hit.",
@@ -870,6 +872,8 @@ Effects:
     fallback: "fallback blip",
   },
   credits: {
+    treeLicense: "Read the tree.js MIT license",
+    treeTitle: "Tree generator",
     assets: "Assets in the CC0 catalog, including wooden chest art, and template code use CC0 1.0 Universal: commercial use, modification, redistribution and resale are allowed, without attribution. Planned assets have no downloads yet. <a href=\"/free-assets/\">CC0</a> · <a href=\"/free-resources/\">More free game assets</a>",
 
     sub: "credits & licenses",
