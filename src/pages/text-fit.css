@@ -75,7 +75,8 @@
 }
 .tf-readout { margin: 8px 0 0; color: var(--acc2); font-weight: 600; }
 .tf-readout[data-outcome="fits"] { color: var(--good); }
-.tf-export-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+/* The mode picker drives both panels below, so it sits at the header's right end. */
+.tf-export-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
 .tf-export-header select { margin-inline-start: 6px; }
 .tf-copy-status { margin: 6px 0; }
 .tf-copy-status:empty { margin: 0; }
@@ -90,11 +91,18 @@
 }
 
 .tf-hookup p { margin-top: 0; }
-.tf-hookup ul { padding-inline-start: 20px; margin-bottom: 0; }
+/* Hookup notes read in two columns: the intro keeps the left, the link groups line up on the right. */
+.tf-hookup { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); gap: 2px 32px; align-items: start; }
+.tf-hookup > ul { grid-column: 2; grid-row: 1 / span 2; padding-inline-start: 20px; margin-block: 0; }
 .tf-hookup li { margin-block: 6px; }
 
 @media (max-width: 690px) {
   .tf-inputs, .tf-comparison, .tf-exports { grid-template-columns: minmax(0, 1fr); }
+  /* The picker drops under the heading and still ends on the right edge. */
+  .tf-export-header label { display: flex; flex: 1 1 100%; align-items: baseline; gap: 6px; }
+  .tf-export-header select { flex: 1 1 0; min-width: 0; margin-inline-start: 0; }
+  .tf-hookup { grid-template-columns: minmax(0, 1fr); }
+  .tf-hookup > ul { grid-column: 1; grid-row: auto; margin-top: 16px; }
 }
 
 /* Five comparison modes occupy three rows on desktop and five on small screens.

@@ -9,8 +9,8 @@ import { prepareHomeMedia } from "./lib/home-media.mjs";
 import { renderHome } from "./lib/home-page.mjs";
 import { assetGuidePaths, loadAssetGuides, renderAssetGuide } from "./lib/asset-guides.mjs";
 import { buildAssetDownloads, dungeonProducts } from "./lib/asset-products.mjs";
-import { fileSize } from "./lib/prop-cards.mjs";
 import { renderPropPairs } from "./lib/prop-pairs.mjs";
+import { renderPixelReady } from "./lib/prop-ready.mjs";
 import { renderDungeonPropPage, renderPropGuide } from "./lib/dungeon-prop-page.mjs";
 import { propCopy } from "../src/data/dungeon-prop-copy.mjs";
 import { renderCatalog, templateFile } from "./lib/r2-catalog.mjs";
@@ -404,13 +404,10 @@ for(const path of paths) {
   if (catalogProp) {
     const archive = downloads.props.get(catalogProp.id);
     const pairs = renderPropPairs(catalogProp.id, lang, t, esc, sfx.items);
-    const supplements = asset.product_id === 'chest-wood' ? `${path === "free-assets/chest-wood/" ? renderPropGuide(catalogProp, lang, esc) : ""}<section class="prop-pairs" aria-label="${esc(t('r2.assetCollections'))}">
-      <h2>Pixel-ready · 64px</h2>
-      <ul><li><a href="/free-assets/${catalogProp.sprites.pixel}" download>64px PNG ↓</a></li>
-      <li><a href="/free-assets/${catalogProp.icon}" download>${esc(t('r2.inventoryPng'))} · 128px ↓</a></li>
-      <li><a href="${archive.href}" download>ZIP · ${fileSize(archive.bytes, lang)} ↓</a></li></ul>
-    </section>` : '';
-    html = html.replace('</main>', () => supplements + pairs + '</main>');
+    const guide = asset.product_id === 'chest-wood' && path === "free-assets/chest-wood/" ? renderPropGuide(catalogProp, lang, esc) : '';
+    // Every prop closes on the same pair of cards: the pixel quick grabs beside what it pairs with.
+    const ready = asset.icon || asset.product_id === 'chest-wood' ? await renderPixelReady(catalogProp, lang, t, esc, archive) : '';
+    html = html.replace('</main>', () => `${guide}<div class="prop-duo">${ready}${pairs}</div></main>`);
   }
   html=html.replace(/(<header class="head">)[\s\S]*?(<\/header>)/, (_,open,close)=>
     open+renderSiteHeader(lang, '/'+path, (key)=>translate(lang,key), SITE_LOCALES)+close);

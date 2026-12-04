@@ -1,4 +1,5 @@
-.lab-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+/* Preview and parameters stretch to one height, so the pair closes on the code card's edge. */
+.lab-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
 .lab-layout section { min-width: 0; border: 1px solid var(--line); background: var(--panel); padding: 14px; border-radius: 9px; }
 .lab-layout h2 { font-size: 1rem; margin: 0 0 10px; }
 .lab-preview canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #121625; border-radius: 5px; image-rendering: pixelated; cursor: crosshair; }
@@ -14,8 +15,17 @@
 .lab-field input[type="range"] { grid-column: 1 / -1; width: 100%; min-width: 0; accent-color: var(--acc2); }
 .lab-field input[type="color"] { width: 34px; height: 28px; }
 .lab-code { grid-column: 1 / -1; }
+/* One header row: the title and its tools start at the left edge, the next lab ends at the right. */
+.lab-code-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.lab-code-head h2 { margin: 0; }
+.lab-code-head .lab-actions { flex: 1 1 auto; min-width: 0; }
+.lab-code-next { flex: none; color: var(--acc2); }
+.lab-code-next::after { content: "→" / ""; margin-inline-start: .5em; font-weight: 700; }
 .lab-code pre { margin: 9px 0 0; min-width: 0; overflow: auto; max-height: 22rem; padding: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; font-size: .83rem; }
-@media (max-width: 700px) { .lab-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .lab-layout { grid-template-columns: minmax(0, 1fr); }
+  .lab-code-next { flex: 1 1 100%; margin-top: 2px; }
+}
 /* Keep the code area stable when changing engine and when copy feedback appears. */
 .lab-code pre { height: 22rem; }
 .lab-preview [data-iframe] { min-width: 7ch; }

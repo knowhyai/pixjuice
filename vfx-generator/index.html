@@ -106,19 +106,38 @@
           <span id="vfx-sheet-spec">1024 × 64 px · 16 × 1</span>
         </div>
         <div class="vfx-export-body">
-          <div class="vfx-files">
-            <button class="vfx-button vfx-primary" type="button" data-export="png" data-i18n="vfx.png">Sprite sheet PNG</button>
-            <button class="vfx-button" type="button" data-export="gif" data-i18n="vfx.gif">GIF</button>
-            <label><input id="vfx-dark-gif" type="checkbox"> <span data-i18n="vfx.darkGif">Dark GIF background</span></label>
+          <div class="vfx-zone vfx-zone-image" role="group" aria-labelledby="vfx-zone-image">
+            <span class="vfx-zone-label" id="vfx-zone-image" data-i18n="vfx.zoneImage">Image</span>
+            <div class="vfx-zone-actions">
+              <button class="vfx-button vfx-primary" type="button" data-export="png" data-i18n="vfx.png">Sprite sheet PNG</button>
+              <button class="vfx-button" type="button" data-export="gif" data-i18n="vfx.gif">GIF</button>
+              <label class="vfx-toggle"><input id="vfx-dark-gif" type="checkbox"> <span data-i18n="vfx.darkGif">Dark GIF background</span></label>
+            </div>
           </div>
-          <div class="vfx-engine-files">
-            <button class="vfx-button" type="button" data-export="godot">Godot 4 ZIP</button>
-            <button class="vfx-button" type="button" data-export="unity">Unity ZIP</button>
-            <button class="vfx-button" type="button" data-export="phaser">Phaser 3 ZIP</button>
+          <div class="vfx-zone vfx-zone-engine" role="group" aria-labelledby="vfx-zone-engine">
+            <span class="vfx-zone-label" id="vfx-zone-engine" data-i18n="vfx.zoneEngine">Engine packs</span>
+            <div class="vfx-zone-actions">
+              <button class="vfx-button" type="button" data-export="godot">Godot 4 ZIP</button>
+              <button class="vfx-button" type="button" data-export="unity">Unity ZIP</button>
+              <button class="vfx-button" type="button" data-export="phaser">Phaser 3 ZIP</button>
+            </div>
           </div>
-          <div class="vfx-export-footer">
-            <button class="vfx-button" type="button" id="vfx-share" data-i18n="vfx.share">Copy settings link</button>
-            <p id="vfx-status" role="status"></p>
+          <div class="vfx-zone vfx-zone-share" role="group" aria-labelledby="vfx-zone-share">
+            <span class="vfx-zone-label" id="vfx-zone-share" data-i18n="vfx.zoneShare">Share</span>
+            <div class="vfx-zone-actions">
+              <button class="vfx-button vfx-share" type="button" id="vfx-share">
+                <svg class="vfx-share-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+                  <path class="vfx-icon-link" d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46"/>
+                  <path class="vfx-icon-link" d="M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.15-1.14"/>
+                  <path class="vfx-icon-check" d="M3 8.5l3.2 3.2L13 5"/>
+                </svg>
+                <span data-i18n="vfx.share">Copy settings link</span>
+              </button>
+            </div>
+          </div>
+          <div class="vfx-export-status">
+            <span id="vfx-status" role="status"></span>
+            <span class="vfx-status-idle" data-i18n="vfx.cc0">All exports are CC0 · commercial use, no attribution required</span>
           </div>
         </div>
       </section>

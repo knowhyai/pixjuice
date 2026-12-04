@@ -73,7 +73,21 @@
 .swap-note, .swap-rules, #swap-share-panel { font-size: .78rem; }
 .swap-note { margin: .5rem 0 0; }
 .swap-rules { margin: .55rem 0; }
-.swap-advanced summary { cursor: pointer; font-weight: 600; }
+/* The collapsed bar keeps its label at the left and answers from the right with the
+   same chevron as every other disclosure on the site. */
+.swap-advanced > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; list-style: none; cursor: pointer; font-weight: 600;
+}
+.swap-advanced > summary::-webkit-details-marker { display: none; }
+.swap-advanced > summary::after {
+  content: ""; flex: none; width: .48em; height: .48em; margin-inline: 2px;
+  border-right: 2px solid var(--acc2); border-bottom: 2px solid var(--acc2);
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.swap-advanced[open] > summary::after { transform: rotate(225deg); }
+.swap-advanced > summary:focus-visible { outline-offset: -3px; border-radius: inherit; }
+@media (prefers-reduced-motion: reduce) { .swap-advanced > summary::after { transition: none; } }
 .swap-advanced[open] .swap-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
 .swap-lab :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 .swap-lab [hidden] { display: none; }

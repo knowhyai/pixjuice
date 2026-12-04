@@ -52,3 +52,5 @@ import "./home-stage.test.mjs";
 import "./sfx-library.test.mjs";
 
 import "./game-views.test.mjs";
+
+import "./action-bars-r8.test.mjs";

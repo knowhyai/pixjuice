@@ -1643,6 +1643,40 @@ button.site-action { cursor: pointer; }
   background: color-mix(in srgb, var(--acc2) 9%, var(--bg2));
 }
 
+/* Action bar: a page's closing row. Facts and the primary download sit on the left,
+   the way back to the collection anchors the right, so nothing piles up in one corner. */
+.action-bar {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas: "facts primary more";
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+}
+.action-bar-facts { grid-area: facts; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; margin: 0; }
+.action-fact {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 2px 9px;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--dim);
+  font: 650 .76rem/1.2 system-ui, sans-serif; white-space: nowrap;
+}
+.action-fact-license { color: var(--acc2); border-color: color-mix(in srgb, var(--acc2) 38%, var(--line)); }
+.action-bar-primary { grid-area: primary; }
+.action-bar-more { grid-area: more; justify-self: end; color: var(--acc2); }
+.action-glyph { font-weight: 700; }
+@media (hover: hover) and (pointer: fine) {
+  .action-bar-more:hover .action-glyph { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action-bar .site-action, .action-bar-more .action-glyph { transition: transform 140ms var(--ease-out); }
+  .action-bar .site-action:active { transform: scale(.97); }
+}
+@media (max-width: 639px) {
+  .action-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "facts facts" "primary more"; }
+}
+
 .vfx-tutorial, .vfx-guide-links, [data-r3-faq].tpl-faq {
   width: var(--site-content);
   margin: clamp(28px, 4vw, 52px) auto;
@@ -1824,12 +1858,59 @@ main > .vfx-tutorial { width: 100%; }
   .head .cmdk-trigger-label { display: none; }
 }
 
-.prop-pairs { width: min(1120px, 100%); margin: 30px auto 0; border-top: 1px solid var(--line); padding-top: 16px; }
-.prop-pairs h2 { margin: 0 0 10px; font-size: 1.15rem; }
-.prop-pairs ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+/* A prop page closes on two cards of one height: the pixel quick grabs on the left,
+   what the prop pairs with (and the sounds that go with it) on the right. */
+.prop-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; width: min(1120px, 100%); margin: 30px auto 0; }
+.prop-ready, .prop-pairs { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--panel); }
+.prop-ready { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 12px; container-type: inline-size; }
+.prop-ready-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.prop-ready h2, .prop-pairs h2 { margin: 0; font-size: 1.15rem; }
+.prop-ready-spec {
+  padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2);
+  font: .77rem/1.4 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.prop-ready-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+/* Each file reads as a tile: format and size on the first line, the name under it.
+   (templates.css loads after this sheet, so these outrank its .fa-file rules.) */
+.prop-ready .fa-file.prop-ready-file {
+  flex-wrap: wrap; justify-content: center; gap: 5px 10px; min-height: 44px; padding: 10px 12px; background: var(--bg2);
+}
+.prop-ready .prop-ready-file .name { order: 3; flex: 0 0 100%; white-space: normal; font: 600 .82rem/1.35 system-ui, sans-serif; }
+.prop-ready .prop-ready-file .prop-bytes { order: 2; margin-inline-start: auto; }
+.prop-ready .prop-ready-arrow { order: 2; color: var(--acc2); font-weight: 700; }
+/* The sheet itself, under its download tiles, on a faint checker that shows the transparent cells.
+   At its own pixel size whenever the card is wide enough, so every pixel stays a pixel. */
+.prop-ready-sheet {
+  display: block; justify-self: center; align-self: center; max-width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--text) 8%, transparent) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+}
+@container (min-width: 514px) { .prop-ready-sheet { image-rendering: pixelated; } }
+.prop-ready-note { margin: 0; color: var(--dim); font-size: .8rem; }
+.prop-pairs { display: grid; gap: 12px; align-content: start; }
+.prop-pairs ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .prop-pairs a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 6px 11px;
   border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--acc2);
+}
+/* Pair links share the row between them instead of clustering at its start. */
+.prop-pairs li { display: flex; flex: 1 1 180px; min-width: 0; }
+.prop-pairs li > a { flex: 1; justify-content: space-between; gap: 8px; background: var(--bg2); font-weight: 650; }
+.prop-pair-arrow { font-weight: 700; }
+.prop-pairs .sfx-pairs { margin-block: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .prop-pairs li > a:hover { border-color: var(--acc2); text-decoration: none; }
+  .prop-pairs li > a:hover .prop-pair-arrow { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prop-duo :is(.prop-ready-file, .prop-pair-arrow) { transition: transform 140ms var(--ease-out); }
+  .prop-duo :is(.prop-ready-file, .prop-pairs li > a):active { transform: scale(.97); }
+}
+@media (max-width: 860px) {
+  .prop-duo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .prop-ready-files { grid-template-columns: minmax(0, 1fr); }
 }
 .prop-origin { color: var(--dim); font-size: .85rem; margin: 4px 0 10px; }
 

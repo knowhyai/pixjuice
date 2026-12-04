@@ -57,6 +57,11 @@ const copy: Record<string, readonly [string, string, string, string, string]> = 
   preparing: ["Preparing download…", "正在准备下载…", "ダウンロードを準備中…", "다운로드 준비 중…", "Preparando la descarga…"],
   download: ["Download started.", "已开始下载。", "ダウンロードを開始しました。", "다운로드를 시작했습니다.", "Descarga iniciada."],
   exportError: ["Export failed. Try again.", "导出失败，请重试。", "書き出せませんでした。もう一度お試しください。", "내보내지 못했습니다. 다시 시도하세요.", "La exportación falló. Inténtalo de nuevo."],
+  // Export toolbar: the three zone eyebrows and the note that sits under them until a status replaces it.
+  zoneImage: ["Image", "图像", "画像", "이미지", "Imagen"],
+  zoneEngine: ["Engine packs", "引擎资源包", "エンジン用パック", "엔진 팩", "Paquetes de motor"],
+  zoneShare: ["Share", "分享", "共有", "공유", "Compartir"],
+  cc0: ["All exports are CC0 · commercial use, no attribution required", "全部导出均为 CC0 · 可商用、可修改、无需署名", "書き出しはすべて CC0 · 商用・改変・クレジット表記不要", "모든 내보내기는 CC0 · 상업적 사용·수정 가능, 출처 표기 불필요", "Todas las exportaciones son CC0 · uso comercial y modificación, sin atribución"],
 };
 
 export function vfxText(locale: string, key: string): string | undefined {
