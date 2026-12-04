@@ -1,5 +1,5 @@
-import { mkdir, readFile } from "node:fs/promises";
-import { basename, join } from "node:path";
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
 import sharp from "sharp";
 import {
   stageWidth, stageHeight, defaultEffect, effectRenderer, heroPoster,
@@ -10,11 +10,6 @@ export const shelfEffects = [
   ["fire/fireball", "fire"], ["ice/frost-nova", "ice"], ["lightning/lightning-strike", "lightning"],
   ["melee/sword-slash", "slash"], ["explosions/small-explosion", "explosion"],
   ["holy/heal-aoe", "heal"], ["nature/poison-cloud", "poison"], ["arcane/arcane-orb", "magic"],
-];
-
-export const homeSounds = [
-  "kenney-impact-punch-heavy-000", "kenney-interface-confirmation-001",
-  "kenney-rpg-handle-coins", "kenney-impact-footstep-concrete-000",
 ];
 
 const pixelResize = (image, width, height) => image.resize(width, height, { fit: "fill", kernel: "nearest" });
@@ -37,30 +32,6 @@ function dungeon() {
     }
   }
   return Buffer.from(rgba);
-}
-
-function peaks(wav) {
-  let offset = 12, channels = 0, data;
-  while (offset + 8 <= wav.length) {
-    const id = wav.toString("ascii", offset, offset + 4);
-    const size = wav.readUInt32LE(offset + 4);
-    const start = offset + 8;
-    if (id === "fmt ") {
-      if (wav.readUInt16LE(start) !== 1 || wav.readUInt16LE(start + 14) !== 16) throw new Error("Expected PCM16 audio");
-      channels = wav.readUInt16LE(start + 2);
-    }
-    if (id === "data") data = wav.subarray(start, start + size);
-    offset = start + size + (size % 2);
-  }
-  if (!channels || !data) throw new Error("Missing WAV samples");
-  const samples = Math.floor(data.length / (channels * 2));
-  return Array.from({ length: 27 }, (_, bin) => {
-    const from = Math.floor(samples * bin / 27) * channels;
-    const to = Math.floor(samples * (bin + 1) / 27) * channels;
-    let peak = 0;
-    for (let i = from; i < to; i++) peak = Math.max(peak, Math.abs(data.readInt16LE(i * 2)));
-    return Math.max(2, Math.round(22 * Math.sqrt(peak / 32768)));
-  });
 }
 
 async function writeStage(outDir, frame) {
@@ -109,13 +80,8 @@ async function writeShelf(outDir, slug, mod) {
     .toFile(join(outDir, `previews/home/${slug}-motion.webp`));
 }
 
-export async function prepareHomeMedia(outDir, downloads, audio, mods) {
+export async function prepareHomeMedia(outDir, downloads, mods) {
   await mkdir(join(outDir, "previews/home"), { recursive: true });
   await writeStage(outDir, downloads.props.get("barrel-wood").frame);
   for (const [id, slug] of shelfEffects) await writeShelf(outDir, slug, mods[id]);
-  return Promise.all(homeSounds.map(async id => {
-    const clip = audio.items.find(item => item.id === id && item.license_id === "CC0-1.0");
-    const wav = "/audio-scenes/wav/" + basename(clip.download_path).replace(/\.ogg$/, ".wav");
-    return { ogg: clip.download_path, wav, peaks: peaks(await readFile(join("public", wav))) };
-  }));
 }

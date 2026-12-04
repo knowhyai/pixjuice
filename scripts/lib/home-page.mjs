@@ -1,6 +1,8 @@
 import { renderPropCards } from "./prop-cards.mjs";
 import { shelfEffects } from "./home-media.mjs";
 import { templateCatalog } from "../../src/data/assets-catalog.mjs";
+import { numberText, soundAudio } from "./sfx-library.mjs";
+import { sfxCopy } from "../../src/data/sfx-copy.mjs";
 import { defaultEffect, heroEffects, heroPalettes, heroPoster, stageHeight, stageWidth } from "../../src/home-stage.mjs";
 
 const guidePaths = {
@@ -11,7 +13,9 @@ const guidePaths = {
 };
 const toolIcons = ["lucide/sparkles", "lucide/palette", "lucide/feather", "lucide/layers", "lucide/compass", "pixelarticons/shield", "pixelarticons/zap", "pixelarticons/gamepad"];
 
-export function renderHome({ lang, copy, esc, translate, products, downloads, sounds, tools, faqHeading }) {
+const homeSounds = ["punch", "confirm", "coin", "barrel-break"];
+
+export function renderHome({ lang, copy, esc, translate, products, downloads, sfx, tools, faqHeading }) {
   const t = key => esc(translate(lang, key));
   const c = key => esc(copy[key]);
   const section = (id, title, intro, body, action = "") => `<section class="home-section" id="${id}" aria-labelledby="${id}-title">
@@ -38,7 +42,7 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, so
         ${link("/effects/", t("home.heroCtaFx"), "home-action")}
         <a class="home-section-link" href="${initialEditor}" data-hero-editor>${t("r3.editor")}</a>
       </div>
-      <p class="home-facts">${c("facts")}</p>
+      <p class="home-facts">${c("facts").replace("{sounds}", esc(numberText(lang, sfxCopy[lang].homeCount, sfx.themes)))}</p>
     </div>
     <div class="home-stage" data-hero-preview>
       <div class="home-stage-controls home-stage-effects" role="group" aria-label="${t("r3.effectsLabel")}">${effectButtons}</div>
@@ -62,26 +66,29 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, so
   const library = section("libraries", c("library"), "",
     `<div class="home-fx-grid">${effectTiles.join("")}${generator}</div>`, link("/effects/", c("libraryBrowse")));
 
-  const soundTiles = sounds.map((sound, i) => {
+  const soundTiles = homeSounds.map((id, i) => {
+    const sound = sfx.items.find(item => item.id === id);
     const label = esc(copy.clips[i]);
-    const wave = sound.peaks.map((peak, index) => `<rect x="${index * 4}" y="${(24 - peak) / 2}" width="2" height="${peak}" rx="1"/>`).join("");
-    return `<article class="home-sound" data-home-sound>
+    const wave = sound.peaks.map((peak, index) => {
+      const height = Math.max(2, Math.round(22 * Math.sqrt(peak)));
+      return `<rect x="${index * 3}" y="${(24 - height) / 2}" width="2" height="${height}" rx="1"/>`;
+    }).join("");
+    return `<article class="home-sound" data-home-sound data-sfx-player="${id}">
       <b>${label}</b><div class="home-sound-controls">
-        <button type="button" disabled aria-label="${c("play")} · ${label}" aria-pressed="false">
+        <button type="button" data-sfx-play disabled aria-label="${c("play")} · ${label}" aria-pressed="false">
           <svg class="home-play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg>
           <svg class="home-pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
         </button>
-        <svg class="home-waveform" viewBox="0 0 106 24" aria-hidden="true">${wave}</svg>
-        <a href="${sound.ogg}" download aria-label="${c("audioDownload")} · ${label}">OGG ↓</a>
+        <svg class="home-waveform" viewBox="0 0 120 24" aria-hidden="true">${wave}</svg>
+        <a href="${sound.files.ogg.url}" download aria-label="${c("audioDownload")} · ${label}">OGG ↓</a>
       </div>
-      <audio preload="none"><source src="${sound.wav}" type="audio/wav"></audio>
-      <span class="home-audio-status" role="status" data-error="${t("r2.audioFailed")}"></span>
+      ${soundAudio(sound, sfxCopy[lang], "home-audio-status")}
     </article>`;
   }).join("");
   const icons = products.map(asset => tileImage(`/free-assets/${asset.icon}`, 128, 128)).join("");
   const assets = section("assets", c("assets"), c("assetsIntro"), `
     <div class="catalog-grid">${renderPropCards(products, { lang, t, esc, downloads: downloads.props }).join("")}</div>
-    <h3 class="home-sound-heading">${c("sounds")}</h3>
+    <h3 class="home-sound-heading"><a href="/free-assets/sounds/">${c("sounds")}</a></h3>
     <div class="home-sounds">${soundTiles}</div>
     <a class="home-icon-strip" href="/free-assets/icons/"><span aria-hidden="true">${icons}</span><b>${c("icons")}</b></a>
     ${link("/free-assets/", c("assetBrowse"), "home-action home-asset-cta")}

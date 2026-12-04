@@ -19,7 +19,6 @@ export async function loadAssetGuides(lang) {
 }
 
 export function renderAssetGuide(html, guide, path, t, esc) {
-  const source = path.endsWith("/sounds/") ? `<a class="catalog-cta" href="/audio-scenes/">${esc(t("nav.audioScenes"))} →</a>` : "";
   return html.replace('data-asset-intro></div>', () => `data-asset-intro>
     <nav class="asset-breadcrumb" aria-label="${esc(t("r2.assetCollections"))}">
       <a href="/free-assets/">${esc(t("nav.assets"))}</a><span aria-hidden="true">/</span>
@@ -27,9 +26,14 @@ export function renderAssetGuide(html, guide, path, t, esc) {
     </nav>
     <h1>${esc(guide.heading)}</h1>
     <p class="catalog-intro">${esc(guide.description)}</p>
-    ${source}
-  </div>`).replace('data-asset-guide></article>', () => `data-asset-guide>
+  </div>`).replace('data-asset-guide></article>', () => renderAssetGuideBody(guide, esc));
+}
+
+export function renderAssetGuideBody(guide, esc, heading) {
+  const tag = heading ? "h3" : "h2";
+  return `data-asset-guide>
+    ${heading ? `<h2>${esc(heading)}</h2>` : ""}
     ${guide.sections.map(([heading, ...paragraphs]) =>
-      `<section><h2>${esc(heading)}</h2>${paragraphs.map(text => `<p>${esc(text)}</p>`).join("")}</section>`).join("")}
-  </article>`);
+      `<section><${tag}>${esc(heading)}</${tag}>${paragraphs.map(text => `<p>${esc(text)}</p>`).join("")}</section>`).join("")}
+  </article>`;
 }

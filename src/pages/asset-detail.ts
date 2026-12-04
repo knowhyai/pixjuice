@@ -5,15 +5,18 @@
 import "../style.css";
 import "../templates/shared/skins.css";
 import "../templates/templates.css";
+import "./sfx-library.css";
 import { applyStaticText, getLocale, mountLangSwitcher, onLocaleChange, t } from "../lib/i18n";
 import { mountToolsMenu } from "../lib/navmenu";
 import { loadManifest, kindOf, productId, type FaAsset } from "../lib/assets/manifest";
 import { makeZip, type ZipEntry } from "../lib/zip";
 import { el } from "../lib/el";
 import { SITE_URL } from "../lib/site";
+import { mountSfxPlayers } from "../lib/sfx-player";
 
 mountToolsMenu();
 mountLangSwitcher();
+mountSfxPlayers();
 
 
 function assetName(a: FaAsset): string {

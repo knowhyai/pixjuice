@@ -8,6 +8,8 @@ import { renderPropPairs } from "./lib/prop-pairs.mjs";
 import { renderDungeonPropPage } from "./lib/dungeon-prop-page.mjs";
 import { propCopy } from "../src/data/dungeon-prop-copy.mjs";
 import { renderCatalog, templateFile } from "./lib/r2-catalog.mjs";
+import { buildSfxDownloads, readSfxLibrary, renderSfxPage, sfxCategoryGuide, sfxCategoryPaths, sfxPath } from "./lib/sfx-library.mjs";
+import { soundCategories } from "../src/data/sfx-copy.mjs";
 import { writeTemplateDownloads } from "./lib/r2-downloads.mjs";
 import { effects as fxMods } from "pixelfx/fx/index";
 import { GUIDE_REDIRECTS } from "./preview-routing.mjs";
@@ -27,6 +29,11 @@ const sandbox = await readDictionary('src/feel/sandbox-params.ts');
 const { LAYERS, renderSandboxControls, statusParts } = await readDictionary('src/feel/sandbox-controls.ts');
 const guides = Object.fromEntries(await Promise.all(langs.map(async lang => [lang, await loadGuides(lang)])));
 const assetGuides = Object.fromEntries(await Promise.all(langs.map(async lang => [lang, await loadAssetGuides(lang)])));
+const sfxCategories = new Map(sfxCategoryPaths.map((path, i) => [path, soundCategories[i]]));
+for (const lang of langs) for (const [path, category] of sfxCategories) {
+  const guide = sfxCategoryGuide(lang, category, assetGuides[lang].get(sfxPath));
+  assetGuides[lang].set(path, guide);
+}
 const names = Object.fromEntries(await Promise.all(langs.filter(lang => lang !== "en").map(async lang =>
   [lang, JSON.parse(await readFile(`src/lib/locales/fx-${lang}.json`, "utf8"))])));
 const { vfxText }=await readDictionary('src/vfx-gen/copy.ts');
@@ -43,7 +50,9 @@ const dungeon = dungeonProducts(manifest.assets, isPublicListing);
 const downloads = await buildAssetDownloads(outDir, dungeon, audio);
 const homeCopy = Object.fromEntries(await Promise.all(langs.map(async lang =>
   [lang, (await import(`../src/data/home/${lang}.mjs`)).default])));
-const homeAudio = await prepareHomeMedia(outDir, downloads, audio, fxMods);
+const sfx = await readSfxLibrary();
+const sfxPacks = await buildSfxDownloads(outDir, sfx);
+await prepareHomeMedia(outDir, downloads, fxMods);
 const guideLinkAnchors = {
   'effects/': '<div class="effects-shell"',
   'game-feel/': '<section class="gf-related"',
@@ -59,9 +68,9 @@ const r2Pages = {
 };
 const products=[...new Set(manifest.assets.map(a=>a.product_id).filter(Boolean))];
 const COMPLIANCE_PATHS=['about/','privacy/','terms/','contact/'];
-const paths=['','effects/','credits/',...COMPLIANCE_PATHS,...guidePaths,'vfx-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
+const paths=['','effects/','credits/',...COMPLIANCE_PATHS,...guidePaths,'vfx-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,...sfxCategoryPaths,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
 const listedPaths=paths.filter(path=>{
-  if(!path.startsWith('free-assets/')||path==='free-assets/'||assetGuidePaths.includes(path))return true;
+  if(!path.startsWith('free-assets/')||path==='free-assets/'||assetGuidePaths.includes(path)||sfxCategories.has(path))return true;
   const id=path.slice('free-assets/'.length).replace(/\/$/,'');
   const asset=manifest.assets.find(a=>a.id===id);
   if(asset)return isPublicListing(asset);
@@ -132,10 +141,13 @@ function injectIntoLastFooter(html, snippet) {
 const noindexUrls=new Set();
 const guideShellPath = join(outDir, "r3-guide.html");
 const guideShell = await readFile(guideShellPath, "utf8");
+const sfxShell = await readFile(join(outDir, sfxPath, "index.html"), "utf8");
 await unlink(guideShellPath);
 for(const path of paths) {
  const isGuide = guidePaths.includes(path);
- const original=isGuide ? guideShell : await readFile(join(outDir,path,'index.html'),'utf8');
+ const soundCategory = sfxCategories.get(path);
+ const isSfx = path === sfxPath || soundCategory;
+ const original=isGuide ? guideShell : isSfx ? sfxShell : await readFile(join(outDir,path,'index.html'),'utf8');
  const tool=TOOL_SEO[path];
  const isCompliance=COMPLIANCE_PATHS.includes(path);
  for(const lang of langs) {
@@ -178,10 +190,10 @@ for(const path of paths) {
   if (isGuide || assetGuide) ({ title, description: desc } = guide ?? assetGuide);
   let html=original.replace('<html lang="en">',`<html lang="${lang}">`);
   html=html.replace(/<div data-catalog="([^"]+)"><\/div>/g, (_,kind) =>
-    renderCatalog(kind,{ lang, lookup:translate, esc, products:dungeon, downloads, groups:TOOL_GROUPS }));
+    renderCatalog(kind,{ lang, lookup:translate, esc, products:dungeon, downloads, groups:TOOL_GROUPS, sfxPacks }));
   if (path === "") html = html.replace('<main class="home-page" data-home-content></main>', () =>
     `<main class="home-page">${renderHome({
-      lang, copy: homeCopy[lang], esc, translate, products: dungeon, downloads, sounds: homeAudio,
+      lang, copy: homeCopy[lang], esc, translate, products: dungeon, downloads, sfx,
       tools: TOOL_GROUPS, faqHeading: d.faq,
     })}</main>`);
   if(path==='damage-numbers/' || path==='dash-ghost/'){
@@ -290,12 +302,15 @@ for(const path of paths) {
     });
   }
   if (assetGuide) {
-    html = renderAssetGuide(html,assetGuide,path,t,esc);
+    html = isSfx
+      ? renderSfxPage(html, { lang, guide: assetGuide, library: sfx, packs: sfxPacks, category: soundCategory, t })
+      : renderAssetGuide(html,assetGuide,path,t,esc);
     json.push({
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
         [t('nav.home'), url(lang,'')],
         [t('nav.assets'), url(lang,'free-assets/')],
+        ...(soundCategory ? [[t('nav.sounds'), url(lang,sfxPath)]] : []),
         [assetGuide.heading, url(lang,path)],
       ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
     });
@@ -357,7 +372,7 @@ for(const path of paths) {
   }
   if (catalogProp) {
     const archive = downloads.props.get(catalogProp.id);
-    const pairs = renderPropPairs(catalogProp.id, lang, t, esc);
+    const pairs = renderPropPairs(catalogProp.id, lang, t, esc, sfx.items);
     const supplements = asset.product_id === 'chest-wood' ? `<section class="prop-pairs" aria-label="${esc(t('r2.assetCollections'))}">
       <h2>Pixel-ready · 64px</h2>
       <ul><li><a href="/free-assets/${catalogProp.sprites.pixel}" download>64px PNG ↓</a></li>
@@ -396,7 +411,7 @@ const localizedUrls=[...listedPaths.flatMap(p=>langs.map(l=>url(l,p))),...effect
 sitemap=sitemap.replace('</urlset>',localizedUrls.map(loc=>`  <url><loc>${loc}</loc></url>`).join('\n')+'\n</urlset>');
 await writeFile(join(outDir,'sitemap.xml'),sitemap);
 const llms = await readFile('public/llms.txt','utf8');
-const highlights = [...guidePaths, 'vfx-generator/', 'free-assets/', ...assetGuidePaths,'tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/'];
+const highlights = [...guidePaths, 'vfx-generator/', 'free-assets/', ...assetGuidePaths,...sfxCategoryPaths,'tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/'];
 const localizedLinks = langs.map(lang => SITE_LOCALES.find(locale => locale.code===lang).native + '\n' +
   highlights.map(path => {
     const guide = assetGuides[lang].get(path) ?? guides[lang].get(path);

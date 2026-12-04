@@ -158,7 +158,7 @@
 .home-fx-grid [data-generator-card] .home-tile-copy { border-top: 1px solid var(--line); }
 .home-fx-grid [data-generator-card] { border-color: color-mix(in srgb, var(--acc) 42%, var(--line)); }
 .home-sound-heading { margin: 28px 0 11px; font-size: 1.1rem; }
-.home-sound { padding: 10px 12px; }
+.home-sound { position: relative; padding: 10px 12px 28px; }
 .home-sound-controls { display: flex; align-items: center; gap: 8px; }
 .home-sound-controls button {
   display: grid;
@@ -179,7 +179,7 @@
 .home-sound-controls [aria-pressed="true"] + .home-waveform { fill: var(--acc2); }
 .home-sound-controls a { display: inline-flex; align-items: center; min-height: 44px; font-size: .76rem; white-space: nowrap; }
 .home-sound audio { display: none; }
-.home-audio-status { display: block; min-height: 1rem; font-size: .72rem; color: var(--dim); }
+.home-audio-status { position: absolute; inset: auto 12px 8px; font-size: .72rem; color: var(--dim); }
 .home-icon-strip {
   display: flex;
   align-items: center;

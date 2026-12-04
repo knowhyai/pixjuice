@@ -23,9 +23,6 @@ a.catalog-card:hover, .catalog-card:focus-within { border-color: var(--acc2); te
 .catalog-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .catalog-filters [aria-pressed="true"] { border-color: var(--acc2); color: var(--acc2); }
 .catalog-card[hidden], .catalog-filters[hidden] { display: none; }
-.catalog-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.catalog-sample button[aria-pressed="true"] { color: var(--acc2); border-color: var(--acc2); }
-.catalog-audio-error { color: var(--dim); font-size: .82rem; }
 .gf-catalog { padding-bottom: 14px; }
 .gf-catalog .catalog-body { padding-block: 8px; }
 .gf-catalog .catalog-body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }

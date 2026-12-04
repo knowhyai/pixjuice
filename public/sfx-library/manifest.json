@@ -1,0 +1,6416 @@
+{
+  "version": 1,
+  "sampleRate": 44100,
+  "bitDepth": 16,
+  "themes": 48,
+  "loudness": "BS.1770 K-weighting; duration-weighted single block for clips under 400 ms",
+  "categories": {
+    "ui": -24,
+    "pickup": -20,
+    "movement": -20,
+    "melee": -16,
+    "impact": -16,
+    "magic": -16,
+    "dungeon": -16,
+    "game-state": -16
+  },
+  "items": [
+    {
+      "id": "click",
+      "theme": "click",
+      "cat": "ui",
+      "style": "retro",
+      "dur": 0.074014,
+      "lufs": -24.0,
+      "peak": -15.596,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 1229,
+      "targetLufs": -24,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "ui",
+        "retro",
+        "click"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.568,
+        1.0,
+        0.951,
+        0.867,
+        0.89,
+        0.751,
+        0.757,
+        0.717,
+        0.671,
+        0.66,
+        0.583,
+        0.562,
+        0.503,
+        0.521,
+        0.454,
+        0.464,
+        0.42,
+        0.374,
+        0.352,
+        0.35,
+        0.333,
+        0.312,
+        0.266,
+        0.277,
+        0.262,
+        0.248,
+        0.21,
+        0.2,
+        0.201,
+        0.17,
+        0.134,
+        0.081,
+        0.044,
+        0.016,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/click.wav",
+          "bytes": 6572,
+          "sha256": "005b27300a55bfef4a0a936505f9845b75385ae5a114b295904345b674896d37"
+        },
+        "ogg": {
+          "url": "/sfx-library/click.ogg",
+          "bytes": 5041,
+          "sha256": "f9fe673599e326e18e7cc63ec2a5bfc30924ada7858c9be5ed51a25c6258beb9"
+        },
+        "m4a": {
+          "url": "/sfx-library/click.m4a",
+          "bytes": 1895,
+          "sha256": "ee229eb58e7cc3c69253e395e7840b762d4398a004d9dd29354246ba6721cda4"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -24.0,
+          "peak": -15.596,
+          "onsetMs": 0.34,
+          "seconds": 0.074014,
+          "dc": 0.0
+        },
+        "ogg": {
+          "lufs": -23.962,
+          "peak": -15.64,
+          "onsetMs": 0.0,
+          "seconds": 0.071111,
+          "dc": 4.74e-05
+        },
+        "m4a": {
+          "lufs": -23.997,
+          "peak": -15.862,
+          "onsetMs": 0.045,
+          "seconds": 0.074014,
+          "dc": 8.92e-05
+        }
+      }
+    },
+    {
+      "id": "hover-tick",
+      "theme": "hover-tick",
+      "cat": "ui",
+      "style": "retro",
+      "dur": 0.052018,
+      "lufs": -24.0,
+      "peak": -16.785,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 1326,
+      "targetLufs": -24,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "ui",
+        "retro",
+        "hover",
+        "tick"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.299,
+        0.901,
+        1.0,
+        0.995,
+        0.951,
+        0.922,
+        0.8,
+        0.76,
+        0.679,
+        0.649,
+        0.613,
+        0.607,
+        0.591,
+        0.52,
+        0.434,
+        0.447,
+        0.436,
+        0.429,
+        0.404,
+        0.353,
+        0.315,
+        0.322,
+        0.289,
+        0.249,
+        0.247,
+        0.251,
+        0.224,
+        0.196,
+        0.169,
+        0.14,
+        0.115,
+        0.073,
+        0.04,
+        0.021,
+        0.006,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/hover-tick.wav",
+          "bytes": 4632,
+          "sha256": "e6bc49f032948f7c1373f3f33cb6c81baad24219a7562398ae378cd3f44dd81f"
+        },
+        "ogg": {
+          "url": "/sfx-library/hover-tick.ogg",
+          "bytes": 4739,
+          "sha256": "5891b2b8625fc7bd209933837babbe101160d35f6aa63e2e94cb17e09cae05cd"
+        },
+        "m4a": {
+          "url": "/sfx-library/hover-tick.m4a",
+          "bytes": 1474,
+          "sha256": "0d79100b7dd77b77913b61495cd47dc659908145fcd343d2633e7334dc224fe9"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -24.0,
+          "peak": -16.785,
+          "onsetMs": 0.34,
+          "seconds": 0.052018,
+          "dc": 6e-07
+        },
+        "ogg": {
+          "lufs": -23.909,
+          "peak": -15.788,
+          "onsetMs": 0.0,
+          "seconds": 0.049116,
+          "dc": 1e-05
+        },
+        "m4a": {
+          "lufs": -24.078,
+          "peak": -16.887,
+          "onsetMs": 0.0,
+          "seconds": 0.052018,
+          "dc": 5.8e-06
+        }
+      }
+    },
+    {
+      "id": "confirm",
+      "theme": "confirm",
+      "cat": "ui",
+      "style": "retro",
+      "dur": 0.196009,
+      "lufs": -24.0,
+      "peak": -15.068,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 1423,
+      "targetLufs": -24,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "ui",
+        "retro",
+        "confirm"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.875,
+        0.823,
+        0.708,
+        0.619,
+        0.558,
+        0.474,
+        0.419,
+        0.371,
+        0.327,
+        1.0,
+        0.913,
+        0.829,
+        0.747,
+        0.669,
+        0.598,
+        0.53,
+        0.471,
+        0.416,
+        0.395,
+        0.995,
+        0.88,
+        0.808,
+        0.722,
+        0.606,
+        0.547,
+        0.479,
+        0.414,
+        0.37,
+        0.302,
+        0.248,
+        0.212,
+        0.185,
+        0.159,
+        0.139,
+        0.119,
+        0.106,
+        0.091,
+        0.065,
+        0.013,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/confirm.wav",
+          "bytes": 17332,
+          "sha256": "2aba325c89ebd8ab06b571890ada68eed2b6293fd95f5a54a9281a3d176d7e56"
+        },
+        "ogg": {
+          "url": "/sfx-library/confirm.ogg",
+          "bytes": 6202,
+          "sha256": "bbb320dc987541ad2a712233bf3d8f091780f22faee6420915f180ef49dd89d6"
+        },
+        "m4a": {
+          "url": "/sfx-library/confirm.m4a",
+          "bytes": 3772,
+          "sha256": "b8d5cb8c3fbc9bac492d5beb09fd8f44a5721502f68dd1a28ff8edd3b2216b73"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -24.0,
+          "peak": -15.068,
+          "onsetMs": 0.34,
+          "seconds": 0.196009,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -23.939,
+          "peak": -14.963,
+          "onsetMs": 0.0,
+          "seconds": 0.193107,
+          "dc": 8.7e-06
+        },
+        "m4a": {
+          "lufs": -24.013,
+          "peak": -15.094,
+          "onsetMs": 0.045,
+          "seconds": 0.196009,
+          "dc": 4.71e-05
+        }
+      }
+    },
+    {
+      "id": "cancel",
+      "theme": "cancel",
+      "cat": "ui",
+      "style": "retro",
+      "dur": 0.176009,
+      "lufs": -24.0,
+      "peak": -14.485,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 1520,
+      "targetLufs": -24,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "ui",
+        "retro",
+        "cancel"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.85,
+        0.839,
+        0.763,
+        0.661,
+        0.597,
+        0.543,
+        0.44,
+        0.379,
+        0.347,
+        0.719,
+        1.0,
+        0.89,
+        0.786,
+        0.689,
+        0.596,
+        0.602,
+        0.523,
+        0.453,
+        0.364,
+        0.977,
+        0.879,
+        0.821,
+        0.733,
+        0.672,
+        0.552,
+        0.472,
+        0.444,
+        0.374,
+        0.315,
+        0.249,
+        0.223,
+        0.199,
+        0.177,
+        0.15,
+        0.126,
+        0.112,
+        0.099,
+        0.064,
+        0.01,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/cancel.wav",
+          "bytes": 15568,
+          "sha256": "7dad6692331fc3bca43ef7765384a8ca49b369190bb0131ce5e8f9f6e0b48371"
+        },
+        "ogg": {
+          "url": "/sfx-library/cancel.ogg",
+          "bytes": 6566,
+          "sha256": "4ce0e1109bd6335b952422d00c45cce41d996349492e714574c0101d811aec01"
+        },
+        "m4a": {
+          "url": "/sfx-library/cancel.m4a",
+          "bytes": 3745,
+          "sha256": "c3888634bb23c22f8908e416ef7572426ea2d6131fe6ee32767f5e19af4a77b4"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -24.0,
+          "peak": -14.485,
+          "onsetMs": 0.34,
+          "seconds": 0.176009,
+          "dc": 3e-07
+        },
+        "ogg": {
+          "lufs": -23.902,
+          "peak": -14.279,
+          "onsetMs": 0.0,
+          "seconds": 0.173107,
+          "dc": 7.19e-05
+        },
+        "m4a": {
+          "lufs": -24.011,
+          "peak": -14.461,
+          "onsetMs": 0.0,
+          "seconds": 0.176009,
+          "dc": 3.39e-05
+        }
+      }
+    },
+    {
+      "id": "error",
+      "theme": "error",
+      "cat": "ui",
+      "style": "retro",
+      "dur": 0.24,
+      "lufs": -24.0,
+      "peak": -13.152,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 1617,
+      "targetLufs": -24,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "ui",
+        "retro",
+        "error"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.894,
+        0.846,
+        0.828,
+        0.696,
+        0.584,
+        0.607,
+        0.535,
+        0.482,
+        0.457,
+        0.809,
+        1.0,
+        0.804,
+        0.63,
+        0.679,
+        0.558,
+        0.435,
+        0.446,
+        0.356,
+        0.419,
+        0.993,
+        0.734,
+        0.84,
+        0.664,
+        0.523,
+        0.528,
+        0.501,
+        0.426,
+        0.31,
+        0.296,
+        0.225,
+        0.225,
+        0.189,
+        0.152,
+        0.141,
+        0.124,
+        0.109,
+        0.096,
+        0.083,
+        0.025,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/error.wav",
+          "bytes": 21212,
+          "sha256": "252bccaf27512b3146e5d8216eff5719b1ace8499d825258ed0909508dc2cb4e"
+        },
+        "ogg": {
+          "url": "/sfx-library/error.ogg",
+          "bytes": 7266,
+          "sha256": "b0fed2b95cfac766088d8d5d0cfacf66a25b84f727671a3f75293940d8007b25"
+        },
+        "m4a": {
+          "url": "/sfx-library/error.m4a",
+          "bytes": 4728,
+          "sha256": "f563c46ce3f83ed65cb5aa3b141dbb95c32799cc6789b0a361492ca7265ad7be"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -24.0,
+          "peak": -13.152,
+          "onsetMs": 0.363,
+          "seconds": 0.24,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -23.928,
+          "peak": -13.09,
+          "onsetMs": 0.023,
+          "seconds": 0.237098,
+          "dc": 8.74e-05
+        },
+        "m4a": {
+          "lufs": -24.03,
+          "peak": -13.12,
+          "onsetMs": 0.023,
+          "seconds": 0.24,
+          "dc": 0.0001065
+        }
+      }
+    },
+    {
+      "id": "popup",
+      "theme": "popup",
+      "cat": "ui",
+      "style": "retro",
+      "dur": 0.227007,
+      "lufs": -24.0,
+      "peak": -11.87,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 1714,
+      "targetLufs": -24,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "ui",
+        "retro",
+        "popup"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.985,
+        1.0,
+        0.903,
+        0.815,
+        0.716,
+        0.718,
+        0.705,
+        0.706,
+        0.662,
+        0.559,
+        0.541,
+        0.598,
+        0.575,
+        0.472,
+        0.441,
+        0.511,
+        0.493,
+        0.404,
+        0.378,
+        0.44,
+        0.4,
+        0.321,
+        0.347,
+        0.346,
+        0.265,
+        0.298,
+        0.258,
+        0.25,
+        0.229,
+        0.166,
+        0.206,
+        0.164,
+        0.174,
+        0.164,
+        0.148,
+        0.134,
+        0.03,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/popup.wav",
+          "bytes": 20066,
+          "sha256": "92a6f5e5213636d8cc21b8821f4729493b992534a09bda17ed027339de5fe9e3"
+        },
+        "ogg": {
+          "url": "/sfx-library/popup.ogg",
+          "bytes": 6420,
+          "sha256": "71bbe573ed0d2c23e68643c277cc81f4099e2c8bf9dc348674c053030290a5ef"
+        },
+        "m4a": {
+          "url": "/sfx-library/popup.m4a",
+          "bytes": 4171,
+          "sha256": "92c0f551d53facd6034a9322d1474bdbbeb97c541c7767e6cbfc842621e4f04d"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -24.0,
+          "peak": -11.87,
+          "onsetMs": 0.272,
+          "seconds": 0.227007,
+          "dc": 4e-07
+        },
+        "ogg": {
+          "lufs": -23.994,
+          "peak": -11.832,
+          "onsetMs": 0.0,
+          "seconds": 0.224104,
+          "dc": 3.49e-05
+        },
+        "m4a": {
+          "lufs": -24.027,
+          "peak": -11.916,
+          "onsetMs": 0.0,
+          "seconds": 0.227007,
+          "dc": 0.0001192
+        }
+      }
+    },
+    {
+      "id": "coin",
+      "theme": "coin",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.31,
+      "lufs": -20.0,
+      "peak": -9.89,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 1811,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "coin"
+      ],
+      "pairs_with": [
+        "gold-pile"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.985,
+        1.0,
+        0.982,
+        0.886,
+        0.813,
+        0.752,
+        0.72,
+        0.658,
+        0.541,
+        0.617,
+        0.518,
+        0.489,
+        0.436,
+        0.429,
+        0.766,
+        0.787,
+        0.644,
+        0.664,
+        0.634,
+        0.572,
+        0.509,
+        0.45,
+        0.439,
+        0.38,
+        0.358,
+        0.314,
+        0.278,
+        0.242,
+        0.254,
+        0.172,
+        0.174,
+        0.138,
+        0.145,
+        0.123,
+        0.115,
+        0.11,
+        0.093,
+        0.089,
+        0.053,
+        0.032
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/coin.wav",
+          "bytes": 27386,
+          "sha256": "52858a94658c2ef39ecbb57a8e423570628a2c6b9856fd1d400e7ada54d7645b"
+        },
+        "ogg": {
+          "url": "/sfx-library/coin.ogg",
+          "bytes": 7284,
+          "sha256": "bd1fb257ed3110256bd403528d3170f3c5d92bf8f56bbe81bc2d478290d4bef1"
+        },
+        "m4a": {
+          "url": "/sfx-library/coin.m4a",
+          "bytes": 5887,
+          "sha256": "8e51fbc0d37289dd04419c437d7c9337a09592d44c656e561053a120c162e082"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -9.89,
+          "onsetMs": 0.385,
+          "seconds": 0.31,
+          "dc": 0.0
+        },
+        "ogg": {
+          "lufs": -19.952,
+          "peak": -9.521,
+          "onsetMs": 0.0,
+          "seconds": 0.307098,
+          "dc": 4.9e-06
+        },
+        "m4a": {
+          "lufs": -20.017,
+          "peak": -9.896,
+          "onsetMs": 0.0,
+          "seconds": 0.31,
+          "dc": 4.6e-06
+        }
+      }
+    },
+    {
+      "id": "coin_01",
+      "theme": "coin",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.31,
+      "lufs": -20.0,
+      "peak": -9.718,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50079,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "coin"
+      ],
+      "pairs_with": [
+        "gold-pile"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.957,
+        1.0,
+        0.968,
+        0.868,
+        0.801,
+        0.76,
+        0.732,
+        0.688,
+        0.638,
+        0.52,
+        0.576,
+        0.48,
+        0.451,
+        0.402,
+        0.779,
+        0.803,
+        0.75,
+        0.636,
+        0.644,
+        0.543,
+        0.526,
+        0.485,
+        0.417,
+        0.42,
+        0.317,
+        0.343,
+        0.281,
+        0.268,
+        0.257,
+        0.183,
+        0.177,
+        0.14,
+        0.148,
+        0.124,
+        0.115,
+        0.112,
+        0.09,
+        0.088,
+        0.068,
+        0.044
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/coin_01.wav",
+          "bytes": 27386,
+          "sha256": "5bd713be164267f735f520f04331e3832d0c4213d5acd0ba883c14fd6576002f"
+        },
+        "ogg": {
+          "url": "/sfx-library/coin_01.ogg",
+          "bytes": 7341,
+          "sha256": "271665600956b2ce1a6794ccf6397b01200243d24d62681c913d2013cfc19d91"
+        },
+        "m4a": {
+          "url": "/sfx-library/coin_01.m4a",
+          "bytes": 5834,
+          "sha256": "7df79bde06db82fdfd7da82c54587717f11e8039ee7881f808af5dc09b5cf952"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -9.718,
+          "onsetMs": 0.385,
+          "seconds": 0.31,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -19.962,
+          "peak": -9.862,
+          "onsetMs": 0.0,
+          "seconds": 0.307098,
+          "dc": 6.4e-06
+        },
+        "m4a": {
+          "lufs": -20.01,
+          "peak": -9.78,
+          "onsetMs": 0.045,
+          "seconds": 0.31,
+          "dc": 1.19e-05
+        }
+      }
+    },
+    {
+      "id": "coin_02",
+      "theme": "coin",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.31,
+      "lufs": -20.0,
+      "peak": -9.78,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50080,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "coin"
+      ],
+      "pairs_with": [
+        "gold-pile"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.995,
+        1.0,
+        0.986,
+        0.89,
+        0.804,
+        0.767,
+        0.71,
+        0.646,
+        0.606,
+        0.533,
+        0.482,
+        0.437,
+        0.426,
+        0.854,
+        0.787,
+        0.736,
+        0.618,
+        0.607,
+        0.499,
+        0.502,
+        0.418,
+        0.402,
+        0.338,
+        0.329,
+        0.276,
+        0.272,
+        0.234,
+        0.188,
+        0.154,
+        0.151,
+        0.133,
+        0.125,
+        0.101,
+        0.099,
+        0.085,
+        0.057,
+        0.024,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/coin_02.wav",
+          "bytes": 27386,
+          "sha256": "497f82dbb7d20af4bd6047425cb8575647fcbfe58cebc49d95f65a8facd51cc2"
+        },
+        "ogg": {
+          "url": "/sfx-library/coin_02.ogg",
+          "bytes": 7050,
+          "sha256": "04cd6ed916879c95dba018adc526c98510bd9798952acb7fc4b3660999b40aef"
+        },
+        "m4a": {
+          "url": "/sfx-library/coin_02.m4a",
+          "bytes": 5388,
+          "sha256": "95742dbd4d495ebd22100e6ee7f0d84a593468690111cf4e12cf5cf7fe4ad0d7"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -9.78,
+          "onsetMs": 0.363,
+          "seconds": 0.31,
+          "dc": 7e-07
+        },
+        "ogg": {
+          "lufs": -19.984,
+          "peak": -9.765,
+          "onsetMs": 0.0,
+          "seconds": 0.307098,
+          "dc": 4.7e-06
+        },
+        "m4a": {
+          "lufs": -20.016,
+          "peak": -9.744,
+          "onsetMs": 0.023,
+          "seconds": 0.31,
+          "dc": 3.8e-06
+        }
+      }
+    },
+    {
+      "id": "coin_03",
+      "theme": "coin",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.31,
+      "lufs": -20.0,
+      "peak": -10.115,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50081,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "coin"
+      ],
+      "pairs_with": [
+        "gold-pile"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.971,
+        1.0,
+        0.975,
+        0.886,
+        0.804,
+        0.755,
+        0.707,
+        0.634,
+        0.656,
+        0.565,
+        0.541,
+        0.496,
+        0.437,
+        0.412,
+        0.741,
+        0.773,
+        0.755,
+        0.685,
+        0.633,
+        0.571,
+        0.473,
+        0.489,
+        0.407,
+        0.406,
+        0.327,
+        0.342,
+        0.267,
+        0.274,
+        0.222,
+        0.205,
+        0.166,
+        0.16,
+        0.143,
+        0.131,
+        0.116,
+        0.102,
+        0.098,
+        0.082,
+        0.082,
+        0.034
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/coin_03.wav",
+          "bytes": 27386,
+          "sha256": "c28090184bc6840d4ec2237632e9bac384edb2753f246d58a35f44414dc270df"
+        },
+        "ogg": {
+          "url": "/sfx-library/coin_03.ogg",
+          "bytes": 7215,
+          "sha256": "8e6c7567fa551d0e5622fb0176a8d622f21ab645690541249d956ba51778e1ec"
+        },
+        "m4a": {
+          "url": "/sfx-library/coin_03.m4a",
+          "bytes": 5800,
+          "sha256": "5e43084a10de29369d1ec13f6f3e818d66ed9c1a5be4c4cd7975de94dbffa3f2"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -10.115,
+          "onsetMs": 0.363,
+          "seconds": 0.31,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -19.994,
+          "peak": -10.059,
+          "onsetMs": 0.0,
+          "seconds": 0.307098,
+          "dc": 1.81e-05
+        },
+        "m4a": {
+          "lufs": -20.034,
+          "peak": -10.118,
+          "onsetMs": 0.0,
+          "seconds": 0.31,
+          "dc": 8.1e-06
+        }
+      }
+    },
+    {
+      "id": "coin-pile",
+      "theme": "coin-pile",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.52,
+      "lufs": -20.0,
+      "peak": -9.703,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 1908,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "coin",
+        "pile"
+      ],
+      "pairs_with": [
+        "chest-wood",
+        "gold-pile"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.93,
+        0.843,
+        0.724,
+        0.552,
+        0.441,
+        0.976,
+        0.977,
+        0.81,
+        0.645,
+        0.561,
+        0.465,
+        0.679,
+        1.0,
+        0.877,
+        0.793,
+        0.642,
+        0.597,
+        0.445,
+        0.972,
+        0.715,
+        0.6,
+        0.499,
+        0.451,
+        0.354,
+        0.297,
+        0.27,
+        0.23,
+        0.182,
+        0.16,
+        0.143,
+        0.124,
+        0.103,
+        0.088,
+        0.076,
+        0.065,
+        0.051,
+        0.034,
+        0.005,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/coin-pile.wav",
+          "bytes": 45908,
+          "sha256": "75616bd83576abfdfe495d9ea3ade89244259c6c5d24abcbaf6ebca3a0c481cb"
+        },
+        "ogg": {
+          "url": "/sfx-library/coin-pile.ogg",
+          "bytes": 8487,
+          "sha256": "5865978a465678c64d3af211849a47ff28ab4a8955d3711735c6cedb4697d38d"
+        },
+        "m4a": {
+          "url": "/sfx-library/coin-pile.m4a",
+          "bytes": 8504,
+          "sha256": "af3f7cd261adad7423d69b3b6d479b1071d7dacfe448e3459cf93518a0f0f3d7"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -9.703,
+          "onsetMs": 0.363,
+          "seconds": 0.52,
+          "dc": 2e-07
+        },
+        "ogg": {
+          "lufs": -20.042,
+          "peak": -9.506,
+          "onsetMs": 0.023,
+          "seconds": 0.52,
+          "dc": 1.1e-06
+        },
+        "m4a": {
+          "lufs": -20.009,
+          "peak": -9.725,
+          "onsetMs": 0.408,
+          "seconds": 0.52,
+          "dc": 8e-07
+        }
+      }
+    },
+    {
+      "id": "gem",
+      "theme": "gem",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.48,
+      "lufs": -20.0,
+      "peak": -10.077,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2005,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "gem"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.963,
+        1.0,
+        0.953,
+        0.833,
+        0.808,
+        0.765,
+        0.722,
+        0.662,
+        0.64,
+        0.823,
+        0.763,
+        0.697,
+        0.655,
+        0.523,
+        0.533,
+        0.452,
+        0.395,
+        0.35,
+        0.385,
+        0.656,
+        0.595,
+        0.549,
+        0.456,
+        0.432,
+        0.354,
+        0.365,
+        0.333,
+        0.264,
+        0.236,
+        0.224,
+        0.186,
+        0.172,
+        0.153,
+        0.148,
+        0.085,
+        0.074,
+        0.054,
+        0.041,
+        0.032,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/gem.wav",
+          "bytes": 42380,
+          "sha256": "29f0bd49dec74ccf431cb43714350e11d667b578033765ef32fc7c29f2990775"
+        },
+        "ogg": {
+          "url": "/sfx-library/gem.ogg",
+          "bytes": 9032,
+          "sha256": "a394998bafe8193d82c7f3c69764ef3a2bc9676f5a7a23dae28bcfeaade89d7f"
+        },
+        "m4a": {
+          "url": "/sfx-library/gem.m4a",
+          "bytes": 8269,
+          "sha256": "d823e6d4ba62b893b2ca3da88fa5d6113244dc2310f66d9b702e158ba5415009"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -10.077,
+          "onsetMs": 0.34,
+          "seconds": 0.48,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -20.054,
+          "peak": -9.558,
+          "onsetMs": 0.0,
+          "seconds": 0.48,
+          "dc": 7.6e-06
+        },
+        "m4a": {
+          "lufs": -20.034,
+          "peak": -10.137,
+          "onsetMs": 0.023,
+          "seconds": 0.48,
+          "dc": 2.17e-05
+        }
+      }
+    },
+    {
+      "id": "key",
+      "theme": "key",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.37,
+      "lufs": -20.0,
+      "peak": -6.036,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2102,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "key"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.801,
+        0.703,
+        0.579,
+        0.942,
+        0.804,
+        0.755,
+        0.689,
+        0.628,
+        0.53,
+        0.404,
+        0.38,
+        0.328,
+        0.293,
+        0.236,
+        0.214,
+        0.18,
+        0.164,
+        0.145,
+        0.129,
+        0.086,
+        0.076,
+        0.066,
+        0.058,
+        0.052,
+        0.046,
+        0.04,
+        0.037,
+        0.033,
+        0.028,
+        0.026,
+        0.008,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/key.wav",
+          "bytes": 32678,
+          "sha256": "a9c59ecb74b6bc0c55734031088a23628f304309cb5761739431d6efc15f6c1e"
+        },
+        "ogg": {
+          "url": "/sfx-library/key.ogg",
+          "bytes": 6298,
+          "sha256": "b4ffd6543dc7d4582fffc4903a2ab6ecb3a7731c08f014119072f998c0eec237"
+        },
+        "m4a": {
+          "url": "/sfx-library/key.m4a",
+          "bytes": 4810,
+          "sha256": "6031d9f6a3d894e51de1c6ae76af2244850bdbb1ce3916809fa278d8223d8861"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -6.036,
+          "onsetMs": 0.227,
+          "seconds": 0.37,
+          "dc": 7e-07
+        },
+        "ogg": {
+          "lufs": -20.012,
+          "peak": -6.194,
+          "onsetMs": 0.0,
+          "seconds": 0.37,
+          "dc": 1.66e-05
+        },
+        "m4a": {
+          "lufs": -20.01,
+          "peak": -5.971,
+          "onsetMs": 0.0,
+          "seconds": 0.37,
+          "dc": 1.8e-06
+        }
+      }
+    },
+    {
+      "id": "potion-pickup",
+      "theme": "potion-pickup",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.45,
+      "lufs": -20.0,
+      "peak": -8.9,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2199,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "potion",
+        "pickup"
+      ],
+      "pairs_with": [
+        "potion-health"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.89,
+        0.809,
+        0.632,
+        0.6,
+        0.556,
+        0.513,
+        0.96,
+        1.0,
+        0.883,
+        0.894,
+        0.881,
+        0.767,
+        0.787,
+        0.652,
+        0.665,
+        0.635,
+        0.512,
+        0.497,
+        0.392,
+        0.382,
+        0.382,
+        0.339,
+        0.331,
+        0.315,
+        0.263,
+        0.238,
+        0.251,
+        0.225,
+        0.198,
+        0.201,
+        0.055,
+        0.005,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/potion-pickup.wav",
+          "bytes": 39734,
+          "sha256": "bfc8f91cb7b240aabde466ca53d36c0c55bda49b9e8d2d0f113505aa3c1d3c09"
+        },
+        "ogg": {
+          "url": "/sfx-library/potion-pickup.ogg",
+          "bytes": 6842,
+          "sha256": "eb752301d6ed1fcc63d5d26e2bb22a1f1b081940cfe8d77406bdebb1f8186ec1"
+        },
+        "m4a": {
+          "url": "/sfx-library/potion-pickup.m4a",
+          "bytes": 7111,
+          "sha256": "946f5b6d24cfe5069103b10f23fa848e22bf1fc86024d6c349977a675c554bcc"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -8.9,
+          "onsetMs": 0.272,
+          "seconds": 0.45,
+          "dc": 6e-07
+        },
+        "ogg": {
+          "lufs": -20.008,
+          "peak": -9.311,
+          "onsetMs": 0.023,
+          "seconds": 0.447098,
+          "dc": 6.57e-05
+        },
+        "m4a": {
+          "lufs": -20.004,
+          "peak": -8.919,
+          "onsetMs": 0.34,
+          "seconds": 0.45,
+          "dc": 2.05e-05
+        }
+      }
+    },
+    {
+      "id": "power-up",
+      "theme": "power-up",
+      "cat": "pickup",
+      "style": "retro",
+      "dur": 0.57,
+      "lufs": -20.0,
+      "peak": -10.349,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2296,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "pickup",
+        "retro",
+        "power",
+        "up"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.902,
+        0.81,
+        0.719,
+        0.657,
+        0.797,
+        0.849,
+        0.821,
+        0.649,
+        0.565,
+        0.537,
+        0.82,
+        0.855,
+        0.645,
+        0.65,
+        0.497,
+        0.439,
+        0.816,
+        0.711,
+        0.648,
+        0.552,
+        0.435,
+        0.85,
+        0.761,
+        0.667,
+        0.62,
+        0.477,
+        0.424,
+        0.36,
+        0.294,
+        0.244,
+        0.215,
+        0.175,
+        0.149,
+        0.084,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/power-up.wav",
+          "bytes": 50318,
+          "sha256": "4e97f5e76c16cb247b769da1eed3da8a30f13258f32ba2c0fe964472962b7980"
+        },
+        "ogg": {
+          "url": "/sfx-library/power-up.ogg",
+          "bytes": 10311,
+          "sha256": "d90de287a1e288c2fe1966882f88959a056875d80a1e65aa5b544ac1118ffdbd"
+        },
+        "m4a": {
+          "url": "/sfx-library/power-up.m4a",
+          "bytes": 9534,
+          "sha256": "13938900f06bb63fca7b179e37cb4cb0fc8ecc59e756e0f697607a96415d5dcf"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -10.349,
+          "onsetMs": 0.249,
+          "seconds": 0.57,
+          "dc": 1.3e-06
+        },
+        "ogg": {
+          "lufs": -20.007,
+          "peak": -10.077,
+          "onsetMs": 0.0,
+          "seconds": 0.57,
+          "dc": 2.33e-05
+        },
+        "m4a": {
+          "lufs": -20.008,
+          "peak": -10.301,
+          "onsetMs": 0.023,
+          "seconds": 0.57,
+          "dc": 2.55e-05
+        }
+      }
+    },
+    {
+      "id": "jump",
+      "theme": "jump",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.26,
+      "lufs": -20.0,
+      "peak": -9.523,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2393,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "jump"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.923,
+        0.89,
+        1.0,
+        0.944,
+        0.93,
+        0.771,
+        0.836,
+        0.73,
+        0.745,
+        0.626,
+        0.665,
+        0.634,
+        0.597,
+        0.479,
+        0.521,
+        0.496,
+        0.482,
+        0.413,
+        0.393,
+        0.383,
+        0.353,
+        0.32,
+        0.324,
+        0.303,
+        0.256,
+        0.27,
+        0.236,
+        0.195,
+        0.177,
+        0.163,
+        0.161,
+        0.147,
+        0.142,
+        0.135,
+        0.123,
+        0.111,
+        0.049,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/jump.wav",
+          "bytes": 22976,
+          "sha256": "08ebd943dc157364baefb49116e8d902fa61c5285309dd087deac51b2306a279"
+        },
+        "ogg": {
+          "url": "/sfx-library/jump.ogg",
+          "bytes": 6924,
+          "sha256": "1e5b314b0eb4db4193a2d2db831e0e806abe1aecadd38ceb4d6b953e690e79bc"
+        },
+        "m4a": {
+          "url": "/sfx-library/jump.m4a",
+          "bytes": 5013,
+          "sha256": "e787c5465c17f746a1a5dfc039e963c40040b3c2e525f2c2a08d53398f268393"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -9.523,
+          "onsetMs": 0.249,
+          "seconds": 0.26,
+          "dc": 4e-07
+        },
+        "ogg": {
+          "lufs": -19.945,
+          "peak": -9.522,
+          "onsetMs": 0.204,
+          "seconds": 0.257098,
+          "dc": 0.0001137
+        },
+        "m4a": {
+          "lufs": -20.04,
+          "peak": -9.872,
+          "onsetMs": 0.0,
+          "seconds": 0.26,
+          "dc": 1.42e-05
+        }
+      }
+    },
+    {
+      "id": "double-jump",
+      "theme": "double-jump",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.39,
+      "lufs": -20.0,
+      "peak": -10.687,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2490,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "double",
+        "jump"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.922,
+        0.776,
+        0.694,
+        0.642,
+        0.54,
+        0.468,
+        0.397,
+        0.339,
+        0.304,
+        0.295,
+        0.98,
+        0.938,
+        0.933,
+        0.838,
+        0.733,
+        0.704,
+        0.637,
+        0.572,
+        0.525,
+        0.488,
+        0.44,
+        0.408,
+        0.368,
+        0.327,
+        0.304,
+        0.278,
+        0.255,
+        0.233,
+        0.211,
+        0.19,
+        0.181,
+        0.162,
+        0.148,
+        0.134,
+        0.122,
+        0.037,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/double-jump.wav",
+          "bytes": 34442,
+          "sha256": "f774d548f16983942b37199f3477e67560ea30f9eb4dc9ee46a81241713e12f8"
+        },
+        "ogg": {
+          "url": "/sfx-library/double-jump.ogg",
+          "bytes": 8382,
+          "sha256": "bef50c4495113b89c6d141f016ddccf5ee7ebfeb50d04cfde0b29e5800deab95"
+        },
+        "m4a": {
+          "url": "/sfx-library/double-jump.m4a",
+          "bytes": 6861,
+          "sha256": "e362545c0f546ae7fe195fa8d9c692b14a7e6f810b73ad2660fab43c78c0d810"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -10.687,
+          "onsetMs": 0.295,
+          "seconds": 0.39,
+          "dc": 6e-07
+        },
+        "ogg": {
+          "lufs": -20.044,
+          "peak": -10.474,
+          "onsetMs": 0.159,
+          "seconds": 0.39,
+          "dc": 1.19e-05
+        },
+        "m4a": {
+          "lufs": -20.047,
+          "peak": -10.604,
+          "onsetMs": 0.0,
+          "seconds": 0.39,
+          "dc": 7.31e-05
+        }
+      }
+    },
+    {
+      "id": "land",
+      "theme": "land",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.27,
+      "lufs": -20.0,
+      "peak": -5.833,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2587,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "land"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.927,
+        0.976,
+        0.998,
+        1.0,
+        0.804,
+        0.701,
+        0.8,
+        0.799,
+        0.624,
+        0.613,
+        0.6,
+        0.461,
+        0.582,
+        0.48,
+        0.365,
+        0.317,
+        0.323,
+        0.401,
+        0.261,
+        0.237,
+        0.235,
+        0.205,
+        0.197,
+        0.176,
+        0.207,
+        0.147,
+        0.079,
+        0.082,
+        0.123,
+        0.08,
+        0.064,
+        0.041,
+        0.007,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/land.wav",
+          "bytes": 23858,
+          "sha256": "e63b3a0e599841a0576e50f3940c588ef725e4757cba8af11044f50842a1da5a"
+        },
+        "ogg": {
+          "url": "/sfx-library/land.ogg",
+          "bytes": 6370,
+          "sha256": "e2b2fdc5936b42f6f4b2573e85a2821799e3128887fe67660ff367272dd244f7"
+        },
+        "m4a": {
+          "url": "/sfx-library/land.m4a",
+          "bytes": 4842,
+          "sha256": "f5852e5f16e5c3dfad4c6a71850e85c61517acea1c32156b3d6f5cf0b172a2ae"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -5.833,
+          "onsetMs": 0.272,
+          "seconds": 0.27,
+          "dc": 6e-07
+        },
+        "ogg": {
+          "lufs": -19.927,
+          "peak": -5.551,
+          "onsetMs": 0.363,
+          "seconds": 0.267098,
+          "dc": 0.0006226
+        },
+        "m4a": {
+          "lufs": -20.01,
+          "peak": -5.804,
+          "onsetMs": 0.0,
+          "seconds": 0.27,
+          "dc": 3.8e-05
+        }
+      }
+    },
+    {
+      "id": "dash",
+      "theme": "dash",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.34,
+      "lufs": -20.0,
+      "peak": -5.292,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2684,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "dash"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.805,
+        0.996,
+        0.809,
+        0.653,
+        0.803,
+        0.59,
+        0.585,
+        0.532,
+        0.463,
+        0.509,
+        0.532,
+        0.572,
+        0.344,
+        0.367,
+        0.317,
+        0.309,
+        0.299,
+        0.303,
+        0.337,
+        0.243,
+        0.239,
+        0.244,
+        0.217,
+        0.177,
+        0.196,
+        0.185,
+        0.103,
+        0.097,
+        0.086,
+        0.081,
+        0.074,
+        0.06,
+        0.066,
+        0.066,
+        0.076,
+        0.009,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/dash.wav",
+          "bytes": 30032,
+          "sha256": "58cb5d1064e86fc72c67bf48abe3455476fc9d12090571929dbeb31ce5621335"
+        },
+        "ogg": {
+          "url": "/sfx-library/dash.ogg",
+          "bytes": 7429,
+          "sha256": "1fe74f290cff40411ea9ac53f7e6159354894441909294c82ad552c14183c4dc"
+        },
+        "m4a": {
+          "url": "/sfx-library/dash.m4a",
+          "bytes": 6152,
+          "sha256": "1f4beaf284942cf9e50df1a3d67d6e50414ad647ab9cbb4e6955d7f8b97b509e"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -5.292,
+          "onsetMs": 0.363,
+          "seconds": 0.34,
+          "dc": 3e-07
+        },
+        "ogg": {
+          "lufs": -20.095,
+          "peak": -4.968,
+          "onsetMs": 0.0,
+          "seconds": 0.337098,
+          "dc": 6.34e-05
+        },
+        "m4a": {
+          "lufs": -20.068,
+          "peak": -5.467,
+          "onsetMs": 0.0,
+          "seconds": 0.34,
+          "dc": 0.0001525
+        }
+      }
+    },
+    {
+      "id": "footstep-stone",
+      "theme": "footstep-stone",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.245011,
+      "lufs": -20.0,
+      "peak": -4.381,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2781,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "footstep",
+        "stone"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.889,
+        0.748,
+        0.711,
+        0.758,
+        0.531,
+        0.598,
+        0.454,
+        0.561,
+        0.467,
+        0.486,
+        0.294,
+        0.358,
+        0.331,
+        0.328,
+        0.309,
+        0.296,
+        0.281,
+        0.271,
+        0.203,
+        0.136,
+        0.161,
+        0.169,
+        0.118,
+        0.144,
+        0.155,
+        0.087,
+        0.085,
+        0.076,
+        0.057,
+        0.052,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/footstep-stone.wav",
+          "bytes": 21654,
+          "sha256": "83ea415d4daaa38aa473fe2dab96a9d1e291731319cc0fc8a542eb4dfb942d7d"
+        },
+        "ogg": {
+          "url": "/sfx-library/footstep-stone.ogg",
+          "bytes": 6258,
+          "sha256": "8d903455295732e6a147a375df3a68fc9c1569b704b4f36d79ebed92927e85ab"
+        },
+        "m4a": {
+          "url": "/sfx-library/footstep-stone.m4a",
+          "bytes": 4232,
+          "sha256": "a4d45fa151fbf6c31174a4e3e4c3446cd7457ebd541785f47f3f3bdf5b523db3"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -4.381,
+          "onsetMs": 0.249,
+          "seconds": 0.245011,
+          "dc": 4e-07
+        },
+        "ogg": {
+          "lufs": -20.183,
+          "peak": -4.908,
+          "onsetMs": 0.023,
+          "seconds": 0.242109,
+          "dc": 9.02e-05
+        },
+        "m4a": {
+          "lufs": -20.062,
+          "peak": -4.368,
+          "onsetMs": 0.0,
+          "seconds": 0.245011,
+          "dc": 0.0001544
+        }
+      }
+    },
+    {
+      "id": "footstep-stone_01",
+      "theme": "footstep-stone",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.245011,
+      "lufs": -20.0,
+      "peak": -4.415,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50209,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "footstep",
+        "stone"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.904,
+        0.77,
+        0.646,
+        0.832,
+        0.642,
+        1.0,
+        0.648,
+        0.603,
+        0.495,
+        0.483,
+        0.44,
+        0.514,
+        0.47,
+        0.358,
+        0.336,
+        0.308,
+        0.373,
+        0.199,
+        0.247,
+        0.209,
+        0.196,
+        0.237,
+        0.199,
+        0.207,
+        0.162,
+        0.12,
+        0.129,
+        0.127,
+        0.058,
+        0.09,
+        0.073,
+        0.043,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/footstep-stone_01.wav",
+          "bytes": 21654,
+          "sha256": "1109369b0233ffa68f2c2b1981085ca26a8deab2106f243dac2e4451e18e1a07"
+        },
+        "ogg": {
+          "url": "/sfx-library/footstep-stone_01.ogg",
+          "bytes": 6262,
+          "sha256": "1b448603627b030e7b243e65d870b10bac4490447877e48123ca18613c5dcd91"
+        },
+        "m4a": {
+          "url": "/sfx-library/footstep-stone_01.m4a",
+          "bytes": 4371,
+          "sha256": "2de469e44b0366fb5c9869ad4cf43ab5d58027fbf0c6611d4561d032aa10e66f"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -4.415,
+          "onsetMs": 0.295,
+          "seconds": 0.245011,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -20.116,
+          "peak": -4.326,
+          "onsetMs": 0.045,
+          "seconds": 0.242109,
+          "dc": 1.09e-05
+        },
+        "m4a": {
+          "lufs": -20.063,
+          "peak": -4.443,
+          "onsetMs": 0.0,
+          "seconds": 0.245011,
+          "dc": 2.12e-05
+        }
+      }
+    },
+    {
+      "id": "footstep-stone_02",
+      "theme": "footstep-stone",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.245011,
+      "lufs": -20.0,
+      "peak": -6.051,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50210,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "footstep",
+        "stone"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.962,
+        0.891,
+        0.653,
+        0.907,
+        0.831,
+        0.831,
+        0.671,
+        0.499,
+        0.679,
+        0.493,
+        0.411,
+        0.495,
+        0.467,
+        0.316,
+        0.298,
+        0.312,
+        0.286,
+        0.273,
+        0.24,
+        0.188,
+        0.16,
+        0.164,
+        0.178,
+        0.129,
+        0.118,
+        0.096,
+        0.061,
+        0.011,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/footstep-stone_02.wav",
+          "bytes": 21654,
+          "sha256": "fe224e13854908453d28d3e6cab6589ae217f047a0cb194b5a7d7bb313685e32"
+        },
+        "ogg": {
+          "url": "/sfx-library/footstep-stone_02.ogg",
+          "bytes": 6034,
+          "sha256": "a3f7c9509956bf5668b34b041d5b829c891375b6510075648aa1e6a486affe39"
+        },
+        "m4a": {
+          "url": "/sfx-library/footstep-stone_02.m4a",
+          "bytes": 4001,
+          "sha256": "adebf95f2b7a8e0c5e17b41e2b2ef40e453a11b72ae43f5ede1b9de23d74c30d"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -6.051,
+          "onsetMs": 0.204,
+          "seconds": 0.245011,
+          "dc": 6e-07
+        },
+        "ogg": {
+          "lufs": -20.228,
+          "peak": -6.268,
+          "onsetMs": 0.0,
+          "seconds": 0.242109,
+          "dc": 9.4e-06
+        },
+        "m4a": {
+          "lufs": -20.065,
+          "peak": -6.106,
+          "onsetMs": 0.0,
+          "seconds": 0.245011,
+          "dc": 0.0001281
+        }
+      }
+    },
+    {
+      "id": "footstep-stone_03",
+      "theme": "footstep-stone",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.245011,
+      "lufs": -20.0,
+      "peak": -6.258,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50211,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "footstep",
+        "stone"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.955,
+        0.921,
+        0.9,
+        0.905,
+        0.721,
+        1.0,
+        0.861,
+        0.728,
+        0.987,
+        0.583,
+        0.732,
+        0.516,
+        0.593,
+        0.54,
+        0.41,
+        0.379,
+        0.378,
+        0.357,
+        0.253,
+        0.231,
+        0.21,
+        0.234,
+        0.195,
+        0.266,
+        0.21,
+        0.177,
+        0.146,
+        0.157,
+        0.124,
+        0.112,
+        0.112,
+        0.075,
+        0.06,
+        0.053,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/footstep-stone_03.wav",
+          "bytes": 21654,
+          "sha256": "0590399bbc36f11150eb05909d6450970029b1e842f580bdbf0298c8789658c5"
+        },
+        "ogg": {
+          "url": "/sfx-library/footstep-stone_03.ogg",
+          "bytes": 6328,
+          "sha256": "94fd707b1fa0b78ff95e17bdfaa764f1e67d7ad52a73fb89d43e73e96637beed"
+        },
+        "m4a": {
+          "url": "/sfx-library/footstep-stone_03.m4a",
+          "bytes": 4453,
+          "sha256": "2ed52d77eeb67f89794bea19e20b0ce02a67a4c98da00376a0751f0c5d2483f6"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -6.258,
+          "onsetMs": 0.249,
+          "seconds": 0.245011,
+          "dc": 0.0
+        },
+        "ogg": {
+          "lufs": -20.113,
+          "peak": -6.211,
+          "onsetMs": 0.068,
+          "seconds": 0.242109,
+          "dc": 3.06e-05
+        },
+        "m4a": {
+          "lufs": -20.051,
+          "peak": -6.347,
+          "onsetMs": 0.0,
+          "seconds": 0.245011,
+          "dc": 1.41e-05
+        }
+      }
+    },
+    {
+      "id": "damage-thud",
+      "theme": "damage-thud",
+      "cat": "movement",
+      "style": "retro",
+      "dur": 0.37,
+      "lufs": -20.0,
+      "peak": -5.927,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2878,
+      "targetLufs": -20,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "movement",
+        "retro",
+        "damage",
+        "thud"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.946,
+        0.8,
+        1.0,
+        0.842,
+        0.83,
+        0.756,
+        0.733,
+        0.64,
+        0.575,
+        0.593,
+        0.508,
+        0.508,
+        0.508,
+        0.442,
+        0.366,
+        0.399,
+        0.392,
+        0.356,
+        0.281,
+        0.302,
+        0.29,
+        0.26,
+        0.235,
+        0.223,
+        0.192,
+        0.19,
+        0.169,
+        0.156,
+        0.124,
+        0.119,
+        0.112,
+        0.107,
+        0.096,
+        0.059,
+        0.004,
+        0.003,
+        0.002,
+        0.002,
+        0.002,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/damage-thud.wav",
+          "bytes": 32678,
+          "sha256": "37e2a2d26c0bd0b93c2e2be62db0db80f332be44ede7c5223921ea4a3d84dad3"
+        },
+        "ogg": {
+          "url": "/sfx-library/damage-thud.ogg",
+          "bytes": 7247,
+          "sha256": "adc87190a5efc1d316a8c961f72e95e8d778e0b5f5c5b7302055b6542ba037db"
+        },
+        "m4a": {
+          "url": "/sfx-library/damage-thud.m4a",
+          "bytes": 6167,
+          "sha256": "7cdfed670c275d7c33a996f0f9c292ac306534882a32baf07fc9d300db7b1dac"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -20.0,
+          "peak": -5.927,
+          "onsetMs": 0.272,
+          "seconds": 0.37,
+          "dc": 0.0
+        },
+        "ogg": {
+          "lufs": -19.983,
+          "peak": -5.952,
+          "onsetMs": 0.0,
+          "seconds": 0.37,
+          "dc": 0.0003781
+        },
+        "m4a": {
+          "lufs": -20.019,
+          "peak": -6.022,
+          "onsetMs": 0.045,
+          "seconds": 0.37,
+          "dc": 8.26e-05
+        }
+      }
+    },
+    {
+      "id": "sword-whoosh",
+      "theme": "sword-whoosh",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.37,
+      "lufs": -16.0,
+      "peak": -2.888,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 2975,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "sword",
+        "whoosh"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.976,
+        0.845,
+        0.972,
+        0.792,
+        0.761,
+        0.735,
+        0.696,
+        0.698,
+        0.617,
+        0.585,
+        0.449,
+        0.517,
+        0.466,
+        0.484,
+        0.423,
+        0.376,
+        0.417,
+        0.365,
+        0.466,
+        0.262,
+        0.262,
+        0.263,
+        0.25,
+        0.244,
+        0.199,
+        0.162,
+        0.222,
+        0.126,
+        0.125,
+        0.091,
+        0.094,
+        0.087,
+        0.1,
+        0.086,
+        0.066,
+        0.025,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/sword-whoosh.wav",
+          "bytes": 32678,
+          "sha256": "2bcd23d9ec7570ebb628daf1ded093c61a501bb83448dcb4786dd45d71a9cd5a"
+        },
+        "ogg": {
+          "url": "/sfx-library/sword-whoosh.ogg",
+          "bytes": 7876,
+          "sha256": "f1397ce449eeee62fd31eacd634b79be4961cd955afe024a553a55515542446a"
+        },
+        "m4a": {
+          "url": "/sfx-library/sword-whoosh.m4a",
+          "bytes": 6620,
+          "sha256": "d787bcbbc33d4f472dd4861ce37e019a1d668baec5826ac87cd4e116c247cab1"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -2.888,
+          "onsetMs": 0.227,
+          "seconds": 0.37,
+          "dc": 5e-07
+        },
+        "ogg": {
+          "lufs": -16.129,
+          "peak": -2.529,
+          "onsetMs": 0.0,
+          "seconds": 0.367098,
+          "dc": 3.4e-05
+        },
+        "m4a": {
+          "lufs": -16.086,
+          "peak": -2.992,
+          "onsetMs": 0.0,
+          "seconds": 0.37,
+          "dc": 0.0001614
+        }
+      }
+    },
+    {
+      "id": "sword-hit",
+      "theme": "sword-hit",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.46,
+      "lufs": -16.836,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 3072,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "sword",
+        "hit"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.945,
+        0.949,
+        0.818,
+        0.799,
+        0.751,
+        0.67,
+        0.62,
+        0.593,
+        0.509,
+        0.472,
+        0.394,
+        0.376,
+        0.356,
+        0.355,
+        0.266,
+        0.245,
+        0.242,
+        0.21,
+        0.22,
+        0.193,
+        0.144,
+        0.104,
+        0.092,
+        0.083,
+        0.068,
+        0.063,
+        0.058,
+        0.054,
+        0.049,
+        0.045,
+        0.042,
+        0.038,
+        0.035,
+        0.033,
+        0.029,
+        0.027,
+        0.004,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/sword-hit.wav",
+          "bytes": 40616,
+          "sha256": "15000da3e673a0275eb8ac08ebdea546fbc7c27f0c14179896ace14160f74498"
+        },
+        "ogg": {
+          "url": "/sfx-library/sword-hit.ogg",
+          "bytes": 7223,
+          "sha256": "7c1e6692e6fb1054ecdf3408ee3b8d1c24481f6e9c69f308cc5c5547338e4b4e"
+        },
+        "m4a": {
+          "url": "/sfx-library/sword-hit.m4a",
+          "bytes": 7004,
+          "sha256": "0065e31e2a95865ebc888c66f84ec4ebf2db6e45dda4d927bdb8702c26d056b6"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.836,
+          "peak": -2.3,
+          "onsetMs": 0.181,
+          "seconds": 0.46,
+          "dc": 6e-07
+        },
+        "ogg": {
+          "lufs": -16.805,
+          "peak": -1.967,
+          "onsetMs": 0.0,
+          "seconds": 0.457098,
+          "dc": 7e-07
+        },
+        "m4a": {
+          "lufs": -16.867,
+          "peak": -2.307,
+          "onsetMs": 0.0,
+          "seconds": 0.46,
+          "dc": 0.0001303
+        }
+      }
+    },
+    {
+      "id": "sword-hit_01",
+      "theme": "sword-hit",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.46,
+      "lufs": -16.0,
+      "peak": -2.967,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50248,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "sword",
+        "hit"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.95,
+        0.949,
+        0.962,
+        0.875,
+        0.819,
+        0.756,
+        0.747,
+        0.702,
+        0.645,
+        0.643,
+        0.527,
+        0.527,
+        0.446,
+        0.428,
+        0.381,
+        0.358,
+        0.336,
+        0.326,
+        0.284,
+        0.229,
+        0.221,
+        0.163,
+        0.138,
+        0.119,
+        0.108,
+        0.092,
+        0.084,
+        0.078,
+        0.072,
+        0.065,
+        0.06,
+        0.055,
+        0.051,
+        0.047,
+        0.042,
+        0.039,
+        0.037,
+        0.01,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/sword-hit_01.wav",
+          "bytes": 40616,
+          "sha256": "f831a0667806b68e59a6f1721f19c3b22d7eb0ad0dec5c6f046392135fafdec5"
+        },
+        "ogg": {
+          "url": "/sfx-library/sword-hit_01.ogg",
+          "bytes": 7187,
+          "sha256": "8343c57504a32c3d4623695447f970f24de334e9001738d452cdfd9e91def437"
+        },
+        "m4a": {
+          "url": "/sfx-library/sword-hit_01.m4a",
+          "bytes": 7268,
+          "sha256": "4c540e4cc9c2936e448b3b76a7898e76945528301f12e32764b571a4a21d4a56"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -2.967,
+          "onsetMs": 0.181,
+          "seconds": 0.46,
+          "dc": 2e-07
+        },
+        "ogg": {
+          "lufs": -16.016,
+          "peak": -2.624,
+          "onsetMs": 0.0,
+          "seconds": 0.457098,
+          "dc": 0.0002725
+        },
+        "m4a": {
+          "lufs": -16.033,
+          "peak": -2.759,
+          "onsetMs": 0.0,
+          "seconds": 0.46,
+          "dc": 6.92e-05
+        }
+      }
+    },
+    {
+      "id": "sword-hit_02",
+      "theme": "sword-hit",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.46,
+      "lufs": -16.864,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50249,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "sword",
+        "hit"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.968,
+        1.0,
+        0.968,
+        0.833,
+        0.808,
+        0.745,
+        0.618,
+        0.625,
+        0.503,
+        0.471,
+        0.473,
+        0.39,
+        0.366,
+        0.321,
+        0.302,
+        0.249,
+        0.247,
+        0.191,
+        0.17,
+        0.173,
+        0.099,
+        0.096,
+        0.084,
+        0.069,
+        0.064,
+        0.056,
+        0.053,
+        0.046,
+        0.043,
+        0.04,
+        0.036,
+        0.033,
+        0.029,
+        0.028,
+        0.005,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/sword-hit_02.wav",
+          "bytes": 40616,
+          "sha256": "3e18ad191fd5833819ba1e8d89510f0e235373d30ddb9be4f6a978cf7c10c9e0"
+        },
+        "ogg": {
+          "url": "/sfx-library/sword-hit_02.ogg",
+          "bytes": 7092,
+          "sha256": "1e5b932ff423a76a607fc217b8b598142b0033df09dd110acc4ac5b818741726"
+        },
+        "m4a": {
+          "url": "/sfx-library/sword-hit_02.m4a",
+          "bytes": 6313,
+          "sha256": "cd1ad0875c6983ed891a3df7d2403791dddcd15435732e70f09c009080cec91a"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.864,
+          "peak": -2.3,
+          "onsetMs": 0.181,
+          "seconds": 0.46,
+          "dc": 1.5e-06
+        },
+        "ogg": {
+          "lufs": -16.867,
+          "peak": -2.088,
+          "onsetMs": 0.045,
+          "seconds": 0.457098,
+          "dc": 6.38e-05
+        },
+        "m4a": {
+          "lufs": -16.911,
+          "peak": -2.364,
+          "onsetMs": 0.0,
+          "seconds": 0.46,
+          "dc": 4.16e-05
+        }
+      }
+    },
+    {
+      "id": "sword-hit_03",
+      "theme": "sword-hit",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.46,
+      "lufs": -16.087,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50250,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "sword",
+        "hit"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.951,
+        0.847,
+        0.818,
+        0.816,
+        0.748,
+        0.69,
+        0.628,
+        0.597,
+        0.555,
+        0.475,
+        0.495,
+        0.412,
+        0.404,
+        0.357,
+        0.311,
+        0.289,
+        0.285,
+        0.271,
+        0.23,
+        0.216,
+        0.182,
+        0.172,
+        0.142,
+        0.098,
+        0.095,
+        0.084,
+        0.074,
+        0.063,
+        0.06,
+        0.054,
+        0.051,
+        0.046,
+        0.044,
+        0.04,
+        0.038,
+        0.034,
+        0.032,
+        0.029,
+        0.024
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/sword-hit_03.wav",
+          "bytes": 40616,
+          "sha256": "8634d320671d5adf7f9cf8817a9a8800cea4089783a77b4a8c0380b811e0cf22"
+        },
+        "ogg": {
+          "url": "/sfx-library/sword-hit_03.ogg",
+          "bytes": 7293,
+          "sha256": "08f5de67c9f70b74644299bdfa0ab0061fc223cbd47a36024277e5980f06bafb"
+        },
+        "m4a": {
+          "url": "/sfx-library/sword-hit_03.m4a",
+          "bytes": 7288,
+          "sha256": "db9abc6d733694ede1a3fec3d0f2a417c2430a45c4720fedfa056e1b0357787f"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.087,
+          "peak": -2.3,
+          "onsetMs": 0.181,
+          "seconds": 0.46,
+          "dc": 0.0
+        },
+        "ogg": {
+          "lufs": -16.076,
+          "peak": -2.323,
+          "onsetMs": 0.0,
+          "seconds": 0.46,
+          "dc": 2.6e-05
+        },
+        "m4a": {
+          "lufs": -16.113,
+          "peak": -2.338,
+          "onsetMs": 0.0,
+          "seconds": 0.46,
+          "dc": 0.0001038
+        }
+      }
+    },
+    {
+      "id": "shield-block-clang",
+      "theme": "shield-block-clang",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.63,
+      "lufs": -16.0,
+      "peak": -2.647,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 3169,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "shield",
+        "block",
+        "clang"
+      ],
+      "pairs_with": [
+        "knight-shield"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        1.0,
+        0.99,
+        0.898,
+        0.843,
+        0.853,
+        0.768,
+        0.82,
+        0.722,
+        0.65,
+        0.594,
+        0.509,
+        0.551,
+        0.482,
+        0.444,
+        0.411,
+        0.35,
+        0.322,
+        0.294,
+        0.268,
+        0.251,
+        0.229,
+        0.2,
+        0.192,
+        0.173,
+        0.152,
+        0.147,
+        0.129,
+        0.123,
+        0.102,
+        0.077,
+        0.071,
+        0.065,
+        0.059,
+        0.055,
+        0.051,
+        0.045,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/shield-block-clang.wav",
+          "bytes": 55610,
+          "sha256": "3243a1a2b667139cc1eceaa0f3cbaa3b0f73caa434313741cf22899f6611292c"
+        },
+        "ogg": {
+          "url": "/sfx-library/shield-block-clang.ogg",
+          "bytes": 7926,
+          "sha256": "fdf0b8d4a429e6e40416fd8834b79cd5dd180137b4e1dc864ccf52b598da0959"
+        },
+        "m4a": {
+          "url": "/sfx-library/shield-block-clang.m4a",
+          "bytes": 9402,
+          "sha256": "7364511e4a86ee5134e766cac2a4e872293439dd5eda367bbf5c09fba77bf84e"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -2.647,
+          "onsetMs": 0.136,
+          "seconds": 0.63,
+          "dc": 8e-07
+        },
+        "ogg": {
+          "lufs": -15.983,
+          "peak": -1.721,
+          "onsetMs": 0.0,
+          "seconds": 0.627098,
+          "dc": 1.69e-05
+        },
+        "m4a": {
+          "lufs": -16.01,
+          "peak": -2.005,
+          "onsetMs": 0.0,
+          "seconds": 0.63,
+          "dc": 1.6e-06
+        }
+      }
+    },
+    {
+      "id": "punch",
+      "theme": "punch",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.33,
+      "lufs": -16.0,
+      "peak": -3.227,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 3266,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "punch"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.956,
+        1.0,
+        0.997,
+        0.863,
+        0.853,
+        0.803,
+        0.799,
+        0.718,
+        0.743,
+        0.681,
+        0.686,
+        0.608,
+        0.532,
+        0.575,
+        0.465,
+        0.446,
+        0.559,
+        0.479,
+        0.333,
+        0.381,
+        0.317,
+        0.292,
+        0.272,
+        0.26,
+        0.298,
+        0.246,
+        0.197,
+        0.194,
+        0.185,
+        0.158,
+        0.144,
+        0.074,
+        0.069,
+        0.048,
+        0.028,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/punch.wav",
+          "bytes": 29150,
+          "sha256": "6ca3ac01164d79cb8688715253f6aca6f61e1a09cfe1eb60cab01fc4caab1f04"
+        },
+        "ogg": {
+          "url": "/sfx-library/punch.ogg",
+          "bytes": 7102,
+          "sha256": "8fb9614ffcfd349aa678bbe6994e5bcfe2f9daadb6d7ae227b36df8b73ab1f5e"
+        },
+        "m4a": {
+          "url": "/sfx-library/punch.m4a",
+          "bytes": 5852,
+          "sha256": "598b486ee5ccf7f02d381aac8bacdf367860c2373859e9f6d3be9136578c5649"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -3.227,
+          "onsetMs": 0.317,
+          "seconds": 0.33,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -15.928,
+          "peak": -2.923,
+          "onsetMs": 0.0,
+          "seconds": 0.327098,
+          "dc": 0.0002505
+        },
+        "m4a": {
+          "lufs": -16.024,
+          "peak": -3.309,
+          "onsetMs": 0.0,
+          "seconds": 0.33,
+          "dc": 9.52e-05
+        }
+      }
+    },
+    {
+      "id": "punch_01",
+      "theme": "punch",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.33,
+      "lufs": -16.141,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50274,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "punch"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.767,
+        0.805,
+        0.805,
+        0.722,
+        0.724,
+        0.675,
+        0.66,
+        0.591,
+        0.612,
+        0.576,
+        0.524,
+        0.472,
+        0.445,
+        0.443,
+        0.473,
+        0.363,
+        0.336,
+        0.317,
+        0.291,
+        0.342,
+        0.299,
+        0.246,
+        0.231,
+        0.233,
+        0.185,
+        0.189,
+        0.195,
+        0.18,
+        0.151,
+        0.138,
+        0.135,
+        0.08,
+        0.049,
+        0.044,
+        0.032,
+        0.002,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/punch_01.wav",
+          "bytes": 29150,
+          "sha256": "438a86979c14e57b80d75eaa85d949ed23c492caa08e3c34f2c6f049c8eb9bfb"
+        },
+        "ogg": {
+          "url": "/sfx-library/punch_01.ogg",
+          "bytes": 7071,
+          "sha256": "44e1a3bcb1697c8c540268a0731f10004446434b2b0d204a2fed9c15102122e5"
+        },
+        "m4a": {
+          "url": "/sfx-library/punch_01.m4a",
+          "bytes": 5745,
+          "sha256": "75c72b8d6c1fd2d4bb92acedbab3f7f692360a4223d56ef2348bfc7fe1e8704d"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.141,
+          "peak": -2.3,
+          "onsetMs": 0.34,
+          "seconds": 0.33,
+          "dc": 0.0
+        },
+        "ogg": {
+          "lufs": -16.056,
+          "peak": -2.563,
+          "onsetMs": 0.0,
+          "seconds": 0.327098,
+          "dc": 0.000178
+        },
+        "m4a": {
+          "lufs": -16.164,
+          "peak": -2.348,
+          "onsetMs": 0.0,
+          "seconds": 0.33,
+          "dc": 0.0002379
+        }
+      }
+    },
+    {
+      "id": "punch_02",
+      "theme": "punch",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.33,
+      "lufs": -16.0,
+      "peak": -2.722,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50275,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "punch"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.959,
+        0.858,
+        0.832,
+        0.829,
+        0.747,
+        0.645,
+        0.737,
+        0.585,
+        0.573,
+        0.586,
+        0.574,
+        0.606,
+        0.442,
+        0.433,
+        0.374,
+        0.379,
+        0.325,
+        0.329,
+        0.335,
+        0.26,
+        0.234,
+        0.22,
+        0.221,
+        0.174,
+        0.161,
+        0.167,
+        0.141,
+        0.11,
+        0.051,
+        0.038,
+        0.043,
+        0.004,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/punch_02.wav",
+          "bytes": 29150,
+          "sha256": "7234e923f13f008ef95bf5b62cb2398dc441ab26c399e34e6f8a1c2bf730524d"
+        },
+        "ogg": {
+          "url": "/sfx-library/punch_02.ogg",
+          "bytes": 6931,
+          "sha256": "e841db8c3366613fb81258e80778ecf86eca929160d7d3cce9e14352f35844dd"
+        },
+        "m4a": {
+          "url": "/sfx-library/punch_02.m4a",
+          "bytes": 5477,
+          "sha256": "6921c43928091326cf6d3ef98602e87f49ea9c1c3cb4410645ec6b297aab4ff9"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -2.722,
+          "onsetMs": 0.34,
+          "seconds": 0.33,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -15.921,
+          "peak": -2.562,
+          "onsetMs": 0.113,
+          "seconds": 0.327098,
+          "dc": 3e-07
+        },
+        "m4a": {
+          "lufs": -16.027,
+          "peak": -2.701,
+          "onsetMs": 0.023,
+          "seconds": 0.33,
+          "dc": 0.0001572
+        }
+      }
+    },
+    {
+      "id": "punch_03",
+      "theme": "punch",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.33,
+      "lufs": -16.0,
+      "peak": -4.363,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 50276,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "punch"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.992,
+        0.964,
+        1.0,
+        0.966,
+        0.904,
+        0.935,
+        0.898,
+        0.733,
+        0.737,
+        0.673,
+        0.661,
+        0.682,
+        0.644,
+        0.563,
+        0.56,
+        0.476,
+        0.505,
+        0.411,
+        0.404,
+        0.446,
+        0.365,
+        0.329,
+        0.351,
+        0.36,
+        0.25,
+        0.276,
+        0.233,
+        0.253,
+        0.225,
+        0.191,
+        0.207,
+        0.211,
+        0.174,
+        0.163,
+        0.085,
+        0.047,
+        0.048,
+        0.029,
+        0.004,
+        0.002
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/punch_03.wav",
+          "bytes": 29150,
+          "sha256": "4127654c674000497f12bd87b8166842da5def3e711560adec1aba679ff5902b"
+        },
+        "ogg": {
+          "url": "/sfx-library/punch_03.ogg",
+          "bytes": 7174,
+          "sha256": "cc0ac31a2a30886b60deada7c44dc4606aa1173a3c15263bfd91dfb6af5fcdee"
+        },
+        "m4a": {
+          "url": "/sfx-library/punch_03.m4a",
+          "bytes": 6032,
+          "sha256": "7d3fd5961a0d8333d62f0b6abdacb9bd4ee502cd24f436c529967c0de17b7e87"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -4.363,
+          "onsetMs": 0.317,
+          "seconds": 0.33,
+          "dc": 0.0
+        },
+        "ogg": {
+          "lufs": -15.944,
+          "peak": -4.135,
+          "onsetMs": 0.0,
+          "seconds": 0.327098,
+          "dc": 0.0002254
+        },
+        "m4a": {
+          "lufs": -16.006,
+          "peak": -4.16,
+          "onsetMs": 0.0,
+          "seconds": 0.33,
+          "dc": 0.0001228
+        }
+      }
+    },
+    {
+      "id": "critical-hit",
+      "theme": "critical-hit",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.62,
+      "lufs": -16.0,
+      "peak": -3.146,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 3363,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "critical",
+        "hit"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.928,
+        0.984,
+        1.0,
+        0.946,
+        0.939,
+        0.944,
+        0.943,
+        0.888,
+        0.802,
+        0.916,
+        0.845,
+        0.807,
+        0.725,
+        0.643,
+        0.778,
+        0.666,
+        0.632,
+        0.552,
+        0.46,
+        0.51,
+        0.418,
+        0.445,
+        0.32,
+        0.417,
+        0.156,
+        0.081,
+        0.074,
+        0.065,
+        0.059,
+        0.053,
+        0.048,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/critical-hit.wav",
+          "bytes": 54728,
+          "sha256": "6ff48ef36db2ac4cfbabc7c5478f7c75207f968309142ebf05ca4ce323493f70"
+        },
+        "ogg": {
+          "url": "/sfx-library/critical-hit.ogg",
+          "bytes": 8434,
+          "sha256": "e0e0aa13ae599f2f375b40650267cdec678032e9765aaa246bab3d677354974f"
+        },
+        "m4a": {
+          "url": "/sfx-library/critical-hit.m4a",
+          "bytes": 8532,
+          "sha256": "8f06ab8a59574400e4396ada31427c9455d9d8783d51092410f338d29845ef71"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -3.146,
+          "onsetMs": 0.136,
+          "seconds": 0.62,
+          "dc": 2.5e-06
+        },
+        "ogg": {
+          "lufs": -15.982,
+          "peak": -3.016,
+          "onsetMs": 0.0,
+          "seconds": 0.62,
+          "dc": 0.0001011
+        },
+        "m4a": {
+          "lufs": -16.03,
+          "peak": -2.957,
+          "onsetMs": 0.0,
+          "seconds": 0.62,
+          "dc": 1.3e-05
+        }
+      }
+    },
+    {
+      "id": "parry",
+      "theme": "parry",
+      "cat": "melee",
+      "style": "hybrid",
+      "dur": 0.48,
+      "lufs": -16.0,
+      "peak": -4.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 3460,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "melee",
+        "hybrid",
+        "parry"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.943,
+        1.0,
+        0.955,
+        0.911,
+        0.864,
+        0.793,
+        0.686,
+        0.665,
+        0.607,
+        0.564,
+        0.455,
+        0.49,
+        0.425,
+        0.395,
+        0.386,
+        0.321,
+        0.287,
+        0.272,
+        0.201,
+        0.217,
+        0.2,
+        0.179,
+        0.168,
+        0.144,
+        0.12,
+        0.112,
+        0.103,
+        0.092,
+        0.079,
+        0.062,
+        0.057,
+        0.052,
+        0.048,
+        0.045,
+        0.041,
+        0.038,
+        0.035,
+        0.012,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/parry.wav",
+          "bytes": 42380,
+          "sha256": "b69fedfe0e99e337be3e2624d5dcf962da2b9c1e7e36a82188e2806f0c111b8b"
+        },
+        "ogg": {
+          "url": "/sfx-library/parry.ogg",
+          "bytes": 7606,
+          "sha256": "128ba32fe844fd7af63bf5b0cab5a460c238089389111e66ef659c95f628c23b"
+        },
+        "m4a": {
+          "url": "/sfx-library/parry.m4a",
+          "bytes": 7769,
+          "sha256": "ec3493cf7cab6dd4f61d99168d0738b5b14b550e4a5c08a8fd27aaa960f9c386"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -4.3,
+          "onsetMs": 0.431,
+          "seconds": 0.48,
+          "dc": 7e-07
+        },
+        "ogg": {
+          "lufs": -16.001,
+          "peak": -3.545,
+          "onsetMs": 0.0,
+          "seconds": 0.477098,
+          "dc": 2.01e-05
+        },
+        "m4a": {
+          "lufs": -16.03,
+          "peak": -4.475,
+          "onsetMs": 0.023,
+          "seconds": 0.48,
+          "dc": 1.06e-05
+        }
+      }
+    },
+    {
+      "id": "small-explosion",
+      "theme": "small-explosion",
+      "cat": "impact",
+      "style": "hybrid",
+      "dur": 0.86,
+      "lufs": -16.0,
+      "peak": -2.577,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 2,
+      "seed": 3557,
+      "targetLufs": -16,
+      "highpassHz": 25,
+      "fadeMs": 3,
+      "tags": [
+        "impact",
+        "hybrid",
+        "small",
+        "explosion"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.896,
+        0.961,
+        0.811,
+        0.835,
+        0.761,
+        0.653,
+        0.647,
+        0.609,
+        0.578,
+        0.557,
+        0.536,
+        0.43,
+        0.437,
+        0.429,
+        0.365,
+        0.371,
+        0.337,
+        0.289,
+        0.266,
+        0.263,
+        0.265,
+        0.22,
+        0.214,
+        0.193,
+        0.202,
+        0.172,
+        0.153,
+        0.161,
+        0.097,
+        0.052,
+        0.063,
+        0.054,
+        0.036,
+        0.021,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/small-explosion.wav",
+          "bytes": 151748,
+          "sha256": "7641121d4f231c1549d81c3f71d09cf872877813d229e65b258ae7775d65983b"
+        },
+        "ogg": {
+          "url": "/sfx-library/small-explosion.ogg",
+          "bytes": 17867,
+          "sha256": "21b6ca3789327828913704c334adb52d23ac3b938e942c826f8afd1801556f5a"
+        },
+        "m4a": {
+          "url": "/sfx-library/small-explosion.m4a",
+          "bytes": 14248,
+          "sha256": "438ec3d06bd67fea1df6ef8a21b510c7cae98910cfd2d563f5585bea74848d67"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -2.577,
+          "onsetMs": 0.272,
+          "seconds": 0.86,
+          "dc": 8e-07
+        },
+        "ogg": {
+          "lufs": -16.001,
+          "peak": -2.511,
+          "onsetMs": 0.0,
+          "seconds": 0.86,
+          "dc": 0.0001525
+        },
+        "m4a": {
+          "lufs": -16.015,
+          "peak": -2.278,
+          "onsetMs": 0.0,
+          "seconds": 0.86,
+          "dc": 0.0001668
+        }
+      }
+    },
+    {
+      "id": "big-explosion",
+      "theme": "big-explosion",
+      "cat": "impact",
+      "style": "hybrid",
+      "dur": 1.82,
+      "lufs": -16.0,
+      "peak": -2.775,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 2,
+      "seed": 3654,
+      "targetLufs": -16,
+      "highpassHz": 25,
+      "fadeMs": 3,
+      "tags": [
+        "impact",
+        "hybrid",
+        "big",
+        "explosion"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.939,
+        0.901,
+        0.836,
+        0.789,
+        0.756,
+        0.75,
+        0.754,
+        0.584,
+        0.618,
+        0.647,
+        0.589,
+        0.471,
+        0.471,
+        0.415,
+        0.359,
+        0.35,
+        0.366,
+        0.348,
+        0.353,
+        0.266,
+        0.261,
+        0.256,
+        0.206,
+        0.187,
+        0.2,
+        0.176,
+        0.166,
+        0.153,
+        0.082,
+        0.078,
+        0.079,
+        0.077,
+        0.078,
+        0.064,
+        0.057,
+        0.05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/big-explosion.wav",
+          "bytes": 321092,
+          "sha256": "3aa0a8cff19cbad0fdbd5016c3e80adbcc8b95683db5b94bb5c1162db249c520"
+        },
+        "ogg": {
+          "url": "/sfx-library/big-explosion.ogg",
+          "bytes": 33284,
+          "sha256": "1ed8eba1c7151577df368b6d40930f0d8defff7a4c967cede825314065a9c15d"
+        },
+        "m4a": {
+          "url": "/sfx-library/big-explosion.m4a",
+          "bytes": 29388,
+          "sha256": "6f765804627fbe6820156ce0f3da21ba256fda3a3c639c93d6ff07e9063600c9"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -2.775,
+          "onsetMs": 0.363,
+          "seconds": 1.82,
+          "dc": 6e-07
+        },
+        "ogg": {
+          "lufs": -16.004,
+          "peak": -2.621,
+          "onsetMs": 0.0,
+          "seconds": 1.82,
+          "dc": 0.0001325
+        },
+        "m4a": {
+          "lufs": -16.025,
+          "peak": -2.759,
+          "onsetMs": 0.0,
+          "seconds": 1.82,
+          "dc": 0.0001257
+        }
+      }
+    },
+    {
+      "id": "barrel-break",
+      "theme": "barrel-break",
+      "cat": "impact",
+      "style": "hybrid",
+      "dur": 0.64,
+      "lufs": -16.213,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 3751,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "impact",
+        "hybrid",
+        "barrel",
+        "break"
+      ],
+      "pairs_with": [
+        "barrel-wood",
+        "/effects/barrel-explosion/"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.932,
+        0.923,
+        1.0,
+        0.856,
+        0.978,
+        0.959,
+        0.916,
+        0.864,
+        0.835,
+        0.798,
+        0.779,
+        0.741,
+        0.657,
+        0.566,
+        0.499,
+        0.442,
+        0.355,
+        0.369,
+        0.345,
+        0.28,
+        0.243,
+        0.215,
+        0.182,
+        0.066,
+        0.006,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/barrel-break.wav",
+          "bytes": 56492,
+          "sha256": "08e906804cef24655d1c7a9cf6621fdf1fd518cdf60e2546fb3f8a98cbf1ce91"
+        },
+        "ogg": {
+          "url": "/sfx-library/barrel-break.ogg",
+          "bytes": 7746,
+          "sha256": "4c90a6eb05830557942be0dfe8bdb2af1dac05ad32c5806eefbefad6cae8b574"
+        },
+        "m4a": {
+          "url": "/sfx-library/barrel-break.m4a",
+          "bytes": 7551,
+          "sha256": "75d9f19b50638bdf6adcde5e9d985583d9713d3497bc094bc8501c621957cc36"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.213,
+          "peak": -2.3,
+          "onsetMs": 0.181,
+          "seconds": 0.64,
+          "dc": 4.2e-06
+        },
+        "ogg": {
+          "lufs": -16.235,
+          "peak": -1.763,
+          "onsetMs": 0.204,
+          "seconds": 0.637098,
+          "dc": 0.0001332
+        },
+        "m4a": {
+          "lufs": -16.238,
+          "peak": -2.505,
+          "onsetMs": 0.023,
+          "seconds": 0.64,
+          "dc": 9.1e-06
+        }
+      }
+    },
+    {
+      "id": "potion-shatter",
+      "theme": "potion-shatter",
+      "cat": "impact",
+      "style": "hybrid",
+      "dur": 0.6,
+      "lufs": -16.35,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 3848,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "impact",
+        "hybrid",
+        "potion",
+        "shatter"
+      ],
+      "pairs_with": [
+        "potion-health"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.912,
+        0.991,
+        1.0,
+        0.929,
+        0.836,
+        0.758,
+        0.671,
+        0.738,
+        0.533,
+        0.489,
+        0.417,
+        0.401,
+        0.34,
+        0.308,
+        0.275,
+        0.252,
+        0.245,
+        0.196,
+        0.18,
+        0.228,
+        0.14,
+        0.129,
+        0.119,
+        0.113,
+        0.1,
+        0.084,
+        0.079,
+        0.047,
+        0.037,
+        0.046,
+        0.03,
+        0.027,
+        0.022,
+        0.01,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/potion-shatter.wav",
+          "bytes": 52964,
+          "sha256": "22c4bab66e1f0e9b060ceae6c9b3a4c2491f7c0c720aed12ff00115b16bfcfad"
+        },
+        "ogg": {
+          "url": "/sfx-library/potion-shatter.ogg",
+          "bytes": 11069,
+          "sha256": "cd4878d83f7fafd48da53053a94425ccbe58f83f4ce66645418fb29a2d690649"
+        },
+        "m4a": {
+          "url": "/sfx-library/potion-shatter.m4a",
+          "bytes": 8840,
+          "sha256": "315ec6b1a2fe61a096c67ba5bcf66ce40fe45ccb58ee29376aea60afae0521c8"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.35,
+          "peak": -2.3,
+          "onsetMs": 0.272,
+          "seconds": 0.6,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -16.42,
+          "peak": -2.244,
+          "onsetMs": 0.0,
+          "seconds": 0.6,
+          "dc": 2.9e-06
+        },
+        "m4a": {
+          "lufs": -16.366,
+          "peak": -2.488,
+          "onsetMs": 0.0,
+          "seconds": 0.6,
+          "dc": 1.35e-05
+        }
+      }
+    },
+    {
+      "id": "debris",
+      "theme": "debris",
+      "cat": "impact",
+      "style": "hybrid",
+      "dur": 0.81,
+      "lufs": -16.0,
+      "peak": -2.873,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 3945,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "impact",
+        "hybrid",
+        "debris"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.981,
+        0.927,
+        0.866,
+        0.852,
+        0.82,
+        0.848,
+        0.794,
+        0.687,
+        0.737,
+        0.515,
+        0.575,
+        0.312,
+        0.222,
+        0.436,
+        0.384,
+        0.146,
+        0.221,
+        0.135,
+        0.079,
+        0.042,
+        0.231,
+        0.112,
+        0.128,
+        0.167,
+        0.029,
+        0.001,
+        0.001,
+        0.136,
+        0.001,
+        0.001,
+        0.001,
+        0.053,
+        0.004,
+        0.096,
+        0.094,
+        0.004,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/debris.wav",
+          "bytes": 71486,
+          "sha256": "67204d2951707cd97dff96942f487196e4596643267fad5ca2c3f9d95b7fd559"
+        },
+        "ogg": {
+          "url": "/sfx-library/debris.ogg",
+          "bytes": 12137,
+          "sha256": "8486504514884190a1aa83f53e2cb622b79591855534bd1a38f98103fbf325f7"
+        },
+        "m4a": {
+          "url": "/sfx-library/debris.m4a",
+          "bytes": 12334,
+          "sha256": "92306924a98fe39cf372bbdb9745596aac1f94504e4265d454378919a8b6e066"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -2.873,
+          "onsetMs": 0.204,
+          "seconds": 0.81,
+          "dc": 2.2e-06
+        },
+        "ogg": {
+          "lufs": -16.079,
+          "peak": -1.968,
+          "onsetMs": 0.0,
+          "seconds": 0.81,
+          "dc": 9.18e-05
+        },
+        "m4a": {
+          "lufs": -16.043,
+          "peak": -2.905,
+          "onsetMs": 0.0,
+          "seconds": 0.81,
+          "dc": 3.09e-05
+        }
+      }
+    },
+    {
+      "id": "fireball-impact",
+      "theme": "fireball-impact",
+      "cat": "impact",
+      "style": "hybrid",
+      "dur": 0.76,
+      "lufs": -16.456,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4042,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "impact",
+        "hybrid",
+        "fireball",
+        "impact"
+      ],
+      "pairs_with": [
+        "/effects/fireball/"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.963,
+        0.886,
+        1.0,
+        0.796,
+        0.938,
+        0.942,
+        0.863,
+        0.979,
+        0.865,
+        0.865,
+        0.655,
+        0.643,
+        0.646,
+        0.609,
+        0.643,
+        0.693,
+        0.642,
+        0.532,
+        0.569,
+        0.577,
+        0.552,
+        0.437,
+        0.44,
+        0.385,
+        0.36,
+        0.329,
+        0.353,
+        0.238,
+        0.169,
+        0.191,
+        0.11,
+        0.079,
+        0.082,
+        0.072,
+        0.078,
+        0.081,
+        0.05,
+        0.017,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/fireball-impact.wav",
+          "bytes": 67076,
+          "sha256": "8409e5e9be020aa7e5dc7fc5bdd6af63d50c38a6c79b7deec02511d03c6d298b"
+        },
+        "ogg": {
+          "url": "/sfx-library/fireball-impact.ogg",
+          "bytes": 11134,
+          "sha256": "e1987baacb035b6bd1cb6a894072084b2e9de878b7f1b771601c9b842735271b"
+        },
+        "m4a": {
+          "url": "/sfx-library/fireball-impact.m4a",
+          "bytes": 12760,
+          "sha256": "9d93f2284a6156481ea1cc919b7c02d5590848040c9d37cc5f4dc2b4d6fb4e34"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.456,
+          "peak": -2.3,
+          "onsetMs": 0.204,
+          "seconds": 0.76,
+          "dc": 2e-07
+        },
+        "ogg": {
+          "lufs": -16.509,
+          "peak": -2.319,
+          "onsetMs": 0.0,
+          "seconds": 0.76,
+          "dc": 0.0001804
+        },
+        "m4a": {
+          "lufs": -16.473,
+          "peak": -2.276,
+          "onsetMs": 0.0,
+          "seconds": 0.76,
+          "dc": 2.84e-05
+        }
+      }
+    },
+    {
+      "id": "fireball-cast",
+      "theme": "fireball-cast",
+      "cat": "magic",
+      "style": "hybrid",
+      "dur": 0.54,
+      "lufs": -16.0,
+      "peak": -3.123,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4139,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "magic",
+        "hybrid",
+        "fireball",
+        "cast"
+      ],
+      "pairs_with": [
+        "/effects/fireball/"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.916,
+        1.0,
+        0.807,
+        0.695,
+        0.716,
+        0.806,
+        0.763,
+        0.765,
+        0.587,
+        0.658,
+        0.631,
+        0.56,
+        0.474,
+        0.561,
+        0.482,
+        0.439,
+        0.423,
+        0.454,
+        0.398,
+        0.424,
+        0.407,
+        0.324,
+        0.35,
+        0.325,
+        0.313,
+        0.307,
+        0.295,
+        0.272,
+        0.247,
+        0.251,
+        0.247,
+        0.216,
+        0.21,
+        0.195,
+        0.206,
+        0.174,
+        0.169,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/fireball-cast.wav",
+          "bytes": 47672,
+          "sha256": "49f68a1db04ea247984d32c8414d240699ce35159ade17eb00b3faac0ef36959"
+        },
+        "ogg": {
+          "url": "/sfx-library/fireball-cast.ogg",
+          "bytes": 8988,
+          "sha256": "0bc9e3c3032bbec512de85f15feb32179a53fe0962034f9ce6ab98cfbbffa2bc"
+        },
+        "m4a": {
+          "url": "/sfx-library/fireball-cast.m4a",
+          "bytes": 9231,
+          "sha256": "a4442392b639828a69be0533fb4f88eceab62ddf1435804e5b189c0456020edf"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -3.123,
+          "onsetMs": 0.249,
+          "seconds": 0.54,
+          "dc": 3e-07
+        },
+        "ogg": {
+          "lufs": -16.0,
+          "peak": -3.082,
+          "onsetMs": 0.113,
+          "seconds": 0.54,
+          "dc": 0.0002366
+        },
+        "m4a": {
+          "lufs": -16.002,
+          "peak": -3.033,
+          "onsetMs": 0.0,
+          "seconds": 0.54,
+          "dc": 5.74e-05
+        }
+      }
+    },
+    {
+      "id": "ice-cast",
+      "theme": "ice-cast",
+      "cat": "magic",
+      "style": "hybrid",
+      "dur": 0.67,
+      "lufs": -16.0,
+      "peak": -3.877,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4236,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "magic",
+        "hybrid",
+        "ice",
+        "cast"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.967,
+        0.854,
+        0.829,
+        0.774,
+        0.754,
+        0.738,
+        0.686,
+        0.621,
+        0.561,
+        0.565,
+        0.502,
+        0.524,
+        0.501,
+        0.417,
+        0.416,
+        0.394,
+        0.362,
+        0.336,
+        0.311,
+        0.289,
+        0.259,
+        0.238,
+        0.239,
+        0.194,
+        0.204,
+        0.186,
+        0.172,
+        0.154,
+        0.163,
+        0.13,
+        0.121,
+        0.128,
+        0.109,
+        0.097,
+        0.076,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/ice-cast.wav",
+          "bytes": 59138,
+          "sha256": "8330d4389af4564219dc0a2e76d9b0101b39e2a883d0b1161510f0c9be6979cf"
+        },
+        "ogg": {
+          "url": "/sfx-library/ice-cast.ogg",
+          "bytes": 11591,
+          "sha256": "0fe37daaa7a43cbcbeda1b8ddf6761aeb701b4e9a94dc1f95e467a66dddeff0d"
+        },
+        "m4a": {
+          "url": "/sfx-library/ice-cast.m4a",
+          "bytes": 10492,
+          "sha256": "26fa5ec9386e1ff53c61691693674cd1fbfbcb05e1d2936b86f856e593c2379c"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -3.877,
+          "onsetMs": 0.317,
+          "seconds": 0.67,
+          "dc": 1e-06
+        },
+        "ogg": {
+          "lufs": -16.035,
+          "peak": -3.959,
+          "onsetMs": 0.0,
+          "seconds": 0.67,
+          "dc": 1.64e-05
+        },
+        "m4a": {
+          "lufs": -16.017,
+          "peak": -3.859,
+          "onsetMs": 0.0,
+          "seconds": 0.67,
+          "dc": 1.16e-05
+        }
+      }
+    },
+    {
+      "id": "lightning-zap",
+      "theme": "lightning-zap",
+      "cat": "magic",
+      "style": "hybrid",
+      "dur": 0.42,
+      "lufs": -16.0,
+      "peak": -6.118,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4333,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "magic",
+        "hybrid",
+        "lightning",
+        "zap"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.967,
+        0.918,
+        1.0,
+        0.911,
+        0.907,
+        0.961,
+        0.87,
+        0.811,
+        0.858,
+        0.815,
+        0.698,
+        0.837,
+        0.803,
+        0.647,
+        0.651,
+        0.665,
+        0.67,
+        0.551,
+        0.541,
+        0.536,
+        0.628,
+        0.543,
+        0.465,
+        0.417,
+        0.424,
+        0.407,
+        0.345,
+        0.356,
+        0.355,
+        0.342,
+        0.303,
+        0.295,
+        0.272,
+        0.285,
+        0.273,
+        0.242,
+        0.195,
+        0.002,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/lightning-zap.wav",
+          "bytes": 37088,
+          "sha256": "ccdd6c3325e506cba71d3bc71721b8fe0194af86aa97287e4f2835738b25ccbc"
+        },
+        "ogg": {
+          "url": "/sfx-library/lightning-zap.ogg",
+          "bytes": 8030,
+          "sha256": "c0f86b363300b63915a9dd89038cbb27d7c937ddd7c29a4a0e11cce73981d3bd"
+        },
+        "m4a": {
+          "url": "/sfx-library/lightning-zap.m4a",
+          "bytes": 7090,
+          "sha256": "6f96fd8ea64316c9e2540f8ff5308840250d7ad4ac18dbe3e7d8fc0ac225a6c4"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -6.118,
+          "onsetMs": 0.295,
+          "seconds": 0.42,
+          "dc": 0.0
+        },
+        "ogg": {
+          "lufs": -16.012,
+          "peak": -5.669,
+          "onsetMs": 0.0,
+          "seconds": 0.417098,
+          "dc": 0.000104
+        },
+        "m4a": {
+          "lufs": -16.021,
+          "peak": -6.121,
+          "onsetMs": 0.0,
+          "seconds": 0.42,
+          "dc": 1.1e-05
+        }
+      }
+    },
+    {
+      "id": "heal-chime",
+      "theme": "heal-chime",
+      "cat": "magic",
+      "style": "hybrid",
+      "dur": 0.88,
+      "lufs": -16.0,
+      "peak": -6.79,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4430,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "magic",
+        "hybrid",
+        "heal",
+        "chime"
+      ],
+      "pairs_with": [
+        "/feel/boss-hp/"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.979,
+        0.859,
+        0.826,
+        0.816,
+        0.73,
+        0.704,
+        0.863,
+        0.865,
+        0.804,
+        0.687,
+        0.699,
+        0.626,
+        0.507,
+        0.875,
+        0.861,
+        0.721,
+        0.717,
+        0.621,
+        0.605,
+        0.5,
+        0.875,
+        0.777,
+        0.767,
+        0.686,
+        0.557,
+        0.492,
+        0.453,
+        0.392,
+        0.332,
+        0.301,
+        0.265,
+        0.222,
+        0.207,
+        0.183,
+        0.161,
+        0.118,
+        0.036,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/heal-chime.wav",
+          "bytes": 77660,
+          "sha256": "8e1be5a3bceebe69b8ef94a3160fe5ffe6b5af6b604389832acb7c43ff56d0c5"
+        },
+        "ogg": {
+          "url": "/sfx-library/heal-chime.ogg",
+          "bytes": 14228,
+          "sha256": "f2b67ae3654f053767193881ca70eb4248483d975199583704ed471c6e809450"
+        },
+        "m4a": {
+          "url": "/sfx-library/heal-chime.m4a",
+          "bytes": 14530,
+          "sha256": "00edc03bfd12157c131c1a7175812fb36b5bf00368da8bac3ff33ba57bc1e25f"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -6.79,
+          "onsetMs": 0.204,
+          "seconds": 0.88,
+          "dc": 5e-07
+        },
+        "ogg": {
+          "lufs": -15.986,
+          "peak": -6.412,
+          "onsetMs": 0.0,
+          "seconds": 0.88,
+          "dc": 2.71e-05
+        },
+        "m4a": {
+          "lufs": -16.003,
+          "peak": -6.747,
+          "onsetMs": 0.0,
+          "seconds": 0.88,
+          "dc": 2.1e-06
+        }
+      }
+    },
+    {
+      "id": "poison-bubble",
+      "theme": "poison-bubble",
+      "cat": "magic",
+      "style": "hybrid",
+      "dur": 0.64,
+      "lufs": -16.0,
+      "peak": -3.763,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4527,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "magic",
+        "hybrid",
+        "poison",
+        "bubble"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.949,
+        0.871,
+        0.695,
+        0.68,
+        0.728,
+        0.677,
+        0.539,
+        1.0,
+        0.971,
+        0.92,
+        0.937,
+        0.82,
+        0.78,
+        0.728,
+        0.678,
+        0.658,
+        0.598,
+        0.568,
+        0.62,
+        0.479,
+        0.38,
+        0.362,
+        0.334,
+        0.289,
+        0.276,
+        0.258,
+        0.227,
+        0.216,
+        0.205,
+        0.182,
+        0.165,
+        0.033,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/poison-bubble.wav",
+          "bytes": 56492,
+          "sha256": "b438f2869b943649869ae812afc84fea81bdc28f27f71ab39b92e792b11117ab"
+        },
+        "ogg": {
+          "url": "/sfx-library/poison-bubble.ogg",
+          "bytes": 7831,
+          "sha256": "22af80b3dea139dd3967dd5ff42dd402db223b20f4303f8305c7f4ceb2fa8ecb"
+        },
+        "m4a": {
+          "url": "/sfx-library/poison-bubble.m4a",
+          "bytes": 8997,
+          "sha256": "5e7330cc1e6859ffbe9bd706c0e24115fac5b03f321d0004d15b228e7835ec75"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -3.763,
+          "onsetMs": 0.227,
+          "seconds": 0.64,
+          "dc": 1.7e-06
+        },
+        "ogg": {
+          "lufs": -15.99,
+          "peak": -3.727,
+          "onsetMs": 0.204,
+          "seconds": 0.637098,
+          "dc": 0.0001558
+        },
+        "m4a": {
+          "lufs": -16.001,
+          "peak": -3.759,
+          "onsetMs": 0.249,
+          "seconds": 0.64,
+          "dc": 3.54e-05
+        }
+      }
+    },
+    {
+      "id": "charge-up",
+      "theme": "charge-up",
+      "cat": "magic",
+      "style": "hybrid",
+      "dur": 1.1,
+      "lufs": -16.0,
+      "peak": -2.734,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4624,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "magic",
+        "hybrid",
+        "charge",
+        "up"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.916,
+        1.0,
+        0.882,
+        0.869,
+        0.856,
+        0.771,
+        0.662,
+        0.77,
+        0.698,
+        0.666,
+        0.627,
+        0.637,
+        0.602,
+        0.46,
+        0.599,
+        0.508,
+        0.507,
+        0.502,
+        0.401,
+        0.465,
+        0.414,
+        0.412,
+        0.37,
+        0.378,
+        0.348,
+        0.332,
+        0.33,
+        0.314,
+        0.29,
+        0.28,
+        0.254,
+        0.242,
+        0.248,
+        0.237,
+        0.216,
+        0.196,
+        0.177,
+        0.169,
+        0.15,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/charge-up.wav",
+          "bytes": 97064,
+          "sha256": "c7a61bbdb9e019b00c92ffc0639190ae14b5b06f9e5173fc223f965d1622dbd9"
+        },
+        "ogg": {
+          "url": "/sfx-library/charge-up.ogg",
+          "bytes": 15061,
+          "sha256": "a962229f493558b21ca9ce8befff0ed96bf393a46b4704ce48eba65e83cba875"
+        },
+        "m4a": {
+          "url": "/sfx-library/charge-up.m4a",
+          "bytes": 18054,
+          "sha256": "9f602ddb6a2655ebe2615ea633af5b01bf4c772b22410c944fe4ed480662559e"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -2.734,
+          "onsetMs": 0.272,
+          "seconds": 1.1,
+          "dc": 3e-07
+        },
+        "ogg": {
+          "lufs": -15.968,
+          "peak": -2.609,
+          "onsetMs": 0.0,
+          "seconds": 1.1,
+          "dc": 3.14e-05
+        },
+        "m4a": {
+          "lufs": -16.02,
+          "peak": -2.64,
+          "onsetMs": 0.0,
+          "seconds": 1.1,
+          "dc": 2.95e-05
+        }
+      }
+    },
+    {
+      "id": "chest-open",
+      "theme": "chest-open",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "dur": 0.76,
+      "lufs": -16.756,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4721,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "dungeon",
+        "hybrid",
+        "chest",
+        "open"
+      ],
+      "pairs_with": [
+        "chest-wood"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.814,
+        0.792,
+        0.802,
+        0.762,
+        0.691,
+        0.632,
+        0.564,
+        0.468,
+        0.63,
+        0.673,
+        0.587,
+        0.629,
+        0.505,
+        0.451,
+        0.444,
+        0.368,
+        0.304,
+        0.347,
+        0.239,
+        0.247,
+        0.168,
+        0.174,
+        0.163,
+        0.171,
+        0.115,
+        0.105,
+        0.128,
+        0.101,
+        0.064,
+        0.033,
+        0.029,
+        0.026,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/chest-open.wav",
+          "bytes": 67076,
+          "sha256": "7da18786980063f81065e947715eb9eb8bff9d7bd5469810881df69e68cdae7f"
+        },
+        "ogg": {
+          "url": "/sfx-library/chest-open.ogg",
+          "bytes": 10251,
+          "sha256": "8d3bbafd934c8825f72333757386f67612869b06730199c02af6eb0e8ee235b0"
+        },
+        "m4a": {
+          "url": "/sfx-library/chest-open.m4a",
+          "bytes": 11271,
+          "sha256": "9a417e24fc1b31f8e7a5c02bf7085dfc10f0afcf2bce8d23dbae81f700df73bc"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.756,
+          "peak": -2.3,
+          "onsetMs": 0.181,
+          "seconds": 0.76,
+          "dc": 9e-07
+        },
+        "ogg": {
+          "lufs": -16.815,
+          "peak": -2.369,
+          "onsetMs": 0.0,
+          "seconds": 0.76,
+          "dc": 1.78e-05
+        },
+        "m4a": {
+          "lufs": -16.782,
+          "peak": -2.347,
+          "onsetMs": 0.0,
+          "seconds": 0.76,
+          "dc": 0.0001022
+        }
+      }
+    },
+    {
+      "id": "lever-pull",
+      "theme": "lever-pull",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "dur": 0.49,
+      "lufs": -16.0,
+      "peak": -3.331,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4818,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "dungeon",
+        "hybrid",
+        "lever",
+        "pull"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.962,
+        1.0,
+        0.935,
+        0.833,
+        0.786,
+        0.676,
+        0.626,
+        0.698,
+        0.535,
+        0.436,
+        0.277,
+        0.757,
+        0.663,
+        0.602,
+        0.539,
+        0.438,
+        0.413,
+        0.341,
+        0.326,
+        0.262,
+        0.189,
+        0.189,
+        0.143,
+        0.145,
+        0.09,
+        0.072,
+        0.061,
+        0.055,
+        0.045,
+        0.039,
+        0.035,
+        0.028,
+        0.002,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/lever-pull.wav",
+          "bytes": 43262,
+          "sha256": "cfa2187b8be7f97854b323e3475c518c6fb47a09619dbebcd9761184bdc585be"
+        },
+        "ogg": {
+          "url": "/sfx-library/lever-pull.ogg",
+          "bytes": 7830,
+          "sha256": "d523461dc48ef0a21cbf406181fec006cfe7db45d7a3afb16bcb5d8419da94a6"
+        },
+        "m4a": {
+          "url": "/sfx-library/lever-pull.m4a",
+          "bytes": 7014,
+          "sha256": "5b02418c0ea54d29d9c6853be6606e850d29a8ce07153fda2e15cf04d6ac3ca9"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -3.331,
+          "onsetMs": 0.181,
+          "seconds": 0.49,
+          "dc": 1.2e-06
+        },
+        "ogg": {
+          "lufs": -16.087,
+          "peak": -2.81,
+          "onsetMs": 0.0,
+          "seconds": 0.487098,
+          "dc": 8.9e-06
+        },
+        "m4a": {
+          "lufs": -16.04,
+          "peak": -2.981,
+          "onsetMs": 0.0,
+          "seconds": 0.49,
+          "dc": 5.41e-05
+        }
+      }
+    },
+    {
+      "id": "torch-ignite",
+      "theme": "torch-ignite",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "dur": 0.64,
+      "lufs": -16.22,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 4915,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "dungeon",
+        "hybrid",
+        "torch",
+        "ignite"
+      ],
+      "pairs_with": [
+        "torch-wall"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.902,
+        0.891,
+        0.858,
+        0.844,
+        0.837,
+        0.812,
+        0.841,
+        0.778,
+        0.698,
+        0.752,
+        0.722,
+        0.776,
+        0.651,
+        0.549,
+        0.457,
+        0.5,
+        0.443,
+        0.498,
+        0.482,
+        0.442,
+        0.437,
+        0.353,
+        0.354,
+        0.369,
+        0.281,
+        0.308,
+        0.139,
+        0.156,
+        0.126,
+        0.121,
+        0.129,
+        0.091,
+        0.108,
+        0.093,
+        0.081,
+        0.083,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/torch-ignite.wav",
+          "bytes": 56492,
+          "sha256": "483308e9d377cc701bf9d2f17cda7821f9dec75f618bd30a082cdb987f199cbf"
+        },
+        "ogg": {
+          "url": "/sfx-library/torch-ignite.ogg",
+          "bytes": 10177,
+          "sha256": "8de820a0f349350a82ee3c3a1a878ade440a83e78d5fd969ad13008edd31b928"
+        },
+        "m4a": {
+          "url": "/sfx-library/torch-ignite.m4a",
+          "bytes": 10930,
+          "sha256": "80a4b55990be8bab3919404aacbdd73b585fc871622789f50f92cbc23dd2ffb0"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.22,
+          "peak": -2.3,
+          "onsetMs": 0.227,
+          "seconds": 0.64,
+          "dc": 4e-07
+        },
+        "ogg": {
+          "lufs": -16.339,
+          "peak": -1.711,
+          "onsetMs": 0.023,
+          "seconds": 0.64,
+          "dc": 0.0003675
+        },
+        "m4a": {
+          "lufs": -16.26,
+          "peak": -2.363,
+          "onsetMs": 0.0,
+          "seconds": 0.64,
+          "dc": 6.42e-05
+        }
+      }
+    },
+    {
+      "id": "torch-crackle-loop",
+      "theme": "torch-crackle-loop",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "dur": 2.6,
+      "lufs": -16.0,
+      "peak": -7.838,
+      "loop": true,
+      "loopPoints": [
+        132,
+        114791
+      ],
+      "channels": 2,
+      "seed": 5012,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "dungeon",
+        "hybrid",
+        "torch",
+        "crackle",
+        "loop"
+      ],
+      "pairs_with": [
+        "torch-wall"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.845,
+        0.798,
+        0.715,
+        0.837,
+        0.882,
+        0.718,
+        0.81,
+        0.813,
+        0.771,
+        0.843,
+        0.812,
+        0.793,
+        0.762,
+        0.769,
+        0.768,
+        0.812,
+        0.724,
+        0.782,
+        0.775,
+        0.779,
+        0.817,
+        0.838,
+        0.774,
+        0.725,
+        0.859,
+        0.82,
+        0.766,
+        0.797,
+        0.833,
+        0.774,
+        0.728,
+        0.8,
+        0.832,
+        0.708,
+        0.761,
+        0.868,
+        1.0,
+        0.82,
+        0.804,
+        0.863
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/torch-crackle-loop.wav",
+          "bytes": 459808,
+          "sha256": "01b6734acb09297e24a6daaeb9e385ffacf63a3042efd612e933506875ae31f9"
+        },
+        "ogg": {
+          "url": "/sfx-library/torch-crackle-loop.ogg",
+          "bytes": 46722,
+          "sha256": "6f966fd0e22b478d14df9276456f7f5122de58c1a09933beac802bf2fcb8838a"
+        },
+        "m4a": {
+          "url": "/sfx-library/torch-crackle-loop.m4a",
+          "bytes": 43569,
+          "sha256": "ba8eb208061de586169eadfebefa2c14425ce504a65cedbf86f29339f3a62606"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -7.838,
+          "onsetMs": 0.0,
+          "seconds": 2.6,
+          "dc": 0.0,
+          "seam": 0.00293,
+          "seamZero": 0.004364
+        },
+        "ogg": {
+          "lufs": -16.224,
+          "peak": -8.097,
+          "onsetMs": 0.0,
+          "seconds": 2.6,
+          "dc": 8.4e-06,
+          "seam": 0.002178,
+          "seamZero": 0.00393
+        },
+        "m4a": {
+          "lufs": -16.22,
+          "peak": -7.867,
+          "onsetMs": 0.0,
+          "seconds": 2.6,
+          "dc": 1.84e-05,
+          "seam": 0.016383,
+          "seamZero": 0.015806
+        }
+      }
+    },
+    {
+      "id": "trap-click",
+      "theme": "trap-click",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "dur": 0.31,
+      "lufs": -16.139,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 5109,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "dungeon",
+        "hybrid",
+        "trap",
+        "click"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.9,
+        0.848,
+        0.678,
+        0.624,
+        0.528,
+        0.492,
+        0.72,
+        0.765,
+        0.714,
+        0.71,
+        0.514,
+        0.458,
+        0.375,
+        0.336,
+        0.308,
+        0.264,
+        0.263,
+        0.246,
+        0.209,
+        0.164,
+        0.15,
+        0.124,
+        0.116,
+        0.104,
+        0.1,
+        0.087,
+        0.074,
+        0.064,
+        0.053,
+        0.019,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/trap-click.wav",
+          "bytes": 27386,
+          "sha256": "55aa9628d095e4e1ad2e29644a54ea81c35204beb6ef6956d985c56fd28b07a8"
+        },
+        "ogg": {
+          "url": "/sfx-library/trap-click.ogg",
+          "bytes": 5901,
+          "sha256": "7b4ae9ba385c99c4c08e8df3e2b13fbd040eb6a50db95196fd4ffc9d3554da23"
+        },
+        "m4a": {
+          "url": "/sfx-library/trap-click.m4a",
+          "bytes": 3615,
+          "sha256": "a19a48cde0c7789a680cba7d8c4dd8447c2e1f63f510c16ef0c218933b69f4f8"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.139,
+          "peak": -2.3,
+          "onsetMs": 0.181,
+          "seconds": 0.31,
+          "dc": 2.9e-06
+        },
+        "ogg": {
+          "lufs": -16.118,
+          "peak": -2.049,
+          "onsetMs": 0.0,
+          "seconds": 0.307098,
+          "dc": 6.8e-06
+        },
+        "m4a": {
+          "lufs": -16.187,
+          "peak": -2.42,
+          "onsetMs": 0.0,
+          "seconds": 0.31,
+          "dc": 7e-07
+        }
+      }
+    },
+    {
+      "id": "shield-equip",
+      "theme": "shield-equip",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "dur": 0.5,
+      "lufs": -16.423,
+      "peak": -2.3,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 5206,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "dungeon",
+        "hybrid",
+        "shield",
+        "equip"
+      ],
+      "pairs_with": [
+        "knight-shield"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.877,
+        0.921,
+        0.857,
+        0.739,
+        0.694,
+        0.667,
+        0.982,
+        0.893,
+        0.792,
+        0.71,
+        0.601,
+        0.659,
+        0.603,
+        0.461,
+        0.421,
+        0.455,
+        0.381,
+        0.319,
+        0.293,
+        0.265,
+        0.223,
+        0.201,
+        0.173,
+        0.172,
+        0.157,
+        0.143,
+        0.141,
+        0.125,
+        0.08,
+        0.073,
+        0.052,
+        0.037,
+        0.033,
+        0.03,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/shield-equip.wav",
+          "bytes": 44144,
+          "sha256": "3a6f70022687014d2e37bf3ec6202b95c7fae5059cd579d7ee6f2dc574e0a9cc"
+        },
+        "ogg": {
+          "url": "/sfx-library/shield-equip.ogg",
+          "bytes": 8415,
+          "sha256": "017f2b16addc03be0036622843e43b022fab29c637c3906f35091ca06dbc2476"
+        },
+        "m4a": {
+          "url": "/sfx-library/shield-equip.m4a",
+          "bytes": 7589,
+          "sha256": "bc5bb7b27bf097a4675dc843d927ed26abc7e921cc58ca19d4a80575398cb6f9"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.423,
+          "peak": -2.3,
+          "onsetMs": 0.181,
+          "seconds": 0.5,
+          "dc": 1e-07
+        },
+        "ogg": {
+          "lufs": -16.48,
+          "peak": -1.407,
+          "onsetMs": 0.023,
+          "seconds": 0.5,
+          "dc": 5e-06
+        },
+        "m4a": {
+          "lufs": -16.45,
+          "peak": -2.303,
+          "onsetMs": 0.0,
+          "seconds": 0.5,
+          "dc": 1.6e-06
+        }
+      }
+    },
+    {
+      "id": "level-up",
+      "theme": "level-up",
+      "cat": "game-state",
+      "style": "retro",
+      "dur": 0.92,
+      "lufs": -16.0,
+      "peak": -7.739,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 5303,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "game-state",
+        "retro",
+        "level",
+        "up"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.925,
+        0.833,
+        0.717,
+        0.567,
+        0.47,
+        1.0,
+        0.951,
+        0.798,
+        0.618,
+        0.531,
+        0.462,
+        0.95,
+        0.893,
+        0.744,
+        0.593,
+        0.502,
+        0.421,
+        0.939,
+        0.811,
+        0.699,
+        0.575,
+        0.499,
+        0.947,
+        0.915,
+        0.777,
+        0.654,
+        0.544,
+        0.458,
+        0.355,
+        0.233,
+        0.185,
+        0.147,
+        0.117,
+        0.093,
+        0.073,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/level-up.wav",
+          "bytes": 81188,
+          "sha256": "bde5e3280dba9744f3d968323f2a0eff648f680d98a030044e6d90bc12096b20"
+        },
+        "ogg": {
+          "url": "/sfx-library/level-up.ogg",
+          "bytes": 13241,
+          "sha256": "ed79483734b0de3f5c9dd5934de7ddfc7548a4635e2fa416cb35626ba70a1530"
+        },
+        "m4a": {
+          "url": "/sfx-library/level-up.m4a",
+          "bytes": 14074,
+          "sha256": "8a54d2badfb3b7406e58b7dbe3031ef11885429087197fe9e69bfbd7eaecf9d3"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -7.739,
+          "onsetMs": 0.227,
+          "seconds": 0.92,
+          "dc": 1.9e-06
+        },
+        "ogg": {
+          "lufs": -15.978,
+          "peak": -7.648,
+          "onsetMs": 0.0,
+          "seconds": 0.92,
+          "dc": 8.2e-06
+        },
+        "m4a": {
+          "lufs": -16.009,
+          "peak": -7.821,
+          "onsetMs": 0.0,
+          "seconds": 0.92,
+          "dc": 7e-06
+        }
+      }
+    },
+    {
+      "id": "victory-stinger",
+      "theme": "victory-stinger",
+      "cat": "game-state",
+      "style": "hybrid",
+      "dur": 1.34,
+      "lufs": -16.0,
+      "peak": -6.492,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 5400,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "game-state",
+        "hybrid",
+        "victory",
+        "stinger"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.932,
+        0.838,
+        0.715,
+        0.61,
+        0.496,
+        1.0,
+        0.967,
+        0.884,
+        0.788,
+        0.635,
+        0.559,
+        1.0,
+        0.931,
+        0.805,
+        0.737,
+        0.603,
+        0.588,
+        0.987,
+        0.882,
+        0.771,
+        0.692,
+        0.558,
+        0.984,
+        0.962,
+        0.82,
+        0.743,
+        0.643,
+        0.52,
+        0.43,
+        0.292,
+        0.234,
+        0.183,
+        0.144,
+        0.105,
+        0.084,
+        0.008,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/victory-stinger.wav",
+          "bytes": 118232,
+          "sha256": "77dd9a89b6f2a91cf5f64ee6b7a7118f683209d54d6f5a74769e8c2ba80b3592"
+        },
+        "ogg": {
+          "url": "/sfx-library/victory-stinger.ogg",
+          "bytes": 20449,
+          "sha256": "b63dc713dc4afd0899639a879660669232a388e1465b08fdd86c7b1a25dbe9d1"
+        },
+        "m4a": {
+          "url": "/sfx-library/victory-stinger.m4a",
+          "bytes": 20587,
+          "sha256": "4daaa0423a7bd709cfa6964318cf2991e875c13d51e032c84b7bb1d5867aedc9"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -6.492,
+          "onsetMs": 0.227,
+          "seconds": 1.34,
+          "dc": 4e-07
+        },
+        "ogg": {
+          "lufs": -15.99,
+          "peak": -6.524,
+          "onsetMs": 0.045,
+          "seconds": 1.34,
+          "dc": 4.37e-05
+        },
+        "m4a": {
+          "lufs": -16.012,
+          "peak": -6.587,
+          "onsetMs": 0.0,
+          "seconds": 1.34,
+          "dc": 1.51e-05
+        }
+      }
+    },
+    {
+      "id": "game-over",
+      "theme": "game-over",
+      "cat": "game-state",
+      "style": "retro",
+      "dur": 1.2,
+      "lufs": -16.0,
+      "peak": -4.938,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 5497,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "game-state",
+        "retro",
+        "game",
+        "over"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.956,
+        0.977,
+        0.965,
+        0.798,
+        1.0,
+        0.734,
+        0.822,
+        0.984,
+        0.841,
+        0.86,
+        0.73,
+        0.803,
+        0.679,
+        0.581,
+        0.901,
+        0.819,
+        0.728,
+        0.661,
+        0.674,
+        0.615,
+        0.549,
+        0.851,
+        0.793,
+        0.716,
+        0.677,
+        0.61,
+        0.479,
+        0.422,
+        0.394,
+        0.349,
+        0.325,
+        0.242,
+        0.257,
+        0.221,
+        0.183,
+        0.197,
+        0.028,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/game-over.wav",
+          "bytes": 105884,
+          "sha256": "f20060a709962d93a5d5523e8022814eb5a6b539455f49cb646826f76574fc72"
+        },
+        "ogg": {
+          "url": "/sfx-library/game-over.ogg",
+          "bytes": 19180,
+          "sha256": "93d3724f81730c0e78c1a95ec3b7acdc99838cc8692ab384dd26df18ba7b5b7f"
+        },
+        "m4a": {
+          "url": "/sfx-library/game-over.m4a",
+          "bytes": 19487,
+          "sha256": "90725882e431c9aca177164222354d7d0b1f265d62d240bc298894e47967738d"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -4.938,
+          "onsetMs": 0.227,
+          "seconds": 1.2,
+          "dc": 6e-07
+        },
+        "ogg": {
+          "lufs": -15.992,
+          "peak": -4.847,
+          "onsetMs": 0.0,
+          "seconds": 1.2,
+          "dc": 0.0002308
+        },
+        "m4a": {
+          "lufs": -16.011,
+          "peak": -4.838,
+          "onsetMs": 0.0,
+          "seconds": 1.2,
+          "dc": 1.7e-06
+        }
+      }
+    },
+    {
+      "id": "low-hp-loop",
+      "theme": "low-hp-loop",
+      "cat": "game-state",
+      "style": "hybrid",
+      "dur": 1.36,
+      "lufs": -16.332,
+      "peak": -2.3,
+      "loop": true,
+      "loopPoints": [
+        132,
+        60107
+      ],
+      "channels": 2,
+      "seed": 5594,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "game-state",
+        "hybrid",
+        "low",
+        "hp",
+        "loop"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.079,
+        0.074,
+        0.059,
+        0.115,
+        0.067,
+        0.094,
+        0.083,
+        0.073,
+        0.077,
+        0.062,
+        0.094,
+        0.131,
+        0.124,
+        0.089,
+        0.062,
+        0.071,
+        0.642,
+        1.0,
+        0.664,
+        0.437,
+        0.219,
+        0.188,
+        0.77,
+        0.559,
+        0.347,
+        0.247,
+        0.181,
+        0.122,
+        0.119,
+        0.098,
+        0.054,
+        0.081,
+        0.09,
+        0.084,
+        0.083,
+        0.074,
+        0.094,
+        0.071,
+        0.075,
+        0.055
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/low-hp-loop.wav",
+          "bytes": 241072,
+          "sha256": "31c3a549ec6df1b15312e74a7e1116acc26c6a8fc7a0f0a08932de560cd6ad9c"
+        },
+        "ogg": {
+          "url": "/sfx-library/low-hp-loop.ogg",
+          "bytes": 23388,
+          "sha256": "4bab56e400ab5a02f40e378a4844be2d0ae8e5101bb7ca9d5066b5b6ec3778ea"
+        },
+        "m4a": {
+          "url": "/sfx-library/low-hp-loop.m4a",
+          "bytes": 23732,
+          "sha256": "ae9a65424f3587fb07c061b4bf4d080db82530b7da04408f02ad5c390d5c67d0"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.332,
+          "peak": -2.3,
+          "onsetMs": 0.0,
+          "seconds": 1.36,
+          "dc": 1e-07,
+          "seam": 0.000275,
+          "seamZero": 0.00119
+        },
+        "ogg": {
+          "lufs": -16.313,
+          "peak": -2.438,
+          "onsetMs": 0.771,
+          "seconds": 1.36,
+          "dc": 0.0001036,
+          "seam": 0.000996,
+          "seamZero": 0.000934
+        },
+        "m4a": {
+          "lufs": -16.335,
+          "peak": -2.326,
+          "onsetMs": 0.499,
+          "seconds": 1.36,
+          "dc": 6.2e-05,
+          "seam": 0.000835,
+          "seamZero": 0.00049
+        }
+      }
+    },
+    {
+      "id": "menu-open",
+      "theme": "menu-open",
+      "cat": "game-state",
+      "style": "retro",
+      "dur": 0.32,
+      "lufs": -16.0,
+      "peak": -6.148,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 5691,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "game-state",
+        "retro",
+        "menu",
+        "open"
+      ],
+      "pairs_with": [],
+      "license": "CC0-1.0",
+      "peaks": [
+        0.979,
+        0.926,
+        1.0,
+        0.767,
+        0.803,
+        0.742,
+        0.7,
+        0.707,
+        0.607,
+        0.904,
+        0.912,
+        0.975,
+        0.693,
+        0.728,
+        0.727,
+        0.587,
+        0.459,
+        0.491,
+        0.411,
+        0.887,
+        0.834,
+        0.751,
+        0.762,
+        0.62,
+        0.572,
+        0.471,
+        0.429,
+        0.403,
+        0.37,
+        0.313,
+        0.271,
+        0.265,
+        0.23,
+        0.147,
+        0.109,
+        0.096,
+        0.083,
+        0.073,
+        0.029,
+        0.001
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/menu-open.wav",
+          "bytes": 28268,
+          "sha256": "89a17d457f22b63acd4796fce811ae4a53d4e60d17c7d8b33c97bb495898ae78"
+        },
+        "ogg": {
+          "url": "/sfx-library/menu-open.ogg",
+          "bytes": 8081,
+          "sha256": "c5450ac56227faeaf1da4c1846fab98022440148b1dfd6f666405c76f41d7600"
+        },
+        "m4a": {
+          "url": "/sfx-library/menu-open.m4a",
+          "bytes": 5981,
+          "sha256": "8458702c0e501e67b0fd69b591d2b328947d3ff4e45f3b06800d322fc2c48c28"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -6.148,
+          "onsetMs": 0.204,
+          "seconds": 0.32,
+          "dc": 2e-07
+        },
+        "ogg": {
+          "lufs": -15.979,
+          "peak": -6.018,
+          "onsetMs": 0.068,
+          "seconds": 0.317098,
+          "dc": 6.14e-05
+        },
+        "m4a": {
+          "lufs": -16.017,
+          "peak": -6.179,
+          "onsetMs": 0.0,
+          "seconds": 0.32,
+          "dc": 0.0001929
+        }
+      }
+    },
+    {
+      "id": "gacha-reveal",
+      "theme": "gacha-reveal",
+      "cat": "game-state",
+      "style": "hybrid",
+      "dur": 1.23,
+      "lufs": -16.0,
+      "peak": -5.275,
+      "loop": false,
+      "loopPoints": null,
+      "channels": 1,
+      "seed": 5788,
+      "targetLufs": -16,
+      "highpassHz": 30,
+      "fadeMs": 3,
+      "tags": [
+        "game-state",
+        "hybrid",
+        "gacha",
+        "reveal"
+      ],
+      "pairs_with": [
+        "/templates/gacha/"
+      ],
+      "license": "CC0-1.0",
+      "peaks": [
+        1.0,
+        0.797,
+        0.753,
+        0.759,
+        0.644,
+        0.78,
+        0.784,
+        0.752,
+        0.603,
+        0.572,
+        0.524,
+        0.78,
+        0.741,
+        0.632,
+        0.559,
+        0.554,
+        0.639,
+        0.843,
+        0.68,
+        0.679,
+        0.569,
+        0.528,
+        0.694,
+        0.709,
+        0.655,
+        0.586,
+        0.501,
+        0.388,
+        0.35,
+        0.27,
+        0.215,
+        0.129,
+        0.105,
+        0.086,
+        0.07,
+        0.017,
+        0.014,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "wav": {
+          "url": "/sfx-library/gacha-reveal.wav",
+          "bytes": 108530,
+          "sha256": "58bc0e78c305f210c4e8e740396a513d3e323e3d60e1edf1c7d4c843ee09e1cd"
+        },
+        "ogg": {
+          "url": "/sfx-library/gacha-reveal.ogg",
+          "bytes": 17015,
+          "sha256": "5bbb0ef9503e5bcc28f2e21d061b577e5501de608ebbc3aa8858b61b9dee96f4"
+        },
+        "m4a": {
+          "url": "/sfx-library/gacha-reveal.m4a",
+          "bytes": 19341,
+          "sha256": "3def873dc7c516257e7716dfbf9bd49142757806cec46c7292bf4877b1341a36"
+        }
+      },
+      "metrics": {
+        "wav": {
+          "lufs": -16.0,
+          "peak": -5.275,
+          "onsetMs": 0.227,
+          "seconds": 1.23,
+          "dc": 1.1e-06
+        },
+        "ogg": {
+          "lufs": -15.991,
+          "peak": -4.933,
+          "onsetMs": 0.0,
+          "seconds": 1.23,
+          "dc": 2.53e-05
+        },
+        "m4a": {
+          "lufs": -16.006,
+          "peak": -5.215,
+          "onsetMs": 0.0,
+          "seconds": 1.23,
+          "dc": 1.71e-05
+        }
+      }
+    }
+  ]
+}

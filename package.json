@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "node --test tests/index.mjs",
     "check": "tsc --noEmit",
-    "check:sfx": "node scripts/check-sfx-presets.mjs"
+    "check:sfx": "node scripts/check-sfx-presets.mjs",
+    "check:sfx-library": "python3 scripts/generate-sfx-library.py --verify"
   },
   "license": "MIT",
   "dependencies": {

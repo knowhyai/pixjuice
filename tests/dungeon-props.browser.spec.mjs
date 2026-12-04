@@ -47,6 +47,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
       await expect(cards).toHaveCount(6);
       for (const card of await cards.all()) {
         const img = card.locator(".prop-card-model");
+        await img.scrollIntoViewIfNeeded();
         await expect.poll(() => img.evaluate(el => el.naturalWidth / el.naturalHeight)).toBeCloseTo(16 / 9);
         const href = await card.locator("a").first().getAttribute("href");
         expect(href).toMatch(/^\/zh\/free-assets\//);
