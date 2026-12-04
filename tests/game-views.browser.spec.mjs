@@ -46,6 +46,21 @@ async function actualDownload(page, trigger) {
   return { bytes, filename: download.suggestedFilename() };
 }
 
+async function verifySelectLabels(page) {
+  const tightOptions = await page.locator(".game-view-selects select:visible").evaluateAll(selects => {
+    const context = document.createElement("canvas").getContext("2d");
+    return selects.flatMap(select => {
+      const css = getComputedStyle(select);
+      context.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+      // Reserve space for the native dropdown arrow in addition to CSS padding.
+      const contentWidth = select.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - 20;
+      return [...select.options].filter(option => context.measureText(option.text).width > contentWidth)
+        .map(option => option.text);
+    });
+  });
+  expect(tightOptions).toEqual([]);
+}
+
 async function verifyPNG(bytes, size, directions = 1) {
   const image = sharp(bytes);
   const { format, width, height, hasAlpha } = await image.metadata();
@@ -128,6 +143,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
           }
           await expect(page.locator('[data-view="iso-standard"]')).toHaveAttribute("aria-pressed", "true");
           expect(requested.filter(url => /prop-preview.*\.js$/.test(url))).toEqual([]);
+          await verifySelectLabels(page);
           await screenshot("default");
           for (const preset of ["topdown-30", "low-angle", "iso-standard"]) {
             const tile = page.locator(`[data-view="${preset}"]`);
@@ -135,7 +151,22 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
             await expect(tile).toHaveAttribute("aria-pressed", "true");
             await expect(image).toHaveAttribute("src", new RegExp(`/${preset}\\.png$`));
             await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth)).toBe(256);
-            if (preset !== "iso-standard") await screenshot(preset);
+            if (width === 1440 && preset === "low-angle") {
+              const neighbor = page.locator('[data-view="topdown-30"]');
+              await neighbor.hover();
+              const activeColor = await page.locator('[data-view-mode="preset"]').evaluate(element => getComputedStyle(element).borderTopColor);
+              await expect(tile).toHaveCSS("border-top-color", activeColor);
+              await expect(neighbor).not.toHaveCSS("border-top-color", activeColor);
+              await expect(neighbor).toHaveCSS("outline-style", "none");
+              await expect(page.locator('[data-view][aria-pressed="true"]')).toHaveCount(1);
+              await screenshot(preset);
+              await page.keyboard.press("Tab");
+              await expect(neighbor).toBeFocused();
+              await expect(neighbor).toHaveCSS("outline-style", "solid");
+              await expect(neighbor).not.toHaveCSS("outline-color", activeColor);
+            } else if (preset !== "iso-standard") {
+              await screenshot(preset);
+            }
           }
           await style.selectOption("64");
           await expect.poll(() => image.evaluate(el => el.naturalWidth)).toBe(64);
@@ -187,6 +218,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
           const moved = await page.locator("[data-view-azimuth]").textContent();
           await page.locator("[data-view-projection]").selectOption("perspective");
           await expect(page.locator("[data-view-azimuth]")).toHaveText(moved);
+          await verifySelectLabels(page);
           await style.selectOption("512");
           const custom = await actualDownload(page, png);
           expect(custom.filename).toBe(`${id}-free-orbit-512px.png`);
@@ -229,4 +261,33 @@ test.describe("narrow and offline rendering", () => {
       await check();
     }
   });
+});
+
+
+test("all six workbenches download their own LOD0 and all five locales fit their controls", async ({ page }) => {
+  const check = await monitor(page);
+  const { assets } = JSON.parse(await readFile("public/free-assets/manifest.json", "utf8"));
+  for (const asset of assets.filter(asset => asset.game_views)) {
+    const href = `/free-assets/${asset.glb.lod0}`;
+    await page.goto(`/free-assets/${asset.product_id ?? asset.id}/`);
+    const glb = page.locator(".game-view-downloads [data-view-glb]");
+    await expect(glb).toHaveAttribute("href", href);
+    await expect(glb.locator("span").first()).toHaveText("3D GLB Model");
+    await expect(glb.locator(".prop-bytes")).toHaveText(/^[\d.,]+ [Mk]B$/);
+    const file = await actualDownload(page, glb);
+    expect(file.filename).toBe(href.split("/").at(-1));
+    expect(file.bytes.length).toBe(asset.file_bytes[asset.glb.lod0]);
+    expect(file.bytes.toString("ascii", 0, 4)).toBe("glTF");
+    await check();
+  }
+  for (const lang of Object.keys(gameViewCopy)) {
+    const prefix = lang === "en" ? "" : `/${lang}`;
+    for (const width of [1440, 820, 430, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${prefix}/free-assets/knight-shield/`);
+      await expect(page.locator("[data-view-glb] span").first()).toHaveText(gameViewCopy[lang].modelDownload);
+      await verifySelectLabels(page);
+      await check();
+    }
+  }
 });

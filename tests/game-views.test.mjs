@@ -10,6 +10,7 @@ import { gameViewCopy } from "../src/data/game-view-copy.mjs";
 import { matchesAssetFilters, propFormats } from "../src/lib/assets/prop-formats.mjs";
 import { renderPropWorkbench } from "../scripts/lib/prop-workbench.mjs";
 import { renderCatalog } from "../scripts/lib/r2-catalog.mjs";
+import { fileSize } from "../scripts/lib/prop-cards.mjs";
 import { escapeHtml } from "../scripts/lib/site-copy.mjs";
 
 const manifest = JSON.parse(await readFile("public/free-assets/manifest.json", "utf8"));
@@ -84,11 +85,13 @@ test("five languages provide all controls, local presets and bilingual camera pr
       if (lang !== "en") assert.ok(!Object.values(gameViewCopy.en.presets).some(entry => entry[2] === strings[2]));
     }
     for (const asset of assets) {
-      const html = renderPropWorkbench(asset, lang, escapeHtml, { chest: Boolean(asset.product_id) });
+      const html = renderPropWorkbench(asset, lang, escapeHtml);
       assert.equal([...html.matchAll(/data-view="/g)].length, 6);
       assert.match(html, new RegExp(`data-view="${defaultGameView.id}"[^>]+aria-pressed="true"`));
       assert.match(html, /data-view-sheet="4".+data-view-sheet="8"/s);
       assert.ok(html.includes(`href="/free-assets/${asset.game_views.zip}" download data-view-zip`));
+      assert.ok(html.includes(`href="/free-assets/${asset.glb.lod0}" download data-view-glb`), `${asset.id}/${lang} direct LOD0 link`);
+      assert.ok(html.includes(`<span>${escapeHtml(copy.modelDownload)}</span><span class="prop-bytes">${fileSize(asset.file_bytes[asset.glb.lod0], lang)}</span>`));
       assert.ok(html.includes(escapeHtml(copy.png)) && html.includes(escapeHtml(copy.presets[defaultGameView.id][2])));
       assert.ok(html.includes('data-prompt="en" lang="en"') && html.includes('data-prompt="zh" lang="zh"'));
       assert.doesNotMatch(html, /undefined|knowhy\.net/);

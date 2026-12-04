@@ -147,7 +147,7 @@ for (const a of [...manifest.assets,...products]) {
 
   const escapeText = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
   const chestWorkbench = a.id === "chest-wood" && a.game_views
-    ? `<!-- chest-workbench:start -->${renderPropWorkbench(a, "en", escapeText, { chest: true })}<!-- chest-workbench:end -->`
+    ? `<!-- chest-workbench:start -->${renderPropWorkbench(a, "en", escapeText)}<!-- chest-workbench:end -->`
     : "";
   const staticProp = a.icon ? renderDungeonPropPage(a, "en", key => ({ "fa.downloadAll": "Download all (ZIP)", "r2.tripoSource": "AI-assisted (Tripo), hand-curated & engine-verified", "fa.licenseNotice": "CC0 1.0 allows commercial use and modification without attribution." })[key], escapeText) : "";
   const chest = a.product_id === "chest-wood";

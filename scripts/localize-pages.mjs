@@ -326,7 +326,7 @@ for(const path of paths) {
     html = html.replace('</main>', () => `<p><a href="/free-assets/icons/">${esc(t('nav.icons'))} · CC0 PNG →</a></p></main>`);
   }
   if (hasWorkbench && !asset.icon) {
-    html = html.replace(/<!-- chest-workbench:start -->[\s\S]*?<!-- chest-workbench:end -->/, () => renderPropWorkbench(asset, lang, esc, { chest: true }));
+    html = html.replace(/<!-- chest-workbench:start -->[\s\S]*?<!-- chest-workbench:end -->/, () => renderPropWorkbench(asset, lang, esc));
   }
   if (asset?.icon) {
     html = html.replace(/<!-- prop:start -->[\s\S]*?<!-- prop:end -->/, () => renderDungeonPropPage(asset, lang, t, esc));

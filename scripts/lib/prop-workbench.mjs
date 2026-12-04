@@ -2,7 +2,7 @@ import { gameViewCopy } from "../../src/data/game-view-copy.mjs";
 import { defaultGameView, gameViews } from "../../src/lib/assets/game-views.mjs";
 import { fileSize } from "./prop-cards.mjs";
 
-export function renderPropWorkbench(asset, lang, esc, { chest = false } = {}) {
+export function renderPropWorkbench(asset, lang, esc) {
   if (!asset.game_views) return "";
   const { presets, zip } = asset.game_views;
   const copy = gameViewCopy[lang];
@@ -72,8 +72,8 @@ export function renderPropWorkbench(asset, lang, esc, { chest = false } = {}) {
             <button type="button" class="btn" data-view-sheet="4" disabled>${text("sheet4")}</button>
             <button type="button" class="btn" data-view-sheet="8" disabled>${text("sheet8")}</button>
           </div>
-          <a class="btn game-view-zip" href="${file(zip)}" download data-view-zip><span>${text("zip")}</span><span class="prop-bytes">${fileSize(asset.file_bytes[zip], lang)}</span></a>
-${chest ? `          <a class="btn game-view-zip" href="${file(asset.glb.lod0)}" download><span>${text("model")}</span><span class="prop-bytes">${fileSize(asset.file_bytes[asset.glb.lod0], lang)}</span></a>` : ""}
+          <a class="btn game-view-file" href="${file(zip)}" download data-view-zip><span>${text("zip")}</span><span class="prop-bytes">${fileSize(asset.file_bytes[zip], lang)}</span></a>
+          <a class="btn game-view-file" href="${file(asset.glb.lod0)}" download data-view-glb><span>${text("modelDownload")}</span><span class="prop-bytes">${fileSize(asset.file_bytes[asset.glb.lod0], lang)}</span></a>
         </div>
         <p class="game-view-status" role="status" data-view-status data-messages="${esc(JSON.stringify(Object.fromEntries(["loading", "error", "downloading", "ready", "copied", "copyError"].map(key => [key, copy[key]]))))}"></p>
       </div>
