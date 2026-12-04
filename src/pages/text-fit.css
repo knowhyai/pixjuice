@@ -96,3 +96,16 @@
 @media (max-width: 690px) {
   .tf-inputs, .tf-comparison, .tf-exports { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Five comparison modes occupy three rows on desktop and five on small screens.
+   Reserve those rows while the measurement script creates the live panels. */
+.tf-controls { min-block-size: 277px; }
+.tf-comparison {
+  --comparison-panel-size: 278px;
+  grid-auto-rows: minmax(var(--comparison-panel-size), auto);
+}
+.tf-comparison > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tf-comparison:empty { min-block-size: calc(3 * var(--comparison-panel-size) + 28px); }
+@media (max-width: 690px) {
+  .tf-comparison:empty { min-block-size: calc(5 * var(--comparison-panel-size) + 56px); }
+}

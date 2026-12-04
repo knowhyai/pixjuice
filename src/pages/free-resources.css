@@ -38,6 +38,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+@media (min-width: 981px) {
+  .resources-grid > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+}
 
 .resource-card {
   position: relative;
@@ -113,6 +116,7 @@
   .resources-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .resources-grid > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 620px) {

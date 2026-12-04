@@ -1,3 +1,4 @@
+import { checkGuideCards, checkLocalizedGuides } from "./lib/check-guide-cards.mjs";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
@@ -31,6 +32,7 @@ const languagePrefixes = ["", "zh/", "ja/", "ko/", "es/"];
 const r2 = [...guidePaths, "vfx-generator/", "free-assets/", "tools/", "damage-numbers/", "dash-ghost/", "templates/upgrade-draft/"];
 for (const locale of languagePrefixes) {
   await checkAssetPages(dist, locale.slice(0, -1) || "en", sitemapUrls, llms);
+  await checkLocalizedGuides(dist, locale.slice(0, -1) || "en");
   for (const path of r2) {
     const url = site + "/" + locale + path;
     assert.ok(sitemapUrls.has(url), `sitemap: ${url}`);
@@ -134,6 +136,9 @@ async function checkDirectory(dir) {
     if (/^(?:zh\/)?effects\/[^/]+\/$/.test(path)) {
       const effectTitle = html.match(/<title>(.*?)<\/title>/)?.[1] ?? "";
       assert.ok(textLength(effectTitle) >= 48 && textLength(effectTitle) <= 59, `${file}: ${effectTitle}`);
+      const engines = html.match(/<div class="fxp-engines">([\s\S]+?)<details class="fxp-license/)?.[1];
+      assert.ok(engines, file);
+      checkGuideCards(engines, path.startsWith("zh/") ? "zh" : "en", file);
       pageCount.effects++;
     }
     for (const match of html.matchAll(/<footer\b[\s\S]*?<\/footer>/g)) {
@@ -165,7 +170,7 @@ for (const locale of languagePrefixes) {
     assert.ok(article && faq, file);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const mainEntity = schema.find(node => node["@type"] === "FAQPage")?.mainEntity;
-    const faqCount = [...faq.matchAll(/<details>/g)].length;
+    const faqCount = [...faq.matchAll(/<details\b[^>]*>/g)].length;
     assert.ok(faqCount >= 4 && faqCount <= 5, file);
     assert.equal(mainEntity?.length, faqCount, file);
     if (guidePaths.includes(path)) {

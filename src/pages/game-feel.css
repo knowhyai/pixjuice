@@ -153,20 +153,18 @@
   padding-block: 14px 30px;
 }
 
-.gf-guide h2,
+.gf-guide > h2,
 .gf-ranges h2,
 .gf-related h2 {
   margin: 0 0 10px;
   font-size: 22px;
 }
 
-.gf-guide h3,
 .gf-ranges h3 {
   margin: 22px 0 6px;
   font-size: 16.5px;
 }
 
-.gf-guide p,
 .gf-ranges p,
 .gf-related > p {
   margin: 0;
@@ -300,3 +298,5 @@
     background: var(--bg2);
   }
 }
+
+.gf-guide-intro { max-width: 76ch; margin-block: 0 16px; }

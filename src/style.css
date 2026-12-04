@@ -870,22 +870,9 @@ details.tools[open] > summary { color: var(--text); }
 
 
 /* SEO prose: how-to + FAQ */
-.sheet-doc { max-width: 780px; margin: 48px auto 0; }
+.sheet-doc { margin: 48px auto 0; }
 .sheet-doc h2 { font-size: 21px; margin: 32px 0 12px; }
 .sheet-doc h2::before { content: "▸ "; color: var(--acc); }
-.sheet-doc ol { margin: 0; padding-left: 22px; color: var(--text); display: flex; flex-direction: column; gap: 9px; }
-.sheet-doc li { font-size: 15px; line-height: 1.55; }
-details.faq {
-  background: var(--panel);
-  border: 2px solid var(--line);
-  border-radius: 6px;
-  padding: 12px 16px;
-  & + .faq { margin-top: 10px; }
-}
-details.faq summary { cursor: pointer; font-weight: 650; font-size: 15px; }
-details.faq summary:hover { color: var(--acc2); }
-details.faq[open] summary { color: var(--acc2); }
-details.faq p { margin: 10px 0 0; color: var(--dim); font-size: 14.5px; line-height: 1.55; }
 .sheet-doc code {
   font: 13px/1.4 var(--mono);
   background: var(--bg2);
@@ -1565,27 +1552,8 @@ a.recipe-card:hover .recipe-card-cta { filter: brightness(1.08); }
   margin: 0 0 12px;
   letter-spacing: 0.2px;
 }
-.home-faq details {
-  background: var(--panel);
-  border: 2px solid var(--line);
-  border-radius: 6px;
-  padding: 12px 14px;
-}
-.home-faq details + details { margin-top: 8px; }
-.home-faq summary {
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 14.5px;
-  color: var(--text);
-}
-.home-faq summary:hover { color: var(--acc2); }
-.home-faq summary:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: 3px; }
-.home-faq p {
-  margin: 8px 0 0;
-  color: var(--dim);
-  font-size: 14px;
-  line-height: 1.55;
-}
+.tpl-faq { width: var(--site-content); margin: 32px auto; }
+.tpl-faq h2 { margin: 0 0 14px; font-size: 1.25rem; }
 
 .brand-footer {
   max-width: var(--site-width);
@@ -1684,24 +1652,17 @@ button.site-action { cursor: pointer; }
   width: var(--site-content);
   margin: clamp(28px, 4vw, 52px) auto;
 }
-.vfx-tutorial, .vfx-step { min-width: 0; }
+.vfx-tutorial { min-width: 0; }
+main > .vfx-tutorial { width: 100%; }
 .vfx-tutorial > h2, .vfx-guide-links > h2, .vfx-section-heading h2, [data-r3-faq] > h2 {
   margin: 0 0 14px;
   font-size: clamp(1.2rem, 2vw, 1.55rem);
   line-height: 1.25;
 }
-.vfx-step-grid, .vfx-tutorial-notes, .vfx-guide-links ul {
+.vfx-guide-links ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-}
-.vfx-tutorial-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.vfx-step {
-  padding: clamp(14px, 1.75vw, 22px);
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--panel);
-  overflow-wrap: anywhere;
 }
 .vfx-step-number {
   display: inline-grid;
@@ -1714,11 +1675,6 @@ button.site-action { cursor: pointer; }
   color: var(--acc2);
   font: 700 .8125rem/1 var(--mono);
 }
-.vfx-step h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; }
-.vfx-step p { margin: 0; color: var(--dim); font-size: .9375rem; line-height: 1.65; }
-.vfx-step p + p { margin-top: 8px; }
-.vfx-step-grid + *, .vfx-tutorial > .code-panel + * { margin-top: 14px; }
-
 .code-panel {
   min-width: 0;
   border: 1px solid var(--line);
@@ -1791,14 +1747,13 @@ button.site-action { cursor: pointer; }
 [data-r3-faq] details { margin-top: 8px; padding: 12px 15px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--panel); }
 [data-r3-faq] summary { cursor: pointer; font-weight: 650; font-size: .9375rem; }
 [data-r3-faq] p { max-width: 85ch; margin: 8px 0 0; color: var(--dim); font-size: .9375rem; }
-:is(.home-faq, [data-r3-faq], .tpl-faq) summary:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 
 .effects-hero + .vfx-guide-links { margin-block: 0 16px; }
 .effects-hero + .vfx-guide-links h2 { font-size: .95rem; }
 .effects-hero + .vfx-guide-links a { min-height: 44px; font-size: .85rem; }
 
 @media (max-width: 760px) {
-  .vfx-step-grid, .vfx-tutorial-notes, .vfx-guide-links ul { grid-template-columns: minmax(0, 1fr); }
+  .vfx-guide-links ul { grid-template-columns: minmax(0, 1fr); }
   .vfx-guide-links ul:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vfx-guide-links a { min-height: 44px; }
   .code-panel-copy { min-height: 44px; }
@@ -1856,3 +1811,120 @@ button.site-action { cursor: pointer; }
   border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--acc2);
 }
 .prop-origin { color: var(--dim); font-size: .85rem; margin: 4px 0 10px; }
+
+/* Shared editorial cards and native disclosures. */
+.guide-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 14px;
+}
+
+.guide-bento[data-guide-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.guide-bento > :only-child { grid-column: 1 / -1; }
+.guide-bento + :is(.guide-bento, .code-panel), .code-panel + .guide-bento { margin-top: 14px; }
+
+.guide-card {
+  min-width: 0;
+  padding: clamp(22px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.guide-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  min-height: 1.75rem;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--acc2);
+  font: 700 .8125rem/1 var(--mono);
+}
+
+.guide-card > :is(h2, h3, h4) { margin: 0 0 8px; font-size: 1.075rem; line-height: 1.35; }
+.guide-card > .guide-intro,
+.guide-list {
+  color: var(--text);
+  font-size: .9375rem;
+  line-height: 1.68;
+}
+
+.guide-card > .guide-intro { margin: 0 0 10px; }
+.guide-list { margin: 0; padding-inline-start: 1.1em; }
+.guide-list li + li { margin-top: 8px; }
+.guide-list li::marker { color: var(--acc2); }
+.guide-list strong { color: var(--ink, var(--text)); font-weight: 700; }
+.guide-card a { text-decoration: underline; text-underline-offset: 3px; }
+.guide-card > .code-panel { margin-top: 14px; }
+.guide-copy { margin-block: 32px; }
+.guide-copy > h2 { margin: 0 0 14px; }
+.guide-copy > p { max-width: 72ch; }
+
+:is(.guide-disclosure, .sheet-doc details.faq, .feel-hookup, .feel-more) {
+  margin-block: 8px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+}
+:is(.guide-disclosure, .sheet-doc details.faq, .feel-hookup, .feel-more)[open] {
+  border-color: color-mix(in srgb, var(--acc2) 42%, var(--line));
+}
+:is(.guide-disclosure, .sheet-doc details.faq, .feel-hookup, .feel-more) > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+:is(.guide-disclosure, .sheet-doc details.faq, .feel-hookup, .feel-more) > summary::-webkit-details-marker { display: none; }
+:is(.guide-disclosure, .sheet-doc details.faq, .feel-hookup, .feel-more) > summary::after {
+  content: "";
+  width: .48em;
+  height: .48em;
+  margin-inline: 2px;
+  border-right: 2px solid var(--acc2);
+  border-bottom: 2px solid var(--acc2);
+  transform: rotate(45deg);
+}
+:is(.guide-disclosure, .sheet-doc details.faq, .feel-hookup, .feel-more)[open] > summary::after { transform: rotate(225deg); }
+:is(.guide-disclosure, .sheet-doc details.faq, .feel-hookup, .feel-more) > summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+:is(.guide-disclosure, .sheet-doc details.faq) > p { margin: 0; padding: 0 16px 14px; max-width: 76ch; line-height: 1.68; }
+
+@media (max-width: 760px) {
+  .guide-bento, .guide-bento[data-guide-columns="3"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+}
+
+.prose:has(.legal-guide) {
+  width: var(--site-content);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.legal-guide { margin-top: 20px; }
+.legal-guide > * + * { margin-top: 14px; }
+.legal-guide .guide-card > h2 {
+  padding: 0;
+  border: 0;
+  margin: 0 0 8px;
+  font-size: 1.075rem;
+}
+.legal-guide > details > pre { margin: 0 14px 14px; }
+.guide-point { margin-inline-start: .2em; }
+
+.legal-guide .guide-bento[data-guide-columns="2"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }

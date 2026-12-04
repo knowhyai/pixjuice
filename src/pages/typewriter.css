@@ -57,9 +57,17 @@
 .tw-transfer .tw-buttons + .tw-buttons, #tw-share-result { margin-top: 8px; }
 #tw-share-result { font-size: .875rem; }
 #tw-share-url { margin-block: 4px; }
-.tw-limits { font-size: .8rem; margin-top: 14px; }
-.tw-limits p { margin: 0 0 4px; }
-.tw-limits a + a { margin-inline-start: 10px; }
+.tw-limits {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+  line-height: 1.65;
+}
+.tw-limits p { margin: 0 0 10px; }
+.guide-link-list { margin: 0; padding-inline-start: 1.1em; }
+.guide-link-list li + li { margin-top: 4px; }
 @media (max-width: 760px) {
   .typewriter-lab { padding-block: 16px 24px; }
   .tw-workspace { grid-template-columns: minmax(0, 1fr); }

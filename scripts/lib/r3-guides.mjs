@@ -1,3 +1,4 @@
+import { guideChunks, renderGuideBento } from "./guide-cards.mjs";
 import { readFile } from "node:fs/promises";
 import { codeCopy, renderCodePanel } from "./code-panel.mjs";
 import { effectSlug, landingPath, LANDING_LANGS } from "./effect-pages.mjs";
@@ -116,21 +117,19 @@ export function renderGuideLinks(t, esc, current) {
   </nav>`;
 }
 
-export function renderTutorial(guide, esc, { t, guideIndex } = {}) {
+export function renderTutorial(guide, esc, { lang, t, guideIndex }) {
   const isGuide = guideIndex !== undefined;
-  const sections = (items, steps = false) => items.map(({ title, paragraphs }, i) => `<section class="vfx-step">
-    ${steps ? `<span class="vfx-step-number" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>` : ""}
-    <h3>${esc(title)}</h3>
-    ${paragraphs.map(paragraph => `<p>${esc(paragraph)}</p>`).join("")}
-  </section>`).join("");
+  const cards = items => items.map(({ title, paragraphs }) => ({
+    title: esc(title), ...guideChunks(paragraphs.map(esc), lang),
+  }));
   const snippet = examples[guideIndex];
   const [language, label] = codeLanguages[guideIndex] ?? [];
   return `<article class="vfx-tutorial" data-r3-tutorial${isGuide ? ' id="vfx-setup"' : ""}>
     <h2>${esc(isGuide ? t("r3.setup") : guide.title)}</h2>
-    ${isGuide ? `<div class="vfx-step-grid">${sections(guide.sections.slice(0, 3), true)}</div>
+    ${isGuide ? `${renderGuideBento(cards(guide.sections.slice(0, 3)), { step: true })}
     ${snippet ? renderCodePanel({ code: snippet, lang: language, label: t(label) }, codeCopy(t)) : ""}
-    <div class="vfx-tutorial-notes">${sections(guide.sections.slice(3))}</div>`
-    : `<div class="vfx-tutorial-notes">${sections(guide.sections)}</div>`}
+    ${renderGuideBento(cards(guide.sections.slice(3)), { offset: 3 })}`
+    : renderGuideBento(cards(guide.sections))}
   </article>`;
 }
 
@@ -166,7 +165,7 @@ export function renderGuide(path, guide, { lang, t, esc, effects, fxName }) {
     </div>
     <div class="catalog-grid">${cards.join("")}</div>
   </section>
-  ${renderTutorial(guide, esc, { t, guideIndex: guidePaths.indexOf(path) })}
+  ${renderTutorial(guide, esc, { lang, t, guideIndex: guidePaths.indexOf(path) })}
   <!-- vfx-guide-faq -->
   ${renderGuideLinks(t, esc, path)}`;
 }

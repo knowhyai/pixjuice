@@ -229,7 +229,7 @@ test("R4-B: the document has one H1, canonical, the hreflang cluster, OG/Twitter
     assert.equal(ld[2].mainEntity.length, 5);
       assert.ok(ld[2].mainEntity[0].acceptedAnswer.text.includes(lang === "zh" ? "36 帧，30 fps" : "36 frames at 30 fps"));
     // the body is a complete page without JavaScript: header, CTA, specs, guide, license, FAQ, footer
-    for (const part of ['class="head"', "fxp-cta\"", "fxp-spec\"", "fxp-engines\"", "fxp-license\"", "fxp-faq\"", "<footer", 'data-site-footer="true"'])
+    for (const part of ['class="head"', "fxp-cta\"", "fxp-spec\"", "fxp-engines\"", "fxp-license guide-disclosure\"", "fxp-faq\"", "<footer", 'data-site-footer="true"'])
       assert.ok(html.includes(part), `${lang} page lacks ${part}`);
     assert.match(html, /<img class="fxp-still" src="\/previews\/fx\/fireball\.png" width="1200" height="630" alt="[^"]+" decoding="async" fetchpriority="high">/);
     assert.ok(html.includes(`alt="${lang === "zh" ? "火球像素特效——136×56 精灵动画的四帧画面，深色背景" : "Fireball pixel effect — four frames of the 136×56 sprite animation on its dark backdrop"}"`));

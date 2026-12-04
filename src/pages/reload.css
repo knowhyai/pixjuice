@@ -65,7 +65,7 @@
   gap: 8px;
   align-items: center;
 }
-.reload-timeline-heading > [role="status"] { min-block-size: 1lh; }
+.reload-timeline-heading > [role="status"] { min-block-size: 1lh; text-align: end; }
 .reload-timeline-heading { justify-content: space-between; }
 #reload-phase { color: var(--acc2); }
 .reload-track {
@@ -148,3 +148,7 @@
 @media (max-width: 760px) {
   .reload-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keeping both columns at the same starting height prevents their footer from
+   moving when the recipe is populated with the user's tune. */
+.reload-layout { align-items: stretch; }

@@ -125,25 +125,10 @@
 .fxp-guide,
 .fxp-license,
 .fxp-related { margin-top: 30px; }
-.fxp-guide > p,
 .fxp-license p { font-size: 15px; max-width: 90ch; }
-.fxp-guide > p { color: var(--dim); }
-.fxp-engines {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
-}
-.fxp-engine {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  padding: 14px 16px;
-  min-width: 0;
-}
-.fxp-engine h3 { font-size: 16px; margin: 0 0 6px; }
-.fxp-engine p { color: var(--dim); font-size: 13.5px; margin: 0 0 8px; }
-.fxp-engine .code-panel pre { font-size: .8125rem; padding: 12px; }
+.fxp-sheet-notes { max-width: 90ch; }
+.fxp-engines { margin-top: 14px; }
+.fxp-engines .code-panel pre { font-size: .8125rem; padding: 12px; }
 .fxp-license p a { font-weight: 600; }
 
 .fxp-grid {
@@ -177,7 +162,6 @@
 
 @media (max-width: 940px) {
   .fxp-hero { grid-template-columns: 1fr; }
-  .fxp-engines { grid-template-columns: minmax(0, 1fr); }
   .fxp-side { order: 1; } /* the action first on phones, the picture right below it */
   .fxp-stage { order: 2; }
   .fxp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

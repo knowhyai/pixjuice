@@ -56,6 +56,13 @@ const download = byId<HTMLAnchorElement>("reload-download");
 const share = byId<HTMLAnchorElement>("reload-share");
 
 const sliders = NUMBER_FIELDS.map(key => {
+  const seeded = controls.querySelector<HTMLLabelElement>(`[data-reload-field="${key}"]`);
+  if (seeded) {
+    const [name, value, input] = Array.from(seeded.children) as [HTMLElement, HTMLElement, HTMLInputElement];
+    input.disabled = false;
+    input.addEventListener("input", () => edit(key, input.valueAsNumber));
+    return { key, name, value, input };
+  }
   const label = document.createElement("label");
   const name = document.createElement("span");
   const value = document.createElement("span");

@@ -1,3 +1,4 @@
+import { guideChunks, renderGuideBento, renderFaqItems } from "./guide-cards.mjs";
 import { codeCopy, renderCodePanel } from "./code-panel.mjs";
 import { AD_BOOTSTRAP } from "./site-head.mjs";
 // Effect landing pages — /effects/<slug>/ (English) and /zh/effects/<slug>/ (简体中文), one per effect.
@@ -295,6 +296,19 @@ const card = (m, f) => `        <li><a class="fxp-card" href="${m.prefix}/effect
         </a></li>`;
 
 /** The whole document. assetTags: the built <script>/<link> tags of the page module (progressive enhancement). */
+const enginePointLabels = {
+  en: [
+    ["Atlas regions", "SpriteFrames setup", "Playback"],
+    ["Atlas files", "Named frames"],
+    ["Sprite slicing", "Playback example"],
+  ],
+  zh: [
+    ["图集区域", "帧资源设置", "循环与回收"],
+    ["图集文件", "帧名与播放"],
+    ["精灵切片", "播放示例"],
+  ],
+};
+
 export function renderPage(m, assetTags = "") {
   const f = m.facts;
   const alternate = (lang) =>
@@ -418,26 +432,23 @@ ${m.specs.map(([k, val]) => `            <div><dt>${esc(k)}</dt><dd>${esc(val)}<
 
     <section class="fxp-guide" id="engines">
       <h2>${esc(m.engine.title)}</h2>
-      <p>${esc(m.engine.intro)}</p>
+      <ul class="guide-list fxp-sheet-notes">${guideChunks([esc(m.engine.intro)], m.lang, {
+        labels: m.lang === "zh" ? ["透明 PNG", "JSON 帧数据"] : ["Transparent PNG", "JSON frame data"],
+      }).points.map(point => `<li>${point}</li>`).join("")}</ul>
       <div class="fxp-engines">
-${[m.engine.godot, m.engine.phaser, m.engine.unity]
-  .map(
-    (e) => `        <section class="fxp-engine">
-          <h3>${esc(e.title)}</h3>
-          <p>${e.text}</p>
-          ${e.note ? `<p>${e.note}</p>` : ""}
-          ${renderCodePanel(e, m.codeCopy)}
-        </section>`,
-  )
-  .join("\n")}
+${renderGuideBento([m.engine.godot, m.engine.phaser, m.engine.unity].map((engine, index) => ({
+  title: esc(engine.title),
+  ...guideChunks([engine.text, engine.note].filter(Boolean), m.lang, { intro: "", labels: enginePointLabels[m.lang][index] }),
+  extra: renderCodePanel(engine, m.codeCopy),
+})))}
       </div>
     </section>
 
-    <section class="fxp-license">
-      <h2>${esc(m.license.title)}</h2>
+    <details class="fxp-license guide-disclosure">
+      <summary>${esc(m.license.title)}</summary>
       <p>${m.license.text}</p>
       <p><a href="${m.license.file}">${esc(m.license.fileLabel)}</a></p>
-    </section>
+    </details>
 
 ${
   m.chained.length
@@ -460,7 +471,7 @@ ${m.related.map((r) => card(m, r)).join("\n")}
 
     <section class="home-faq fxp-faq" aria-labelledby="fxp-faq-h">
       <h2 id="fxp-faq-h">${esc(m.faqTitle)}</h2>
-${m.faq.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
+${renderFaqItems(m.faq)}
     </section>
 
     <p class="fxp-back"><a href="${m.prefix}/effects/#${f.cat}">${esc(m.backLibrary)}</a></p>

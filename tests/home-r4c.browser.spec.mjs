@@ -121,7 +121,7 @@ for (const viewport of viewports) {
       }
       expect(await page.evaluate(() => window.homeMetrics.contexts)).toBe(1);
       await expect(page.locator(".home-audio-status")).toHaveText(["", "", "", ""]);
-      await expect(page.locator(".home-faq-list dt")).toHaveCount(6);
+      await expect(page.locator(".home-faq-list > details > summary")).toHaveCount(6);
       await page.evaluate(() => document.fonts.ready);
       const layout = await page.evaluate(() => ({ ...window.homeMetrics, viewport: innerWidth, scrollWidth: document.documentElement.scrollWidth }));
       expect(layout.scrollWidth).toBe(layout.viewport);
