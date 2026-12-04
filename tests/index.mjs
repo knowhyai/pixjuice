@@ -46,3 +46,5 @@ import "./dungeon-props.test.mjs";
 import "./vfx-generator.test.mjs";
 
 import "./pixelartvfx-r4ab.test.mjs";
+
+import "./home-stage.test.mjs";

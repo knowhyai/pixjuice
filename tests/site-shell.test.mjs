@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import { assetGuidePaths } from "../scripts/lib/asset-guides.mjs";
 import { checkAssetPages } from "../scripts/lib/check-asset-pages.mjs";
+import { prefixLocalizedHrefs } from "../scripts/lib/site-copy.mjs";
 import { guidePaths, guideEffectIds, tutorialPaths } from "../scripts/lib/r3-guides.mjs";
 import { effects } from "pixelfx/fx/index";
 import { categories } from "pixelfx/fx/categories";
@@ -103,7 +104,27 @@ test("localized pages have accurate license metadata, canonical links, and sitem
 
     assert.equal([...homeHtml.matchAll(/data-hero-fx="/g)].length, 4);
     assert.equal([...homeHtml.matchAll(/data-hero-pal="/g)].length, 5);
-    assert.match(homeHtml, /src="\/previews\/hero-fireball\.png" width="143" height="80"/);
+    assert.match(homeHtml, /src="\/previews\/home\/stage\.webp" width="960" height="540"/);
+    assert.match(homeHtml, /data-hero-download/);
+    assert.equal([...homeHtml.matchAll(/data-shelf-preview/g)].length, 8);
+    assert.equal([...homeHtml.matchAll(/data-generator-card/g)].length, 1);
+    assert.equal([...homeHtml.matchAll(/class="catalog-card prop-card"/g)].length, 6);
+    assert.doesNotMatch(homeHtml, /<\/article>\s*,\s*<article class="catalog-card prop-card"/);
+    assert.equal([...homeHtml.matchAll(/<audio preload="none">/g)].length, 4);
+    assert.equal([...homeHtml.matchAll(/class="home-waveform"/g)].length, 4);
+    assert.match(homeHtml, /\/previews\/home\/hit\.webp/);
+    assert.match(homeHtml, new RegExp(`/previews/home/boss-${lang}\\.webp`));
+    assert.doesNotMatch(homeHtml, /Now live|home-scope|feel-(?:hit|boss)\.jpg/i);
+    const guide = homeHtml.match(/<article class="home-guide"[\s\S]*?<\/article>/)[0];
+    assert.equal([...guide.matchAll(/<a href=/g)].length, 4);
+    const questions = homeSchema.find(node => node["@type"] === "FAQPage").mainEntity;
+    assert.equal(questions.length, 6);
+    assert.equal([...homeHtml.matchAll(/<dt>/g)].length, 6);
+    assert.doesNotMatch(homeHtml.match(/<main[\s\S]*?<\/main>/)[0], /<details/);
+    if (lang === "en") {
+      const words = guide.replace(/<[^>]+>/g, " ").match(/\S+/g).length;
+      assert.ok(words >= 600 && words <= 800, `Homepage guide: ${words} words`);
+    }
     assert.ok(!homeHtml.includes('href="/assets/"'));
     const freeAssetHtml = fs.readFileSync(join(outDir, prefix, "free-assets/index.html"), "utf8");
     const assetUrl = pageUrlFor(lang, "free-assets");
@@ -264,7 +285,7 @@ function mountHeader(pathname, hash, locale, dict) {
       if (id === "./effect-landing") return landing;
       if (id === "./site-header") return headerMod;
       if (id === "./site-footer") return footerMod;
-      if (id === "./analytics") return { initAnalytics() {} };
+      if (id === "./site-controls") return { mountSiteControls() {} };
       assert.equal(id, "./i18n");
       return {
         getLocale: () => locale,
@@ -411,38 +432,11 @@ test("shell: Feel remains current on the catalog and jump recipe even with an ef
   }
 });
 
-test("shell: homepage is an advisor station, not only effects or two feel recipes", () => {
+test("shell: homepage uses its own entry script and the shared static renderer", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.match(html, /data-i18n="r2\.homeH"/);
-  assert.match(html, /data-i18n="home\.heroCtaFx"/);
-  assert.match(html, /data-i18n="home\.heroCtaRecipes"/);
-  assert.match(html, /data-i18n="home\.heroCtaTemplates"/);
-  assert.match(html, /id="live"/);
-  assert.match(html, /id="recipes"/);
-  assert.doesNotMatch(html, /id="(?:effects|grid|chips)"|src="\/src\/main\.ts"/);
+  assert.match(html, /data-home-content/);
   assert.match(html, /src="\/src\/home\.ts"/);
-  assert.match(html, /href="\/feel\/hit\/"/);
-  assert.match(html, /href="\/feel\/boss-hp\/"/);
-  assert.match(html, /href="\/templates\/"/);
-  assert.match(html, /class="home-entry" href="\/free-assets\/"/);
-  assert.match(html, /href="\/effects\/"/);
-  assert.match(html, /href="\/feel\/jump\/"/);
-  assert.match(html, /href="\/templates\/gacha\/"/);
-  assert.match(html, /data-preview="feel-hit"/);
-  assert.match(html, /data-preview="feel-boss"/);
-  assert.match(html, /src="\/previews\/hero-fireball\.png"/);
-  assert.equal((html.match(/class="recipe-card"/g) || []).length, 3);
-  assert.match(html, /class="recipe-card"/);
-  assert.match(html, /data-i18n="feel\.recipe\.hit\.solves"/);
-  assert.match(html, /data-i18n="feel\.recipe\.hit\.cta"/);
-  assert.match(html, /id="coverage"/);
-  assert.match(html, /data-i18n-html="home\.scopeList"/);
-  assert.ok(!/id="problems"/.test(html), "duplicate problem-card row is gone");
-  assert.ok(!/dynamic preview|live preview|动态预览|实时预览/i.test(html), "static JPGs must not be called live/dynamic previews");
-  assert.equal((html.match(/href="\/feel\/[^"]+"/g) || []).every((h) =>
-    ["/feel/hit/", "/feel/boss-hp/", "/feel/jump/", "/feel/"].some((ok) => h.includes(ok))
-  ), true);
-  assert.ok(!/href="\/feel\/(shake|hit-stop|squash|coyote)/.test(html));
+  assert.doesNotMatch(html, /src="\/src\/main\.ts"/);
 });
 
 test("shell: /feel/ shows six complete recipe cards first and does not invent component URLs", () => {
@@ -504,7 +498,7 @@ test("shell: effects library owns the renderer, localized links and editor retur
   const config = fs.readFileSync("vite.config.ts", "utf8");
   assert.match(library, /id="grid"/);
   assert.match(library, /src="\/src\/main\.ts"/);
-  assert.doesNotMatch(home, /lib\/(catalog|player)|requestAnimationFrame/);
+  assert.doesNotMatch(home, /lib\/(catalog|player)|from "\.\/hero-preview"/);
   assert.match(home, /redirectLegacyEffects\(location\)/);
   assert.match(config, /effects: "effects\/index\.html"/);
   assert.match(config, /fx-categories/);
@@ -517,10 +511,8 @@ test("shell: effects library owns the renderer, localized links and editor retur
   assert.equal((editor.match(/location\.replace\(libraryReturnUrl\(\)\)/g) || []).length, 2);
   assert.match(localize, /'image-to-pixel-art\/': \{ title: 'title\.pa'/);
   assert.match(localize, /path==='effects\/'\?'effects'/);
-  const prefixSource = localize.slice(localize.indexOf("const LOCALE_PREFIXES"), localize.indexOf("const noindexUrls"));
-  const prefixLinks = runInNewContext(prefixSource + "\nprefixLocalizedHrefs");
   for (const locale of ["zh", "ja", "ko", "es"]) {
-    assert.equal(prefixLinks('<a href="/effects/">Effects</a>', locale), `<a href="/${locale}/effects/">Effects</a>`);
+    assert.equal(prefixLocalizedHrefs('<a href="/effects/">Effects</a>', locale), `<a href="/${locale}/effects/">Effects</a>`);
   }
 });
 

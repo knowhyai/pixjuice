@@ -252,8 +252,11 @@ function setCat(id: string, fromHash = false) {
     b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.cat === state.cat)),
   );
   const hash = state.cat === "all" ? "" : `#${state.cat}`;
-  if (!fromHash && hash !== location.hash) {
-    history.pushState(null, "", location.pathname + location.search + hash);
+  if (!fromHash && (hash !== location.hash || new URLSearchParams(location.search).has("cat"))) {
+    const url = new URL(location.href);
+    url.searchParams.delete("cat");
+    url.hash = hash;
+    history.pushState(null, "", url);
   }
   filter();
   if (!fromHash) window.scrollTo({ top: 0 });
@@ -550,7 +553,9 @@ build();
 chips();
 wireSearch();
 function syncCategoryFromLocation(): void {
-  setCat(location.hash === `#${FAV}` ? FAV : effectCategory(location.hash), true);
+  const requested = new URLSearchParams(location.search).get("cat");
+  const hash = location.hash || (requested ? `#${requested}` : "");
+  setCat(hash === `#${FAV}` ? FAV : effectCategory(hash), true);
 }
 syncCategoryFromLocation();
 window.addEventListener("hashchange", syncCategoryFromLocation);
