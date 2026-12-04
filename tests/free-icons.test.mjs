@@ -116,7 +116,6 @@ test("each icon directory locale has every translation key used by the page", as
     }
     ledes.add(dictionary.fi.lede);
     assert.match(dictionary.fi.count, /\{count\}/);
-    assert.match(dictionary.foot.templates, /href="\/free-icons\/"/);
     for (const key of ["cards", "style", "formats", "license", "best"]) {
       assert.equal(dictionary.fi[key], undefined, `${locale}: unused fi.${key}`);
     }
@@ -124,10 +123,10 @@ test("each icon directory locale has every translation key used by the page", as
   assert.equal(ledes.size, locales.length);
 });
 
-test("static translations preserve the Japanese footer links on free resources", () => {
-  const footerKey = read("free-resources/index.html").match(/data-i18n-html="(foot\.templates)"/)[1];
+test("static translations prefix the links of rich strings for the active locale", () => {
+  // a real rich string with two internal links (the About page's credits line)
   const footer = {
-    dataset: { i18nHtml: footerKey },
+    dataset: { i18nHtml: "legal.about.creditsP" },
     querySelectorAll(selector) {
       assert.equal(selector, 'a[href^="/"]');
       return this.links.filter((link) => link.getAttribute("href").startsWith("/"));
@@ -166,7 +165,7 @@ test("static translations preserve the Japanese footer links on free resources",
   for (let pass = 0; pass < 2; pass++) {
     exports.applyStaticText();
     assert.deepEqual(footer.links.map((link) => link.getAttribute("href")), [
-      "/ja/templates/", "/ja/free-assets/", "/ja/free-resources/", "/ja/free-icons/",
+      "/ja/credits/", "/ja/contact/",
     ]);
     assert.deepEqual(other.links.map((link) => link.getAttribute("href")), [
       "/ja/", "/ja/templates?tag=ui#cards", "/ja/free-icons/", "/ja/credits/", "/previews/en/game.jpg", "//example.com/", "https://example.com/",

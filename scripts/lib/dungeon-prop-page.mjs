@@ -1,3 +1,4 @@
+import { guideChunks, renderGuideBento } from "./guide-cards.mjs";
 import { renderPropWorkbench } from "./prop-workbench.mjs";
 import { fileSize } from "./prop-cards.mjs";
 import { propCopy } from "../../src/data/dungeon-prop-copy.mjs";
@@ -39,12 +40,24 @@ export function renderDungeonPropPage(asset, lang, t, esc) {
         ${sample(pixel, 3, 512, 64, "prop-strip prop-pixels")}
       </div>
     </div>
-    <section class="prop-guide" data-prop-guide>
-      <h2>${esc(copy.guide)}</h2>
-      <p>${esc(copy.notes[asset.id] ?? "")}</p>
-      <p>${esc(copy.order)}</p>
-      ${["Godot 4", "Unity", "Phaser 3"].map((engine, i) =>
-        `<h3>${engine}</h3><p>${esc(copy.engines[i])}</p>`).join("")}
-    </section>
+    ${renderPropGuide(asset, lang, esc)}
   </article>`;
+}
+
+export function renderPropGuide(asset, lang, esc) {
+  const copy = propCopy[lang];
+  const orderTitle = {
+    en: "Sheet layout and placement", zh: "精灵表与道具摆放", ja: "シートの構成と配置",
+    ko: "시트 구성과 배치", es: "Distribución y colocación",
+  };
+  const cards = [
+    [orderTitle[lang], copy.notes[asset.id], copy.order],
+    ...["Godot 4", "Unity", "Phaser 3"].map((engine, i) => [engine, copy.engines[i]]),
+  ].map(([title, ...paragraphs]) => ({
+    title: esc(title), ...guideChunks(paragraphs.filter(Boolean).map(esc), lang),
+  }));
+  return `<section class="prop-guide guide-copy" data-prop-guide>
+    <h2>${esc(copy.guide)}</h2>
+    ${renderGuideBento(cards)}
+  </section>`;
 }

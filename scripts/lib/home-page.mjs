@@ -1,3 +1,4 @@
+import { guideChunks, renderGuideBento, renderFaqItems } from "./guide-cards.mjs";
 import { renderPropCards } from "./prop-cards.mjs";
 import { shelfEffects } from "./home-media.mjs";
 import { templateCatalog } from "../../src/data/assets-catalog.mjs";
@@ -111,16 +112,20 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, sf
   const toolShelf = section("tools", c("tools"), c("toolsIntro"), `<div class="home-tools-grid">${toolCards}</div>`,
     link("/tools/", c("toolBrowse")));
 
+  const [[heading, overview], ...guideSections] = copy.guide;
+  const inlineLinks = p => esc(p).replace(/\{\{(\w+)\}\}/g, (_, key) =>
+    `<a href="${guidePaths[key]}">${esc(copy.links[key])}</a>`);
+  const cards = (sections, offset = 0) => sections.map(([title, paragraphs], i) => ({
+    title: esc(title), ...guideChunks(paragraphs.map(inlineLinks), lang, { labels: copy.guideLabels[offset + i] }),
+  }));
   const guide = `<article class="home-guide" id="coverage" aria-labelledby="home-guide-heading">
-    ${copy.guide.map(([heading, paragraphs], i) => `<section>
-      ${i === 0 ? `<h2 id="home-guide-heading">${esc(heading)}</h2>` : `<h3>${esc(heading)}</h3>`}
-      ${paragraphs.map(p => `<p>${esc(p).replace(/\{\{(\w+)\}\}/g, (_, key) =>
-        `<a href="${guidePaths[key]}">${esc(copy.links[key])}</a>` )}</p>`).join("")}
-    </section>`).join("")}
+    <h2 id="home-guide-heading">${esc(heading)}</h2>
+    ${renderGuideBento(cards([[copy.feedbackGuideTitle, overview], guideSections[0]]))}
+    ${renderGuideBento(cards(guideSections.slice(1), 2), { offset: 2 })}
   </article>`;
   const faq = `<section class="home-faq-list" aria-labelledby="home-faq-heading">
     <h2 id="home-faq-heading">${esc(faqHeading)}</h2>
-    <dl>${copy.faq.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl>
+    ${renderFaqItems(copy.faq)}
   </section>`;
   return hero + library + assets + labs + templates + toolShelf + guide + faq;
 }

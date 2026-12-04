@@ -192,17 +192,9 @@
 .home-icon-strip img { display: block; width: 34px; height: 34px; object-fit: contain; }
 .home-tool { display: flex; align-items: flex-start; padding: 12px; gap: 10px; }
 .home-tool > span { flex: 0 0 19px; height: 19px; background: var(--acc2); mask: var(--tool-icon) center / contain no-repeat; }
-.home-guide, .home-faq-list { max-width: 76ch; margin-inline: auto; padding-block: 36px; }
-.home-guide { border-top: 1px solid var(--line); }
-.home-guide section + section { margin-top: 23px; }
-.home-guide h3 { margin: 0; font-size: 1.2rem; }
-.home-guide p { color: var(--dim); margin-top: 10px; line-height: 1.75; }
-.home-guide p a { text-decoration: underline; text-underline-offset: 3px; }
-.home-faq-list { border-top: 1px solid var(--line); }
-.home-faq-list dl { margin: 14px 0 0; }
-.home-faq-list dl > div { border-bottom: 1px solid var(--line); padding-block: 12px; }
-.home-faq-list dt { font-weight: 700; }
-.home-faq-list dd { margin: 5px 0 0; color: var(--dim); }
+.home-guide, .home-faq-list { padding-block: 36px; border-top: 1px solid var(--line); }
+.home-guide > h2, .home-faq-list > h2 { margin-bottom: 14px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .home-action, .home-stage-controls button { transition: transform 145ms var(--ease-out), background-color 145ms var(--ease-out); }
   .home-action:active, .home-stage-controls button:active { transform: scale(.97); }

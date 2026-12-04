@@ -25,7 +25,13 @@
 .shake-status { margin: 6px 0 10px; min-block-size: 1lh; font-size: .875rem; }
 .shake-trace canvas { height: 65px; background: var(--bg); border-radius: 6px; }
 .shake-axis, .shake-legend { display: flex; justify-content: space-between; gap: 6px; font-size: .78rem; font-variant-numeric: tabular-nums; }
-.shake-legend { flex-wrap: wrap; margin-top: 5px; }
+.shake-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 5px; }
+.shake-legend > :last-child { text-align: end; }
+.shake-legend [id^="lab-peak"] { display: inline-block; min-inline-size: 15ch; vertical-align: baseline; }
+@media (max-width: 500px) {
+  .shake-legend { grid-template-columns: minmax(0, 1fr); }
+  .shake-legend > :last-child { text-align: start; }
+}
 .shake-legend > span::before { content: ""; display: inline-block; width: 14px; margin-right: 5px; vertical-align: middle; border-top: 2px dashed; }
 .shake-legend > span + span::before { border-top: 2px solid var(--acc); }
 .shake-modes { margin: 7px 0 11px; }

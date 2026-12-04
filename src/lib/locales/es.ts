@@ -306,10 +306,6 @@ Efectos:
   },
   foot: {
     credit: `Efectos de pixelfx por Patch y Hugo Duprez, licencia MIT.`,
-    home2: `<a href="/credits/">créditos y licencias</a> · hecho para devs de videojuegos indie`,
-    credits2: `<a href="/credits/">créditos y licencias</a>`,
-    catalog: `<a href="/">catálogo</a>`,
-    templates: "<a href=\"/templates/\">plantillas de juego</a> · <a href=\"/free-assets/\">recursos gratis</a> · parte de la biblioteca gratuita de PixelArtVFX para devs indie · <a href=\"/free-resources/\">Más recursos gratuitos para juegos</a> · <a href=\"/free-icons/\">Directorio de iconos</a>",
   },
   cat: {
     moves: "Ataques",

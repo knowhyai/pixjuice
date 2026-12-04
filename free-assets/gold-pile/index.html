@@ -250,21 +250,33 @@ high-angle isometric orthographic view, 45° azimuth, 60° downward pitch, roof 
         <figure class="prop-strip prop-pixels"><img src="/free-assets/gold-pile/realistic/sprites/pixel-sheet.png" alt="" width="512" height="64" decoding="async"><figcaption>Pixel-art sprite sheet</figcaption></figure>
       </div>
     </div>
-    <section class="prop-guide" data-prop-guide>
-      <h2>Import into your game</h2>
-      <p>Use a shallow trigger at the base of the pile for a loot pickup. Place it next to the chest in your scene and compare the display size at normal camera distance before sharing a scale across both props.</p>
-      <p>The flat images come from the same model. Start with the 256 × 256 transparent sprite for a fixed camera or a single world pickup. The turntable strip has eight columns and one row. Frame 0 looks along the model’s +Z face, then the camera advances 45° toward +X for each column. Use the same frame number for both sheets. Every frame keeps its padding, so keep the full cell when slicing and use a consistent pivot across all directions. The icon is separately framed for small inventory slots. Set the displayed size in your game or UI after import so replacing the 128 px sheet with the 64 px version keeps the prop the same size on screen.</p>
-      <h3>Godot 4</h3><p>Copy the GLB into your Godot 4 project and drag the imported scene into a 3D level. The model is Y-up with its origin at the center of the base. Use that origin for placement and add a collision shape on the parent if your player needs to interact with the prop. For 2D, give a Sprite2D either sheet as its texture. Set hframes to 8 and vframes to 1, then change frame when the direction changes. Alternatively, add the cells to an AnimatedSprite2D using SpriteFrames. Set texture filtering to Nearest for the 64 px art, and keep the original PNG import lossless so the transparent edges stay clean.</p><h3>Unity</h3><p>Add the glTFast package in Unity’s Package Manager, copy the GLB into Assets, and place the imported prefab in your scene. Check the model’s local forward direction in the Scene view before adding colliders or a placement offset. Import each sheet as Sprite (2D and UI) with Sprite Mode set to Multiple. In Sprite Editor, use Grid By Cell Size with 128 × 128 for the semi-realistic strip and 64 × 64 for the pixel strip. Use a consistent Pixels Per Unit value for assets at the same intended screen scale, adjusting when you swap resolutions. Set Filter Mode to Point for pixel art. Import the inventory PNG as a Single sprite.</p><h3>Phaser 3</h3><p>In Phaser 3, call this.load.spritesheet in preload. Use frameWidth: 128 and frameHeight: 128 for the semi-realistic sheet, or 64 for both values with the pixel sheet. Once loaded, create a sprite using the sheet key and frame 0. In update, map your direction or camera angle to one of the eight frame indices and call setFrame with that index. Set pixelArt: true in the game configuration if the whole game uses nearest-neighbor rendering, or set nearest filtering for just the pixel texture if you also use smooth sprites. Load the inventory icon with this.load.image and use a fixed-size slot so the icon keeps its aspect ratio.</p>
-    </section>
+    <section class="prop-guide guide-copy" data-prop-guide>
+    <h2>Import into your game</h2>
+    <div class="guide-bento" data-guide-columns="2"><section class="guide-card">
+    <span class="guide-number" aria-hidden="true">01</span>
+    <h3>Sheet layout and placement</h3>
+    <p class="guide-intro">Use a shallow trigger at the base of the pile for a loot pickup.</p>
+    <ul class="guide-list"><li>Place it next to the chest in your scene and compare the display size at normal camera distance before sharing a scale across both props. The flat images come from the same model. Start with the 256 × 256 transparent sprite for a fixed camera or a single world pickup.</li><li>The turntable strip has eight columns and one row. Frame 0 looks along the model’s +Z face, then the camera advances 45° toward +X for each column. Use the same frame number for both sheets. Every frame keeps its padding, so keep the full cell when slicing and use a consistent pivot across all directions.</li><li>The icon is separately framed for small inventory slots. Set the displayed size in your game or UI after import so replacing the 128 px sheet with the 64 px version keeps the prop the same size on screen.</li></ul>
+  </section><section class="guide-card">
+    <span class="guide-number" aria-hidden="true">02</span>
+    <h3>Godot 4</h3>
+    <p class="guide-intro">Copy the GLB into your Godot 4 project and drag the imported scene into a 3D level.</p>
+    <ul class="guide-list"><li>The model is Y-up with its origin at the center of the base. Use that origin for placement and add a collision shape on the parent if your player needs to interact with the prop.</li><li>For 2D, give a Sprite2D either sheet as its texture. Set hframes to 8 and vframes to 1, then change frame when the direction changes.</li><li>Alternatively, add the cells to an AnimatedSprite2D using SpriteFrames. Set texture filtering to Nearest for the 64 px art, and keep the original PNG import lossless so the transparent edges stay clean.</li></ul>
+  </section><section class="guide-card">
+    <span class="guide-number" aria-hidden="true">03</span>
+    <h3>Unity</h3>
+    <ul class="guide-list"><li>Add the glTFast package in Unity’s Package Manager, copy the GLB into Assets, and place the imported prefab in your scene. Check the model’s local forward direction in the Scene view before adding colliders or a placement offset.</li><li>Import each sheet as Sprite (2D and UI) with Sprite Mode set to Multiple. In Sprite Editor, use Grid By Cell Size with 128 × 128 for the semi-realistic strip and 64 × 64 for the pixel strip.</li><li>Use a consistent Pixels Per Unit value for assets at the same intended screen scale, adjusting when you swap resolutions. Set Filter Mode to Point for pixel art. Import the inventory PNG as a Single sprite.</li></ul>
+  </section><section class="guide-card">
+    <span class="guide-number" aria-hidden="true">04</span>
+    <h3>Phaser 3</h3>
+    <p class="guide-intro">In Phaser 3, call this.load.spritesheet in preload.</p>
+    <ul class="guide-list"><li>Use frameWidth: 128 and frameHeight: 128 for the semi-realistic sheet, or 64 for both values with the pixel sheet. Once loaded, create a sprite using the sheet key and frame 0.</li><li>In update, map your direction or camera angle to one of the eight frame indices and call setFrame with that index.</li><li>Set pixelArt: true in the game configuration if the whole game uses nearest-neighbor rendering, or set nearest filtering for just the pixel texture if you also use smooth sprites. Load the inventory icon with this.load.image and use a fixed-size slot so the icon keeps its aspect ratio.</li></ul>
+  </section></div>
+  </section>
   </article><!-- prop:end --></div>
   </main>
 
-  <footer>
-    <div class="foot-in">
-      <span data-i18n-html="foot.templates"><a href="/templates/">game templates</a> · <a href="/free-assets/">free assets</a> · part of the PixelArtVFX free library for indie devs</span>
-      <span data-i18n-html="foot.home2"><a href="/credits/">credits &amp; licenses</a> · made for indie game devs</span>
-    </div>
-  </footer>
+  <footer></footer>
 
   <script type="module" src="/src/pages/asset-detail.ts"></script>
 </body>

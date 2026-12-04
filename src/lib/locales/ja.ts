@@ -306,10 +306,6 @@ LICENSE.txt は pixelfx の MIT ライセンス（Copyright (c) 2026 Patch, Hugo
   },
   foot: {
     credit: `エフェクトは Patch と Hugo Duprez による pixelfx（MIT ライセンス）のものです。`,
-    home2: `<a href="/credits/">クレジットとライセンス</a> · インディーゲーム開発者のために`,
-    credits2: `<a href="/credits/">クレジットとライセンス</a>`,
-    catalog: `<a href="/">カタログ</a>`,
-    templates: "<a href=\"/templates/\">ゲームテンプレート</a> · <a href=\"/free-assets/\">無料アセット</a> · インディー開発者のためのPixelArtVFX無料ライブラリ · <a href=\"/free-resources/\">無料ゲーム素材をもっと探す</a> · <a href=\"/free-icons/\">アイコン集</a>",
   },
   cat: {
     moves: "アクション",

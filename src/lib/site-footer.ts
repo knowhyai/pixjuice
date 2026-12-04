@@ -1,6 +1,7 @@
 const tools = [
   ["/effects/", "legal.footerEffects"],
   ["/free-assets/", "nav.assets"],
+  ["/templates/", "nav.templates"],
   ["/game-feel/", "legal.footerFeel"],
   ["/vfx-generator/", "vfx.name"],
   ["/sprite-sheet/", "nav.sheet"],
@@ -28,6 +29,7 @@ function escapeHtml(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
+/** The one footer every page shares: the wordmark, three link rows, then the pixelfx MIT credit. */
 export function renderSiteFooter(locale: string, t: (key: string) => string): string {
   const prefix = locale === "en" ? "" : `/${locale}`;
   const links = (items: string[][]) =>
@@ -37,5 +39,6 @@ export function renderSiteFooter(locale: string, t: (key: string) => string): st
     <nav class="foot-tools" aria-label="${escapeHtml(t("nav.tools"))}">${links(tools)}</nav>
     <nav class="foot-tools" aria-label="${escapeHtml(t("r3.guides"))}">${links(guides)}</nav>
     <nav class="foot-legal" aria-label="${escapeHtml(t("legal.footerLabel"))}">${links(legal)}</nav>
+    <p class="foot-credit">${escapeHtml(t("foot.credit"))}</p>
   </div>`;
 }

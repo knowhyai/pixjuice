@@ -109,7 +109,6 @@
 .sfx-pairs { display: grid; gap: 8px; margin-block: 10px; }
 .sfx-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 12px 28px; }
 .sfx-pair-name { color: var(--text); font-weight: 650; margin-inline-end: auto; }
-.sfx-page [data-asset-guide] h3 { margin: 16px 0 4px; font-size: 1rem; }
 .sfx-page :is(a, button, input, select):focus-visible, .sfx-pair :is(a, button):focus-visible {
   outline: var(--focus-ring); outline-offset: 2px;
 }

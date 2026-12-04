@@ -1,7 +1,7 @@
 // An effect's landing page (/effects/<slug>/). The whole page is static HTML written at build time
-// (scripts/gen-effect-pages.mjs); this module only adds what needs JavaScript: the shared header, and
-// a live preview that replaces the preview still once its first frame is on screen — so a visitor
-// without JavaScript, a crawler, or a failed module load still sees the real picture.
+// (scripts/gen-effect-pages.mjs); this module only adds what needs JavaScript: the shared header, the
+// engine tabs, and a live preview that replaces the preview still once its first frame is on screen —
+// so a visitor without JavaScript, a crawler, or a failed module load still sees the real picture.
 
 import "../style.css";
 import "./effect-page.css";
@@ -11,12 +11,14 @@ import { Player, defaultStyle } from "../lib/player";
 import { getLocale, setLocaleFallback, t } from "../lib/i18n";
 import { effectEditorPath } from "../lib/effect-landing";
 import { mountToolsMenu } from "../lib/navmenu";
+import { mountEngineTabs } from "../lib/engine-tabs";
 import { syncHeaderOffset } from "../lib/header-offset";
 
 // the effect modules, lazy: the page fetches only the one it describes (same chunks the editor uses)
 const fxMods = import.meta.glob("/node_modules/pixelfx/src/fx/**/*.js", { exhaustive: true });
 
 mountToolsMenu();
+mountEngineTabs();
 syncHeaderOffset();
 
 const id = document.body.dataset.fx ?? "";

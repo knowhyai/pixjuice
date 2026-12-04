@@ -107,9 +107,8 @@ nav.asset-channel-links { margin-block: 18px; }
 .asset-cross-channel h2 { margin: 0 0 10px; font-size: 1rem; }
 [data-asset-intro] > a { display: inline-flex; margin: 0 0 14px; }
 .asset-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; font-size: .875rem; color: var(--dim); }
-.asset-guide { max-width: 76ch; margin-block: 32px; line-height: 1.65; }
-.asset-guide h2 { margin: 24px 0 6px; font-size: 1.3rem; }
-.asset-guide p { margin: 0; color: var(--dim); }
+.asset-guide { margin-block: 32px; }
+.asset-guide > h2 { margin: 24px 0 14px; font-size: 1.3rem; }
 
 .catalog-format-description { margin: 0 0 9px; color: var(--dim); max-width: 78ch; font-size: .875rem; }
 .catalog-formats .btn { min-height: 44px; }

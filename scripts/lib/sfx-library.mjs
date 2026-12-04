@@ -197,7 +197,7 @@ export function renderSfxPage(html, { lang, guide, library, packs, category, t }
   return html.replace("data-sfx-content></div>", () => `data-sfx-content>${renderSfxLibrary({
     lang, guide, library, packs, category, assetLabel: t("nav.assets"), soundsLabel: t("nav.sounds"),
   })}</div>`)
-    .replace("data-asset-guide></article>", () => renderAssetGuideBody(guide, esc, sfxCopy[lang].tools))
+    .replace("data-asset-guide></article>", () => renderAssetGuideBody(guide, esc, lang, sfxCopy[lang].tools))
     .replace("data-asset-intro></div>", () => `data-asset-intro>
       <a class="catalog-cta" href="/audio-scenes/">${esc(t("nav.audioScenes"))} →</a>
     </div>`);

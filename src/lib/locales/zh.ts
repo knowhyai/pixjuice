@@ -306,10 +306,6 @@ LICENSE.txt 为 pixelfx 的 MIT 许可证（版权所有 (c) 2026 Patch、Hugo D
   },
   foot: {
     credit: `特效来自 pixelfx（Patch 与 Hugo Duprez 出品，MIT 许可证）。`,
-    home2: `<a href="/credits/">致谢与许可</a> · 为独立游戏开发者而作`,
-    credits2: `<a href="/credits/">致谢与许可</a>`,
-    catalog: `<a href="/">特效库</a>`,
-    templates: "<a href=\"/templates/\">游戏模板</a> · <a href=\"/free-assets/\">免费素材</a> · PixelArtVFX 免费库，为独立开发者而作 · <a href=\"/free-resources/\">更多免费游戏素材</a> · <a href=\"/free-icons/\">图标目录</a>",
   },
   cat: {
     moves: "招式",

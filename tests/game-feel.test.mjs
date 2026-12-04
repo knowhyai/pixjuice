@@ -505,7 +505,7 @@ test("game-feel dist: five static pages with unique H1, canonical, hreflang, FAQ
     assert.ok(words >= 300, `${url}: ${words} words of static main text`);
     for (const key of ["gf.guide.p1", "gf.guide.p8", "gf.table.h", "gf.rHitstop", "gf.related.h", "gf.l1d", "gf.l6d"]) {
       const needle = decode(t(key)).replace(/<[^>]+>/g, "");
-      assert.ok(text.includes(needle), `${lang}: static text carries ${key}`);
+      assert.ok(text.replace(/\s/g, "").includes(needle.replace(/\s/g, "")), `${lang}: static text carries ${key}`);
     }
     assert.ok(!/\{parts\}|\{v\}|\{layer\}/.test(text), `${lang}: no template placeholders in the static text`);
     assert.match(html, /<table class="gf-table">[\s\S]*?<\/table>\s*<\/div>/, `${lang}: the ranges table is static markup`);

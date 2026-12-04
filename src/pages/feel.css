@@ -305,13 +305,8 @@ a.feel-prob-card:hover {
   background: var(--panel);
 }
 
-.feel-sources h2 {
-  margin: 0 0 8px;
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--faint);
-}
+.feel-sources > summary { color: var(--text); }
+.feel-sources > div { padding: 0 16px 14px; }
 
 .feel-sources-note {
   margin: 0 0 12px;
@@ -1304,3 +1299,5 @@ a.feel-prob-card:hover {
   color: var(--faint);
 }
 .feel-upcoming p { margin: 0 0 8px; color: var(--dim); font-size: 13.5px; line-height: 1.55; }
+
+.feel-motion-loading { display: block; min-height: 26.6875px; }

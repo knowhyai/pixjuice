@@ -6,10 +6,8 @@ import { mountSiteControls } from "./site-controls";
 
 function syncSiteFooter(locale: string): void {
   if (typeof document.querySelectorAll !== "function") return;
-  const footers = Array.from(document.querySelectorAll<HTMLElement>("footer")).filter(
-    (f) => f && f.tagName === "FOOTER" && f.id !== "audio-footer" && !f.classList.contains("envelope-footer"),
-  );
-  const target = footers[footers.length - 1];
+  // every page carries exactly one footer; the site block inside it follows the locale
+  const target = document.querySelector<HTMLElement>("footer");
   if (!target) return;
   const html = renderSiteFooter(locale, t);
   const existing = target.querySelector<HTMLElement>("[data-site-footer]");

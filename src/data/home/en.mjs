@@ -27,6 +27,14 @@ export default {
   tools: "Browser Tools",
   toolsIntro: "8 tools that process your files locally in the browser.",
   toolBrowse: "View all tools →",
+  feedbackGuideTitle: "Readable feedback",
+  guideLabels: [
+    ["Contact and direction", "Timing the response", "Combos and levels"],
+    ["Materials and light", "Asset formats", "Scale and alignment"],
+    ["SpriteFrames", "Sampling and timing", "Placement"],
+    ["Slicing", "Point filtering", "Materials"],
+    ["Frames and origin", "Zoom and sampling", "Test room"],
+  ],
   guide: [
     ["What is Pixel Art VFX & Game Juice?", [
       "Pixel art VFX are short animations that tell players what happened. A white core marks the instant a spell lands, a trail shows the direction it came from, and the scattered embers show where its energy went. Game juice is the combined feedback around that event. When a fireball hits a barrel, the flash, a brief recoil, a dry impact sound, and a few flying sparks can make one hit feel heavy without increasing damage or knocking the camera off target.",

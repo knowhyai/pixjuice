@@ -1,3 +1,4 @@
+import { guideChunks, renderGuideBento } from "./guide-cards.mjs";
 import { readFile } from "node:fs/promises";
 
 export const assetGuidePaths = ["props", "sounds", "icons"].map(kind => `free-assets/${kind}/`);
@@ -18,7 +19,7 @@ export async function loadAssetGuides(lang) {
   }));
 }
 
-export function renderAssetGuide(html, guide, path, t, esc) {
+export function renderAssetGuide(html, guide, path, t, esc, lang) {
   return html.replace('data-asset-intro></div>', () => `data-asset-intro>
     <nav class="asset-breadcrumb" aria-label="${esc(t("r2.assetCollections"))}">
       <a href="/free-assets/">${esc(t("nav.assets"))}</a><span aria-hidden="true">/</span>
@@ -26,14 +27,15 @@ export function renderAssetGuide(html, guide, path, t, esc) {
     </nav>
     <h1>${esc(guide.heading)}</h1>
     <p class="catalog-intro">${esc(guide.description)}</p>
-  </div>`).replace('data-asset-guide></article>', () => renderAssetGuideBody(guide, esc));
+  </div>`).replace('data-asset-guide></article>', () => renderAssetGuideBody(guide, esc, lang));
 }
 
-export function renderAssetGuideBody(guide, esc, heading) {
+export function renderAssetGuideBody(guide, esc, lang, heading) {
   const tag = heading ? "h3" : "h2";
   return `data-asset-guide>
     ${heading ? `<h2>${esc(heading)}</h2>` : ""}
-    ${guide.sections.map(([heading, ...paragraphs]) =>
-      `<section><${tag}>${esc(heading)}</${tag}>${paragraphs.map(text => `<p>${esc(text)}</p>`).join("")}</section>`).join("")}
+    ${renderGuideBento(guide.sections.map(([title, ...paragraphs]) => ({
+      title: esc(title), ...guideChunks(paragraphs.map(esc), lang),
+    })), { heading: tag })}
   </article>`;
 }

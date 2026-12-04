@@ -1,3 +1,4 @@
+import { checkLocalizedGuides } from "../scripts/lib/check-guide-cards.mjs";
 // First-round site shell / homepage / feel-catalog consistency.
 // Does not claim the whole site is done — it guards the browsing frame we shipped.
 
@@ -65,6 +66,9 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     else process.env.PIXJUICE_OUTDIR = previousOutDir;
   }
 
+  // The fixture goes through the actual static localization build before checking the guide markup.
+  for (const language of ["en", "zh", "ja", "ko", "es"]) await checkLocalizedGuides(outDir, language);
+
   const oggFiles = [];
   const sounds = JSON.parse(fs.readFileSync("public/audio-scenes/catalog.json", "utf8"));
   for (const pack of ["hit", "ui", "reward", "environment"]) {
@@ -123,8 +127,8 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     assert.equal([...guide.matchAll(/<a href=/g)].length, 4);
     const questions = homeSchema.find(node => node["@type"] === "FAQPage").mainEntity;
     assert.equal(questions.length, 6);
-    assert.equal([...homeHtml.matchAll(/<dt>/g)].length, 6);
-    assert.doesNotMatch(homeHtml.match(/<main[\s\S]*?<\/main>/)[0], /<details/);
+    const homeFaq = homeHtml.match(/<section class="home-faq-list"[\s\S]*?<\/section>/)[0];
+    assert.equal([...homeFaq.matchAll(/<details class="guide-disclosure">/g)].length, 6);
     if (lang === "en") {
       const words = guide.replace(/<[^>]+>/g, " ").match(/\S+/g).length;
       assert.ok(words >= 600 && words <= 800, `Homepage guide: ${words} words`);
@@ -159,7 +163,9 @@ test("localized pages have accurate license metadata, canonical links, and sitem
       assert.equal([...html.matchAll(/data-copy-code/g)].length, path.includes("explosion") ? 0 : 1);
       for (const { title, paragraphs } of guides.get(path).sections) {
         assert.ok(html.includes(`<h3>${escapeHtml(title)}</h3>`), `${lang}/${path} retains ${title}`);
-        for (const paragraph of paragraphs) assert.ok(html.includes(`<p>${escapeHtml(paragraph)}</p>`));
+        const prose = html.match(/<article class="vfx-tutorial"[\s\S]*?<\/article>/)[0];
+        const normalize = text => text.replace(/<[^>]+>/g, "").replace(/\s/g, "");
+        for (const paragraph of paragraphs) assert.ok(normalize(prose).includes(normalize(escapeHtml(paragraph))));
       }
       assert.deepEqual(faq.mainEntity.map(({name, acceptedAnswer}) => [name, acceptedAnswer.text]), guides.get(path).faq);
     }

@@ -27,6 +27,14 @@ export default {
   tools: "Herramientas en el navegador",
   toolsIntro: "8 herramientas que procesan tus archivos de forma local en el navegador.",
   toolBrowse: "Ver todas las herramientas →",
+  feedbackGuideTitle: "Señales claras para el jugador",
+  guideLabels: [
+    ["Impacto y dirección", "Sincronización", "Combos y escenarios"],
+    ["Materiales y luz", "Formatos", "Escala y alineación"],
+    ["SpriteFrames", "Filtrado y ritmo", "Posición y limpieza"],
+    ["Corte", "Filtrado de píxel", "Materiales"],
+    ["Fotogramas y origen", "Zoom de cámara", "Escena de prueba"],
+  ],
   guide: [
     ["¿Qué son los VFX pixel art y el game juice?", [
       "Los VFX pixel art son animaciones breves que cuentan qué ha pasado. Un destello blanco marca el momento en el que impacta el hechizo, la estela muestra de dónde venía y las brasas indican hacia dónde se dispersó la energía. El game juice engloba toda la respuesta a ese evento. Cuando una bola de fuego choca contra un barril, un pequeño retroceso, un golpe seco y unas chispas dan peso al impacto sin subir el daño ni apartar demasiado la cámara.",

@@ -1,3 +1,4 @@
+import { checkGuideCards, checkGuideLists, checkLocalizedGuides } from "./lib/check-guide-cards.mjs";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
@@ -31,6 +32,7 @@ const languagePrefixes = ["", "zh/", "ja/", "ko/", "es/"];
 const r2 = [...guidePaths, "vfx-generator/", "free-assets/", "tools/", "damage-numbers/", "dash-ghost/", "templates/upgrade-draft/"];
 for (const locale of languagePrefixes) {
   await checkAssetPages(dist, locale.slice(0, -1) || "en", sitemapUrls, llms);
+  await checkLocalizedGuides(dist, locale.slice(0, -1) || "en");
   for (const path of r2) {
     const url = site + "/" + locale + path;
     assert.ok(sitemapUrls.has(url), `sitemap: ${url}`);
@@ -70,6 +72,32 @@ for (const locale of languagePrefixes) {
   }
 }
 const oldAssets = /\/(?:en\/|zh\/|ja\/|ko\/|es\/)?assets\/?$/;
+// The pixel tools keep their own five-question FAQ, and its JSON-LD says the same thing. The
+// generic template FAQ used to land in a second block under it (and on the editor and credits).
+const templateFaq = JSON.parse(await readFile("src/templates/seo.json", "utf8"));
+const readPage = async (locale, path) => readFile(join(dist, locale, path, "index.html"), "utf8");
+for (const tool of ["image-to-pixel-art/", "sprite-sheet/", "pixel-art-upscaler/", "normal-map/"]) {
+  for (const locale of languagePrefixes) {
+    const html = await readPage(locale, tool);
+    const file = `${locale}${tool}`;
+    assert.doesNotMatch(html, /<section class="tpl-faq"/, `${file}: the page's own FAQ is the only FAQ section`);
+    const questions = [...html.matchAll(/<details class="faq">\s*<summary[^>]*>([^<]*)<\/summary>/g)].map(([, question]) => question);
+    assert.equal(questions.length, 5, `${file}: five tool questions`);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const faqPages = schema.filter(node => node["@type"] === "FAQPage");
+    assert.equal(faqPages.length, 1, `${file}: one FAQPage`);
+    assert.deepEqual(faqPages[0].mainEntity.map(node => node.name), questions, `${file}: JSON-LD mirrors the visible FAQ`);
+    assert.equal(new Set(faqPages[0].mainEntity.map(node => node.acceptedAnswer.text)).size, 5, `${file}: five answers`);
+    assert.ok(!html.includes(templateFaq[locale.slice(0, -1) || "en"].q1), `${file}: no template FAQ`);
+  }
+}
+for (const tool of ["editor/", "credits/"]) {
+  for (const locale of languagePrefixes) {
+    const html = await readPage(locale, tool);
+    assert.ok(!html.includes(templateFaq[locale.slice(0, -1) || "en"].q1) && !html.includes('"@type":"FAQPage"'),
+      `${locale}${tool}: no template FAQ`);
+  }
+}
 assert.ok([...sitemapUrls].every(url => !oldAssets.test(new URL(url).pathname)), "No legacy assets page in sitemap");
 assert.ok([...llms.matchAll(/\]\((https?:[^)]+)\)/g)].every(([, url]) =>
   !oldAssets.test(new URL(url).pathname)), "No legacy assets page in llms.txt");
@@ -102,6 +130,7 @@ async function checkDirectory(dir) {
     assert.doesNotMatch(html, /<script\b[^>]+src="[^"]+adsbygoogle\.js/i, file);
     if (entry.name === "404.html") {
       assert.match(html, noindex);
+      assert.equal([...html.matchAll(/<footer\b/g)].length, 1, `${file}: exactly one footer`);
       continue;
     }
 
@@ -116,6 +145,13 @@ async function checkDirectory(dir) {
     if (!path.startsWith("guides/")) {
       assert.equal(content(html, "twitter:url"), url, file);
       assert.ok(html.includes('data-site-footer="true"'), file);
+      // one site footer per page: the brand block inside it, with the pixelfx credit line last
+      assert.equal([...html.matchAll(/<footer\b/g)].length, 1, `${file}: exactly one footer`);
+      assert.equal([...html.matchAll(/<\/footer>/g)].length, 1, `${file}: exactly one footer`);
+      assert.match(html, /<footer\b[^>]*>\s+<div class="brand-footer" data-site-footer="true">[\s\S]*?<p class="foot-credit">[^<]+<\/p>\s+<\/div>\s+<\/footer>/, file);
+      assert.doesNotMatch(html, /class="foot-in"|data-i18n-html="foot\./, `${file}: no legacy footer row`);
+      // every guide list on the page reads as plain, complete sentences
+      checkGuideLists(html, file);
       for (const [, href] of [...html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)">/g)]) {
         assert.ok(href.startsWith(site + "/") && href.endsWith("/"), file);
       }
@@ -134,6 +170,9 @@ async function checkDirectory(dir) {
     if (/^(?:zh\/)?effects\/[^/]+\/$/.test(path)) {
       const effectTitle = html.match(/<title>(.*?)<\/title>/)?.[1] ?? "";
       assert.ok(textLength(effectTitle) >= 48 && textLength(effectTitle) <= 59, `${file}: ${effectTitle}`);
+      const engines = html.match(/<div class="fxp-engines">([\s\S]+?)<details class="fxp-license/)?.[1];
+      assert.ok(engines, file);
+      checkGuideCards(engines, path.startsWith("zh/") ? "zh" : "en", file);
       pageCount.effects++;
     }
     for (const match of html.matchAll(/<footer\b[\s\S]*?<\/footer>/g)) {
@@ -165,7 +204,7 @@ for (const locale of languagePrefixes) {
     assert.ok(article && faq, file);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const mainEntity = schema.find(node => node["@type"] === "FAQPage")?.mainEntity;
-    const faqCount = [...faq.matchAll(/<details>/g)].length;
+    const faqCount = [...faq.matchAll(/<details\b[^>]*>/g)].length;
     assert.ok(faqCount >= 4 && faqCount <= 5, file);
     assert.equal(mainEntity?.length, faqCount, file);
     if (guidePaths.includes(path)) {
