@@ -37,16 +37,17 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   const props = () => renderPropCards(products, { lang, t, esc, downloads: downloads.props });
   if (kind === "props") return grid(props());
 
-  const sounds = audioCollections.map(([filter, title]) => {
+  const sounds = audioCollections.map(([filter, title, companion]) => {
     const pack = downloads.sounds.get(filter);
     const { clips } = pack;
-    const path = clips[0].download_path;
+    const path = clips.find(clip => clip.filter_id === filter).download_path;
+    const related = companion ? action(`/audio-scenes/?scene=${companion[0]}`, t(companion[1])) : "";
     return card({
       category: "sounds", href: `/audio-scenes/?scene=${filter}`, title: t(title),
       description: format("r2.clips", clips.length), picture: img(`/previews/r2/audio-${filter}.webp`),
       meta: ["CC0", "OGG", "WAV"], inline: true, cta: t("r2.preview"),
       download: pack.href, downloadLabel: `ZIP · ${fileSize(pack.bytes, lang)}`,
-      extra: `<div class="catalog-sample"><button class="btn" type="button" aria-label="${t("r2.listen")} · ${t(title)}" aria-pressed="false">${t("r2.listen")}</button><audio class="catalog-player" preload="none" hidden><source src="${esc(path)}" type="audio/ogg"><source src="${esc(path.replace("/samples/", "/wav/").replace(/\.ogg$/, ".wav"))}" type="audio/wav"></audio><span class="catalog-audio-error" role="status"></span></div>`,
+      extra: `<div class="catalog-sample"><button class="btn" type="button" aria-label="${t("r2.listen")} · ${t(title)}" aria-pressed="false">${t("r2.listen")}</button><audio class="catalog-player" preload="none" hidden><source src="${esc(path)}" type="audio/ogg"><source src="${esc(path.replace("/samples/", "/wav/").replace(/\.ogg$/, ".wav"))}" type="audio/wav"></audio><span class="catalog-audio-error" role="status"></span></div>${related}`,
     });
   });
 

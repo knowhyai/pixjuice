@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import ts from "typescript";
+import { unzipSync } from "fflate";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -62,6 +63,21 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     if (previousOutDir === undefined) delete process.env.PIXJUICE_OUTDIR;
     else process.env.PIXJUICE_OUTDIR = previousOutDir;
   }
+
+  const oggFiles = [];
+  const sounds = JSON.parse(fs.readFileSync("public/audio-scenes/catalog.json", "utf8"));
+  for (const pack of ["hit", "ui", "reward", "environment"]) {
+    const zip = unzipSync(fs.readFileSync(join(outDir, "free-assets/downloads", `${pack}-sounds.zip`)));
+    for (const path of Object.keys(zip).filter(path => path.endsWith(".ogg"))) {
+      const filename = path.split("/").pop();
+      const wav = `WAV/${filename.replace(/\.ogg$/, ".wav")}`;
+      assert.ok(zip[wav], wav);
+      assert.equal(Buffer.from(zip[wav]).subarray(0, 4).toString(), "RIFF");
+      oggFiles.push(filename);
+    }
+  }
+  assert.deepEqual(oggFiles.sort(), sounds.items.map(clip => clip.download_path.split("/").pop()).sort());
+  assert.equal(oggFiles.length, 20);
 
   const site = "https://pixelartvfx.com";
   const langs = ["en", "zh", "ja", "ko", "es"];

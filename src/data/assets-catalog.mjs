@@ -1,8 +1,8 @@
 export const audioCollections = [
-  ["hit", "r2.hitSound"],
+  ["hit", "r2.hitSound", ["weapon", "r2.weaponClips"]],
   ["ui", "r2.uiSound"],
   ["reward", "r2.rewardSound"],
-  ["environment", "r2.environmentSound"],
+  ["environment", "r2.environmentSound", ["footstep", "r2.footstepClips"]],
 ];
 
 export const templateCatalog = [

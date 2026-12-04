@@ -44,8 +44,9 @@ export async function buildAssetDownloads(outDir, products, audio) {
   }
 
   const sounds = new Map();
-  for (const [category] of audioCollections) {
-    const clips = audio.items.filter(clip => clip.filter_id === category && clip.commercial_use && clip.license_id === "CC0-1.0");
+  for (const [category, , companion] of audioCollections) {
+    const filters = [category, companion?.[0]];
+    const clips = audio.items.filter(clip => filters.includes(clip.filter_id) && clip.commercial_use && clip.license_id === "CC0-1.0");
     const entries = {};
     const licensePaths = new Set();
     for (const clip of clips) {

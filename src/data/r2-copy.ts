@@ -21,6 +21,8 @@ const copy: Record<string, readonly [string, string, string, string, string]> = 
   fireballFx: ["Fireball", "火球特效", "ファイアボール", "화염구", "Bola de fuego"],
   barrelExplosion: ["Barrel Explosion", "木桶爆炸", "樽の爆発", "나무통 폭발", "Explosión de barril"],
   tripoSource: ["AI-assisted (Tripo), hand-curated & engine-verified", "AI 辅助制作（Tripo），经人工精选与引擎验证", "TripoによるAI支援制作。手作業で選定し、ゲームエンジンで検証済み", "Tripo AI 지원으로 제작하고 직접 선별한 뒤 게임 엔진에서 검증했습니다", "Creación asistida por IA (Tripo), selección manual y verificación en motor"],
+  weaponClips: ["Preview weapon sounds", "试听武器音效", "武器音の試聴", "무기 소리 듣기", "Escuchar sonidos de armas"],
+  footstepClips: ["Preview footsteps", "试听脚步声", "足音の試聴", "발걸음 소리 듣기", "Escuchar pasos"],
   assetsH: ["Free game asset library", "免费游戏素材中心", "無料ゲーム素材ライブラリー", "무료 게임 에셋 라이브러리", "Biblioteca de recursos gratuitos"],
   assetsD: ["Matching CC0 2D and 3D props, game sound effects and icons. Browse transparent inventory icons and check the license on each external pack.", "下载同画风的 CC0 免费 2D 与 3D 道具、游戏音效与游戏图标。第三方图标包的许可见各自目录。", "画風をそろえたCC0の2D・3D小物、ゲーム効果音、透過アイコンをダウンロード。外部アイコン集の条件は個別に確認できます。", "같은 화풍의 무료 CC0 2D·3D 소품과 게임 효과음, 아이콘을 받으세요. 외부 아이콘 팩은 개별 라이선스를 확인할 수 있습니다.", "Descarga objetos 2D y 3D a juego, efectos de sonido e iconos CC0. Consulta la licencia de cada colección externa."],
   all: ["All", "全部素材", "すべての素材", "모든 에셋", "Todos"],
