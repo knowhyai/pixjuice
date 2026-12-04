@@ -3,6 +3,8 @@ const copy: Record<string, readonly [string, string, string, string, string]> = 
   pixelGroup: ["Pixel & image", "像素与图像", "ピクセル・画像", "픽셀 및 이미지", "Píxel e imagen"],
   audioGroup: ["Audio & UI", "音效与界面", "音声・UI", "오디오 및 UI", "Audio e interfaz"],
   allTools: ["View all tools →", "查看全部工具 →", "すべてのツール →", "모든 도구 보기 →", "Ver todas las herramientas →"],
+  // closing action bar of a template page: the way back to the whole collection
+  allTemplates: ["All game templates", "全部游戏模板", "すべてのゲームテンプレート", "모든 게임 템플릿", "Todas las plantillas de juego"],
   editorD: ["Recolor a pixel effect and export sprite sheets, animation, or sound.", "给像素特效换色，导出精灵表、动画或音效。", "エフェクトを色替えし、スプライト、アニメーション、音声を出力。", "픽셀 효과의 색을 바꾸고 스프라이트 시트, 애니메이션 또는 사운드를 내보내세요.", "Recolorea efectos y exporta hojas de sprites, animaciones o audio."],
   toolsH: ["8 browser tools for game development", "8 个浏览器游戏开发工具", "ブラウザーで使えるゲーム開発ツール8種", "브라우저 게임 개발 도구 8개", "8 herramientas de desarrollo de juegos"],
   toolsD: ["Edit effects, work with sprite art, tune UI sounds, and check interface copy. Your files stay on your device.", "编辑特效、处理精灵图、调音效、检查界面文案。素材文件留在本机。", "エフェクトやスプライトを編集し、UI音と文言を調整。ファイルは端末内に残ります。", "효과와 스프라이트를 편집하고 UI 사운드와 문구를 조정하세요. 파일은 기기에 남습니다.", "Edita efectos y sprites, ajusta sonidos y revisa textos de interfaz. Los archivos se quedan en tu dispositivo."],

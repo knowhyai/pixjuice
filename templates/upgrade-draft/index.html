@@ -14,8 +14,15 @@
     <h1 data-i18n="r2.draftH">Roguelike Upgrade Draft</h1>
     <p class="catalog-intro" data-i18n="r2.draftD">Pick one of three perks. Reroll, ban or lock a card and see stats update on selection.</p>
     <iframe class="draft-frame" title="Roguelike Upgrade Draft" data-i18n-title="r2.draftH" data-draft-frame></iframe>
-    <a class="btn catalog-also" data-draft-download download data-i18n="r2.download">Download</a>
-    <a class="catalog-cta catalog-also" href="/templates/" data-i18n="nav.templates">Game templates</a>
+    <div class="action-bar draft-bar">
+      <p class="action-bar-facts">
+        <span class="action-fact action-fact-license">CC0</span>
+        <span class="action-fact" data-i18n="r2.singleFile">Single-file HTML</span>
+        <span class="action-fact" data-i18n="r2.playable">Playable</span>
+      </p>
+      <a class="site-action site-action-primary action-bar-primary" data-draft-download download><span data-i18n="r2.download">Download</span><span class="action-glyph" aria-hidden="true">↓</span></a>
+      <a class="site-action action-bar-more" href="/templates/"><span data-i18n="r2.allTemplates">All game templates</span><span class="action-glyph" aria-hidden="true">→</span></a>
+    </div>
   </main>
   <footer></footer>
   <script type="module" src="/src/pages/upgrade-draft.ts"></script>

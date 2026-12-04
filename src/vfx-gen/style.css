@@ -6,7 +6,8 @@
 .vfx-crumb { display: flex; gap: .6rem; color: var(--dim); font-size: .83rem; margin-block-end: 8px; }
 .vfx-page h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; margin: 0; }
 .vfx-intro { color: var(--dim); max-width: 74ch; margin: 10px 0 21px; }
-.vfx-studio { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+/* Preview and settings stretch to one height so the studio closes on a single edge. */
+.vfx-studio { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
 .vfx-studio fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 .vfx-templates { grid-column: 1 / -1; }
 .vfx-studio legend { padding: 0; font-weight: 700; color: var(--text); font-size: .87rem; margin-bottom: 7px; }
@@ -37,7 +38,8 @@
 .vfx-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
 .vfx-pane-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; min-height: 45px; padding: 7px 13px; }
 .vfx-pane-head h2 { margin: 0; font-size: .98rem; }
-.vfx-pane-head > span, #vfx-frame-no { font: .77rem/1.4 var(--mono); color: var(--dim); }
+.vfx-pane-head > span, #vfx-frame-no { font: .77rem/1.4 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
+.vfx-pane-head > span { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2); white-space: nowrap; }
 .vfx-stage {
   --check-base: #12101b;
   --check-alt: #1a1726;
@@ -57,7 +59,7 @@
 .vfx-icon { font-size: 1.3rem; padding: 0; }
 #vfx-frame-no { white-space: nowrap; }
 .vfx-preview-options { padding: 2px 11px 8px; display: flex; flex-wrap: wrap; gap: 4px 15px; }
-.vfx-preview-options label, .vfx-files label { display: flex; align-items: center; gap: 6px; min-height: 40px; color: var(--dim); font-size: .82rem; }
+.vfx-preview-options label { display: flex; align-items: center; gap: 6px; min-height: 40px; color: var(--dim); font-size: .82rem; }
 .vfx-form { display: grid; gap: 12px; padding: 2px 13px 13px; }
 .vfx-selects, .vfx-colors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .vfx-form label { font-size: .82rem; font-weight: 600; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
@@ -78,13 +80,98 @@
 .vfx-seed { display: grid; grid-template-columns: minmax(65px, 1fr) auto; gap: 8px; align-items: end; }
 .vfx-seed > div { display: flex; gap: 5px; }
 .vfx-export { grid-column: 1 / -1; }
-.vfx-export-body { padding: 0 13px 10px; display: grid; gap: 7px; }
-.vfx-files, .vfx-engine-files, .vfx-export-footer { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.vfx-export-footer { padding-top: 6px; border-top: 1px solid var(--line); }
+/* Export toolbar: three labelled zones share one row behind hairline rules, so the
+   controls run edge to edge instead of piling up under the title. The strip below
+   holds the license note until a status message takes its place. */
+.vfx-export-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2.134fr) minmax(0, 1.71fr) minmax(0, 1fr);
+  grid-template-areas: "image engine share" "status status status";
+}
+.vfx-zone { min-width: 0; display: grid; align-content: center; gap: 7px; padding: 13px 13px 14px; }
+.vfx-zone + .vfx-zone { border-inline-start: 1px solid var(--line); }
+.vfx-zone-image { grid-area: image; }
+.vfx-zone-engine { grid-area: engine; }
+.vfx-zone-share { grid-area: share; }
+.vfx-export-status { grid-area: status; }
+.vfx-zone-label { font: 650 .72rem/1.2 system-ui, sans-serif; color: var(--dim); }
+.vfx-zone-actions { display: grid; gap: 6px; min-width: 0; }
+.vfx-zone-image .vfx-zone-actions { grid-template-columns: minmax(0, 1.5fr) minmax(0, .43fr) minmax(0, 1.73fr); }
+.vfx-zone-engine .vfx-zone-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vfx-zone-share .vfx-zone-actions { grid-template-columns: minmax(0, 1fr); }
+.vfx-zone .vfx-button { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+/* The dark-background option reads as a sibling of the two buttons, not a bare checkbox. */
+.vfx-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 0; min-height: 44px; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--panel2);
+  font: 600 .815rem/1.2 system-ui, sans-serif; color: var(--dim); text-align: center; cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vfx-toggle:hover { border-color: var(--acc2); color: var(--text); }
+}
+/* Declared after the hover rule, so a checked pill keeps its accent under the pointer too. */
+.vfx-toggle:has(:checked) { border-color: var(--acc2); color: var(--acc2); background: color-mix(in srgb, var(--acc2) 12%, var(--panel2)); }
+.vfx-toggle input:focus-visible { outline: none; }
+.vfx-toggle:has(:focus-visible) { outline: var(--focus-ring); outline-offset: 2px; }
+.vfx-share { gap: 7px; }
+.vfx-share-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vfx-share-icon .vfx-icon-check { display: none; }
+.vfx-share[data-copied] { border-color: var(--acc2); color: var(--acc2); }
+.vfx-share[data-copied] .vfx-icon-link { display: none; }
+.vfx-share[data-copied] .vfx-icon-check { display: inline; }
 .vfx-primary { background: var(--acc2); color: #0b0a10; border-color: transparent; }
 [data-theme="light"] .vfx-primary { color: #fff; }
 .vfx-studio button:disabled { opacity: .65; cursor: wait; }
-#vfx-status { margin: 0; color: var(--dim); font-size: .84rem; overflow-wrap: anywhere; }
+.vfx-export-status {
+  display: grid; align-items: center; min-height: 36px; padding: 6px 13px 7px;
+  border-top: 1px solid var(--line);
+  font-size: .8rem; line-height: 1.4; color: var(--dim);
+}
+/* Both lines occupy one cell: the note keeps the strip's height when a status replaces it. */
+.vfx-export-status > span { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; }
+#vfx-status { display: none; margin: 0; }
+#vfx-status:not(:empty) { display: block; }
+#vfx-status:not(:empty) + .vfx-status-idle { visibility: hidden; }
+#vfx-status[data-tone] { color: var(--acc2); font-weight: 600; }
+#vfx-status[data-tone]::before { display: inline-block; width: 1.3em; font-weight: 800; text-align: center; }
+#vfx-status[data-tone="ok"]::before { content: "✓" / ""; }
+#vfx-status[data-tone="busy"] { color: var(--text); font-weight: 500; }
+#vfx-status[data-tone="busy"]::before { content: "…" / ""; }
+#vfx-status:is([data-tone="warn"], [data-tone="error"]) { color: var(--acc); }
+#vfx-status[data-tone="warn"]::before { content: "!" / ""; }
+#vfx-status[data-tone="error"]::before { content: "✕" / ""; }
+@media (prefers-reduced-motion: no-preference) {
+  .vfx-zone :is(.vfx-button, .vfx-toggle):active { transform: scale(.97); }
+}
+@media (max-width: 1100px) {
+  .vfx-zone { padding-inline: 9px; }
+  .vfx-zone-image { padding-inline-start: 13px; }
+  .vfx-zone-share { padding-inline-end: 13px; }
+}
+/* Two zones per row; the share button and the status strip close the second row together. */
+@media (max-width: 1023px) {
+  .vfx-export-body { grid-template-columns: minmax(0, 2.134fr) minmax(0, 1.71fr); grid-template-areas: "image engine" "share status"; }
+  .vfx-zone-share { border-top: 1px solid var(--line); }
+  .vfx-export-status { border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); justify-items: end; text-align: end; }
+}
+/* Stacked: every zone becomes a full-width grid and the lone controls span the row. */
+@media (max-width: 879px) {
+  .vfx-export-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "image" "engine" "share" "status"; }
+  .vfx-zone { padding: 12px 13px 14px; }
+  .vfx-zone + .vfx-zone { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .vfx-zone-image .vfx-zone-actions { grid-template-columns: minmax(0, 1.5fr) minmax(0, .6fr) minmax(0, 1.73fr); }
+  .vfx-export-status { border-inline-start: 0; justify-items: start; text-align: start; }
+}
+@media (max-width: 599px) {
+  .vfx-zone-image .vfx-zone-actions, .vfx-zone-engine .vfx-zone-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vfx-zone-image .vfx-toggle, .vfx-zone-engine .vfx-zone-actions > :last-child { grid-column: 1 / -1; }
+  .vfx-export-status { min-height: calc(2 * 1.4em + 13px); }
+}
+@media (max-width: 359px) {
+  .vfx-zone-actions, .vfx-zone-image .vfx-zone-actions { grid-template-columns: minmax(0, 1fr); }
+}
 .vfx-guide { min-width: 0; margin: 38px 0 0; }
 .vfx-guide > h2 { font-size: 1.45rem; margin: 0 0 14px; }
 .vfx-guide-notes { margin-top: 14px; }

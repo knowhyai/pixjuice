@@ -208,19 +208,32 @@ window.addEventListener("popstate", () => {
   paint();
 });
 
-select("share").addEventListener("click", async () => {
+const share = select<HTMLButtonElement>("share");
+let copiedTimer: number | undefined;
+/** One status line serves every export control; the tone only picks its color and glyph. */
+function report(message: string, tone?: "ok" | "busy" | "warn" | "error") {
+  status.textContent = message;
+  if (tone) status.dataset.tone = tone;
+  else delete status.dataset.tone;
+}
+share.addEventListener("click", async () => {
   syncUrl();
+  window.clearTimeout(copiedTimer);
+  share.removeAttribute("data-copied");
   try {
     await navigator.clipboard.writeText(location.href);
-    status.textContent = t("vfx.copied");
+    report(t("vfx.copied"), "ok");
+    // The confirmation stays on the trigger too: the status strip can sit far from the button.
+    share.setAttribute("data-copied", "");
+    copiedTimer = window.setTimeout(() => share.removeAttribute("data-copied"), 1800);
   } catch {
-    status.textContent = t("vfx.copyFallback");
+    report(t("vfx.copyFallback"), "warn");
   }
 });
 
 for (const button of exportButtons) button.addEventListener("click", async () => {
   for (const item of exportButtons) item.disabled = true;
-  status.textContent = t("vfx.preparing");
+  report(t("vfx.preparing"), "busy");
   const snapshot = settings;
   const transparent = !darkGif.checked;
   const format = button.dataset.export;
@@ -230,9 +243,9 @@ for (const button of exportButtons) button.addEventListener("click", async () =>
     if (format === "png") download(encodeSheet(snapshot), `${name}.png`);
     else if (format === "gif") download(encodeGif(snapshot, transparent), `${name}.gif`);
     else if (format === "godot" || format === "unity" || format === "phaser") download(await encodeEngineZip(snapshot, format), `${name}-${format}.zip`);
-    status.textContent = t("vfx.download");
+    report(t("vfx.download"), "ok");
   } catch {
-    status.textContent = t("vfx.exportError");
+    report(t("vfx.exportError"), "error");
   } finally {
     for (const item of exportButtons) item.disabled = false;
   }

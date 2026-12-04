@@ -19,7 +19,7 @@ export function renderPropPairs(id, lang, t, esc, sounds = []) {
       // Individual effect pages exist in English and Chinese.
       const localized = lang !== "en" && (!href.startsWith("/effects/") || lang === "zh");
       const target = localized ? `/${lang}${href}` : href;
-      return `<li><a href="${esc(target)}">${esc(t(key))} →</a></li>`;
+      return `<li><a href="${esc(target)}"><span>${esc(t(key))}</span><span class="prop-pair-arrow" aria-hidden="true">→</span></a></li>`;
     }).join("")}</ul>
     ${related.length ? `<div class="sfx-pairs">${related.map(item => renderSfxPair(item, lang)).join("")}</div>` : ""}
   </section>`;
