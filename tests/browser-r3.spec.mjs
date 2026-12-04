@@ -67,14 +67,17 @@ for (const viewport of sizeCases) {
       await expect(page.getByRole("button", { name: "Fireball", exact: true })).toBeEnabled({ timeout: 3000 });
       await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
-      const canvas = page.locator(".hero-art canvas");
+      const canvas = page.locator(".hero-art canvas:not(.hero-transition)");
       const pixels = () => canvas.evaluate(node => node.toDataURL());
       await expect(canvas).toBeVisible();
       await expect(page.getByRole("button", { name: "Fireball", exact: true })).toBeEnabled();
       await capture(page, viewport.width, "home-default");
       const paletteButton = name => page.getByRole("group", { name: "Choose palette" }).getByRole("button", { name, exact: true });
       const fxButton = name => page.getByRole("group", { name: "Choose effect" }).getByRole("button", { name, exact: true });
-      const bounds = () => page.locator(".home-hero").evaluate(node => node.getBoundingClientRect().toJSON());
+      const bounds = () => page.locator(".home-hero").evaluate(node => {
+        const { x, y, width, height } = node.getBoundingClientRect();
+        return { x: x + scrollX, y: y + scrollY, width, height };
+      });
       const initialBounds = await bounds();
       const defaultPixels = await pixels();
       for (const name of ["Arcane", "Cyan", "Venom", "Gold"]) {
@@ -110,7 +113,7 @@ for (const viewport of sizeCases) {
     test("home animates independently of form controls at normal motion settings", async ({ page }) => {
       const errors = await watchPage(page);
       await ready(page, "/");
-      const canvas = page.locator(".hero-art canvas");
+      const canvas = page.locator(".hero-art canvas:not(.hero-transition)");
       await expect(canvas).toBeVisible();
       const start = await canvas.evaluate(node => node.toDataURL());
       await expect.poll(() => canvas.evaluate(node => node.toDataURL())).not.toBe(start);
@@ -146,7 +149,7 @@ test("SSR image and four guides remain usable with JavaScript disabled", async (
     const still = page.locator(".hero-art img");
     await expect(still).toBeVisible();
     expect(await still.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    await expect(page.locator(".hero-art canvas")).toBeHidden();
+    await expect(page.locator(".hero-art canvas:not(.hero-transition)")).toBeHidden();
     await capture(page, 375, "home-no-js");
     for (const slug of guides) {
       await ready(page, `/${slug}/`);

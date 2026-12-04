@@ -19,6 +19,7 @@ import fxEs from "./locales/fx-es.json";
 
 export type Locale = "en" | "zh" | "ja" | "ko" | "es";
 
+import { navigateHomeLocale } from "./home-locale";
 import { SITE_LOCALES as LOCALES } from "./site-header";
 
 export { LOCALES };
@@ -124,12 +125,7 @@ export function setLocale(next: Locale): void {
   }
   const path = location.pathname.replace(/^\/(zh|ja|ko|es)(?=\/)/, "");
   if (path === "/") {
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* Navigation still works with storage disabled. */
-    }
-    location.assign((next === "en" ? "" : "/" + next) + path + location.search + location.hash);
+    navigateHomeLocale(next);
     return;
   }
   if (PREFIXED_PAGES.test(path)) {

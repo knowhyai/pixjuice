@@ -39,6 +39,13 @@ function assetDetailInputs(): Record<string, string> {
 export default defineConfig({
   plugins: [
     {
+      name: "static-home-dev",
+      async configureServer(server) {
+        const { configureHomeDev } = await import("./scripts/lib/home-dev.mjs");
+        await configureHomeDev(server);
+      },
+    },
+    {
       name: "pages-parity-routing",
       // vite preview would otherwise SPA-fallback every unknown path to the
       // homepage (200). Serve like Cloudflare Pages instead: 301 directory

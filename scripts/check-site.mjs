@@ -56,7 +56,7 @@ for (const locale of languagePrefixes) {
   }
   const href = `href="/${locale}vfx-generator/"`;
   for (const [path, linkClass] of [
-    ["index.html", "home-entry"],
+    ["index.html", "home-tile"],
     ["tools/index.html", "catalog-card"],
     ["effects/index.html", "btn effects-generator-link"],
   ]) {
@@ -144,11 +144,13 @@ for (const locale of languagePrefixes) {
   for (const path of ["", "effects/", "game-feel/"]) {
     const file = join(dist, locale, path, "index.html");
     const html = await readFile(file, "utf8");
-    const nav = html.match(/<nav class="vfx-guide-links"[\s\S]*?<\/nav>/)?.[0];
+    const guides = path === ""
+      ? html.match(/<article class="home-guide"[\s\S]*?<\/article>/)?.[0]
+      : html.match(/<nav class="vfx-guide-links"[\s\S]*?<\/nav>/)?.[0];
     const footer = html.match(/<div class="brand-footer"[\s\S]*?<\/div>/)?.[0];
     for (const guide of guidePaths) {
       const href = `href="/${locale}${guide}"`;
-      assert.ok(nav?.includes(href) && footer?.includes(href), `${file}: missing ${href}`);
+      assert.ok(guides?.includes(href) && footer?.includes(href), `${file}: missing ${href}`);
     }
   }
   const legacy = `/${locale}assets`;
@@ -193,8 +195,8 @@ const description = content(home, "description");
 assert.match(title, /^Pixel Art VFX\b/);
 assert.ok(textLength(title) >= 50 && textLength(title) <= 58, title);
 assert.ok(textLength(description) >= 135 && textLength(description) <= 155, description);
-for (const part of ["recolor", "sprite sheets", "Godot", "Unity", "Phaser", "Game Feel sandbox"]) {
-  assert.ok(description.includes(part), part);
+for (const part of ["recolor", "sprite sheets", "godot", "unity", "phaser", "game feel labs"]) {
+  assert.ok(description.toLowerCase().includes(part), part);
 }
 
 console.log(`Site checks passed: ${pageCount.html} HTML pages, ${pageCount.documents} public documents, ${sitemapUrls.size} sitemap URLs, 0 former-brand matches.`);
