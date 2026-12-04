@@ -70,8 +70,9 @@ test('workbench desktop: boss bar + actions stay visible at mid/bottom sliders (
   try {
     const p = await (await b.newContext({ viewport: DESKTOP })).newPage();
     await p.goto(base + '/feel/boss-hp/');
-    await p.locator('#boss-demo').waitFor({ timeout: 20000 });
-    const sliders = await p.locator('[data-feel-slider]').all();
+    const bossSliders = p.locator('[data-boss-slider]');
+    await bossSliders.first().waitFor({ timeout: 20000 });
+    const sliders = await bossSliders.all();
     assert.ok(sliders.length >= 3, 'boss page has sliders');
     // scroll to the LAST slider (bottom of the layer list)
     await sliders[sliders.length - 1].scrollIntoViewIfNeeded();

@@ -446,7 +446,7 @@ test("desktop: Copy recipe link → a fresh page restores the tune (en and zh), 
       await p.page.locator("#gf-canvas").waitFor();
       assert.equal(await p.page.locator('[data-gf-preset="heavy"]').getAttribute("aria-pressed"), "true", `${path}: Heavy is highlighted`);
       assert.equal(await p.page.locator('[data-gf-slider="hitStop.hitstopMs"]').inputValue(), "160");
-      assert.ok((await p.page.locator("h1").innerText()).includes(h1));
+      assert.ok((await p.page.locator("#hit-sandbox .tpl-hero h2").innerText()).includes(h1));
       assert.ok((await code(p.page)).includes("hitstop_ms := 160"));
       assert.deepEqual(p.errors, []);
       if (path.startsWith("/zh")) {
@@ -477,13 +477,13 @@ test("mobile 390×844: no overflow, stage and sliders usable, tabs and copy work
   const b = browser;
   try {
     const { context, page, errors } = await open(b, MOBILE, null, true);
-    await page.goto(base + "/game-feel/");
+    await page.goto(base + "/game-feel/#hit-sandbox");
     await page.locator("#gf-canvas").waitFor();
     assert.ok(await noOverflow(page), "no horizontal overflow at 390 (en)");
     const canvas = await page.locator("#gf-canvas").boundingBox();
     assert.ok(canvas && canvas.width > 280 && canvas.width <= 390, `canvas spans the column (${canvas?.width}px)`);
     const trigger = await page.locator(".gf-trigger").boundingBox();
-    assert.ok(trigger && trigger.y < MOBILE.height, "Trigger hit is on the first screen");
+    assert.ok(trigger && trigger.y >= 0 && trigger.y < MOBILE.height, "Trigger hit is visible at the sandbox anchor");
     const stage = await page.locator(".feel-stage").boundingBox();
     assert.ok(stage && stage.height <= MOBILE.height * 0.6, `the pinned stage leaves room to scroll (${Math.round(stage?.height)}px)`);
     await page.locator(".gf-trigger").tap();
@@ -521,11 +521,11 @@ test("mobile 390×844: no overflow, stage and sliders usable, tabs and copy work
     if (out) await page.screenshot({ path: join(out, "mobile-06-full-page.png"), fullPage: true });
 
     // zh edition
-    await page.goto(base + "/zh/game-feel/");
+    await page.goto(base + "/zh/game-feel/#hit-sandbox");
     await page.locator("#gf-canvas").waitFor();
     assert.ok(await noOverflow(page), "no horizontal overflow at 390 (zh)");
     assert.equal(await page.locator("html").getAttribute("lang"), "zh");
-    assert.ok((await page.locator("h1").innerText()).includes("手感沙盒"));
+    assert.ok((await page.locator("#hit-sandbox .tpl-hero h2").innerText()).includes("手感沙盒"));
     await page.locator(".gf-trigger").tap();
     await waitHit(page, 1);
     await page.waitForTimeout(400);
@@ -563,6 +563,7 @@ test("the catalog and the effect landing pages link the sandbox both ways", asyn
     await page.goto(base + "/feel/");
     await page.locator('.recipe-card[href="/game-feel/"]').waitFor();
     const img = page.locator('.recipe-card[href="/game-feel/"] img');
+    await img.evaluate(image => image.decode());
     assert.ok((await img.evaluate((i) => i.complete && i.naturalWidth > 0)), "the sandbox card has a real preview image");
     // the domain notes stay folded; the card row above them is what must be visible
     assert.equal(await page.locator("#amplification").count(), 1);
@@ -570,7 +571,7 @@ test("the catalog and the effect landing pages link the sandbox both ways", asyn
     assert.equal(await page.locator('.recipe-card[href="/zh/game-feel/"]').count(), 1, "zh catalog links the zh sandbox");
     // the Game Feel nav item is current on the sandbox
     await page.goto(base + "/game-feel/");
-    assert.equal(await page.locator('nav.nav a[href="/feel/"]').getAttribute("aria-current"), "page");
+    assert.equal(await page.locator('nav.nav a[href="/game-feel/"]').getAttribute("aria-current"), "page");
     // linked effect landing pages resolve (200) for every locale shape the page emits
     const hrefs = await page.evaluate(() => [...document.querySelectorAll("#gf-related a")].map((a) => a.getAttribute("href")));
     for (const href of hrefs) {

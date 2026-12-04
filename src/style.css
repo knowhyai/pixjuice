@@ -1028,7 +1028,9 @@ footer {
 .head .mark { width:36px; height:36px; }
 .head .brand .brand-name { font-size:25px; }
 .head .brand .sub { font-size:12px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:240px; }
-.head .nav { flex-wrap:nowrap; align-items:center; gap:12px; }
+/* Keep the slot steady if the browser paints before the full header arrives. */
+.head .nav { flex: 1; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 12px; }
+.head .nav:not(:has(> .theme-toggle)) { visibility: hidden; }
 .head .nav > a,.head summary { white-space:nowrap; display:flex; align-items:center; min-height:40px; font-size:13.5px; }
 .head .nav .cur { color:var(--acc2); text-decoration:underline; text-underline-offset:7px; }
 .head .tools-menu { background:var(--panel); border-width:1px; box-shadow:0 12px 32px rgba(0, 0, 0, 0.45); }
@@ -1823,7 +1825,7 @@ button.site-action { cursor: pointer; }
 @media (max-width: 1023px) {
   :root { --head-h: 99px; }
   .head .head-in { display: grid; height: 98px; padding-block: 8px; gap: 2px; }
-  .head .nav { margin: 0; width: 100%; gap: 8px; flex-wrap: nowrap; }
+  .head .nav { margin: 0; width: 100%; gap: 8px; justify-content: flex-start; }
   .head .brand .brand-name { font-size: 22px; }
   .head .brand .sub { white-space: normal; max-width: none; }
   .head .lang { max-width: 98px; }

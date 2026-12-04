@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { mkdir, readdir, readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { setTimeout as delay } from "node:timers/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 
@@ -36,7 +38,11 @@ async function checkPage(page, route, lang, viewport, capture) {
         if (!entry.hadRecentInput) {
           window.r6Shifts.push({
             value: entry.value,
-            nodes: entry.sources.map(source => source.node?.className || source.node?.nodeName),
+            sources: entry.sources.map(source => ({
+              node: source.node?.className || source.node?.nodeName,
+              before: source.previousRect.toJSON(),
+              after: source.currentRect.toJSON(),
+            })),
           });
         }
       }
@@ -52,12 +58,14 @@ async function checkPage(page, route, lang, viewport, capture) {
     const rect = el => el.getBoundingClientRect();
     const nav = [...document.querySelectorAll(".nav-channels > a, .nav-channels summary, .head .cmdk-trigger, .head .lang, .head .theme-toggle")];
     const box = el => ({ x: rect(el).x, right: rect(el).right, center: rect(el).y + rect(el).height / 2 });
-    const overflow = document.documentElement.scrollWidth - innerWidth;
+    const contentWidth = document.documentElement.clientWidth;
+    const overflow = document.documentElement.scrollWidth - contentWidth;
     return {
       cls: window.r6Shifts.reduce((total, entry) => total + entry.value, 0),
       shifts: window.r6Shifts,
+      viewportWidth: innerWidth,
       overflow,
-      offenders: overflow > 0 ? [...document.querySelectorAll("body *")].filter(el => rect(el).right > innerWidth + 1).slice(0, 10).map(el => el.className) : [],
+      offenders: overflow > 0 ? [...document.querySelectorAll("body *")].filter(el => rect(el).right > contentWidth + 1).slice(0, 10).map(el => el.className) : [],
       nav: nav.filter(el => el.getClientRects().length).map(box),
       brand: box(document.querySelector(".head .brand")),
     };
@@ -74,6 +82,7 @@ async function checkPage(page, route, lang, viewport, capture) {
   } else {
     await expect(home).toBeHidden();
   }
+  expect.soft(layout.viewportWidth, "layout viewport matches the requested width").toBe(viewport.width);
   expect.soft(layout.overflow, JSON.stringify(layout.offenders)).toBe(0);
   expect.soft(layout.cls, JSON.stringify(layout.shifts)).toBe(0);
   expect.soft(errors.console).toEqual([]);
@@ -150,6 +159,48 @@ test("mobile drawer, FAQ and clipboard retain their interactions", async ({ page
   }
   const clipboard = await page.evaluate(() => navigator.clipboard.readText());
   expect(clipboard).toBe(await page.locator(".code-panel pre code").textContent());
+});
+
+test("the home navigation is stable when HTML arrives in chunks", async ({ page, baseURL }) => {
+  const html = await readFile("dist/index.html", "utf8");
+  const searchStart = html.indexOf('<button class="cmdk-trigger"');
+  expect(searchStart).toBeGreaterThan(0);
+  const server = createServer(async (request, response) => {
+    if (request.url === "/") {
+      response.setHeader("Content-Type", "text/html; charset=utf-8");
+      response.write(html.slice(0, searchStart));
+      await delay(800);
+      response.end(html.slice(searchStart));
+    } else {
+      const resource = await fetch(new URL(request.url, baseURL));
+      response.statusCode = resource.status;
+      response.setHeader("Content-Type", resource.headers.get("content-type") ?? "application/octet-stream");
+      response.end(Buffer.from(await resource.arrayBuffer()));
+    }
+  });
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const address = `http://127.0.0.1:${server.address().port}`;
+    await page.setViewportSize(viewports[0]);
+    await page.addInitScript(() => {
+      window.partialLoadCLS = 0;
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.partialLoadCLS += entry.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto(address);
+    await expect(page.locator("#site-channels > a").first()).toBeVisible();
+    await page.waitForTimeout(300);
+    const result = await page.evaluate(() => ({
+      cls: window.partialLoadCLS,
+      firstPaint: performance.getEntriesByName("first-contentful-paint")[0]?.startTime,
+      responseEnd: performance.getEntriesByType("navigation")[0].responseEnd,
+    }));
+    expect(result.firstPaint, "the browser painted the incomplete response").toBeLessThan(result.responseEnd);
+    expect(result.cls).toBe(0);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
 });
 
 test("all generated public HTML routes and redirects respond over HTTP", async ({ baseURL }) => {
