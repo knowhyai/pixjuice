@@ -577,3 +577,7 @@ a.fa-file:hover {
 @media (max-width: 700px) {
   [data-chest-detail] > .fa-chest-poster { width: 100%; }
 }
+@media (max-width: 420px) {
+  /* Leave room for the wrapped labels in the lazy-loaded remesh controls. */
+  [data-chest-detail] .fa-model-wrap { min-height: 640px; }
+}
