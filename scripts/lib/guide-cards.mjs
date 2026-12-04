@@ -13,37 +13,36 @@ function sentences(paragraph, lang, splitClauses) {
   });
   return [...new Intl.Segmenter(lang, { granularity: "sentence" }).segment(protectedText)]
     .flatMap(({ segment }) => {
-      if (!splitClauses) return [segment];
-      return segment.split(/(?<=[；;])(?=\s*[^\s]|$)|(?<= — )|(?<=。(?!$))/u);
+      // A dash joins two halves of one thought, so it never ends a bullet there. A semicolon
+      // between clauses does, and the bullet marker takes its place.
+      if (!splitClauses) return [{ text: segment, clause: false }];
+      const pieces = segment.split(/(?<=[；;])(?=\s*[^\s]|$)|(?<=。(?!$))/u);
+      return pieces.map((piece, index) => ({
+        text: piece.replace(/[；;]\s*$/, ""),
+        clause: index === 0 && pieces.length > 1 && /[；;]\s*$/.test(piece),
+      }));
     })
-    .map(segment => segment.replace(/\uE000(\d+)\uE001/g, (_, index) => tokens[index]));
+    .map(piece => ({ ...piece, text: piece.text.replace(/\uE000(\d+)\uE001/g, (_, index) => tokens[index]) }));
 }
 
-function emphasis(content, lang) {
-  if (/^\s*<(?:b|strong)\b/.test(content)) return content.replace(/^<b>(.*?)<\/b>/, "<strong>$1</strong>");
-  const prefix = content.split("<", 1)[0];
-  const safePrefix = prefix.replace(entity, token => " ".repeat(token.length));
-  const words = [...new Intl.Segmenter(lang, { granularity: "word" }).segment(safePrefix)]
-    .filter(({ isWordLike }) => isWordLike);
-  if (!words.length) {
-    const firstInline = content.match(/^<(a|code|em)\b[^>]*>[\s\S]*?<\/\1>/)?.[0];
-    return firstInline ? `<strong>${firstInline}</strong>${content.slice(firstInline.length)}` : content;
-  }
-  const leadWords = ["en", "es"].includes(lang) ? 2 : 1;
-  const unfinished = /^(the|a|an|in|on|with|for|de|a|un|la|el|en)$/i;
-  let lastIndex = Math.min(leadWords - 1, words.length - 1);
-  while (lastIndex < words.length - 1 && unfinished.test(words[lastIndex].segment)) lastIndex++;
-  const last = words[lastIndex];
-  const end = last.index + last.segment.length;
-  return `<strong>${content.slice(0, end)}</strong>${content.slice(end)}`;
+// A bullet carries a bold lead only when the writer labelled it: a leading
+// <b>/<strong> in the source or a label the caller passed. Ordinary sentences stay
+// plain, so no function word is emphasized merely for starting a bullet.
+function emphasis(content) {
+  const strong = content.replace(/<b>([\s\S]*?)<\/b>/g, "<strong>$1</strong>");
+  const lead = /^\s*<strong>([^<]+)<\/strong>(?:\s*[:：]\s*|\s+)([\s\S]*)$/.exec(strong);
+  if (!lead || !lead[2].trim() || /^[—–]/.test(lead[2])) return strong;
+  return `<strong>${lead[1]}</strong> <span class="guide-point">${lead[2]}</span>`;
 }
 
 // The original sentence order and inline links are retained. A compact first
 // sentence can stand on its own; the remaining sentences stay in reading order.
 export function guideChunks(paragraphs, lang, { intro, labels = [], splitClauses = false } = {}) {
-  const parts = paragraphs.flatMap(paragraph => sentences(paragraph + " ", lang, splitClauses)).filter(part => part.trim());
+  const chunks = paragraphs.flatMap(paragraph => sentences(paragraph + " ", lang, splitClauses)).filter(part => part.text.trim());
+  const parts = chunks.map(part => part.text);
   const summaryLimit = ["zh", "ja"].includes(lang) ? 44 : 96;
-  const hasLead = intro === undefined && parts.length > 2 && visible(parts[0]).trim().length <= summaryLimit;
+  // a clause that a semicolon cut loose is one item of a list, not a sentence that stands on its own
+  const hasLead = intro === undefined && !chunks[0]?.clause && parts.length > 2 && visible(parts[0]).trim().length <= summaryLimit;
   const lead = intro ?? (hasLead ? parts.shift().trim() : "");
   const groups = [];
   // Keep neighboring sentences together and distribute the text across up to
@@ -62,7 +61,7 @@ export function guideChunks(paragraphs, lang, { intro, labels = [], splitClauses
     intro: lead,
     points: groups.map((group, index) => {
       const content = group.trim();
-      return labels[index] ? `<strong>${escapeHtml(labels[index])}</strong> <span class="guide-point">${content}</span>` : emphasis(content, lang);
+      return labels[index] ? `<strong>${escapeHtml(labels[index])}</strong> <span class="guide-point">${content}</span>` : emphasis(content);
     }),
   };
 }

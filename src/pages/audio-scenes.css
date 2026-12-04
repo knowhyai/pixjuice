@@ -70,26 +70,38 @@
   font-size: 13px;
 }
 
-.audio-scene { margin-top: 20px; }
-.audio-scene h2 { margin: 0 0 10px; font-size: 20px; }
+.audio-scene { margin-top: 24px; }
+.audio-scene h2 { margin: 0 0 12px; font-size: 20px; }
 
 .audio-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
 .audio-card {
-  flex: 1 0 min(100%, 290px);
+  grid-column: span 3;
   min-width: 0;
-  padding: 16px;
+  padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   background: var(--panel);
   overflow-wrap: anywhere;
+}
+
+/* Every scene keeps a steady rhythm: three across, a pair splits the row, four go two by
+   two and seven go three then two and two — no card is ever left stretched across a row. */
+@media (min-width: 981px) {
+  .audio-card { grid-column: span 2; }
+  .audio-grid:has(> :nth-child(2):last-child) > *,
+  .audio-grid:has(> :nth-child(4):last-child) > *,
+  .audio-grid:has(> :nth-child(7):last-child) > :nth-child(n + 4) { grid-column: span 3; }
+}
+@media (max-width: 620px) {
+  .audio-card { grid-column: 1 / -1; }
 }
 
 .audio-card:is([data-state="loading"], [data-state="playing"]) { border-color: var(--acc2); }

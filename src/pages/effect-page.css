@@ -127,8 +127,10 @@
 .fxp-related { margin-top: 30px; }
 .fxp-license p { font-size: 15px; max-width: 90ch; }
 .fxp-sheet-notes { max-width: 90ch; }
-.fxp-engines { margin-top: 14px; }
-.fxp-engines .code-panel pre { font-size: .8125rem; padding: 12px; }
+.fxp-engines { margin-top: 18px; }
+.fxp-engines > .code-panel { margin-top: 18px; }
+.fxp-engines .code-panel-bar { padding: 8px 10px; }
+.fxp-engines .code-panel pre { padding: clamp(16px, 2.2vw, 24px) clamp(16px, 2.4vw, 26px); font-size: .875rem; }
 .fxp-license p a { font-weight: 600; }
 
 .fxp-grid {

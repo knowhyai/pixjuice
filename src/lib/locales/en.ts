@@ -306,10 +306,6 @@ Effects:
   },
   foot: {
     credit: `Effects from pixelfx by Patch and Hugo Duprez, MIT License.`,
-    home2: `<a href="/credits/">credits &amp; licenses</a> · made for indie game devs`,
-    credits2: `<a href="/credits/">credits &amp; licenses</a>`,
-    catalog: `<a href="/">catalog</a>`,
-    templates: "<a href=\"/templates/\">game templates</a> · <a href=\"/free-assets/\">free assets</a> · part of the PixelArtVFX free library for indie devs · <a href=\"/free-resources/\">More free game assets</a> · <a href=\"/free-icons/\">Icon directory</a>",
   },
   cat: {
     moves: "Moves",

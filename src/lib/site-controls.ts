@@ -6,11 +6,14 @@ export function mountSiteControls(header: HTMLElement, changeLocale: (next: stri
   initAnalytics();
   for (const button of document.querySelectorAll<HTMLButtonElement>(".code-panel [data-copy-code]")) {
     const panel = button.closest(".code-panel")!;
-    const code = panel.querySelector("code")!;
+    // resolved per click: a tabbed panel copies whichever snippet is on screen
+    const shownCode = () =>
+      panel.querySelector<HTMLElement>('[role="tabpanel"]:not([data-off]) code') ?? panel.querySelector<HTMLElement>("code")!;
     const status = panel.querySelector<HTMLElement>(".code-panel-status")!;
     let resetTimer = 0;
     button.addEventListener("click", async () => {
       clearTimeout(resetTimer);
+      const code = shownCode();
       const result = await copyText(code.textContent ?? "", code);
       button.toggleAttribute("data-copy-success", result !== "manual");
       status.textContent = (result === "manual" ? button.dataset.manual : button.dataset.copied) ?? "";

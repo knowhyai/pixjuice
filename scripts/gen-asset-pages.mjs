@@ -104,12 +104,7 @@ const crumbBlock = `  <section class="tpl-hero" style="padding-bottom:0">
             <a href="/free-resources/" data-i18n="fr.h1">More free game assets</a> / <span id="fa-crumb">asset</span></p>
   </section>`;
 
-const footer = `  <footer>
-    <div class="foot-in">
-      <span data-i18n-html="foot.templates"><a href="/templates/">game templates</a> · <a href="/free-assets/">free assets</a> · part of the PixelArtVFX free library for indie devs</span>
-      <span data-i18n-html="foot.home2"><a href="/credits/">credits &amp; licenses</a> · made for indie game devs</span>
-    </div>
-  </footer>`;
+const footer = `  <footer></footer>`;
 
 const manifest = JSON.parse(await readFile(MANIFEST, "utf8"));
 let n = 0;

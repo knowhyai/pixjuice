@@ -1,5 +1,5 @@
 import { guideChunks, renderGuideBento, renderFaqItems } from "./guide-cards.mjs";
-import { codeCopy, renderCodePanel } from "./code-panel.mjs";
+import { codeCopy, renderEngineTabs } from "./code-panel.mjs";
 import { AD_BOOTSTRAP } from "./site-head.mjs";
 // Effect landing pages — /effects/<slug>/ (English) and /zh/effects/<slug>/ (简体中文), one per effect.
 // A single static HTML file per effect and language, built from the effect's real metadata
@@ -271,20 +271,13 @@ export function buildModel(entry, lang, ctx) {
     typeLoop, typeOnce, frameWord: tr("fxp.frameWord"),
     entryName: (x) => ctx.fxName(x),
     header: ctx.siteHeader(lang, landingPath(entry.id, "en")),
-    footer: renderFooter(lang, ctx.t, ctx.siteFooter?.(lang)),
+    footer: renderFooter(ctx.siteFooter?.(lang)),
   };
 }
 
-/** The site footer: the pixelfx credit, the credits link and the localized site block. */
-export function renderFooter(lang, t, siteFooter = "") {
-  const p = lang === "en" ? "" : `/${lang}`;
-  // the dictionary's rich strings hold root-relative links; prefix them for non-English pages
-  const rich = (key) => String(t(key)).trim().replaceAll('href="/', `href="${p}/`);
+/** The one footer every page shares: the localized site block, which ends with the pixelfx credit. */
+export function renderFooter(siteFooter = "") {
   return `  <footer>
-    <div class="foot-in">
-      <span>${rich("foot.credit")}</span>
-      <span>${rich("foot.home2")}</span>
-    </div>
     ${siteFooter}
   </footer>`;
 }
@@ -439,8 +432,8 @@ ${m.specs.map(([k, val]) => `            <div><dt>${esc(k)}</dt><dd>${esc(val)}<
 ${renderGuideBento([m.engine.godot, m.engine.phaser, m.engine.unity].map((engine, index) => ({
   title: esc(engine.title),
   ...guideChunks([engine.text, engine.note].filter(Boolean), m.lang, { intro: "", labels: enginePointLabels[m.lang][index] }),
-  extra: renderCodePanel(engine, m.codeCopy),
 })))}
+${renderEngineTabs(["godot", "phaser", "unity"].map(id => ({ id, ...m.engine[id] })), m.codeCopy, m.engine.title)}
       </div>
     </section>
 

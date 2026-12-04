@@ -306,10 +306,6 @@ LICENSE.txt는 pixelfx의 MIT 라이선스(Copyright (c) 2026 Patch, Hugo Duprez
   },
   foot: {
     credit: `이펙트는 Patch와 Hugo Duprez의 pixelfx(MIT 라이선스)에서 제공됩니다.`,
-    home2: `<a href="/credits/">크레딧 및 라이선스</a> · 인디 게임 개발자를 위해`,
-    credits2: `<a href="/credits/">크레딧 및 라이선스</a>`,
-    catalog: `<a href="/">카탈로그</a>`,
-    templates: "<a href=\"/templates/\">게임 템플릿</a> · <a href=\"/free-assets/\">무료 에셋</a> · 인디 개발자를 위한 PixelArtVFX 무료 라이브러리 · <a href=\"/free-resources/\">더 많은 무료 게임 에셋</a> · <a href=\"/free-icons/\">아이콘 목록</a>",
   },
   cat: {
     moves: "기술",
