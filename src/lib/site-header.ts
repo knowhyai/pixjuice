@@ -63,6 +63,7 @@ export function renderSiteHeader(
   const disclosure = (id: string, key: string, current: boolean, content: string) =>
     `<details class="tools" data-channel="${id}"><summary${current ? ' class="cur" aria-current="true"' : ""}>${label(key)}</summary><div class="tools-menu">${content}</div></details>`;
   const channels = [
+    link("/", label("nav.home"), path === "/"),
     disclosure("effects", "nav.effects", effects || [...effectLinks, ...guides].some(([href]) => path === href),
       `<div class="tools-group">${links(effectLinks)}</div><div class="tools-group"><b>${label("nav.engines")}</b>${links(guides)}</div>`),
     disclosure("assets", "nav.assets", path.startsWith("/free-assets/") || ASSET_PATHS.includes(path), links(assets)),

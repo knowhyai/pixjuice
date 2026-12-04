@@ -1,10 +1,10 @@
-.catalog-page { width: min(1120px, calc(100% - 32px)); margin-inline: auto; padding: 30px 0 48px; }
+.catalog-page { width: var(--site-content); margin-inline: auto; padding: 30px 0 48px; }
 .catalog-page h1 { margin: 0 0 8px; font-size: clamp(1.85rem, 3.5vw, 3rem); line-height: 1.1; }
 .catalog-intro { max-width: 70ch; margin: 0 0 20px; color: var(--dim); line-height: 1.55; }
 .catalog-section + .catalog-section { margin-top: 24px; }
 .catalog-section > h2 { margin: 0 0 12px; font-size: 1.2rem; }
-.catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.catalog-card { display: flex; flex-direction: column; min-width: 0; overflow: clip; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); text-decoration: none; }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.catalog-card { display: flex; flex-direction: column; min-width: 0; overflow: clip; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--panel); color: var(--text); text-decoration: none; }
 a.catalog-card:hover, .catalog-card:focus-within { border-color: var(--acc2); text-decoration: none; }
 .catalog-media { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #141426; overflow: hidden; border-bottom: 1px solid var(--line); }
 .catalog-media img { width: 100%; height: 100%; display: block; object-fit: cover; }
@@ -20,6 +20,9 @@ a.catalog-card:hover, .catalog-card:focus-within { border-color: var(--acc2); te
 .catalog-cta { color: var(--acc2); font-size: .82rem; font-weight: 650; margin-top: 4px; }
 .catalog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; }
 .catalog-actions a[download] { color: var(--dim); }
+.catalog-actions .site-action { font-size: .82rem; }
+.catalog-body > .catalog-cta { margin-top: auto; padding-top: 4px; }
+.catalog-body > .catalog-actions { margin-top: auto; }
 .catalog-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .catalog-filters [aria-pressed="true"] { border-color: var(--acc2); color: var(--acc2); }
 .catalog-card[hidden], .catalog-filters[hidden] { display: none; }
@@ -27,8 +30,25 @@ a.catalog-card:hover, .catalog-card:focus-within { border-color: var(--acc2); te
 .gf-catalog .catalog-body { padding-block: 8px; }
 .gf-catalog .catalog-body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
 #hit-sandbox { scroll-margin-top: calc(var(--head-h, 84px) + 14px); }
-@media (max-width: 850px) {
-  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Keep a full last row without hiding entries in catalogs of varying sizes. */
+@media (min-width: 851px) {
+  .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .catalog-grid:has(> :is(:nth-child(3n + 1 of .catalog-card:not([hidden])), :nth-child(3n + 2 of .catalog-card:not([hidden]))):nth-last-child(1 of .catalog-card:not([hidden]))) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .catalog-grid:where(:has(> :is(:nth-child(3n + 1 of .catalog-card:not([hidden])), :nth-child(3n + 2 of .catalog-card:not([hidden]))):nth-last-child(1 of .catalog-card:not([hidden])))) > .catalog-card {
+    grid-column: span 2;
+  }
+  .catalog-grid:where(:has(> :nth-child(3n + 1 of .catalog-card:not([hidden])):nth-last-child(1 of .catalog-card:not([hidden])))) > :nth-last-child(-n + 4 of .catalog-card:not([hidden])),
+  .catalog-grid:where(:has(> :nth-child(3n + 2 of .catalog-card:not([hidden])):nth-last-child(1 of .catalog-card:not([hidden])))) > :nth-last-child(-n + 2 of .catalog-card:not([hidden])) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 531px) {
+  .catalog-grid > :nth-child(1 of .catalog-card:not([hidden])):nth-last-child(1 of .catalog-card:not([hidden])) { grid-column: 1 / -1; }
+}
+@media (531px <= width <= 850px) {
+  .catalog-grid > :nth-child(odd of .catalog-card:not([hidden])):nth-last-child(1 of .catalog-card:not([hidden])) { grid-column: 1 / -1; }
 }
 @media (max-width: 530px) {
   .catalog-grid { grid-template-columns: minmax(0, 1fr); }

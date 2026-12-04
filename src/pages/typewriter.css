@@ -1,4 +1,4 @@
-.typewriter-lab { max-width: 1120px; margin: 0 auto; padding: 24px 18px 34px; }
+.typewriter-lab { max-width: var(--site-width); margin: 0 auto; padding-block: 24px 34px; padding-inline: var(--site-left) var(--site-right); }
 .typewriter-lab h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.12; }
 .typewriter-lab h2 { margin: 0; font-size: 1.05rem; }
 .typewriter-lab h3 { margin: 0 0 8px; font-size: .875rem; }
@@ -31,7 +31,7 @@
   background: var(--acc);
   vertical-align: -.12em;
 }
-.tw-count { margin: 5px 0 0; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.tw-count { min-block-size: 1lh; margin: 5px 0 0; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .typewriter-lab :is(button, select, textarea, input[type="url"]) {
   color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 7px;
   font: inherit; padding: 6px 10px; min-height: 36px;
@@ -61,6 +61,6 @@
 .tw-limits p { margin: 0 0 4px; }
 .tw-limits a + a { margin-inline-start: 10px; }
 @media (max-width: 760px) {
-  .typewriter-lab { padding: 16px 12px 24px; }
+  .typewriter-lab { padding-block: 16px 24px; }
   .tw-workspace { grid-template-columns: minmax(0, 1fr); }
 }

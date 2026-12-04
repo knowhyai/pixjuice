@@ -3,9 +3,9 @@
 
 /* ---- hero / breadcrumbs ---- */
 .tpl-hero {
-  max-width: 1180px;
+  max-width: var(--site-width);
   margin: 0 auto;
-  padding: 26px 20px 8px;
+  padding: 26px var(--site-right) 8px var(--site-left);
 }
 .tpl-crumbs {
   font-size: 13px;
@@ -53,9 +53,10 @@
 
 /* ---- sections ---- */
 .tpl-sec {
-  max-width: 1180px;
+  max-width: var(--site-width);
   margin: 0 auto;
-  padding: 18px 20px 26px;
+  padding-block: 18px 26px;
+  padding-inline: var(--site-left) var(--site-right);
 }
 .tpl-sec > h2 {
   margin: 10px 0 14px;
@@ -143,9 +144,9 @@ a.tpl-card:hover {
 
 /* ---- code section ---- */
 .code-sec {
-  max-width: 1180px;
+  max-width: var(--site-width);
   margin: 0 auto;
-  padding: 10px 20px 34px;
+  padding: 10px var(--site-right) 34px var(--site-left);
 }
 .code-sec > h2 {
   margin: 6px 0 4px;
@@ -344,9 +345,9 @@ a.fa-card:hover {
 
 /* ---- asset detail ---- */
 .fa-detail {
-  max-width: 1080px;
+  max-width: var(--site-width);
   margin: 0 auto;
-  padding: 10px 20px 40px;
+  padding: 10px var(--site-right) 40px var(--site-left);
 }
 .fa-detail-grid {
   display: grid;
@@ -458,7 +459,8 @@ a.fa-file:hover {
 .tpl-hero .lede { max-width:86ch; line-height:1.75; }
 .tpl-crumbs { font-size:11px;letter-spacing:.08em;text-transform:uppercase; }
 .tpl-hero .tpl-badges { margin-top:20px; }
-.tpl-sec:has(#app) { padding-top:8px; }
+.tpl-sec:has(#app) { padding-top: 8px; }
+#app:empty { min-height: calc(100svh - var(--head-h)); }
 .tpl-sec:has(#app) > .body { font-size:12px; }
 .tpl-hero-actions { display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap; }
 .tpl-hero-actions a { display:inline-flex;align-items:center;padding:10px 18px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:650;color:var(--text);background:var(--panel); }
@@ -479,11 +481,11 @@ a.fa-file:hover {
 .fa-category:hover { border-color:var(--acc2); }
 .fa-search { width:min(100%,420px);padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:13px;margin-bottom:20px; }
 .fa-tags a { font-style:normal;font-size:10px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;color:var(--dim);background:var(--panel2); }
-.tpl-faq { max-width:1180px;padding:20px;margin:0 auto 32px; }
+.tpl-faq { width: var(--site-content); margin: 32px auto; }
 .tpl-faq h2 { font-size:20px; }
-.tpl-faq details { padding:16px 0;border-bottom:1px solid var(--line); }
-.tpl-faq summary { cursor:pointer;font-weight:600;font-size:14px; }
-.tpl-faq p { max-width:85ch;color:var(--dim);font-size:14px; }
+.tpl-faq details { margin-top: 8px; padding: 12px 15px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--panel); }
+.tpl-faq summary { cursor: pointer; font-weight: 650; font-size: .9375rem; }
+.tpl-faq p { max-width: 85ch; margin: 8px 0 0; color: var(--dim); font-size: .9375rem; }
 @media(max-width:600px) { .fa-categories {grid-template-columns:1fr;} .fa-category {padding:16px;} .tpl-hero {padding-top:24px;} }
 
 .fa-variant-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.fa-variant-options label{display:flex;flex-direction:column;gap:8px;color:#aaa99b;font-size:12px}.fa-variant-options select{width:100%;padding:12px 8px;background:#20241f;border:1px solid #555747;color:#e5e0cf;border-radius:3px;font:inherit}.fa-model-wrap{background:radial-gradient(ellipse at 50% 35%,#30362e,#111612 75%);border:1px solid #555747;border-radius:4px;overflow:hidden}.fa-model{display:block;width:100%;height:360px;touch-action:none}.fa-remesh{padding:18px;border-top:1px solid #555747;background:#161c17;color:#e5e0cf}.fa-remesh h3{margin:0 0 14px;font-size:16px}.fa-levels{display:flex;gap:8px}.fa-levels button{background:#262d25;border-color:#555747}.fa-levels button.on{background:#aaa078;color:#121610}.fa-remesh p{font-size:13px;line-height:1.65}.fa-remesh .cap{color:#aaa99b;font-size:12px}.fa-remesh .tpl-btn-accent{background:#aaa078;color:#121610}.fa-preview .fa-sprite-strip{margin-top:18px}.fa-detail-grid .fa-info{min-width:0}

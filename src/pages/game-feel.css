@@ -143,22 +143,14 @@
   max-height: 440px;
 }
 
-/* the legacy-copy textarea: focused but never on screen */
-.gf-copy-fallback {
-  position: fixed;
-  top: 0;
-  left: -9999px;
-  opacity: 0;
-}
-
 /* ---- guide, ranges table, related cards ---- */
 
 .gf-guide,
 .gf-ranges,
 .gf-related {
-  max-width: 1180px;
+  width: var(--site-content);
   margin: 0 auto;
-  padding: 14px 20px 30px;
+  padding-block: 14px 30px;
 }
 
 .gf-guide h2,
@@ -274,12 +266,6 @@
 }
 
 @media (max-width: 620px) {
-  .gf-guide,
-  .gf-ranges,
-  .gf-related {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
   .gf-fx-grid,
   .gf-lab-grid {
     grid-template-columns: minmax(0, 1fr);

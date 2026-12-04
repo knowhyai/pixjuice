@@ -63,6 +63,7 @@
 }
 
 .jump-result {
+  min-block-size: 1lh;
   margin: 0;
   color: var(--acc2);
   font-weight: 700;

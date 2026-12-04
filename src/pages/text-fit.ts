@@ -26,10 +26,7 @@ editor.value = initial.text;
 editor.lang = textLang;
 
 const samples = SAMPLES.map((sample) => {
-  const button = document.createElement("button");
-  button.className = "btn";
-  button.type = "button";
-  sampleBar.append(button);
+  const button = sampleBar.querySelector<HTMLButtonElement>(`[data-sample="${sample.id}"]`)!;
   button.addEventListener("click", () => {
     editor.value = sample.text;
     sampleId = sample.id;
@@ -39,6 +36,8 @@ const samples = SAMPLES.map((sample) => {
   });
   return { sample, button };
 });
+
+sampleBar.inert = false;
 
 const sliders = BOX_FIELDS.map((field) => {
   const settings = CONTROLS[field];

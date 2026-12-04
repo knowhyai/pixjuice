@@ -70,9 +70,9 @@
       <p><a class="btn primary" href="/effects/" data-i18n="ed.backBtn">Back to the catalog</a></p>
     </div>
 
-    <div class="ed-grid" id="ed-grid">
+    <div class="ed-grid" id="ed-grid" aria-busy="true">
       <div class="stagebox">
-        <div class="stagewrap"><canvas id="stage" aria-label="Live effect preview" data-i18n-aria="ed.stageAria"></canvas></div>
+        <div class="stagewrap"><p class="editor-loading" role="status" data-i18n="r3.loadingEffect">Loading the effect…</p><canvas id="stage" aria-label="Live effect preview" data-i18n-aria="ed.stageAria"></canvas></div>
         <div class="transport">
           <button class="btn" id="play" type="button" aria-pressed="true" data-i18n="ed.pause">⏸ pause</button>
           <button class="btn" id="replay-btn" type="button" title="Play from the start" data-i18n="ed.replay" data-i18n-title="ed.replayTitle">↺ replay</button>

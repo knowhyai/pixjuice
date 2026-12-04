@@ -57,7 +57,11 @@
             <option value="buffer" data-copy="buffer">Buffer until the switchable window</option>
           </select>
         </label>
-        <div id="swap-main-fields" class="swap-fields"></div>
+        <div id="swap-main-fields" class="swap-fields">
+          <label class="swap-field"><span id="swap-label-holsterMs" data-copy="holsterMs">Holster time</span><output aria-live="off"></output><input type="range" id="swap-holsterMs" step="1" aria-labelledby="swap-label-holsterMs"></label>
+          <label class="swap-field"><span id="swap-label-drawMs" data-copy="drawMs">Draw time</span><output aria-live="off"></output><input type="range" id="swap-drawMs" step="1" aria-labelledby="swap-label-drawMs"></label>
+          <label class="swap-field"><span id="swap-label-bufferTtlMs" data-copy="bufferTtlMs">Buffer time to live</span><output aria-live="off"></output><input type="range" id="swap-bufferTtlMs" step="1" aria-labelledby="swap-label-bufferTtlMs"></label>
+        </div>
         <div class="swap-actions">
           <button id="lab-reset" class="btn" type="button" data-copy="reset">Reset</button>
           <button id="swap-export" class="btn" type="button" data-copy="download">Download JSON</button>

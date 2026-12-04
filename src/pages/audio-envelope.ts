@@ -52,36 +52,16 @@ preset.value = "starter";
 type SliderKey = keyof typeof LIMITS | "endFrequency";
 const sliders = new Map<SliderKey, { input: HTMLInputElement; output: HTMLOutputElement; unit: string }>();
 
-function addSlider(parent: string, key: SliderKey, unit: string): void {
+for (const key of [...Object.keys(LIMITS) as (keyof typeof LIMITS)[], "endFrequency"] as const) {
   const [min, max, step] = LIMITS[key === "endFrequency" ? "frequency" : key];
-  const row = document.createElement("div");
-  row.className = "envelope-slider";
-  const label = document.createElement("label");
-  label.dataset.envelope = key;
-  const input = document.createElement("input");
-  input.id = `lab-${key}`;
-  input.type = "range";
+  const input = byId<HTMLInputElement>(`lab-${key}`);
+  const output = document.querySelector<HTMLOutputElement>(`output[for="${input.id}"]`)!;
   input.min = String(min);
   input.max = String(max);
   input.step = String(step);
-  label.htmlFor = input.id;
-  const output = document.createElement("output");
-  output.htmlFor.add(input.id);
-  output.setAttribute("aria-hidden", "true");
-  row.append(label, output, input);
-  byId(parent).append(row);
-  sliders.set(key, { input, output, unit });
+  sliders.set(key, { input, output, unit: input.dataset.unit! });
   input.addEventListener("input", () => edit({ [key]: input.valueAsNumber }));
 }
-
-addSlider("lab-adsr", "attack", "ms");
-addSlider("lab-adsr", "decay", "ms");
-addSlider("lab-adsr", "sustainLevel", "%");
-addSlider("lab-adsr", "sustainTime", "ms");
-addSlider("lab-adsr", "release", "ms");
-addSlider("lab-pitch", "frequency", "Hz");
-addSlider("lab-end", "endFrequency", "Hz");
-addSlider("lab-gain", "gain", "%");
 
 function drawEnvelope(): void {
   const ctx = canvas.getContext("2d");

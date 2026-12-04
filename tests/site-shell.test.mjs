@@ -12,8 +12,8 @@ import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import { assetGuidePaths } from "../scripts/lib/asset-guides.mjs";
 import { checkAssetPages } from "../scripts/lib/check-asset-pages.mjs";
-import { prefixLocalizedHrefs } from "../scripts/lib/site-copy.mjs";
-import { guidePaths, guideEffectIds, tutorialPaths } from "../scripts/lib/r3-guides.mjs";
+import { escapeHtml, prefixLocalizedHrefs } from "../scripts/lib/site-copy.mjs";
+import { guidePaths, guideEffectIds, loadGuides, tutorialPaths } from "../scripts/lib/r3-guides.mjs";
 import { effects } from "pixelfx/fx/index";
 import { categories } from "pixelfx/fx/categories";
 
@@ -93,9 +93,13 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   for (const lang of langs) {
     await checkAssetPages(outDir, lang, sitemapUrls, llms);
     const prefix = lang === "en" ? "" : lang;
+    const homeLabel = { en: "Home", zh: "首页", ja: "ホーム", ko: "홈", es: "Inicio" }[lang];
+    const homeHref = prefix ? `/${prefix}/` : "/";
+    const guides = await loadGuides(lang);
     // Verify homepage unique H1, SoftwareApplication + FAQPage JSON-LD, zero pages.dev
     const homeHtml = fs.readFileSync(join(outDir, prefix, "index.html"), "utf8");
     assert.ok(!homeHtml.includes("pages.dev"), `home ${lang} must not contain pages.dev`);
+    assert.ok(homeHtml.includes(`id="site-channels"><a href="${homeHref}" aria-current="page" class="cur">${homeLabel}</a>`));
     assert.equal((homeHtml.match(/<h1\b/gi) || []).length, 1, `home ${lang} must have exactly one h1`);
     const [, homeJson] = homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     const homeSchema = JSON.parse(homeJson);
@@ -148,6 +152,16 @@ test("localized pages have accurate license metadata, canonical links, and sitem
       assert.ok(llms.includes(`](${url})`));
       assert.equal(schema.find(node => node["@type"] === "BreadcrumbList").itemListElement[2].item, url);
       assert.deepEqual([...html.matchAll(/data-guide-effect="([^"]+)"/g)].map(([, id]) => id), guideEffectIds(path, effects));
+      assert.ok(html.includes(`id="site-channels"><a href="${homeHref}">${homeLabel}</a>`));
+      assert.equal([...html.matchAll(/data-guide-effect=/g)].length, 6);
+      assert.equal([...html.matchAll(/class="site-action site-action-primary" href=/g)].length, 6);
+      assert.equal([...html.matchAll(/class="vfx-step-number"/g)].length, 3);
+      assert.equal([...html.matchAll(/data-copy-code/g)].length, path.includes("explosion") ? 0 : 1);
+      for (const { title, paragraphs } of guides.get(path).sections) {
+        assert.ok(html.includes(`<h3>${escapeHtml(title)}</h3>`), `${lang}/${path} retains ${title}`);
+        for (const paragraph of paragraphs) assert.ok(html.includes(`<p>${escapeHtml(paragraph)}</p>`));
+      }
+      assert.deepEqual(faq.mainEntity.map(({name, acceptedAnswer}) => [name, acceptedAnswer.text]), guides.get(path).faq);
     }
 
     // Verify credits keeps /licenses/*.txt|.md unprefixed in non-English locales
@@ -371,7 +385,7 @@ test("shell: editor locale follows its URL and returns to the same library and c
   }
 });
 
-test("shell: five localized channels share the brand link and keep Credits in the footer", async () => {
+test("shell: six localized channels share the brand link and keep Credits in the footer", async () => {
   for (const locale of ["en", "zh", "ja", "ko", "es"]) {
     const dict = await loadTs(`./src/lib/locales/${locale}.ts`);
     const root = locale === "en" ? "/" : `/${locale}/`;
@@ -381,13 +395,13 @@ test("shell: five localized channels share the brand link and keep Credits in th
     assert.doesNotMatch(home.html, /href="[^"]*\/credits\//);
     const nav = home.html.split('id="site-channels">')[1].split('<button class="cmdk-trigger"')[0];
     const channels = [...nav.matchAll(/data-channel="([^"]+)"|<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
-      .filter(([, id, href]) => id || [`${root}game-feel/`, `${root}templates/`].includes(href))
-      .map(([, id, href]) => id || href.slice(root.length, -1));
-    assert.deepEqual(channels, ["effects", "assets", "game-feel", "templates", "tools"]);
+      .filter(([, id, href]) => id || [root, `${root}game-feel/`, `${root}templates/`].includes(href))
+      .map(([, id, href]) => id || (href === root ? "home" : href.slice(root.length, -1)));
+    assert.deepEqual(channels, ["home", "effects", "assets", "game-feel", "templates", "tools"]);
     for (const path of ["effects/", "editor/", "vfx-generator/", "free-assets/", "free-assets/props/", "free-assets/sounds/", "free-assets/icons/"]) {
       assert.ok(nav.includes(`href="${root}${path}"`), path);
     }
-    home.assertCurrent(null);
+    home.assertCurrent(root);
     assert.ok(footerMod.renderSiteFooter(locale, key => key).includes(`href="${root}credits/"`));
     mountHeader(root + "effects/", "#fire", locale, dict).assertCurrent(root + "effects/");
   }
@@ -400,7 +414,7 @@ test("shell: Home section anchors and library categories preserve channel select
   for (const event of ["hashchange", "popstate"]) {
     for (const hash of ["", "#", "#recipes", "#live", "#layers", "#effects-other", "#effects", "#fire"]) {
       home.changeHash(hash, event);
-      home.assertCurrent(null);
+      home.assertCurrent("/");
       library.changeHash(hash, event);
       library.assertCurrent("/effects/");
     }

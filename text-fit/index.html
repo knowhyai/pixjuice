@@ -25,7 +25,14 @@
     <div class="tf-inputs tf-panel">
       <div class="tf-editor">
         <strong id="tf-sample-label" data-copy="sample"></strong>
-        <div class="tf-samples" role="group" aria-labelledby="tf-sample-label"></div>
+        <div class="tf-samples" role="group" aria-labelledby="tf-sample-label" inert>
+          <button class="btn" type="button" data-sample="en">English</button>
+          <button class="btn" type="button" data-sample="zh">简体中文</button>
+          <button class="btn" type="button" data-sample="ja">日本語</button>
+          <button class="btn" type="button" data-sample="ko">한국어</button>
+          <button class="btn" type="button" data-sample="es">Español</button>
+          <button class="btn" type="button" data-sample="compound" data-copy="compound">Long compound</button>
+        </div>
         <label for="tf-text" data-copy="text"></label>
         <textarea id="tf-text" rows="4" dir="auto" spellcheck="false"></textarea>
         <small id="tf-edited" data-copy="custom" hidden></small>

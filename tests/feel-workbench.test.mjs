@@ -37,7 +37,7 @@ test('workbench: engine code moved out of the side column into a full-width bloc
     const asideEnd = html.indexOf('</aside>');
     const codeAt = html.indexOf('<section class="feel-code feel-code-wide"');
     assert.ok(codeAt > asideEnd, `${name}: code section follows the workbench grid`);
-    assert.match(css, /\.feel-code-wide\s*\{[^}]*margin:\s*0 20px 34px/, 'code block is a full-width framed section');
+    assert.match(css, /\.feel-code-wide\s*\{[^}]*width:\s*var\(--site-content\);[^}]*margin:\s*0 auto 34px/, 'code block is a full-width framed section');
   }
 });
 

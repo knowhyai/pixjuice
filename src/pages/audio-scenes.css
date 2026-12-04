@@ -1,5 +1,5 @@
 .audio-scenes {
-  width: min(1180px, calc(100% - 32px));
+  width: var(--site-content);
   margin: clamp(28px, 5vw, 60px) auto 48px;
   color: var(--text);
 }
@@ -32,6 +32,8 @@
   border-radius: 12px;
   background: var(--panel);
 }
+
+#audio-library[aria-busy="true"] { min-block-size: 100svh; }
 
 .audio-scenes [hidden] { display: none; }
 

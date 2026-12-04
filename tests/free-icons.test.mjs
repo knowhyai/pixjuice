@@ -177,8 +177,8 @@ test("static translations preserve the Japanese footer links on free resources",
 test("icon filters change visible cards and announce the count in the current language", () => {
   let locale = "en";
   let changeLocale;
-  const toolbar = { hidden: true, querySelectorAll: () => buttons };
-  const count = { hidden: true };
+  const toolbar = { inert: true, querySelectorAll: () => buttons };
+  const count = {};
   const elements = cards.map(([, category]) => ({ dataset: { category } }));
   const buttons = Object.keys(categories).map((filter) => ({
     dataset: { filter },
@@ -201,8 +201,7 @@ test("icon filters change visible cards and announce the count in the current la
       t: (key, values) => `${locale} ${key} ${values.count}`,
     } : { mountToolsMenu() {} },
   });
-  assert.equal(toolbar.hidden, false);
-  assert.equal(count.hidden, false);
+  assert.equal(toolbar.inert, false);
   assert.match(html, /class="fi-count" role="status"/);
   assert.equal(count.textContent, "en fi.count 12");
   for (const filter of ["ui", "animated", "game", "all", "game"]) {

@@ -1,7 +1,8 @@
 .swap-lab {
-  max-width: 1160px;
+  max-width: var(--site-width);
   margin: 0 auto;
-  padding: clamp(12px, 2vw, 26px) clamp(12px, 3vw, 30px) 36px;
+  padding-block: clamp(12px, 2vw, 26px) 36px;
+  padding-inline: var(--site-left) var(--site-right);
 }
 .swap-lab h1 { font-size: clamp(1.4rem, 3.2vw, 2.3rem); line-height: 1.15; margin: 0; }
 .swap-lab h2 { font-size: 1rem; margin: 0 0 .4rem; }
@@ -9,7 +10,7 @@
 .swap-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; }
 .swap-panel { min-width: 0; padding: clamp(10px, 1.6vw, 18px); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; }
 .swap-settings h2 { margin-bottom: .55rem; }
-.swap-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.swap-slots { min-block-size: calc(3 * .82rem * 1.55 + .45rem + 21px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .swap-slot {
   min-width: 0;
   color: var(--text);
@@ -56,7 +57,7 @@
 .swap-segment[data-projected="true"] { opacity: .47; }
 .swap-window { z-index: 1; min-width: 3px; top: 2px; bottom: 2px; }
 .swap-head { z-index: 2; border-left: 2px dashed var(--text); filter: drop-shadow(1px 0 var(--bg)); }
-.swap-time { display: flex; justify-content: space-between; gap: 3px; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.swap-time { min-block-size: 1lh; display: flex; justify-content: space-between; gap: 3px; font-size: .72rem; font-variant-numeric: tabular-nums; }
 .swap-log { height: 6.1rem; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px; font-size: .76rem; }
 .swap-log p { margin: 0 0 .17rem; }
 .swap-log time { font-variant-numeric: tabular-nums; margin-inline-end: .45em; }

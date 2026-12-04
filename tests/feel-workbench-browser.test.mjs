@@ -53,7 +53,13 @@ test('workbench desktop: canvas + Attack stay visible at the flash and shake sli
     // the code panel is reachable below the workbench and full-width
     await scrollIntoView(p, '.feel-code-wide');
     const code = await visibleBox(p, '.feel-code-wide');
-    assert.ok(code && code.visH > 100 && code.w >= DESKTOP.width - 80, 'engine code is a reachable full-width block');
+    const headerContent = await p.locator('.head-in').evaluate(element => {
+      const style = getComputedStyle(element);
+      const { left, width } = element.getBoundingClientRect();
+      return { x: left + parseFloat(style.paddingLeft), width: width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) };
+    });
+    assert.ok(code && code.visH > 100 && code.left === headerContent.x && code.w === headerContent.width,
+      'engine code is reachable and aligned with the shared site container');
   } finally {
     await b.close();
   }

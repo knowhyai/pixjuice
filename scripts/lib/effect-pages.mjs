@@ -1,3 +1,4 @@
+import { codeCopy, renderCodePanel } from "./code-panel.mjs";
 import { AD_BOOTSTRAP } from "./site-head.mjs";
 // Effect landing pages — /effects/<slug>/ (English) and /zh/effects/<slug>/ (简体中文), one per effect.
 // A single static HTML file per effect and language, built from the effect's real metadata
@@ -250,12 +251,13 @@ export function buildModel(entry, lang, ctx) {
     specNoPalette: tr("fxp.specNoPalette"),
     rampAria: tr("fxp.rampAria", v),
     tagsLabel: tr("fxp.tagsLabel"),
+    codeCopy: codeCopy(tr),
     engine: {
       title: tr("fxp.engineTitle", { name }),
       intro: tr("fxp.engineIntro", { ...v, fw: f.w, fh: f.h }),
-      godot: { title: tr("fxp.godotTitle"), text: tr("fxp.godotText", { ...v, loop: tr(f.loop ? "fxp.loopOn" : "fxp.loopOff") }), note: godotLoop, code: gdscript, lang: "gdscript" },
-      phaser: { title: tr("fxp.phaserTitle"), text: tr("fxp.phaserText", v), code: phaser, lang: "javascript" },
-      unity: { title: tr("fxp.unityTitle"), text: tr("fxp.unityText", v), code: unity, lang: "csharp" },
+      godot: { title: tr("fxp.godotTitle"), text: tr("fxp.godotText", { ...v, loop: tr(f.loop ? "fxp.loopOn" : "fxp.loopOff") }), note: godotLoop, code: gdscript, lang: "gdscript", label: tr("gf.godotTab") },
+      phaser: { title: tr("fxp.phaserTitle"), text: tr("fxp.phaserText", v), code: phaser, lang: "javascript", label: tr("gf.phaserTab") },
+      unity: { title: tr("fxp.unityTitle"), text: tr("fxp.unityText", v), code: unity, lang: "csharp", label: tr("gf.unityTab") },
     },
     license: { title: tr("fxp.licenseTitle"), text: tr("fxp.licenseText", { name }), file: `${site}/licenses/pixelfx-LICENSE.txt`, fileLabel: tr("fxp.licenseFile") },
     faqTitle: tr("fxp.faqTitle"),
@@ -397,7 +399,7 @@ ${m.header}
         <p class="fxp-cta-text">${esc(m.ctaText)}</p>
 ${m.looks.length ? `        <section class="fxp-looks" aria-label="${escAttr(m.looksTitle)}">
           <h2>${esc(m.looksTitle)}</h2>
-          <p class="fxp-look-links">${m.looks.map((l) => `<a href="${escAttr(l.href)}">${esc(l.label)}</a>`).join(" · ")}</p>
+          <p class="fxp-look-links">${m.looks.map((l) => `<a class="site-action" href="${escAttr(l.href)}">${esc(l.label)}</a>`).join("")}</p>
         </section>
 ` : ""}        <section class="fxp-spec" aria-labelledby="fxp-spec-h">
           <h2 id="fxp-spec-h">${esc(m.specTitle)}</h2>
@@ -424,7 +426,7 @@ ${[m.engine.godot, m.engine.phaser, m.engine.unity]
           <h3>${esc(e.title)}</h3>
           <p>${e.text}</p>
           ${e.note ? `<p>${e.note}</p>` : ""}
-          <pre><code class="language-${e.lang}">${esc(e.code)}</code></pre>
+          ${renderCodePanel(e, m.codeCopy)}
         </section>`,
   )
   .join("\n")}
@@ -453,7 +455,7 @@ ${m.chained.map((c) => card(m, c)).join("\n")}
       <ul class="fxp-grid">
 ${m.related.map((r) => card(m, r)).join("\n")}
       </ul>
-      <p class="fxp-more"><a href="${escAttr(m.relatedAll.href)}">${esc(m.relatedAll.label)}</a> · <a href="${escAttr(m.batch.href)}">${esc(m.batch.link)}</a></p>
+      <p class="fxp-more"><a class="site-action" href="${escAttr(m.relatedAll.href)}">${esc(m.relatedAll.label)}</a><a class="site-action" href="${escAttr(m.batch.href)}">${esc(m.batch.link)}</a></p>
     </section>
 
     <section class="home-faq fxp-faq" aria-labelledby="fxp-faq-h">

@@ -1,8 +1,26 @@
+import { copyText } from "./clipboard";
 import { initAnalytics } from "./analytics";
 
 /** Hydrate the shared header, whether it came from HTML or the runtime renderer. */
 export function mountSiteControls(header: HTMLElement, changeLocale: (next: string) => void): void {
   initAnalytics();
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".code-panel [data-copy-code]")) {
+    const panel = button.closest(".code-panel")!;
+    const code = panel.querySelector("code")!;
+    const status = panel.querySelector<HTMLElement>(".code-panel-status")!;
+    let resetTimer = 0;
+    button.addEventListener("click", async () => {
+      clearTimeout(resetTimer);
+      const result = await copyText(code.textContent ?? "", code);
+      button.toggleAttribute("data-copy-success", result !== "manual");
+      status.textContent = (result === "manual" ? button.dataset.manual : button.dataset.copied) ?? "";
+      status.classList.toggle("visually-hidden", result !== "manual");
+      resetTimer = window.setTimeout(() => {
+        button.removeAttribute("data-copy-success");
+        status.textContent = "";
+      }, 3000);
+    });
+  }
   const applyTheme = (): void => {
     let saved: string | null = null;
     try {
@@ -21,7 +39,7 @@ export function mountSiteControls(header: HTMLElement, changeLocale: (next: stri
     const picker = event.target as HTMLSelectElement;
     if (picker.id === "lang") changeLocale(picker.value);
   });
-  const desktopHover = matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
+  const desktopHover = matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
   const menus = () => Array.from(header.querySelectorAll<HTMLDetailsElement>("[data-channel]"));
   let pinned: HTMLDetailsElement | undefined;
   function showMenu(next?: HTMLDetailsElement): void {

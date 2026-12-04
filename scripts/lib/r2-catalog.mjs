@@ -7,7 +7,7 @@ import { sfxCopy } from "../../src/data/sfx-copy.mjs";
 
 const media = image => `<div class="catalog-media"><img src="${image}" width="640" height="360" alt="" decoding="async"></div>`;
 const tags = values => `<div class="catalog-tags">${values.map(value => `<span>${value}</span>`).join("")}</div>`;
-const action = (href, label) => `<a class="catalog-cta" href="${href}">${label}</a>`;
+const action = (href, label) => `<a class="site-action site-action-primary" href="${href}">${label}</a>`;
 export const templateFile = (slug, lang) => `/downloads/${slug}${slug === "upgrade-draft" ? "." + lang : ""}.html`;
 
 export function renderCatalog(kind, { lang, lookup, esc, products, downloads, groups, sfxPacks }) {

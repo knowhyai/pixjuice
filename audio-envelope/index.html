@@ -51,15 +51,27 @@
       <section class="envelope-panel envelope-patch" aria-labelledby="patch-heading">
         <h2 id="patch-heading" data-envelope="patch">Sound patch</h2>
         <label class="envelope-choice"><span data-envelope="preset">Preset</span><select id="lab-preset"></select></label>
-        <div id="lab-adsr" class="envelope-controls"></div>
+        <div id="lab-adsr" class="envelope-controls">
+          <div class="envelope-slider"><label for="lab-attack" data-envelope="attack">Attack</label><output for="lab-attack" aria-hidden="true"></output><input id="lab-attack" type="range" data-unit="ms"></div>
+          <div class="envelope-slider"><label for="lab-decay" data-envelope="decay">Decay</label><output for="lab-decay" aria-hidden="true"></output><input id="lab-decay" type="range" data-unit="ms"></div>
+          <div class="envelope-slider"><label for="lab-sustainLevel" data-envelope="sustainLevel">Sustain level</label><output for="lab-sustainLevel" aria-hidden="true"></output><input id="lab-sustainLevel" type="range" data-unit="%"></div>
+          <div class="envelope-slider"><label for="lab-sustainTime" data-envelope="sustainTime">Sustain time</label><output for="lab-sustainTime" aria-hidden="true"></output><input id="lab-sustainTime" type="range" data-unit="ms"></div>
+          <div class="envelope-slider"><label for="lab-release" data-envelope="release">Release</label><output for="lab-release" aria-hidden="true"></output><input id="lab-release" type="range" data-unit="ms"></div>
+        </div>
         <label class="envelope-choice"><span data-envelope="waveform">Waveform</span><select id="lab-waveform"></select></label>
-        <div id="lab-pitch" class="envelope-controls"></div>
+        <div id="lab-pitch" class="envelope-controls">
+          <div class="envelope-slider"><label for="lab-frequency" data-envelope="frequency">Frequency</label><output for="lab-frequency" aria-hidden="true"></output><input id="lab-frequency" type="range" data-unit="Hz"></div>
+        </div>
         <label class="envelope-slide">
           <input type="checkbox" id="lab-slide">
           <span data-envelope="slide">Enable frequency slide</span>
         </label>
-        <div id="lab-end" class="envelope-controls"></div>
-        <div id="lab-gain" class="envelope-controls"></div>
+        <div id="lab-end" class="envelope-controls">
+          <div class="envelope-slider"><label for="lab-endFrequency" data-envelope="endFrequency">End frequency</label><output for="lab-endFrequency" aria-hidden="true"></output><input id="lab-endFrequency" type="range" data-unit="Hz"></div>
+        </div>
+        <div id="lab-gain" class="envelope-controls">
+          <div class="envelope-slider"><label for="lab-gain" data-envelope="gain">Gain</label><output for="lab-gain" aria-hidden="true"></output><input id="lab-gain" type="range" data-unit="%"></div>
+        </div>
       </section>
     </div>
     <footer class="envelope-footer" data-envelope="footer">PixelArtVFX · Sound generated in your browser with the Web Audio API.</footer>

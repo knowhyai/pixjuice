@@ -143,6 +143,7 @@ function makeCard(clip: Clip) {
 }
 
 function buildLibrary(data: Catalog) {
+  filters.replaceChildren();
   for (const { id, scene } of data.filters) {
     const clips = clipsForFilter(data, id);
     const filter = button("btn audio-filter");
@@ -173,7 +174,7 @@ function buildLibrary(data: Catalog) {
     library.append(section);
     localize.push(() => { heading.textContent = copy().filters[id]; });
   }
-  filters.hidden = false;
+  library.removeAttribute("aria-busy");
 }
 
 const credit = element("p");
@@ -200,6 +201,7 @@ function updateLocale() {
 }
 
 async function loadCatalog() {
+  library.setAttribute("aria-busy", "true");
   catalogError = false;
   retry.hidden = true;
   updateFilter();
@@ -213,6 +215,7 @@ async function loadCatalog() {
   } catch {
     catalogError = true;
     retry.hidden = false;
+    library.removeAttribute("aria-busy");
     updateFilter();
     return;
   }

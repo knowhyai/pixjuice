@@ -44,11 +44,12 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
   test.describe(`${width}×${height} R4-A/B`, () => {
     test.use({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
 
-    test("five channels, assets filters and all six pixel previews", async ({ page }) => {
+    test("six channels, assets filters and all six pixel previews", async ({ page }) => {
       const check = await monitor(page);
       await page.goto("/zh/free-assets/");
       await expect(page.locator(".brand .sub")).toHaveText("独立游戏的免费打击感与素材工坊");
-      await expect(page.locator(".nav-channels > *")).toHaveCount(5);
+      await expect(page.locator(".nav-channels > *")).toHaveCount(6);
+      await expect(page.locator(".nav-channels > a").first()).toHaveText("首页");
       for (const [channel, expected, target] of [
         ["effects", 7, "/zh/effects/"], ["assets", 4, "/zh/free-assets/props/"],
         ["tools", 9, "/zh/tools/"],
