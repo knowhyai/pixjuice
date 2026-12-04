@@ -191,7 +191,7 @@ test("procedural studio, settings restoration, and real downloads", async ({ pag
     await expect(page).toHaveURL(new RegExp(`/${locale}/vfx-generator/`));
     expect(new URL(page.url()).search).toBe(query);
     await expect(page.locator("h1")).toHaveText(heading);
-    await expect(page.locator(".vfx-guide details")).toHaveCount(4);
+    await expect(page.locator(".vfx-guide .tpl-faq > details")).toHaveCount(4);
     await frame(page, 5);
     expect(await signature(page)).toBe(beforeShare);
     const menu = page.locator('[data-channel="effects"]');
