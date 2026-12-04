@@ -23,6 +23,7 @@ export const TOOL_GROUPS = [
     ["/sprite-sheet/", "nav.sheet", "home.toolShD", "sheet"],
     ["/pixel-art-upscaler/", "nav.upscale", "home.toolUpD", "upscale"],
     ["/normal-map/", "nav.normal", "home.toolNmD", "normal"],
+    ["/tree-generator/", "nav.treeGenerator", "home.toolTreeD", "tree-generator"],
   ] },
   { title: "r2.audioGroup", tools: [
     ["/audio-envelope/", "nav.uiSounds", "home.toolUiSoundsD", "audio-envelope"],

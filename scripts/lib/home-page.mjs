@@ -105,7 +105,7 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, sf
   const templates = section("templates", c("templates"), "", `<div class="home-templates">${templateCatalog.map(([slug, title, description]) =>
     tile(`/templates/${slug}/`, t(title), t(description), tileImage(`/previews/r2/${slug}.webp`))).join("")}</div>`,
     link("/templates/", t("home.heroCtaTemplates") + " →"));
-  const toolCards = tools.flatMap(group => group.tools).map(([href, title, desc, , query], i) => `<a class="home-tool" href="${href + (query ?? "")}">
+  const toolCards = tools.flatMap(group => group.tools).filter(([href]) => href !== "/tree-generator/").map(([href, title, desc, , query], i) => `<a class="home-tool" href="${href + (query ?? "")}">
     <span aria-hidden="true" style="--tool-icon:url('/free-icons/samples/${toolIcons[i]}.svg')"></span>
     <div><b>${t(title)}</b><p>${t(desc)}</p></div>
   </a>`).join("");

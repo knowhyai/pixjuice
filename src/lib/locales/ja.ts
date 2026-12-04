@@ -69,6 +69,7 @@ const ja: Partial<Dict> = {
     aria: "言語",
   },
   nav: {
+    treeGenerator: "樹木ジェネレーター",
     main: "メインナビゲーション",
     menu: "メニュー",
     effectLibrary: "244 種のピクセルエフェクト",
@@ -169,6 +170,7 @@ const ja: Partial<Dict> = {
     nmDesc: "スプライトやテクスチャから法線マップを作成。照明をプレビューし、スムージングや緑チャンネルを調整できます。",
   },
   home: {
+    toolTreeD: "四季の樹木を生成し、ドット絵や 6 視点 PNG、3D GLB に出力。",
     toolTextFitD: "翻訳後の UI テキストを確認し、CSS や JSON の設定をコピーできます。",
     toolUiSoundsD: "UI 効果音を調整し、WAV や JSON を保存できます。",
     toolCameraShakeD: "ヒット時のカメラの揺れの強さと長さを調整できます。",
@@ -774,6 +776,8 @@ LICENSE.txt は pixelfx の MIT ライセンス（Copyright (c) 2026 Patch, Hugo
     fallback: "フォールバック",
   },
   credits: {
+    treeLicense: "tree.js の MIT ライセンスを読む",
+    treeTitle: "樹木ジェネレーター",
     assets: "CC0 カタログのゲーム素材（木の宝箱を含む）とテンプレートコードは CC0 1.0 Universal。商用利用、改変、再配布、販売が可能で、表記は不要です。予定素材はまだダウンロードできません。 <a href=\"/free-assets/\">CC0</a> · <a href=\"/free-resources/\">無料ゲーム素材をもっと探す</a>",
 
     sub: "クレジットとライセンス",

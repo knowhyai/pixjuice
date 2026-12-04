@@ -1,3 +1,6 @@
+import { treeCopy } from "../../src/tree-gen/copy.mjs";
+import { renderTreePage } from "./tree-page.mjs";
+import { serveTreeTextures } from "./tree-textures.mjs";
 import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { tmpdir } from "node:os";
@@ -50,12 +53,21 @@ export async function configureHomeDev(server) {
     res.end(output);
   };
   server.httpServer?.once("close", () => void rm(temp, { recursive: true, force: true }));
+  server.middlewares.use(serveTreeTextures);
   server.middlewares.use(async (req, res, next) => {
     const pathname = new URL(req.url, "http://vite.local").pathname;
     try {
       const home = /^\/(?:(zh|ja|ko|es)\/)?(?:index\.html)?$/.exec(pathname);
       const assetsRoute = /^\/(?:(zh|ja|ko|es)\/)?free-assets\/(sounds\/(?:([\w-]+)\/)?)?(?:index\.html)?$/.exec(pathname);
-      if (home) {
+      const tree = /^\/(?:(zh|ja|ko|es)\/)?tree-generator\/(?:index\.html)?$/.exec(pathname);
+      if (tree) {
+        const lang = tree[1] || "en";
+        const { title, intro } = treeCopy[lang];
+        const input = await readFile("tree-generator/index.html", "utf8");
+        const document = input.replace("data-tree-page></main>", () =>
+          `data-tree-page>${renderTreePage(lang, key => translate(lang, key), seo[lang].faq)}</main>`);
+        await send(res, req.url, htmlFor(document, lang, "/tree-generator/", title + " — PixelArtVFX", intro));
+      } else if (home) {
         const lang = home[1] || "en";
         const { content, copy } = pages.get(lang);
         const input = await readFile("index.html", "utf8");

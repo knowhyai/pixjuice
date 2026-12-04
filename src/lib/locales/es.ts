@@ -69,6 +69,7 @@ const es: Partial<Dict> = {
     aria: "Idioma",
   },
   nav: {
+    treeGenerator: "Generador de árboles",
     main: "Navegación principal",
     menu: "Menú",
     effectLibrary: "244 efectos pixel art",
@@ -169,6 +170,7 @@ const es: Partial<Dict> = {
     nmDesc: "Crea mapas normales a partir de sprites y texturas. Previsualiza la iluminación y ajusta el suavizado, los bordes y el canal verde.",
   },
   home: {
+    toolTreeD: "Crea árboles estacionales como sprites, seis vistas o modelos GLB 3D.",
     toolTextFitD: "Comprueba los textos traducidos y copia los ajustes en CSS o JSON.",
     toolUiSoundsD: "Ajusta sonidos de interfaz y descarga WAV o JSON.",
     toolCameraShakeD: "Ajusta la intensidad y la duración de la sacudida de cámara al acertar un golpe.",
@@ -774,6 +776,8 @@ Efectos:
     fallback: "blip de reserva",
   },
   credits: {
+    treeLicense: "Leer la licencia MIT de tree.js",
+    treeTitle: "Generador de árboles",
     assets: "Los recursos del catálogo CC0, incluido el cofre de madera, y el código de plantillas usan CC0 1.0 Universal: uso comercial, modificación, redistribución y reventa sin atribución. Los recursos previstos aún no tienen descarga. <a href=\"/free-assets/\">CC0</a> · <a href=\"/free-resources/\">Más recursos gratuitos para juegos</a>",
 
     sub: "créditos y licencias",
