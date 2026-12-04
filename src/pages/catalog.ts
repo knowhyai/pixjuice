@@ -1,6 +1,7 @@
 import "../style.css";
 import "./catalog.css";
 import "./sfx-library.css";
+import { matchesAssetFilters } from "../lib/assets/prop-formats.mjs";
 import { mountToolsMenu } from "../lib/navmenu";
 import { mountPropCards } from "../lib/assets/prop-cards";
 import { mountSfxPlayers, stopHiddenSfx } from "../lib/sfx-player";
@@ -8,23 +9,53 @@ import { mountSfxPlayers, stopHiddenSfx } from "../lib/sfx-player";
 mountToolsMenu();
 mountPropCards();
 mountSfxPlayers();
-const filters = document.querySelector<HTMLElement>(".catalog-filters");
-const cards = [...document.querySelectorAll<HTMLElement>("[data-asset-category]")];
-if (filters) {
-  filters.hidden = false;
-  const buttons = [...filters.querySelectorAll<HTMLButtonElement>("button")];
-  function select(button: HTMLButtonElement): void {
-    const category = button.dataset.filter;
-    for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+const formats = [...document.querySelectorAll<HTMLButtonElement>("[data-format-filter]")];
+const kinds = [...document.querySelectorAll<HTMLButtonElement>("[data-kind-filter]")];
+const formatBar = document.querySelector<HTMLElement>("[data-catalog-formats]");
+const cards = [...document.querySelectorAll<HTMLElement>("[data-asset-category]")].map(element => ({
+  element,
+  category: element.dataset.assetCategory,
+  formats: element.dataset.assetFormats?.split(" ") ?? [],
+  kind: element.dataset.assetKind,
+}));
+if (tabs.length || formats.length) {
+  const requested = new URLSearchParams(location.search);
+  const getSelection = (buttons: HTMLButtonElement[], key: string, value: string | null) =>
+    buttons.find(button => button.dataset[key] === value)?.dataset[key] ?? "all";
+  let category = getSelection(tabs, "filter", requested.get("type"));
+  let format = getSelection(formats, "formatFilter", requested.get("format"));
+  let kind = getSelection(kinds, "kindFilter", requested.get("kind"));
+
+  function apply() {
+    const showFormats = category === "all" || category === "props";
+    if (formatBar) formatBar.hidden = !showFormats;
+    for (const [buttons, key, selected] of [
+      [tabs, "filter", category], [formats, "formatFilter", format], [kinds, "kindFilter", kind],
+    ] as const) {
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset[key] === selected));
+    }
     for (const card of cards) {
-      card.hidden = category !== "all" && card.dataset.assetCategory !== category;
-      if (card.hidden) card.querySelector("audio")?.pause();
+      const visible = matchesAssetFilters(card, { category, format: showFormats ? format : "all", kind: showFormats ? kind : "all" });
+      if (!visible && !card.element.hidden) stopHiddenSfx(card.element);
+      card.element.hidden = !visible;
     }
   }
-  for (const button of buttons) button.addEventListener("click", () => select(button));
-  const requested = new URLSearchParams(location.search).get("type");
-  const initial = buttons.find(button => button.dataset.filter === requested);
-  if (initial) select(initial);
+
+  for (const button of tabs) button.addEventListener("click", () => {
+    category = button.dataset.filter!;
+    if (category === "all") format = kind = "all";
+    apply();
+  });
+  for (const button of formats) button.addEventListener("click", () => {
+    format = button.dataset.formatFilter!;
+    apply();
+  });
+  for (const button of kinds) button.addEventListener("click", () => {
+    kind = button.dataset.kindFilter!;
+    apply();
+  });
+  apply();
 }
 
 const library = document.querySelector<HTMLElement>("[data-sfx-library]");

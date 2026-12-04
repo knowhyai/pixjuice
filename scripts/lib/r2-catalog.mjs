@@ -1,3 +1,5 @@
+import { gameViewCopy } from "../../src/data/game-view-copy.mjs";
+import { propFormats } from "../../src/lib/assets/prop-formats.mjs";
 import { renderPropCards } from "./prop-cards.mjs";
 import { templateCatalog, feelCatalog } from "../../src/data/assets-catalog.mjs";
 import { renderSfxPackShelf } from "./sfx-library.mjs";
@@ -36,7 +38,23 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   })));
 
   const props = () => renderPropCards(products, { lang, t, esc, downloads: downloads.props });
-  if (kind === "props") return grid(props());
+  const formats = () => {
+    const copy = gameViewCopy[lang];
+    const kinds = ["prop", "building", "character"].filter(type => products.some(asset => (asset.assetKind ?? "prop") === type));
+    const buttons = (items, attr) => items.map(([id, label]) =>
+      `<button type="button" class="btn" ${attr}="${id}" aria-pressed="${id === "all"}">${esc(label)}</button>`).join("");
+    const formatLabels = { views: copy.views, pixel: `64px ${copy.pixel}`, glb: copy.model };
+    return `<div class="catalog-formats" data-catalog-formats>
+      <p class="catalog-format-description">${esc(copy.summary)}</p>
+      <div class="catalog-filters" role="group" aria-label="${esc(copy.format)}">
+        ${buttons([["all", copy.all], ...propFormats.map(([id]) => [id, formatLabels[id]])], "data-format-filter")}
+      </div>
+      ${kinds.length > 1 ? `<div class="catalog-filters" role="group" aria-label="${esc(copy.kind)}">
+        ${buttons([["all", copy.allKinds], ...kinds.map(id => [id, copy[id]])], "data-kind-filter")}
+      </div>` : ""}
+    </div>`;
+  };
+  if (kind === "props") return formats() + grid(props());
 
   const iconDirectory = card({
     category: "icons", href: "/free-icons/", title: t("r2.icons"), description: t("r2.iconInfo"),
@@ -62,6 +80,7 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   const filters = [["all", "r2.all"], ["props", "r2.props"], ["sounds", "nav.sounds"], ["icons", "r2.iconFilter"]];
   return `<div class="catalog-filters" role="group" aria-label="${t("nav.allAssets")}">${filters.map(([id, label]) =>
     `<button type="button" class="btn" data-filter="${id}" aria-pressed="${id === "all"}">${t(label)}</button>`).join("")}</div>
+    ${formats()}
     ${grid([...props(), `<section class="sfx-pack-section sfx-hub-packs" data-asset-category="sounds">
       <h2><a href="/free-assets/sounds/">${esc(sfxCopy[lang].packs)}</a></h2>
       ${renderSfxPackShelf(lang, sfxPacks)}

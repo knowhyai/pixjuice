@@ -15,6 +15,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { dungeonProps, MAX_PROP_BYTES } from "../src/data/dungeon-props.mjs";
+import { gameViews, viewFile, viewSizes } from "../src/lib/assets/game-views.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -144,7 +145,24 @@ https://creativecommons.org/publicdomain/zero/1.0/
   };
 }
 
-async function buildDungeonProp({ id, palette, name, summary, tags }) {
+async function gameViewMetadata(base, kind = "prop") {
+  if (!["prop", "building", "character"].includes(kind)) throw Error(`Unknown asset kind: ${kind}`);
+  const game_views = {
+    presets: Object.fromEntries(gameViews.map(view => [
+      view.id, Object.fromEntries(viewSizes.map(size => [size, `${base}/${viewFile(view.id, size)}`])),
+    ])),
+    zip: `${base}/views-6pack.zip`,
+  };
+  const files = [...Object.values(game_views.presets).flatMap(Object.values), game_views.zip];
+  const file_bytes = Object.fromEntries(await Promise.all(files.map(async file => {
+    const { size } = await stat(join(OUT, file));
+    if (!size) throw Error(`Empty game view file: ${file}`);
+    return [file, size];
+  })));
+  return { assetKind: kind, game_views, file_bytes };
+}
+
+async function buildDungeonProp({ id, palette, name, summary, tags, assetKind }) {
   const base = `${id}/realistic`;
   const glb = { lod0: `${base}/${id}_LOD0.glb`, lod1: null };
   const sprites = {
@@ -154,6 +172,7 @@ async function buildDungeonProp({ id, palette, name, summary, tags }) {
   };
   const icon = `${base}/icon.png`, thumb = `${base}/thumb.png`;
   const license = { id: "CC0 1.0", file: `${base}/LICENSE.txt`, commercial_use: true };
+  const views = await gameViewMetadata(base, assetKind);
   const file_bytes = Object.fromEntries(await Promise.all(
     [glb.lod0, ...Object.values(sprites), icon, thumb, license.file].map(async path => [
       path, (await stat(join(OUT, path))).size,
@@ -167,7 +186,7 @@ async function buildDungeonProp({ id, palette, name, summary, tags }) {
   return {
     id, name, summary, category: "props", style_tier: "realistic", palette, tags,
     placeholder: false, animations: [], glb, fbx: [], sprites, icon, thumb, license,
-    file_bytes, polycount_lod0,
+    ...views, file_bytes: { ...file_bytes, ...views.file_bytes }, polycount_lod0,
   };
 }
 
@@ -188,6 +207,10 @@ const chest = entries.find(a => a.id === "chest-wood-realistic-wood-intact");
 const chestCatalogThumb = "chest-wood/realistic/catalog-thumb.png";
 if (chest && await stat(join(OUT, chestCatalogThumb)).then(file => file.isFile(), () => false)) {
   chest.catalog_thumb = chestCatalogThumb;
+}
+if (chest) {
+  Object.assign(chest, await gameViewMetadata("chest-wood/realistic"));
+  chest.file_bytes[chest.glb.lod0] = (await stat(join(OUT, chest.glb.lod0))).size;
 }
 
 const manifest = {

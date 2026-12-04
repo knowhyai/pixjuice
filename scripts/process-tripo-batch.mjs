@@ -3,11 +3,12 @@
 // Install Chromium with pnpm exec playwright install chromium, or set CHROME_PATH.
 // Omit slugs to process all GLBs in RAW_DIR. Set an asset’s longest dimension
 // (metres) and Y rotation in src/data/dungeon-props.mjs if it needs adjustment.
-// To publish registered assets locally, run build-assets-manifest.mjs --props-only
-// and npm run build after the batch completes.
+// Use --views-only [slug ...] to add game views to published LOD0 models.
+// The asset registry supplies localized metadata (including optional assetKind).
+// Registered assets refresh the public manifest after a successful batch.
 // A separate process releases each source mesh before the next one is opened.
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,7 @@ import { dungeonProps, MAX_PROP_BYTES } from "../src/data/dungeon-props.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = join(root, "public/free-assets");
+const refreshManifest = () => execFileSync(process.execPath, [join(root, "scripts/build-assets-manifest.mjs"), "--props-only"], { stdio: "inherit" });
 const bySlug = new Map(dungeonProps.map(prop => [prop.id, prop]));
 const license = `CC0 1.0 Universal
 
@@ -138,6 +140,19 @@ if (inputDir === "--chest-thumb") {
     thumbOnly: true,
     thumbName: "catalog-thumb.png",
   });
+} else if (inputDir === "--views-only") {
+  const manifest = JSON.parse(await readFile(join(publicDir, "manifest.json"), "utf8"));
+  const ids = slugs.length ? slugs : ["chest-wood", ...bySlug.keys()];
+  for (const id of ids) {
+    const asset = manifest.assets.find(asset => asset.id === (id === "chest-wood" ? "chest-wood-realistic-wood-intact" : id));
+    if (!asset?.glb?.lod0) throw Error(`No LOD0 model for ${id}`);
+    await renderDungeonProp({
+      root, model: join(publicDir, asset.glb.lod0), output: join(publicDir, id, "realistic"),
+      viewsOnly: true, profile: id,
+    });
+    console.log(`${id}: rendered six game views`);
+  }
+  refreshManifest();
 } else if (inputDir === "--one") {
   const [folder, id] = slugs;
   if (!folder || !id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw Error("Expected a source directory and a valid slug");
@@ -146,11 +161,12 @@ if (inputDir === "--chest-thumb") {
   try {
     const model = join(stage, `${id}_LOD0.glb`);
     await optimize(join(folder, `${id}.glb`), model, bySlug.get(id)?.model ?? {});
-    await renderDungeonProp({ root, model, output: stage });
+    await renderDungeonProp({ root, model, output: stage, profile: id });
     await writeFile(join(stage, "LICENSE.txt"), license);
-    await mkdir(join(output, "sprites"), { recursive: true });
+    await mkdir(output, { recursive: true });
     for (const file of await readdir(stage)) {
-      if (file === "sprites") {
+      if (file === "sprites" || file === "views") {
+        await mkdir(join(output, file), { recursive: true });
         for (const image of await readdir(join(stage, file))) await rename(join(stage, file, image), join(output, file, image));
       } else {
         await rename(join(stage, file), join(output, file));
@@ -166,4 +182,5 @@ if (inputDir === "--chest-thumb") {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw Error(`Invalid slug: ${id}`);
     execFileSync(process.execPath, ["--max-old-space-size=4096", fileURLToPath(import.meta.url), "--one", resolve(inputDir), id], { stdio: "inherit" });
   }
+  if (ids.some(id => bySlug.has(id))) refreshManifest();
 }

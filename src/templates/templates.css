@@ -535,8 +535,7 @@ a.fa-file:hover {
 .prop-detail { overflow-wrap: anywhere; }
 .prop-detail > h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.18; }
 .prop-intro { max-width: 68ch; margin: 10px 0 24px; color: var(--dim); }
-.prop-detail .fa-detail-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "model downloads" "samples downloads"; row-gap: 0; }
-.prop-view { grid-area: model; min-width: 0; }
+.prop-detail .fa-detail-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "samples downloads"; }
 .prop-model { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(ellipse at 50% 63%, #413831, #16151a 82%); }
 .prop-model > :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .prop-model img { object-fit: contain; }
@@ -544,7 +543,6 @@ a.fa-file:hover {
 .prop-model canvas { touch-action: none; cursor: grab; }
 .prop-model canvas:active { cursor: grabbing; }
 .prop-model canvas:focus-visible { outline: 2px solid var(--acc); outline-offset: -3px; }
-.prop-orbit { margin: 8px 0 16px; color: var(--dim); font-size: .85rem; }
 .prop-samples { grid-area: samples; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .prop-samples figure { min-width: 0; margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .prop-samples img { display: block; width: min(100%, 128px); height: auto; margin: auto; }
@@ -561,7 +559,7 @@ a.fa-file:hover {
 .prop-guide h3 { margin-bottom: 4px; }
 .prop-guide p { margin-top: 4px; }
 @media (max-width: 730px) {
-  .prop-detail .fa-detail-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "model" "downloads" "samples"; }
+  .prop-detail .fa-detail-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "downloads" "samples"; }
   .prop-downloads { margin-bottom: 16px; }
 }
 

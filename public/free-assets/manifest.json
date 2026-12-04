@@ -88,7 +88,65 @@
       "state": "intact",
       "hidden": false,
       "product_hidden": false,
-      "catalog_thumb": "chest-wood/realistic/catalog-thumb.png"
+      "catalog_thumb": "chest-wood/realistic/catalog-thumb.png",
+      "assetKind": "prop",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "chest-wood/realistic/views/front-ortho-64px.png",
+            "128": "chest-wood/realistic/views/front-ortho-128px.png",
+            "256": "chest-wood/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "chest-wood/realistic/views/low-angle-64px.png",
+            "128": "chest-wood/realistic/views/low-angle-128px.png",
+            "256": "chest-wood/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "chest-wood/realistic/views/topdown-30-64px.png",
+            "128": "chest-wood/realistic/views/topdown-30-128px.png",
+            "256": "chest-wood/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "chest-wood/realistic/views/iso-standard-64px.png",
+            "128": "chest-wood/realistic/views/iso-standard-128px.png",
+            "256": "chest-wood/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "chest-wood/realistic/views/iso-low-20-64px.png",
+            "128": "chest-wood/realistic/views/iso-low-20-128px.png",
+            "256": "chest-wood/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "chest-wood/realistic/views/iso-high-60-64px.png",
+            "128": "chest-wood/realistic/views/iso-high-60-128px.png",
+            "256": "chest-wood/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "chest-wood/realistic/views-6pack.zip"
+      },
+      "file_bytes": {
+        "chest-wood/realistic/views/front-ortho-64px.png": 2354,
+        "chest-wood/realistic/views/front-ortho-128px.png": 5927,
+        "chest-wood/realistic/views/front-ortho.png": 52280,
+        "chest-wood/realistic/views/low-angle-64px.png": 1761,
+        "chest-wood/realistic/views/low-angle-128px.png": 4535,
+        "chest-wood/realistic/views/low-angle.png": 36984,
+        "chest-wood/realistic/views/topdown-30-64px.png": 2116,
+        "chest-wood/realistic/views/topdown-30-128px.png": 5373,
+        "chest-wood/realistic/views/topdown-30.png": 47626,
+        "chest-wood/realistic/views/iso-standard-64px.png": 2160,
+        "chest-wood/realistic/views/iso-standard-128px.png": 6028,
+        "chest-wood/realistic/views/iso-standard.png": 42188,
+        "chest-wood/realistic/views/iso-low-20-64px.png": 2341,
+        "chest-wood/realistic/views/iso-low-20-128px.png": 5921,
+        "chest-wood/realistic/views/iso-low-20.png": 49784,
+        "chest-wood/realistic/views/iso-high-60-64px.png": 1684,
+        "chest-wood/realistic/views/iso-high-60-128px.png": 4403,
+        "chest-wood/realistic/views/iso-high-60.png": 34894,
+        "chest-wood/realistic/views-6pack.zip": 311425,
+        "chest-wood/realistic/wood/intact/chest_LOD0.glb": 1069876
+      }
     },
     {
       "id": "chest-wood-realistic-gold-intact",
@@ -818,6 +876,42 @@
         "file": "barrel-wood/realistic/LICENSE.txt",
         "commercial_use": true
       },
+      "assetKind": "prop",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "barrel-wood/realistic/views/front-ortho-64px.png",
+            "128": "barrel-wood/realistic/views/front-ortho-128px.png",
+            "256": "barrel-wood/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "barrel-wood/realistic/views/low-angle-64px.png",
+            "128": "barrel-wood/realistic/views/low-angle-128px.png",
+            "256": "barrel-wood/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "barrel-wood/realistic/views/topdown-30-64px.png",
+            "128": "barrel-wood/realistic/views/topdown-30-128px.png",
+            "256": "barrel-wood/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "barrel-wood/realistic/views/iso-standard-64px.png",
+            "128": "barrel-wood/realistic/views/iso-standard-128px.png",
+            "256": "barrel-wood/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "barrel-wood/realistic/views/iso-low-20-64px.png",
+            "128": "barrel-wood/realistic/views/iso-low-20-128px.png",
+            "256": "barrel-wood/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "barrel-wood/realistic/views/iso-high-60-64px.png",
+            "128": "barrel-wood/realistic/views/iso-high-60-128px.png",
+            "256": "barrel-wood/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "barrel-wood/realistic/views-6pack.zip"
+      },
       "file_bytes": {
         "barrel-wood/realistic/barrel-wood_LOD0.glb": 1592928,
         "barrel-wood/realistic/sprites/idle.png": 56671,
@@ -825,7 +919,26 @@
         "barrel-wood/realistic/sprites/pixel-sheet.png": 7345,
         "barrel-wood/realistic/icon.png": 14177,
         "barrel-wood/realistic/thumb.png": 527926,
-        "barrel-wood/realistic/LICENSE.txt": 470
+        "barrel-wood/realistic/LICENSE.txt": 470,
+        "barrel-wood/realistic/views/front-ortho-64px.png": 3414,
+        "barrel-wood/realistic/views/front-ortho-128px.png": 11314,
+        "barrel-wood/realistic/views/front-ortho.png": 88559,
+        "barrel-wood/realistic/views/low-angle-64px.png": 2588,
+        "barrel-wood/realistic/views/low-angle-128px.png": 7768,
+        "barrel-wood/realistic/views/low-angle.png": 55575,
+        "barrel-wood/realistic/views/topdown-30-64px.png": 2866,
+        "barrel-wood/realistic/views/topdown-30-128px.png": 9192,
+        "barrel-wood/realistic/views/topdown-30.png": 63242,
+        "barrel-wood/realistic/views/iso-standard-64px.png": 2347,
+        "barrel-wood/realistic/views/iso-standard-128px.png": 7333,
+        "barrel-wood/realistic/views/iso-standard.png": 49038,
+        "barrel-wood/realistic/views/iso-low-20-64px.png": 2708,
+        "barrel-wood/realistic/views/iso-low-20-128px.png": 8206,
+        "barrel-wood/realistic/views/iso-low-20.png": 58410,
+        "barrel-wood/realistic/views/iso-high-60-64px.png": 2125,
+        "barrel-wood/realistic/views/iso-high-60-128px.png": 6827,
+        "barrel-wood/realistic/views/iso-high-60.png": 43098,
+        "barrel-wood/realistic/views-6pack.zip": 427676
       },
       "polycount_lod0": 11990
     },
@@ -873,6 +986,42 @@
         "file": "gold-pile/realistic/LICENSE.txt",
         "commercial_use": true
       },
+      "assetKind": "prop",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "gold-pile/realistic/views/front-ortho-64px.png",
+            "128": "gold-pile/realistic/views/front-ortho-128px.png",
+            "256": "gold-pile/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "gold-pile/realistic/views/low-angle-64px.png",
+            "128": "gold-pile/realistic/views/low-angle-128px.png",
+            "256": "gold-pile/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "gold-pile/realistic/views/topdown-30-64px.png",
+            "128": "gold-pile/realistic/views/topdown-30-128px.png",
+            "256": "gold-pile/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "gold-pile/realistic/views/iso-standard-64px.png",
+            "128": "gold-pile/realistic/views/iso-standard-128px.png",
+            "256": "gold-pile/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "gold-pile/realistic/views/iso-low-20-64px.png",
+            "128": "gold-pile/realistic/views/iso-low-20-128px.png",
+            "256": "gold-pile/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "gold-pile/realistic/views/iso-high-60-64px.png",
+            "128": "gold-pile/realistic/views/iso-high-60-128px.png",
+            "256": "gold-pile/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "gold-pile/realistic/views-6pack.zip"
+      },
       "file_bytes": {
         "gold-pile/realistic/gold-pile_LOD0.glb": 1352336,
         "gold-pile/realistic/sprites/idle.png": 43034,
@@ -880,7 +1029,26 @@
         "gold-pile/realistic/sprites/pixel-sheet.png": 5979,
         "gold-pile/realistic/icon.png": 10723,
         "gold-pile/realistic/thumb.png": 544609,
-        "gold-pile/realistic/LICENSE.txt": 470
+        "gold-pile/realistic/LICENSE.txt": 470,
+        "gold-pile/realistic/views/front-ortho-64px.png": 2278,
+        "gold-pile/realistic/views/front-ortho-128px.png": 7086,
+        "gold-pile/realistic/views/front-ortho.png": 41743,
+        "gold-pile/realistic/views/low-angle-64px.png": 1310,
+        "gold-pile/realistic/views/low-angle-128px.png": 3607,
+        "gold-pile/realistic/views/low-angle.png": 24096,
+        "gold-pile/realistic/views/topdown-30-64px.png": 3777,
+        "gold-pile/realistic/views/topdown-30-128px.png": 12545,
+        "gold-pile/realistic/views/topdown-30.png": 70091,
+        "gold-pile/realistic/views/iso-standard-64px.png": 2078,
+        "gold-pile/realistic/views/iso-standard-128px.png": 7022,
+        "gold-pile/realistic/views/iso-standard.png": 38912,
+        "gold-pile/realistic/views/iso-low-20-64px.png": 1666,
+        "gold-pile/realistic/views/iso-low-20-128px.png": 5575,
+        "gold-pile/realistic/views/iso-low-20.png": 31381,
+        "gold-pile/realistic/views/iso-high-60-64px.png": 2628,
+        "gold-pile/realistic/views/iso-high-60-128px.png": 8870,
+        "gold-pile/realistic/views/iso-high-60.png": 50996,
+        "gold-pile/realistic/views-6pack.zip": 318727
       },
       "polycount_lod0": 11986
     },
@@ -928,6 +1096,42 @@
         "file": "torch-wall/realistic/LICENSE.txt",
         "commercial_use": true
       },
+      "assetKind": "prop",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "torch-wall/realistic/views/front-ortho-64px.png",
+            "128": "torch-wall/realistic/views/front-ortho-128px.png",
+            "256": "torch-wall/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "torch-wall/realistic/views/low-angle-64px.png",
+            "128": "torch-wall/realistic/views/low-angle-128px.png",
+            "256": "torch-wall/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "torch-wall/realistic/views/topdown-30-64px.png",
+            "128": "torch-wall/realistic/views/topdown-30-128px.png",
+            "256": "torch-wall/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "torch-wall/realistic/views/iso-standard-64px.png",
+            "128": "torch-wall/realistic/views/iso-standard-128px.png",
+            "256": "torch-wall/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "torch-wall/realistic/views/iso-low-20-64px.png",
+            "128": "torch-wall/realistic/views/iso-low-20-128px.png",
+            "256": "torch-wall/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "torch-wall/realistic/views/iso-high-60-64px.png",
+            "128": "torch-wall/realistic/views/iso-high-60-128px.png",
+            "256": "torch-wall/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "torch-wall/realistic/views-6pack.zip"
+      },
       "file_bytes": {
         "torch-wall/realistic/torch-wall_LOD0.glb": 1343608,
         "torch-wall/realistic/sprites/idle.png": 35470,
@@ -935,7 +1139,26 @@
         "torch-wall/realistic/sprites/pixel-sheet.png": 3682,
         "torch-wall/realistic/icon.png": 7625,
         "torch-wall/realistic/thumb.png": 486021,
-        "torch-wall/realistic/LICENSE.txt": 470
+        "torch-wall/realistic/LICENSE.txt": 470,
+        "torch-wall/realistic/views/front-ortho-64px.png": 1925,
+        "torch-wall/realistic/views/front-ortho-128px.png": 5772,
+        "torch-wall/realistic/views/front-ortho.png": 39391,
+        "torch-wall/realistic/views/low-angle-64px.png": 1778,
+        "torch-wall/realistic/views/low-angle-128px.png": 5284,
+        "torch-wall/realistic/views/low-angle.png": 35134,
+        "torch-wall/realistic/views/topdown-30-64px.png": 1691,
+        "torch-wall/realistic/views/topdown-30-128px.png": 5128,
+        "torch-wall/realistic/views/topdown-30.png": 34348,
+        "torch-wall/realistic/views/iso-standard-64px.png": 1261,
+        "torch-wall/realistic/views/iso-standard-128px.png": 3694,
+        "torch-wall/realistic/views/iso-standard.png": 22579,
+        "torch-wall/realistic/views/iso-low-20-64px.png": 1388,
+        "torch-wall/realistic/views/iso-low-20-128px.png": 4174,
+        "torch-wall/realistic/views/iso-low-20.png": 26472,
+        "torch-wall/realistic/views/iso-high-60-64px.png": 1178,
+        "torch-wall/realistic/views/iso-high-60-128px.png": 3427,
+        "torch-wall/realistic/views/iso-high-60.png": 21636,
+        "torch-wall/realistic/views-6pack.zip": 219326
       },
       "polycount_lod0": 11996
     },
@@ -983,6 +1206,42 @@
         "file": "potion-health/realistic/LICENSE.txt",
         "commercial_use": true
       },
+      "assetKind": "prop",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "potion-health/realistic/views/front-ortho-64px.png",
+            "128": "potion-health/realistic/views/front-ortho-128px.png",
+            "256": "potion-health/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "potion-health/realistic/views/low-angle-64px.png",
+            "128": "potion-health/realistic/views/low-angle-128px.png",
+            "256": "potion-health/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "potion-health/realistic/views/topdown-30-64px.png",
+            "128": "potion-health/realistic/views/topdown-30-128px.png",
+            "256": "potion-health/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "potion-health/realistic/views/iso-standard-64px.png",
+            "128": "potion-health/realistic/views/iso-standard-128px.png",
+            "256": "potion-health/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "potion-health/realistic/views/iso-low-20-64px.png",
+            "128": "potion-health/realistic/views/iso-low-20-128px.png",
+            "256": "potion-health/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "potion-health/realistic/views/iso-high-60-64px.png",
+            "128": "potion-health/realistic/views/iso-high-60-128px.png",
+            "256": "potion-health/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "potion-health/realistic/views-6pack.zip"
+      },
       "file_bytes": {
         "potion-health/realistic/potion-health_LOD0.glb": 1135292,
         "potion-health/realistic/sprites/idle.png": 37641,
@@ -990,7 +1249,26 @@
         "potion-health/realistic/sprites/pixel-sheet.png": 6084,
         "potion-health/realistic/icon.png": 10001,
         "potion-health/realistic/thumb.png": 478641,
-        "potion-health/realistic/LICENSE.txt": 470
+        "potion-health/realistic/LICENSE.txt": 470,
+        "potion-health/realistic/views/front-ortho-64px.png": 2937,
+        "potion-health/realistic/views/front-ortho-128px.png": 8544,
+        "potion-health/realistic/views/front-ortho.png": 57827,
+        "potion-health/realistic/views/low-angle-64px.png": 2062,
+        "potion-health/realistic/views/low-angle-128px.png": 6095,
+        "potion-health/realistic/views/low-angle.png": 38479,
+        "potion-health/realistic/views/topdown-30-64px.png": 2210,
+        "potion-health/realistic/views/topdown-30-128px.png": 6570,
+        "potion-health/realistic/views/topdown-30.png": 42152,
+        "potion-health/realistic/views/iso-standard-64px.png": 1616,
+        "potion-health/realistic/views/iso-standard-128px.png": 4834,
+        "potion-health/realistic/views/iso-standard.png": 31261,
+        "potion-health/realistic/views/iso-low-20-64px.png": 1840,
+        "potion-health/realistic/views/iso-low-20-128px.png": 5479,
+        "potion-health/realistic/views/iso-low-20.png": 37104,
+        "potion-health/realistic/views/iso-high-60-64px.png": 1457,
+        "potion-health/realistic/views/iso-high-60-128px.png": 4407,
+        "potion-health/realistic/views/iso-high-60.png": 27875,
+        "potion-health/realistic/views-6pack.zip": 285815
       },
       "polycount_lod0": 11996
     },
@@ -1038,6 +1316,42 @@
         "file": "knight-shield/realistic/LICENSE.txt",
         "commercial_use": true
       },
+      "assetKind": "prop",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "knight-shield/realistic/views/front-ortho-64px.png",
+            "128": "knight-shield/realistic/views/front-ortho-128px.png",
+            "256": "knight-shield/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "knight-shield/realistic/views/low-angle-64px.png",
+            "128": "knight-shield/realistic/views/low-angle-128px.png",
+            "256": "knight-shield/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "knight-shield/realistic/views/topdown-30-64px.png",
+            "128": "knight-shield/realistic/views/topdown-30-128px.png",
+            "256": "knight-shield/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "knight-shield/realistic/views/iso-standard-64px.png",
+            "128": "knight-shield/realistic/views/iso-standard-128px.png",
+            "256": "knight-shield/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "knight-shield/realistic/views/iso-low-20-64px.png",
+            "128": "knight-shield/realistic/views/iso-low-20-128px.png",
+            "256": "knight-shield/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "knight-shield/realistic/views/iso-high-60-64px.png",
+            "128": "knight-shield/realistic/views/iso-high-60-128px.png",
+            "256": "knight-shield/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "knight-shield/realistic/views-6pack.zip"
+      },
       "file_bytes": {
         "knight-shield/realistic/knight-shield_LOD0.glb": 1607352,
         "knight-shield/realistic/sprites/idle.png": 41350,
@@ -1045,7 +1359,26 @@
         "knight-shield/realistic/sprites/pixel-sheet.png": 4391,
         "knight-shield/realistic/icon.png": 10460,
         "knight-shield/realistic/thumb.png": 500234,
-        "knight-shield/realistic/LICENSE.txt": 470
+        "knight-shield/realistic/LICENSE.txt": 470,
+        "knight-shield/realistic/views/front-ortho-64px.png": 3440,
+        "knight-shield/realistic/views/front-ortho-128px.png": 10134,
+        "knight-shield/realistic/views/front-ortho.png": 71533,
+        "knight-shield/realistic/views/low-angle-64px.png": 2889,
+        "knight-shield/realistic/views/low-angle-128px.png": 9241,
+        "knight-shield/realistic/views/low-angle.png": 59973,
+        "knight-shield/realistic/views/topdown-30-64px.png": 3042,
+        "knight-shield/realistic/views/topdown-30-128px.png": 9431,
+        "knight-shield/realistic/views/topdown-30.png": 63626,
+        "knight-shield/realistic/views/iso-standard-64px.png": 1576,
+        "knight-shield/realistic/views/iso-standard-128px.png": 4812,
+        "knight-shield/realistic/views/iso-standard.png": 31504,
+        "knight-shield/realistic/views/iso-low-20-64px.png": 1934,
+        "knight-shield/realistic/views/iso-low-20-128px.png": 5603,
+        "knight-shield/realistic/views/iso-low-20.png": 37813,
+        "knight-shield/realistic/views/iso-high-60-64px.png": 1323,
+        "knight-shield/realistic/views/iso-high-60-128px.png": 4163,
+        "knight-shield/realistic/views/iso-high-60.png": 25160,
+        "knight-shield/realistic/views-6pack.zip": 350263
       },
       "polycount_lod0": 11994
     }

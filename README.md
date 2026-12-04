@@ -19,6 +19,24 @@ pnpm build    # type-check (tsc --noEmit) + production build into dist/
 pnpm preview  # serve the production build locally
 ```
 
+## Render coordinated 2D and 3D game assets
+
+Use the Tripo batch script with one baked PBR GLB per slug. Register public assets
+in `src/data/dungeon-props.mjs` with a five-language name and summary. Set
+`assetKind` to `building` or `character` to enable that type in the catalog.
+Props are the default. The batch renders one model at a time.
+
+```sh
+node scripts/process-tripo-batch.mjs /path/to/raw-models castle-gate
+node scripts/process-tripo-batch.mjs --views-only chest-wood
+```
+
+The first command generates the optimized GLB, existing thumbnails and sprite
+sheets, and the six views in three PNG sizes. The second regenerates only those
+views and their CC0 ZIP from an existing LOD0. Registered assets update the
+manifest automatically. Set `CHROME_PATH` if you use a local Chromium executable
+instead of Playwright's installed Chromium.
+
 ## Hosting
 
 The Vite build produces a static site in `dist/`. The canonical origin is

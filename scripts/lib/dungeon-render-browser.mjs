@@ -2,6 +2,10 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { dungeonStage, gradeDungeonModel, primaryAngle } from "/stage.mjs";
 
+import { gameViews, viewSizes, viewFile } from "/game-views.mjs";
+import { frameGameViews } from "/game-view-camera.mjs";
+import { drawPropImage, pixelate, propImageFilter } from "/prop-pixels.mjs";
+
 function canvas2d(width, height) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -9,14 +13,12 @@ function canvas2d(width, height) {
   return canvas.getContext("2d", { willReadFrequently: true });
 }
 
-window.renderProp = async ({ thumbOnly, profile }) => {
+window.renderProp = async ({ thumbOnly, viewsOnly, profile }) => {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
   renderer.setClearColor(0, 0);
   const stage = dungeonStage(renderer, profile);
   const { scene } = stage;
-  const chest = profile === "chest-wood";
   const torch = profile === "torch-wall";
-  const potion = profile === "potion-health";
   const { scene: model } = await new GLTFLoader().loadAsync("/model.glb");
   gradeDungeonModel(model, profile);
   scene.add(model);
@@ -25,6 +27,25 @@ window.renderProp = async ({ thumbOnly, profile }) => {
   const size = bounds.getSize(new THREE.Vector3());
   const radius = size.length();
   if (!Number.isFinite(radius) || radius <= 0) throw Error("Empty model");
+  const images = {};
+  if (!thumbOnly) {
+    const framing = frameGameViews(bounds);
+    renderer.setSize(256, 256, false);
+    for (const view of gameViews) {
+      renderer.render(scene, framing.cameraFor(view));
+      for (const size of viewSizes) {
+        const output = canvas2d(size, size);
+        drawPropImage(renderer.domElement, output, size, size !== 256, profile);
+        images[viewFile(view.id, size)] = output.canvas.toDataURL();
+      }
+    }
+  }
+  if (viewsOnly) {
+    stage.dispose();
+    renderer.dispose();
+    return images;
+  }
+
   const camera = new THREE.OrthographicCamera();
   camera.near = radius / 100;
   camera.far = radius * 10;
@@ -78,11 +99,10 @@ window.renderProp = async ({ thumbOnly, profile }) => {
   thumb.fillStyle = shadow;
   thumb.fillRect(-160, -160, 320, 320);
   thumb.restore();
-  if (chest) thumb.filter = "saturate(0.56) contrast(1.08) brightness(0.89)";
-  if (potion) thumb.filter = "saturate(1.27) contrast(1.13)";
+  thumb.filter = propImageFilter(profile);
   thumb.drawImage(render, 0, 0);
   thumb.filter = "none";
-  const images = { "thumb.png": thumb.canvas.toDataURL() };
+  images["thumb.png"] = thumb.canvas.toDataURL();
 
   if (!thumbOnly) {
     const angles = Array.from({ length: 8 }, (_, index) => index * Math.PI / 4);
@@ -107,24 +127,3 @@ window.renderProp = async ({ thumbOnly, profile }) => {
   renderer.dispose();
   return images;
 };
-
-function pixelate(image) {
-  const { data, width, height } = image;
-  const alpha = data.filter((_, index) => index % 4 === 3);
-  for (let n = 0; n < alpha.length; n++) {
-    const x = n % width, y = Math.floor(n / width), i = n * 4;
-    if (alpha[n] < 128) {
-      data.fill(0, i, i + 4);
-      continue;
-    }
-    const edge = x === 0 || x === width - 1 || y === 0 || y === height - 1 ||
-      [n - 1, n + 1, n - width, n + width].some(index => alpha[index] < 128);
-    const shade = edge ? 0.77 : 1.04;
-    // Channel ramps keep cool metal, warm wood and saturated gems distinct.
-    data[i] = Math.round((data[i] * shade + 5) / 19) * 19;
-    data[i+1] = Math.round(data[i+1] * shade / 21) * 21;
-    data[i+2] = Math.round((data[i+2] * shade + 4) / 23) * 23;
-    data[i+3] = 255;
-  }
-  return image;
-}

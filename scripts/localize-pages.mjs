@@ -1,3 +1,5 @@
+import { renderPropWorkbench } from "./lib/prop-workbench.mjs";
+import { gameViewCopy } from "../src/data/game-view-copy.mjs";
 import { escapeHtml as esc, loadSiteTranslation, prefixLocalizedHrefs, readDictionary } from "./lib/site-copy.mjs";
 import { prepareHomeMedia } from "./lib/home-media.mjs";
 import { renderHome } from "./lib/home-page.mjs";
@@ -156,6 +158,7 @@ for(const path of paths) {
   const generatorGuide = path === 'vfx-generator/' ? vfxGuides[lang] : undefined;
   const d=seo[lang],key=path==='templates/gacha/'?'gx':path==='templates/save-load/'?'sv':path==='templates/settlement/'?'se':path==='templates/'?'tplIndex':path==='free-resources/'?'fr':path==='free-icons/'?'fi':path==='game-feel/'?'gf':path==='feel/'?'feelIndex':path==='feel/hit/'?'feelHit':path==='feel/boss-hp/'?'feelBoss':path==='feel/jump/'?'jump':path==='feel/move/'?'move':path==='feel/camera/'?'camera':path==='feel/spring/'?'spring':path==='effects/'?'effects':tool?.copy?'lab':'fa';
   const asset=manifest.assets.find(a=>path===`free-assets/${a.id}/`) || manifest.assets.find(a=>path===`free-assets/${a.product_id}/`);
+  const hasWorkbench = asset?.game_views && (asset.icon || path === 'free-assets/chest-wood/');
   const styleKey={realistic:'tpl.skin.realistic',stylized:'tpl.skin.stylized','clean-low-poly':'tpl.skin.lowpoly','pixel-art':'tpl.skin.pixel'};
   const name=asset?(asset.product_id === "chest-wood"?[translate(lang,'v3.product'),...(path===`free-assets/${asset.product_id}/`?[]:[translate(lang,styleKey[asset.style_tier]),translate(lang,'v3.'+asset.palette),translate(lang,'v3.'+asset.state)])].join(' · '):(asset.name[lang]||asset.name.en)):null;
   let title=asset?`${name} — ${d.assetTitle}`:translate(lang,['gx','sv','se'].includes(key)?key+'.hero.h1':key+'.h1');
@@ -163,7 +166,7 @@ for(const path of paths) {
   if (lang === "en" && key === "sv") title = "Save Load System UI — Game Save Menu Template";
   if (lang === "en" && key === "se") title = "Stage Results UI Template — Game Victory and Defeat Screen";
   if (key === "tplIndex") title = translate(lang, "title.templates");
-  let desc=asset?.icon?`${name} — ${propCopy[lang].intro}`:asset?`${name} — ${d.assetDesc}`:strip(translate(lang,['gx','sv','se'].includes(key)?key+'.hero.lede':key+'.lede'));
+  let desc=hasWorkbench?`${name} — ${gameViewCopy[lang].summary}`:asset?.icon?`${name} — ${propCopy[lang].intro}`:asset?`${name} — ${d.assetDesc}`:strip(translate(lang,['gx','sv','se'].includes(key)?key+'.hero.lede':key+'.lede'));
   if (key === "tplIndex") desc = translate(lang, "home.entryTplD");
   if(path==='') ({ title, description: desc } = homeCopy[lang]);
   if(key==='effects'){title=translate(lang,'title.effects');desc=translate(lang,'title.effectsDesc');}
@@ -321,6 +324,9 @@ for(const path of paths) {
   }
   if (path === 'free-icons/') {
     html = html.replace('</main>', () => `<p><a href="/free-assets/icons/">${esc(t('nav.icons'))} · CC0 PNG →</a></p></main>`);
+  }
+  if (hasWorkbench && !asset.icon) {
+    html = html.replace(/<!-- chest-workbench:start -->[\s\S]*?<!-- chest-workbench:end -->/, () => renderPropWorkbench(asset, lang, esc));
   }
   if (asset?.icon) {
     html = html.replace(/<!-- prop:start -->[\s\S]*?<!-- prop:end -->/, () => renderDungeonPropPage(asset, lang, t, esc));

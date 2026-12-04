@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { renderPropWorkbench } from "./lib/prop-workbench.mjs";
 import { renderDungeonPropPage } from "./lib/dungeon-prop-page.mjs";
 import { SITE_URL as SITE } from "../src/lib/site-origin.mjs";
 // Generates one static detail page per asset: free-assets/<id>/index.html
@@ -144,7 +145,11 @@ for (const a of [...manifest.assets,...products]) {
     2,
   ).replaceAll("\n", "\n  ");
 
-  const staticProp = a.icon ? renderDungeonPropPage(a, "en", key => ({ "fa.downloadAll": "Download all (ZIP)", "r2.tripoSource": "AI-assisted (Tripo), hand-curated & engine-verified", "fa.licenseNotice": "CC0 1.0 allows commercial use and modification without attribution." })[key], text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;")) : "";
+  const escapeText = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+  const chestWorkbench = a.id === "chest-wood" && a.game_views
+    ? `<!-- chest-workbench:start -->${renderPropWorkbench(a, "en", escapeText)}<!-- chest-workbench:end -->`
+    : "";
+  const staticProp = a.icon ? renderDungeonPropPage(a, "en", key => ({ "fa.downloadAll": "Download all (ZIP)", "r2.tripoSource": "AI-assisted (Tripo), hand-curated & engine-verified", "fa.licenseNotice": "CC0 1.0 allows commercial use and modification without attribution." })[key], escapeText) : "";
   const chest = a.product_id === "chest-wood";
   const chestHeading = chest ? `<h1 data-asset-heading class="fa-chest-heading">${safeName}</h1>` : "";
   const chestPoster = chest ? `<img class="fa-chest-poster" src="/free-assets/${a.thumb}" width="800" height="450" alt="">` : "";
@@ -173,7 +178,7 @@ ${a.placeholder || a.hidden || a.product_hidden || a.style_tier !== "realistic" 
 ${header(a.icon || chest ? crumbBlock.replace(/\s*<a href="\/free-resources\/"[^>]*>[^<]*<\/a>/, "") : crumbBlock)}
 
   <main class="fa-detail">
-${chestHeading ? `    ${chestHeading}\n` : ""}    <div id="asset-root"${chest ? " data-chest-detail" : ""}>${content}</div>
+${chestHeading ? `    ${chestHeading}\n` : ""}${chestWorkbench}    <div id="asset-root"${chest ? " data-chest-detail" : ""}>${content}</div>
   </main>
 
 ${footer}

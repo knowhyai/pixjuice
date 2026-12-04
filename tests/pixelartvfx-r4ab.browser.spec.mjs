@@ -178,6 +178,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
         await expect(pairs.getByRole("heading")).toHaveText("最佳搭配");
         if (id !== "chest-wood") {
           await expect(page.locator(".prop-origin")).toContainText("Tripo");
+          await page.locator('[data-view-mode="orbit"]').click();
           await expect(page.locator('[data-model-ready="true"]')).toBeVisible();
         } else {
           await expect(page.locator("main .fa-model-wrap")).toBeVisible();
