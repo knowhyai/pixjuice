@@ -82,8 +82,27 @@ for (const viewport of viewports) {
         await shelf.evaluate(element => element.blur());
       }
 
-      const cards = page.locator("#assets .prop-card");
+      const shelfGrids = page.locator(".home-fx-grid, #assets .catalog-grid, .home-sounds, .home-labs, .home-templates, .home-tools-grid");
+      const strayText = await shelfGrids.evaluateAll(grids => grids.flatMap(grid =>
+        Array.from(grid.childNodes)
+          .filter(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+          .map(node => node.textContent.trim())));
+      expect(strayText, "homepage grids contain no stray direct text").toEqual([]);
+
+      const cards = page.locator("#assets .catalog-grid > .prop-card");
       await expect(cards).toHaveCount(6);
+      if (!mobile) {
+        const positions = await cards.evaluateAll(elements => elements.map(card => {
+          const { x, y, right, bottom } = card.getBoundingClientRect();
+          return { x, y, right, bottom };
+        }));
+        const [first, second, third, fourth] = positions;
+        expect(positions.map(({ x }) => x)).toEqual([first.x, second.x, third.x, first.x, second.x, third.x]);
+        expect(positions.map(({ y }) => y)).toEqual([first.y, first.y, first.y, fourth.y, fourth.y, fourth.y]);
+        expect(second.x).toBeGreaterThan(first.right);
+        expect(third.x).toBeGreaterThan(second.right);
+        expect(fourth.y).toBeGreaterThan(first.bottom);
+      }
       const barrel = cards.filter({ has: page.locator('img[src*="barrel-wood"]') });
       const pixel = barrel.locator(".prop-card-switch");
       await pixel.click();

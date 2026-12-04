@@ -80,7 +80,7 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, so
   }).join("");
   const icons = products.map(asset => tileImage(`/free-assets/${asset.icon}`, 128, 128)).join("");
   const assets = section("assets", c("assets"), c("assetsIntro"), `
-    <div class="catalog-grid">${renderPropCards(products, { lang, t, esc, downloads: downloads.props })}</div>
+    <div class="catalog-grid">${renderPropCards(products, { lang, t, esc, downloads: downloads.props }).join("")}</div>
     <h3 class="home-sound-heading">${c("sounds")}</h3>
     <div class="home-sounds">${soundTiles}</div>
     <a class="home-icon-strip" href="/free-assets/icons/"><span aria-hidden="true">${icons}</span><b>${c("icons")}</b></a>
