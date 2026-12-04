@@ -4,7 +4,7 @@
 import { createFrame, clearFrame, createFx, composite, actTiming } from "pixelfx";
 import type { Frame, FxOptions } from "pixelfx";
 import { zlibSync } from "fflate";
-import { crc32 } from "./crc32";
+import { pngChunk } from "./png-chunk";
 import { sheetFrame, sheetLayout } from "./sheet-layout";
 import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { frameCount, isScreen, type CatalogEntry } from "./fxinfo";
@@ -250,16 +250,6 @@ export async function buildGif(
   return new Blob([gif.bytes() as unknown as BlobPart], { type: "image/gif" });
 }
 
-function pngChunk(name: string, data: Uint8Array): Uint8Array<ArrayBuffer> {
-  const bytes = new Uint8Array(12 + data.length);
-  const view = new DataView(bytes.buffer);
-  view.setUint32(0, data.length);
-  bytes.set(new TextEncoder().encode(name), 4);
-  bytes.set(data, 8);
-  view.setUint32(8 + data.length, crc32(bytes.subarray(4, 8 + data.length)));
-  return bytes;
-}
-
 /** Full-frame APNG in RGBA8. SOURCE blending replaces every pixel, including transparency. */
 export async function buildApng(
   r: RenderedFrames,
@@ -318,14 +308,4 @@ export async function buildApng(
   return new Blob(chunks, { type: "image/png" });
 }
 
-/** Save a blob as a download. */
-export function download(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
-}
+export { download } from "./download";

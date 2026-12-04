@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a10">
+  <title>Pixel Art VFX Generator — Custom Sprite Sheets &amp; GIFs</title>
+  <meta name="description" content="Generate original pixel particle effects in your browser. Tune eight templates and export CC0 sprite sheets, GIFs, or Godot, Unity, and Phaser packs.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="head"></header>
+  <main class="vfx-page">
+    <nav class="vfx-crumb" aria-label="Breadcrumb" data-i18n-aria="vfx.breadcrumb">
+      <a href="/tools/" data-i18n="nav.tools">Tools</a><span aria-hidden="true">/</span>
+      <span aria-current="page" data-i18n="vfx.name">VFX Generator</span>
+    </nav>
+    <h1 data-i18n="vfx.h1">Pixel Art VFX Generator</h1>
+    <p class="vfx-intro" data-i18n="vfx.intro">Design pixel particles from eight motion templates. Every frame is generated on your device and ready to export under CC0.</p>
+    <noscript><p data-i18n="vfx.noScript">Enable JavaScript to render and export effects locally.</p></noscript>
+
+    <div class="vfx-studio">
+      <fieldset class="vfx-templates">
+        <legend data-i18n="vfx.templates">Effect templates</legend>
+        <div class="vfx-template-grid">
+          <button type="button" data-template="dash-dust" aria-pressed="true"><canvas width="48" height="48" aria-hidden="true"></canvas><span data-i18n="vfx.dash-dust">Dash dust</span></button>
+          <button type="button" data-template="loot-beam" aria-pressed="false"><canvas width="48" height="48" aria-hidden="true"></canvas><span data-i18n="vfx.loot-beam">Loot beam</span></button>
+          <button type="button" data-template="coin-burst" aria-pressed="false"><canvas width="48" height="48" aria-hidden="true"></canvas><span data-i18n="vfx.coin-burst">Coin burst</span></button>
+          <button type="button" data-template="summon-circle" aria-pressed="false"><canvas width="48" height="48" aria-hidden="true"></canvas><span data-i18n="vfx.summon-circle">Summon circle</span></button>
+          <button type="button" data-template="shield-pulse" aria-pressed="false"><canvas width="48" height="48" aria-hidden="true"></canvas><span data-i18n="vfx.shield-pulse">Shield pulse</span></button>
+          <button type="button" data-template="poison-cloud" aria-pressed="false"><canvas width="48" height="48" aria-hidden="true"></canvas><span data-i18n="vfx.poison-cloud">Poison cloud</span></button>
+          <button type="button" data-template="ember-fire" aria-pressed="false"><canvas width="48" height="48" aria-hidden="true"></canvas><span data-i18n="vfx.ember-fire">Ember fire</span></button>
+          <button type="button" data-template="hit-ring" aria-pressed="false"><canvas width="48" height="48" aria-hidden="true"></canvas><span data-i18n="vfx.hit-ring">Hit ring</span></button>
+        </div>
+      </fieldset>
+
+      <section class="vfx-panel vfx-view" aria-labelledby="vfx-preview-heading">
+        <div class="vfx-pane-head">
+          <h2 id="vfx-preview-heading" data-i18n="vfx.preview">Preview</h2>
+          <span id="vfx-preview-spec">64 × 64 · 15 FPS</span>
+        </div>
+        <div id="vfx-stage" class="vfx-stage">
+          <canvas id="vfx-canvas" width="384" height="384" role="img" aria-label="Pixel effect preview" data-i18n-aria="vfx.canvas"></canvas>
+        </div>
+        <div class="vfx-timeline">
+          <button class="vfx-button vfx-play" id="vfx-play" type="button" aria-pressed="false">
+            <span data-play-icon aria-hidden="true">▶</span><span data-i18n="vfx.playback">Playback</span>
+          </button>
+          <button class="vfx-button vfx-icon" id="vfx-prev" type="button" aria-label="Previous frame" data-i18n-aria="vfx.prev">‹</button>
+          <button class="vfx-button vfx-icon" id="vfx-next" type="button" aria-label="Next frame" data-i18n-aria="vfx.next">›</button>
+          <input id="vfx-frame" type="range" min="1" max="16" value="1" aria-label="Frame" data-i18n-aria="vfx.frame">
+          <span id="vfx-frame-no">01 / 16</span>
+        </div>
+        <div class="vfx-preview-options">
+          <label><input id="vfx-loop" type="checkbox" checked> <span data-i18n="vfx.loop">Loop</span></label>
+          <label><input id="vfx-light" type="checkbox"> <span data-i18n="vfx.light">Light checkerboard</span></label>
+        </div>
+      </section>
+
+      <section class="vfx-panel vfx-tune" aria-labelledby="vfx-tune-heading">
+        <div class="vfx-pane-head"><h2 id="vfx-tune-heading" data-i18n="vfx.tune">Effect settings</h2></div>
+        <div class="vfx-form">
+          <div class="vfx-selects">
+            <label><span data-i18n="vfx.resolution">Canvas</span><select id="vfx-resolution"><option value="48">48 × 48</option><option value="64" selected>64 × 64</option><option value="96">96 × 96</option></select></label>
+            <label><span data-i18n="vfx.frames">Frames</span><select id="vfx-frames"><option>8</option><option>12</option><option selected>16</option><option>24</option></select></label>
+            <label><span data-i18n="vfx.fps">Frame rate</span><select id="vfx-fps"><option value="12">12 FPS</option><option value="15" selected>15 FPS</option><option value="20">20 FPS</option><option value="24">24 FPS</option></select></label>
+          </div>
+
+          <div class="vfx-sliders">
+            <label><span data-i18n="vfx.count">Particles</span><output id="vfx-count-out" for="vfx-count" aria-live="off">38</output><input id="vfx-count" type="range" min="8" max="80" value="38"></label>
+            <label><span data-i18n="vfx.speed">Spread speed</span><output id="vfx-speed-out" for="vfx-speed" aria-live="off">105%</output><input id="vfx-speed" type="range" min="25" max="175" value="105"></label>
+            <label><span data-i18n="vfx.gravity">Gravity</span><output id="vfx-gravity-out" for="vfx-gravity" aria-live="off">−15</output><input id="vfx-gravity" type="range" min="-100" max="100" value="-15"></label>
+            <label><span data-i18n="vfx.size">Particle size</span><output id="vfx-size-out" for="vfx-size" aria-live="off">3 px</output><input id="vfx-size" type="range" min="1" max="4" value="3"></label>
+          </div>
+
+          <fieldset class="vfx-palette">
+            <legend data-i18n="vfx.palette">Palette</legend>
+            <div class="vfx-swatches">
+              <button type="button" data-palette="fire" aria-pressed="false"><span data-i18n="vfx.fire">Fire</span></button>
+              <button type="button" data-palette="arcane" aria-pressed="false"><span data-i18n="vfx.arcane">Arcane</span></button>
+              <button type="button" data-palette="cyan" aria-pressed="false"><span data-i18n="vfx.cyan">Cyber Cyan</span></button>
+              <button type="button" data-palette="venom" aria-pressed="false"><span data-i18n="vfx.venom">Venom</span></button>
+              <button type="button" data-palette="gold" aria-pressed="false"><span data-i18n="vfx.gold">Gold</span></button>
+              <button type="button" data-palette="frost" aria-pressed="true"><span data-i18n="vfx.frost">Frost</span></button>
+            </div>
+            <div class="vfx-colors">
+              <label><input type="color" id="vfx-core" value="#f5fbff"><span data-i18n="vfx.core">Core</span></label>
+              <label><input type="color" id="vfx-mid" value="#a6dcfa"><span data-i18n="vfx.mid">Mid</span></label>
+              <label><input type="color" id="vfx-edge" value="#697fce"><span data-i18n="vfx.edge">Edge</span></label>
+            </div>
+          </fieldset>
+
+          <div class="vfx-seed">
+            <label><span data-i18n="vfx.seed">Seed</span><input id="vfx-seed" type="text" value="1217" maxlength="64" spellcheck="false" autocomplete="off"></label>
+            <div>
+              <button class="vfx-button" type="button" id="vfx-random" data-i18n="vfx.random">Random seed</button>
+              <button class="vfx-button" type="button" id="vfx-reset" data-i18n="vfx.reset">Reset preset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vfx-panel vfx-export" aria-labelledby="vfx-export-heading">
+        <div class="vfx-pane-head">
+          <h2 id="vfx-export-heading" data-i18n="vfx.export">Export</h2>
+          <span id="vfx-sheet-spec">1024 × 64 px · 16 × 1</span>
+        </div>
+        <div class="vfx-export-body">
+          <div class="vfx-files">
+            <button class="vfx-button vfx-primary" type="button" data-export="png" data-i18n="vfx.png">Sprite sheet PNG</button>
+            <button class="vfx-button" type="button" data-export="gif" data-i18n="vfx.gif">GIF</button>
+            <label><input id="vfx-dark-gif" type="checkbox"> <span data-i18n="vfx.darkGif">Dark GIF background</span></label>
+          </div>
+          <div class="vfx-engine-files">
+            <button class="vfx-button" type="button" data-export="godot">Godot 4 ZIP</button>
+            <button class="vfx-button" type="button" data-export="unity">Unity ZIP</button>
+            <button class="vfx-button" type="button" data-export="phaser">Phaser 3 ZIP</button>
+          </div>
+          <div class="vfx-export-footer">
+            <button class="vfx-button" type="button" id="vfx-share" data-i18n="vfx.share">Copy settings link</button>
+            <p id="vfx-status" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <article class="vfx-guide" data-vfx-generator-guide></article>
+  </main>
+  <footer></footer>
+  <script type="module" src="/src/vfx-gen/page.ts"></script>
+</body>
+</html>

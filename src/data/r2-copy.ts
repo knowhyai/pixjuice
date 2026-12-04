@@ -4,7 +4,7 @@ const copy: Record<string, readonly [string, string, string, string, string]> = 
   audioGroup: ["Audio & UI", "音效与界面", "音声・UI", "오디오 및 UI", "Audio e interfaz"],
   allTools: ["View all tools →", "查看全部工具 →", "すべてのツール →", "모든 도구 보기 →", "Ver todas las herramientas →"],
   editorD: ["Recolor a pixel effect and export sprite sheets, animation, or sound.", "给像素特效换色，导出精灵表、动画或音效。", "エフェクトを色替えし、スプライト、アニメーション、音声を出力。", "픽셀 효과의 색을 바꾸고 스프라이트 시트, 애니메이션 또는 사운드를 내보내세요.", "Recolorea efectos y exporta hojas de sprites, animaciones o audio."],
-  toolsH: ["Browser tools for game development", "浏览器游戏开发工具", "ブラウザーで使えるゲーム開発ツール", "브라우저 게임 개발 도구", "Herramientas de desarrollo de juegos"],
+  toolsH: ["8 browser tools for game development", "8 个浏览器游戏开发工具", "ブラウザーで使えるゲーム開発ツール8種", "브라우저 게임 개발 도구 8개", "8 herramientas de desarrollo de juegos"],
   toolsD: ["Edit effects, work with sprite art, tune UI sounds, and check interface copy. Your files stay on your device.", "编辑特效、处理精灵图、调音效、检查界面文案。素材文件留在本机。", "エフェクトやスプライトを編集し、UI音と文言を調整。ファイルは端末内に残ります。", "효과와 스프라이트를 편집하고 UI 사운드와 문구를 조정하세요. 파일은 기기에 남습니다.", "Edita efectos y sprites, ajusta sonidos y revisa textos de interfaz. Los archivos se quedan en tu dispositivo."],
   assetsH: ["Free game asset library", "免费游戏素材中心", "無料ゲーム素材ライブラリー", "무료 게임 에셋 라이브러리", "Biblioteca de recursos gratuitos"],
   assetsD: ["Preview and download 244 pixel effects, OGG sounds, matching 2D and 3D dungeon props, open-source icons and CC0 UI templates. Each collection lists its license.", "预览和下载 244 个像素特效、OGG 音效、同画风 2D 和 3D 地牢道具、开源图标和 CC0 界面模板，许可见各合集。", "244種のピクセルエフェクト、OGG効果音、同じ画風の2D・3Dダンジョン素材、オープンソースアイコン、CC0のUIテンプレートを試してダウンロード。", "픽셀 효과 244종, OGG 사운드, 같은 화풍의 2D·3D 던전 소품, 오픈 소스 아이콘, CC0 UI 템플릿을 미리 보고 내려받으세요.", "Previsualiza y descarga 244 efectos pixelados, sonidos OGG, objetos de mazmorra 2D y 3D a juego, iconos abiertos y plantillas CC0. Consulta la licencia en cada colección."],
@@ -85,7 +85,7 @@ const copy: Record<string, readonly [string, string, string, string, string]> = 
   homeD: ["Tune game feel, play UI templates and download free assets right in your browser.", "直接在浏览器调手感、试玩界面模板，并下载免费素材。", "ブラウザーでゲームフィールを調整し、UIテンプレートを試遊して無料素材を入手。", "브라우저에서 타격감을 조정하고 UI 템플릿을 실행하며 무료 에셋을 받으세요.", "Ajusta las sensaciones, prueba plantillas y descarga recursos gratuitos desde el navegador."],
   homeFeel: ["10 interactive game feel labs", "10 个交互手感实验", "10種類のインタラクティブ実験", "인터랙티브 손맛 실험 10개", "10 laboratorios interactivos"],
   homeTemplates: ["4 playable CC0 templates", "4 套可试玩 CC0 模板", "4種類の試遊できるCC0テンプレート", "플레이 가능한 CC0 템플릿 4개", "4 plantillas CC0 jugables"],
-  homeTools: ["7 zero-upload browser tools", "7 个零上传浏览器工具", "アップロード不要のツール7種", "업로드 없는 브라우저 도구 7개", "7 herramientas sin subidas"],
+  homeTools: ["8 zero-upload browser tools", "8 个零上传浏览器工具", "アップロード不要のツール8種", "업로드 없는 브라우저 도구 8개", "8 herramientas sin subidas"],
 };
 
 export function r2Text(locale: string, key: string): string | undefined {

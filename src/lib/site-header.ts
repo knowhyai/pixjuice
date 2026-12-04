@@ -17,6 +17,7 @@ const MARK = `<svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges"
 
 export const TOOL_GROUPS = [
   { title: "r2.pixelGroup", tools: [
+    ["/vfx-generator/", "vfx.name", "vfx.card", "vfx-generator"],
     ["/editor/", "nav.editor", "r2.editorD", "editor", "?fx=fire/fireball"],
     ["/image-to-pixel-art/", "nav.pixel", "home.toolPaD", "pixel"],
     ["/sprite-sheet/", "nav.sheet", "home.toolShD", "sheet"],

@@ -2,6 +2,7 @@ const tools = [
   ["/effects/", "legal.footerEffects"],
   ["/free-assets/", "nav.assets"],
   ["/game-feel/", "legal.footerFeel"],
+  ["/vfx-generator/", "vfx.name"],
   ["/sprite-sheet/", "nav.sheet"],
   ["/image-to-pixel-art/", "nav.pixel"],
   ["/pixel-art-upscaler/", "nav.upscale"],
