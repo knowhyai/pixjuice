@@ -135,6 +135,7 @@ function renderStatus() {
 function renderPlayhead() {
   const timeMs = machine.timeMs;
   track.style.setProperty("--now", timeMs / activeParams().finishMs * 100 + "%");
+  track.removeAttribute("data-loading");
   clock.textContent = ms(timeMs);
 }
 

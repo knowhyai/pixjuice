@@ -55,7 +55,13 @@
           <button type="button" id="lab-default" aria-pressed="false" data-shake="pageDefault">Page default</button>
         </div>
         <h3 class="shake-slider-heading" id="shake-sliders-heading" data-shake="sliders">My tune sliders</h3>
-        <div id="lab-sliders" role="group" aria-labelledby="shake-sliders-heading"></div>
+        <div id="lab-sliders" role="group" aria-labelledby="shake-sliders-heading">
+          <label class="shake-control"><span data-shake="positionAmplitude">Position amplitude</span><span class="shake-value" aria-hidden="true"></span><input type="range" id="lab-positionAmplitude"></label>
+          <label class="shake-control"><span data-shake="rotationAmplitude">Rotation amplitude</span><span class="shake-value" aria-hidden="true"></span><input type="range" id="lab-rotationAmplitude"></label>
+          <label class="shake-control"><span data-shake="frequency">Frequency</span><span class="shake-value" aria-hidden="true"></span><input type="range" id="lab-frequency"></label>
+          <label class="shake-control"><span data-shake="decay">Decay</span><span class="shake-value" aria-hidden="true"></span><input type="range" id="lab-decay"></label>
+          <label class="shake-control"><span data-shake="duration">Duration</span><span class="shake-value" aria-hidden="true"></span><input type="range" id="lab-duration"></label>
+        </div>
         <div class="shake-buttons">
           <button type="button" id="lab-json" data-shake="download">Download JSON</button>
           <button type="button" id="lab-share" data-shake="share">Share</button>

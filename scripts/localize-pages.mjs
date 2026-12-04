@@ -319,11 +319,20 @@ for(const path of paths) {
     });
   }
   if (path === 'audio-scenes/') {
+    const copy = tool.copy[lang];
+    const filters = audio.filters.map(({ id, scene }) => {
+      const count = scene === null ? audio.items.length : audio.items.filter(clip => clip.filter_id === id).length;
+      return `<button class="btn audio-filter" type="button" aria-controls="audio-library" aria-pressed="${id === "all"}" disabled><span>${esc(copy.filters[id])}</span><span class="audio-count">${count}</span></button>`;
+    }).join('');
+    html = html.replace('id="audio-filters" class="audio-filters" role="group"></div>', () =>
+      `id="audio-filters" class="audio-filters" role="group" aria-label="${esc(copy.scenes)}">${filters}</div>`);
+    html = html.replace('id="audio-results" class="audio-results" role="status"></p>', () =>
+      `id="audio-results" class="audio-results" role="status">${esc(copy.loadingCatalog)}</p>`);
     html = html.replace('</main>', () =>
-      `<p><a href="/free-assets/sounds/">${esc(t('nav.sounds'))} · CC0 OGG / WAV →</a></p></main>`);
+      `<p><a class="site-action" href="/free-assets/sounds/">${esc(t('nav.sounds'))} · CC0 OGG / WAV →</a></p></main>`);
   }
   if (path === 'free-icons/') {
-    html = html.replace('</main>', () => `<p><a href="/free-assets/icons/">${esc(t('nav.icons'))} · CC0 PNG →</a></p></main>`);
+    html = html.replace('</main>', () => `<p><a class="site-action" href="/free-assets/icons/">${esc(t('nav.icons'))} · CC0 PNG →</a></p></main>`);
   }
   if (hasWorkbench && !asset.icon) {
     html = html.replace(/<!-- chest-workbench:start -->[\s\S]*?<!-- chest-workbench:end -->/, () => renderPropWorkbench(asset, lang, esc));
@@ -358,7 +367,8 @@ for(const path of paths) {
   if(/<meta\b(?=[^>]*\sname="robots")(?=[^>]*\scontent="[^"]*\bnoindex\b)[^>]*>/i.test(html)) noindexUrls.add(url(lang,path));
   const faq=path !== "" && questions.length?`<section class="tpl-faq"${guide ? " data-r3-faq" : ""}><h2>${esc(d.faq)}</h2>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>\n`:'';
   if(generatorGuide) html=html.replace('</article>',faq+'</article>');
-  else if(isGuide || assetGuide || key==='fi') html=html.replace('</main>',faq+'</main>');
+  else if(isGuide) html=html.replace('<!-- vfx-guide-faq -->',()=>faq);
+  else if(assetGuide || key==='fi') html=html.replace('</main>',faq+'</main>');
   else html=insertBeforeLastFooter(html,faq);
   if(path==='game-feel/'){
     const t=(key,vars={})=>Object.entries(vars).reduce((value,[name,replacement])=>

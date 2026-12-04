@@ -42,7 +42,6 @@ const reduced = () => motionIsReduced(motionSelect.value as MotionPreference, sy
 const comparison = new ShakeComparison();
 const scenes = ["default", "mine"].map(name => byId<HTMLCanvasElement>("lab-scene-" + name));
 const traceCanvas = byId<HTMLCanvasElement>("lab-trace");
-const sliderGroup = byId("lab-sliders");
 const defaultButton = byId("lab-default");
 const mineButton = byId("lab-mine");
 const statusElement = byId("lab-status");
@@ -59,21 +58,14 @@ const units: Record<keyof ShakeParams, string> = {
 };
 
 const controls = PARAM_KEYS.map(key => {
-  const label = document.createElement("label");
-  label.className = "shake-control";
-  const name = document.createElement("span");
-  const value = document.createElement("span");
-  value.className = "shake-value";
-  value.setAttribute("aria-hidden", "true");
-  const input = document.createElement("input");
-  input.type = "range";
-  input.id = "lab-" + key;
+  const input = byId<HTMLInputElement>("lab-" + key);
+  const label = input.closest("label")!;
+  const name = label.querySelector<HTMLElement>("[data-shake]")!;
+  const value = label.querySelector<HTMLElement>(".shake-value")!;
   const [min, max, step] = LIMITS[key];
   input.min = String(min);
   input.max = String(max);
   input.step = String(step);
-  label.append(name, value, input);
-  sliderGroup.append(label);
   input.addEventListener("input", () => {
     tune = clampParams({ ...tune, [key]: input.valueAsNumber });
     selectMode("mine");

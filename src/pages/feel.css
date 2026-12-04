@@ -391,7 +391,9 @@ a.feel-prob-card:hover {
   grid-template-columns: minmax(0, 1fr) clamp(400px, 31vw, 520px);
   gap: 22px;
   align-items: start;
-  padding: 0 20px 40px;
+  width: var(--site-content);
+  margin-inline: auto;
+  padding-bottom: 40px;
 }
 
 .feel-layers {
@@ -617,7 +619,16 @@ a.feel-prob-card:hover {
   max-width: 100%;
 }
 
+#feel-demo {
+  position: relative;
+  aspect-ratio: 1 / .66;
+  max-height: max(180px, calc(100dvh - 532px));
+}
+@media (max-width: 1020px) {
+  #feel-demo { max-height: 30dvh; }
+}
 .feel-host-wrap {
+  height: 100%;
   position: relative;
   border-radius: 8px;
   overflow: hidden;
@@ -628,6 +639,7 @@ a.feel-prob-card:hover {
 
 .feel-canvas {
   display: block;
+  height: 100%;
   width: 100%;
   max-width: 100%;
   min-width: 0; /* replaced elements otherwise hold the grid open at their intrinsic size */
@@ -848,7 +860,8 @@ a.feel-prob-card:hover {
    taller than the viewport) into a full-width block below the workbench —
    wide code lines read better there and it can never shove the demo off-screen. */
 .feel-code-wide {
-  margin: 0 20px 34px;
+  width: var(--site-content);
+  margin: 0 auto 34px;
   padding: 18px 20px;
   border: 2px solid var(--line);
   border-radius: 10px;
@@ -885,6 +898,8 @@ a.feel-prob-card:hover {
 /* ---- boss HP bar demo (/feel/boss-hp/) ---- */
 
 .feel-boss-host {
+  --boss-stage-height: min(300px, 38dvh);
+  min-height: calc(var(--boss-stage-height) + 2px);
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -898,7 +913,7 @@ a.feel-prob-card:hover {
 .feel-boss-stage {
   --boss-pulse: 0.4s;
   position: relative;
-  min-height: min(300px, 38dvh);
+  min-height: var(--boss-stage-height);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1139,8 +1154,8 @@ a.feel-prob-card:hover {
   .feel-layer :is(input, button, select) {
     scroll-margin-top: calc(var(--head-h, 88px) + var(--feel-stage-h, 0px) + 12px);
   }
-  .feel-boss-stage {
-    min-height: min(300px, 28dvh);
+  .feel-boss-host {
+    --boss-stage-height: min(300px, 28dvh);
   }
 }
 
@@ -1169,16 +1184,14 @@ a.feel-prob-card:hover {
   .feel-soon,
   .feel-domains,
   .feel-sources,
-  .feel-problems,
-  .feel-main,
-  .feel-code-wide {
+  .feel-problems {
     margin-left: 0;
     margin-right: 0;
     padding-left: 14px;
     padding-right: 14px;
   }
+  .feel-boss-host { --boss-stage-height: min(210px, 28dvh); }
   .feel-boss-stage {
-    min-height: min(210px, 28dvh);
     padding: min(34px, 4dvh) 12px min(30px, 4dvh);
   }
 }
@@ -1214,13 +1227,11 @@ a.feel-prob-card:hover {
 }
 
 .feel-more {
-  max-width: 1180px;
+  width: var(--site-content);
   margin: 18px auto;
-  padding: 0 20px;
-  padding-left: max(20px, env(safe-area-inset-left));
-  padding-right: max(20px, env(safe-area-inset-right));
-  border: 2px solid var(--line);
-  border-radius: 6px;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
   background: var(--panel);
 }
 .feel-more > summary {
@@ -1257,10 +1268,9 @@ a.feel-prob-card:hover {
 
 /* feel index: one main column, complete recipe cards, upcoming problems stay folded */
 .feel-index {
-  max-width: 1180px;
+  max-width: var(--site-width);
   margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left, 20px));
-  padding-right: max(20px, env(safe-area-inset-right, 20px));
+  padding-inline: var(--site-left) var(--site-right);
 }
 .feel-index .tpl-hero,
 .feel-index .feel-catalog,
@@ -1271,6 +1281,7 @@ a.feel-prob-card:hover {
   padding-left: 0;
   padding-right: 0;
 }
+.feel-index .feel-more { width: 100%; }
 .feel-index .tpl-hero { padding-top: 18px; padding-bottom: 8px; }
 .feel-index .tpl-hero h1 { font-size: clamp(26px, 4vw, 36px); }
 .feel-index .feel-catalog { padding-top: 4px; padding-bottom: 8px; }

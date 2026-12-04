@@ -47,17 +47,33 @@ export function resolveRoute(pathname, exists) {
 // Connect-style middleware for vite's configurePreviewServer. distRoot is the
 // absolute build output directory (served by vite's own sirv after this runs).
 export function createRoutingMiddleware(distRoot) {
+  // Cloudflare applies exact rules before serving an existing HTML file.
+  const redirectFile = join(distRoot, "_redirects");
+  const explicitRedirects = new Map();
+  if (existsSync(redirectFile)) {
+    for (const line of readFileSync(redirectFile, "utf8").split("\n")) {
+      const [from, to, status] = line.trim().split(/\s+/);
+      if (status === "301" && from.startsWith("/") && !from.includes("*") && to.startsWith("/") && !explicitRedirects.has(from)) {
+        explicitRedirects.set(from, to);
+      }
+    }
+  }
   let notFoundPage;
   return function routing(req, res, next) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
-    const [pathname, query] = String(req.url).split('?');
+    const url = String(req.url);
+    const queryStart = url.indexOf('?');
+    const pathname = queryStart === -1 ? url : url.slice(0, queryStart);
+    const search = queryStart === -1 ? '' : url.slice(queryStart);
     // route every site path; only traversal attempts and internal @-paths
     // (none exist in preview) fall through to vite's own handlers
     if (pathname.includes('..') || pathname.startsWith('/@')) return next();
-    const route = resolveRoute(pathname, (dir) => existsSync(join(distRoot, dir, 'index.html')));
+    const explicit = explicitRedirects.get(pathname);
+    const route = explicit ? { type: 'redirect', location: explicit } :
+      resolveRoute(pathname, (dir) => existsSync(join(distRoot, dir, 'index.html')));
     if (route.type === 'redirect') {
       res.statusCode = 301;
-      res.setHeader('Location', `${route.location}${query ? `?${query}` : ''}`);
+      res.setHeader('Location', `${route.location}${search}`);
       res.end();
       return;
     }

@@ -563,16 +563,8 @@ export async function createFeelDemo(host: HTMLElement, initialParams: FeelParam
   // --- resize -------------------------------------------------------------------------
   const resizeCanvas = () => {
     const w = Math.max(1, hostWrap.clientWidth);
-    // Desktop workbench: the demo card is pinned below the sticky site header
-    // while the parameter list scrolls beside it, so the canvas is capped to the
-    // viewport minus the card's fixed chrome (header 88 + offset 14 + rows ≈ 430
-    // — see .feel-demo-card in feel.css). On a single column, leave room for
-    // the header, stage controls, and sliders below the canvas.
-    const desktop = window.matchMedia("(width > 1020px)").matches;
-    const vhCap = desktop ? Math.max(180, window.innerHeight - 532) : window.innerHeight * 0.3;
-    const h = Math.max(1, Math.round(Math.min(w * 0.66, vhCap)));
+    const h = Math.max(1, hostWrap.clientHeight);
     renderer.setSize(w, h, false);
-    canvas.style.height = `${h}px`;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     // Keep sparks a legible ~5.5px across regardless of canvas size: world

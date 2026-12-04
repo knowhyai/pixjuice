@@ -1,7 +1,8 @@
 .reload-lab {
-  max-width: 1180px;
+  max-width: var(--site-width);
   margin: 0 auto;
-  padding: 28px 20px 42px;
+  padding-block: 28px 42px;
+  padding-inline: var(--site-left) var(--site-right);
 }
 .reload-lab h1 {
   max-width: 28ch;
@@ -39,12 +40,13 @@
   overflow-wrap: anywhere;
 }
 .reload-readout strong {
+  min-block-size: 1lh;
   display: block;
   color: var(--acc2);
   font: 700 1rem/1.5 var(--mono);
   margin-bottom: 4px;
 }
-#reload-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+#reload-cells { min-block-size: 17px; display: flex; flex-wrap: wrap; gap: 3px; }
 .reload-cell {
   display: inline-block;
   width: 9px;
@@ -63,6 +65,7 @@
   gap: 8px;
   align-items: center;
 }
+.reload-timeline-heading > [role="status"] { min-block-size: 1lh; }
 .reload-timeline-heading { justify-content: space-between; }
 #reload-phase { color: var(--acc2); }
 .reload-track {
@@ -72,6 +75,7 @@
   border-block: 1px solid var(--line);
   background: var(--bg);
 }
+.reload-track[data-loading] > * { visibility: hidden; }
 .reload-segment, .reload-commit, .reload-now { position: absolute; inset-block: 0; }
 .reload-removal { left: 0; right: calc(100% - var(--out)); background: #514169; }
 .reload-wait { left: var(--out); right: calc(100% - var(--attach)); background: #52303f; }
@@ -84,16 +88,16 @@
   filter: drop-shadow(1px 0 var(--bg));
 }
 .reload-timing {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+  gap: 8px 12px;
   list-style: none;
   padding: 0;
   margin: 0 0 18px;
   font-size: .8rem;
 }
-.reload-timing li { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-.reload-timing strong { font-family: var(--mono); }
+.reload-timing li { display: grid; grid-template-columns: 8px minmax(0, 1fr); align-items: baseline; gap: 2px 6px; }
+.reload-timing strong { grid-column: 2; min-block-size: 1lh; font-family: var(--mono); }
 .reload-timing li::before { content: ""; width: 8px; height: 8px; background: #514169; }
 .reload-timing li:nth-child(2)::before { background: #52303f; }
 .reload-timing li:nth-child(3)::before { background: #214751; }
@@ -143,5 +147,4 @@
 
 @media (max-width: 760px) {
   .reload-layout { grid-template-columns: minmax(0, 1fr); }
-  .reload-lab { padding-inline: 14px; }
 }

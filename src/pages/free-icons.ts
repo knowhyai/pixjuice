@@ -48,5 +48,4 @@ for (const button of buttons) {
 mountToolsMenu();
 renderLocale();
 onLocaleChange(renderLocale);
-filters.hidden = false;
-count.hidden = false;
+filters.inert = false;

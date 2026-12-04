@@ -315,19 +315,14 @@ test('advisor: the export label distinguishes my tune from the page default in e
   }
 });
 
-// ---- mobile layout guards: header wraps, demo stage pins under it --------------------------
+// ---- mobile layout guards: channel drawer and sticky demo stage -------------------------------
 
-test('advisor: ≤900px header wraps the nav instead of forcing sideways scroll', () => {
+test('advisor: the compact header opens its navigation outside document flow', () => {
   const css = fs.readFileSync('src/style.css', 'utf8');
-  // the old failure: overflow-x:auto on .head-in plus a max-content nav pushed a
-  // horizontal scrollbar onto every ~390px phone
-  assert.ok(!/\.head \.head-in\{[^}]*overflow-x\s*:\s*auto/.test(css), 'no overflow-x:auto scroll on .head-in');
-  assert.ok(!/\.head \.nav\{[^}]*width\s*:\s*max-content/.test(css), 'nav is not forced to max-content width');
-  // the replacement: the stacked header wraps its nav (every item stays reachable)
-  // and the document itself refuses sideways scroll
-  const mobile = css.slice(css.indexOf('@media(max-width:900px)'));
-  assert.match(mobile, /\.head \.nav\{[^}]*flex-wrap:\s*wrap/, '≤900px nav wraps');
-  assert.match(mobile, /html\{overflow-x:clip\}/, 'document clips horizontal overflow at ≤900px');
+  const mobile = css.slice(css.indexOf('@media (max-width: 1023px)'));
+  assert.match(mobile, /\.head \.nav-channels\s*\{[^}]*display:\s*none/);
+  assert.match(mobile, /\.nav-toggle\[aria-expanded="true"\] \+ \.nav-channels\s*\{[^}]*position:\s*absolute/);
+  assert.doesNotMatch(css, /html\s*\{[^}]*overflow-x\s*:\s*clip/);
 });
 
 test('advisor: feel demo stays pinned — stage on ≤1020px, demo card on desktop', () => {

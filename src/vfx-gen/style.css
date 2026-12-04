@@ -1,5 +1,5 @@
 .vfx-page {
-  width: min(1120px, calc(100% - 32px));
+  width: var(--site-content);
   margin-inline: auto;
   padding: 25px 0 48px;
 }

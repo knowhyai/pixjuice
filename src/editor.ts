@@ -186,6 +186,7 @@ function runEditor(entry: CatalogEntry): void {
   const more = $<HTMLButtonElement>("#fx-more");
   requestAnimationFrame(() => {
     if (!desc.hidden) more.hidden = desc.scrollHeight <= desc.clientHeight + 1;
+    $("#ed-grid").removeAttribute("aria-busy");
   });
   more.addEventListener("click", () => {
     const open = desc.classList.toggle("open");

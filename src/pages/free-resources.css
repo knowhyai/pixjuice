@@ -1,7 +1,8 @@
 .resources-page {
-  max-width: 1180px;
+  max-width: var(--site-width);
   margin: auto;
-  padding: 32px 24px 64px;
+  padding-block: 32px 64px;
+  padding-inline: var(--site-left) var(--site-right);
 }
 
 .resources-eyebrow {

@@ -1,11 +1,10 @@
 /* Effect landing pages (/effects/<slug>/, /zh/effects/<slug>/) — the dark pixel-lab tokens from style.css. */
 
 .fxp {
-  max-width: 1180px;
+  max-width: var(--site-width);
   margin: 0 auto;
-  padding: 16px 20px 30px;
-  padding-left: max(20px, env(safe-area-inset-left));
-  padding-right: max(20px, env(safe-area-inset-right));
+  padding-block: 16px 30px;
+  padding-inline: var(--site-left) var(--site-right);
 }
 .fxp h2 { font-size: 21px; margin: 0 0 10px; letter-spacing: 0.2px; }
 
@@ -30,15 +29,15 @@
 /* hero: the preview still (or live canvas) beside the CTA and the spec card */
 .fxp-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(min(100%, 320px), 1fr);
   gap: 20px;
   align-items: start;
 }
 .fxp-stage {
   margin: 0;
   background: var(--panel);
-  border: 2px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
   overflow: hidden;
 }
 .fxp-still,
@@ -52,7 +51,7 @@
 .fxp-live { aspect-ratio: 1200 / 630; object-fit: contain; }
 .fxp-caption {
   padding: 8px 12px;
-  border-top: 2px solid var(--line);
+  border-top: 1px solid var(--line);
   font: 600 11.5px/1.5 var(--mono);
   color: var(--dim);
 }
@@ -68,13 +67,13 @@
   color: var(--dim);
   margin: 0 0 6px;
 }
-.fxp-look-links { margin: 0; font-size: 14px; line-height: 1.7; }
-.fxp-look-links a { white-space: nowrap; }
+.fxp-look-links, .fxp-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.fxp-look-links { margin: 0; }
 
 .fxp-spec {
   background: var(--panel);
-  border: 2px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
   padding: 12px 14px;
 }
 /* two label/value pairs per row; the ramp spans the full width */
@@ -131,29 +130,20 @@
 .fxp-guide > p { color: var(--dim); }
 .fxp-engines {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 14px;
 }
 .fxp-engine {
   background: var(--panel);
-  border: 2px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
   padding: 14px 16px;
   min-width: 0;
 }
 .fxp-engine h3 { font-size: 16px; margin: 0 0 6px; }
 .fxp-engine p { color: var(--dim); font-size: 13.5px; margin: 0 0 8px; }
-.fxp-engine pre {
-  margin: 0;
-  background: var(--bg2);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 10px 12px;
-  overflow-x: auto;
-  font: 12px/1.55 var(--mono);
-  color: var(--text);
-}
+.fxp-engine .code-panel pre { font-size: .8125rem; padding: 12px; }
 .fxp-license p a { font-weight: 600; }
 
 .fxp-grid {
@@ -167,13 +157,14 @@
 .fxp-card {
   display: block;
   background: var(--panel);
-  border: 2px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
   overflow: hidden;
   color: inherit;
-  transition: border-color 0.1s ease, transform 0.05s ease;
+  height: 100%;
+  transition: border-color 0.1s ease;
 }
-.fxp-card:hover { border-color: var(--acc2); text-decoration: none; transform: translateY(-1px); }
+.fxp-card:hover { border-color: var(--acc2); text-decoration: none; }
 .fxp-card:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 .fxp-card img { display: block; width: 100%; height: auto; background: #0b0a10; }
 .fxp-card b { display: block; padding: 7px 10px 0; font-size: 13px; }
@@ -186,9 +177,11 @@
 
 @media (max-width: 940px) {
   .fxp-hero { grid-template-columns: 1fr; }
+  .fxp-engines { grid-template-columns: minmax(0, 1fr); }
   .fxp-side { order: 1; } /* the action first on phones, the picture right below it */
   .fxp-stage { order: 2; }
   .fxp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fxp-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
   .fxp { padding-top: 10px; }
@@ -201,4 +194,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fxp-card { transition: none; }
+}
+
+@media (min-width: 941px) {
+  .fxp-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fxp-grid > li { grid-column: span 2; }
+  .fxp-grid:has(> :nth-child(3n + 1):last-child) > :nth-last-child(-n + 4),
+  .fxp-grid:has(> :nth-child(3n + 2):last-child) > :nth-last-child(-n + 2) { grid-column: span 3; }
+  .fxp-grid > :only-child { grid-column: 1 / -1; }
 }

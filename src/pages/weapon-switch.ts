@@ -71,24 +71,31 @@ const slots = SLOTS.map((slot, index) => {
   return { slot, button, name, status, cooldown, fill };
 });
 
-const mainFields = new Set<NumericParam>(["holsterMs", "drawMs", "bufferTtlMs"]);
 const ranges = (Object.keys(LIMITS) as NumericParam[]).map(key => {
-  const label = document.createElement("label");
-  label.className = "swap-field";
-  const caption = document.createElement("span");
-  caption.id = `swap-label-${key}`;
-  caption.dataset.copy = key;
-  const output = document.createElement("output");
-  output.setAttribute("aria-live", "off");
-  const input = document.createElement("input");
-  input.type = "range";
-  input.step = "1";
-  input.id = `swap-${key}`;
-  input.setAttribute("aria-labelledby", caption.id);
-  input.addEventListener("input", () => edit(key, input.valueAsNumber));
-  label.append(caption, output, input);
-  node(mainFields.has(key) ? "swap-main-fields" : "swap-advanced-fields").append(label);
-  return { key, output, input };
+  const id = `swap-${key}`;
+  let input = document.getElementById(id) as HTMLInputElement | null;
+  let output: HTMLOutputElement;
+  if (input) {
+    output = input.closest("label")!.querySelector("output")!;
+  } else {
+    const label = document.createElement("label");
+    label.className = "swap-field";
+    const caption = document.createElement("span");
+    caption.id = `swap-label-${key}`;
+    caption.dataset.copy = key;
+    output = document.createElement("output");
+    output.setAttribute("aria-live", "off");
+    input = document.createElement("input");
+    input.type = "range";
+    input.step = "1";
+    input.id = id;
+    input.setAttribute("aria-labelledby", caption.id);
+    label.append(caption, output, input);
+    node("swap-advanced-fields").append(label);
+  }
+  const range = input;
+  range.addEventListener("input", () => edit(key, range.valueAsNumber));
+  return { key, output, input: range };
 });
 
 function renderSettings() {

@@ -30,7 +30,7 @@
   color: var(--acc2);
 }
 
-.fi-count {
+.fi-count { min-block-size: 1lh;
   margin: 0 0 18px;
   font: 600 13px/1.4 var(--mono);
   color: var(--dim);

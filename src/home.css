@@ -1,11 +1,9 @@
 /* Homepage shelves share the catalog's prop cards and the site's theme tokens. */
 .home-page {
-  --home-gutter: clamp(16px, 4vw, 56px);
   --home-gap: clamp(12px, 1.5vw, 22px);
-  width: min(1360px, 100%);
+  max-width: var(--site-width);
   margin-inline: auto;
-  padding-left: max(var(--home-gutter), env(safe-area-inset-left));
-  padding-right: max(var(--home-gutter), env(safe-area-inset-right));
+  padding-inline: var(--site-left) var(--site-right);
 }
 .home-page :where([id]) { scroll-margin-top: calc(var(--head-h, 84px) + 16px); }
 .home-page :where(a, button):focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
