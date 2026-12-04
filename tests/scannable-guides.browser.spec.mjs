@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
+import sharp from "sharp";
 
 const output = process.env.R7_SCREENSHOTS;
 const routes = [
@@ -120,6 +121,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1150, height: 820
         await expect(summary.locator("..")).toHaveJSProperty("open", true);
         await summary.press("Enter");
         await expect(summary.locator("..")).toHaveJSProperty("open", false);
+        await summary.blur();
       }
       const name = nameFor(lang, route);
       await guide.evaluate(el => {
@@ -130,7 +132,16 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1150, height: 820
       const folder = `guide-${viewport.width}x${viewport.height}`;
       await capture(page, folder, name);
       if (output) {
-        await guide.screenshot({ path: join(output, folder, `${name}-complete.png`), animations: "disabled" });
+        // Crop from the whole page at its top. Locator screenshots can scroll
+        // the top of a tall guide under the sticky site header.
+        await scrollFullPage(page);
+        const bounds = await guide.boundingBox();
+        const full = await page.screenshot({ fullPage: true, animations: "disabled" });
+        const left = Math.floor(bounds.x);
+        const top = Math.floor(bounds.y);
+        await sharp(full).extract({
+          left, top, width: Math.ceil(bounds.x + bounds.width) - left, height: Math.ceil(bounds.y + bounds.height) - top,
+        }).toFile(join(output, folder, `${name}-complete.png`));
       }
       await check();
       if (viewport.width === 390 || (viewport.width === 1440 && lang === "en")) {
