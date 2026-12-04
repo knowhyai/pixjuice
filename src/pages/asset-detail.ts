@@ -49,6 +49,7 @@ function extOf(path: string): string {
 (async () => {
   const root = document.getElementById("asset-root");
   if (!root) return;
+  const chestDetail = root.hasAttribute("data-chest-detail");
   const propHost = root.querySelector<HTMLElement>("[data-prop-model]");
   if (propHost) {
     const zip = root.querySelector<HTMLButtonElement>("[data-prop-zip]");
@@ -126,7 +127,12 @@ function extOf(path: string): string {
   const preview = el("div", { className: "fa-preview" });
   if (!a.glb?.lod0 && a.thumb) preview.appendChild(el("img", { src: `/free-assets/${a.thumb}`, alt: assetName(a) }));
   if (a.glb?.lod0) {
-    const mount=el('div',{className:'fa-model-wrap'});preview.appendChild(mount);
+    const mount=el('div',{className:'fa-model-wrap'});
+    if (chestDetail && a.thumb) {
+      mount.appendChild(el("img", { className: "fa-chest-poster", src: `/free-assets/${a.thumb}`, width: 800, height: 450, alt: "" }));
+      if (a.id === "chest-wood-realistic-wood-intact") mount.dataset.propProfile = "chest-wood";
+    }
+    preview.appendChild(mount);
     void import('../lib/assets/model-preview').then(({mountModel})=>{
       if(token!==generation)return;
       try{cleanupModel=mountModel(mount,`/free-assets/${a.glb!.lod0}`,a.id);}catch{mount.textContent=t('v3.error');}
@@ -165,7 +171,9 @@ function extOf(path: string): string {
       ` / ${t(({realistic:"tpl.skin.realistic",stylized:"tpl.skin.stylized","clean-low-poly":"tpl.skin.lowpoly","pixel-art":"tpl.skin.pixel"} as Record<string,string>)[a.style_tier] || a.style_tier)}`,
     ]),
   );
-  info.appendChild(el("h1", { text: assetName(a) }));
+  const chestHeading = chestDetail && document.querySelector<HTMLElement>(".fa-chest-heading");
+  if (chestHeading) chestHeading.textContent = assetName(a);
+  else info.appendChild(el("h1", { text: assetName(a) }));
   if (!a.product_id && a.name.zh && getLocale() !== "zh") info.appendChild(el("p", { className: "zh", text: a.name.zh }));
 
   const badges = el("div", { className: "tpl-badges" });
@@ -248,7 +256,7 @@ function extOf(path: string): string {
   grid.appendChild(info);
   root!.appendChild(grid);
   const modelHost=preview.querySelector<HTMLElement>('.fa-model-wrap');
-  if(modelHost)void import('../lib/assets/parts-panel.js').then(async ({mountParts})=>{
+  if(modelHost && (a.parts_meta || demo))void import('../lib/assets/parts-panel.js').then(async ({mountParts})=>{
     const originalPreview=cleanupModel;
     const stop=await mountParts(info,modelHost,a,assets,()=>token===generation,()=>{originalPreview?.();});
     if(stop){if(token!==generation)stop();else{const original=cleanupModel;cleanupModel=()=>{original?.();stop();};}}

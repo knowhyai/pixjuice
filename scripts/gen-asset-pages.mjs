@@ -144,7 +144,12 @@ for (const a of [...manifest.assets,...products]) {
     2,
   ).replaceAll("\n", "\n  ");
 
-  const staticProp = a.icon ? renderDungeonPropPage(a, "en", key => key === "fa.downloadAll" ? "Download all (ZIP)" : "CC0 1.0 allows commercial use and modification without attribution.", text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;")) : "";
+  const staticProp = a.icon ? renderDungeonPropPage(a, "en", key => ({ "fa.downloadAll": "Download all (ZIP)", "r2.tripoSource": "AI-assisted (Tripo), hand-curated & engine-verified", "fa.licenseNotice": "CC0 1.0 allows commercial use and modification without attribution." })[key], text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;")) : "";
+  const chest = a.product_id === "chest-wood";
+  const chestHeading = chest ? `<h1 data-asset-heading class="fa-chest-heading">${safeName}</h1>` : "";
+  const chestPoster = chest ? `<img class="fa-chest-poster" src="/free-assets/${a.thumb}" width="800" height="450" alt="">` : "";
+  const content = a.icon ? `<!-- prop:start -->${staticProp}<!-- prop:end -->` :
+    chest ? chestPoster : `<h1 data-asset-heading>${safeName}</h1>`;
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -165,10 +170,10 @@ ${a.placeholder || a.hidden || a.product_hidden || a.style_tier !== "realistic" 
   </script>
 </head>
 <body>
-${header(a.icon ? crumbBlock.replace(/\s*<a href="\/free-resources\/"[^>]*>[^<]*<\/a>/, "") : crumbBlock)}
+${header(a.icon || chest ? crumbBlock.replace(/\s*<a href="\/free-resources\/"[^>]*>[^<]*<\/a>/, "") : crumbBlock)}
 
   <main class="fa-detail">
-    <div id="asset-root">${a.icon ? `<!-- prop:start -->${staticProp}<!-- prop:end -->` : `<h1 data-asset-heading>${safeName}</h1>`}</div>
+${chestHeading ? `    ${chestHeading}\n` : ""}    <div id="asset-root"${chest ? " data-chest-detail" : ""}>${content}</div>
   </main>
 
 ${footer}

@@ -169,7 +169,7 @@ test("static translations preserve the Japanese footer links on free resources",
       "/ja/templates/", "/ja/free-assets/", "/ja/free-resources/", "/ja/free-icons/",
     ]);
     assert.deepEqual(other.links.map((link) => link.getAttribute("href")), [
-      "/ja/", "/ja/templates?tag=ui#cards", "/ja/free-icons/", "/credits/", "/previews/en/game.jpg", "//example.com/", "https://example.com/",
+      "/ja/", "/ja/templates?tag=ui#cards", "/ja/free-icons/", "/ja/credits/", "/previews/en/game.jpg", "//example.com/", "https://example.com/",
     ]);
   }
 });

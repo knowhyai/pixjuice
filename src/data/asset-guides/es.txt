@@ -1,0 +1,62 @@
+Objetos gratis 2D y 3D para juegos — GLB y sprites CC0
+Objetos 2D y 3D gratis para tus juegos
+Descarga seis objetos de mazmorra en CC0 con modelos GLB, hojas de sprites de 64 píxeles e iconos transparentes. Compara las dos vistas de cada pieza.
+## Elige un formato adecuado para la escena
+Usa el GLB para un objeto que deba girar o reaccionar a la luz en una sala tridimensional. La hoja PNG encaja mejor con una cámara fija y un escenario en cuadrícula. Las dos versiones representan la misma pieza. Si el jugador recoge un escudo en una escena 3D, puedes mostrar su icono correspondiente en el inventario. La colección incluye un barril, un cofre, un montón de oro, una antorcha, una poción y un escudo. Pasa el cursor por una tarjeta o toca el botón de 64 píxeles para ver la versión pixelada.
+## Alinea las piezas con la cuadrícula
+Cada hoja contiene ocho direcciones en una fila de celdas de 64 por 64 píxeles. Corta la imagen con esas dimensiones y escoge la dirección acorde con la cámara. Guarda el índice del fotograma junto a cada instancia si quieres que los objetos miren en sentidos distintos. Selecciona el filtro de vecino más cercano y coloca los elementos en coordenadas enteras a la resolución final. En una vista cenital, sitúa la colisión cerca de la base. Una antorcha alta puede sobresalir por arriba sin bloquear todo el pasillo.
+## Configura la importación y los estados
+En Godot 4 puedes colocar el GLB en el proyecto e instanciar la escena importada. En Unity, abre el GLB con un importador glTF y corta la imagen PNG en el editor de sprites. En Phaser, carga la hoja indicando 64 píxeles de ancho y alto por fotograma y activa el modo pixel art. Guarda la colisión y el estado de destrucción de un barril en la lógica de la partida. Aplica el mismo criterio al estado de apertura de un cofre para poder sustituir su representación en cualquier momento.
+## Descarga los archivos que necesitas
+El ZIP de cada tarjeta incluye el GLB, los sprites, un icono y el aviso de licencia CC0. La ficha de cada objeto permite descargar los archivos por separado. Vincula los efectos de sonido y las animaciones al momento preciso en que cambia el estado del objeto. Si el proceso de importación deja copias sin utilizar, retíralas del paquete final para mantener una descarga ligera. Guarda el texto de licencia con los originales para que el equipo pueda comprobar el origen más adelante.
+??
+¿Puedo usar estos objetos en un juego comercial?
+Sí. Los objetos se publican con CC0 1.0 Universal. Puedes modificarlos o incluirlos en juegos de pago sin atribución.
+¿Qué imagen uso en una casilla de inventario?
+Usa el icono PNG transparente de 128 píxeles. Para conservar la cuadrícula del escenario, puedes elegir un fotograma de la hoja de 64 píxeles.
+¿Tengo que usar las ocho direcciones?
+Puedes elegir las que necesite tu cámara y conservar la misma orientación entre objetos cercanos.
+¿Puedo descargar solo el GLB?
+Sí. Abre la ficha de un objeto para acceder a sus archivos por separado.
+---
+Efectos de sonido gratis para juegos — OGG y WAV CC0
+Efectos de sonido gratis para juegos
+Escucha y descarga 20 sonidos CC0 en cuatro paquetes OGG y WAV para combates, menús, recompensas y mazmorras. Prueba cada grupo antes de importarlo.
+## Escoge los sonidos según las acciones
+Haz una lista de los eventos que requieren una señal audible. La confirmación de un menú debe distinguirse tanto de la cancelación como de un error. Una recompensa pequeña puede sonar como una moneda y dejar espacio para una señal de victoria más larga. Un impacto debe corresponder al material y coincidir con el fotograma en que se confirma el golpe. Los cuatro paquetes agrupan sonidos de Kenney por impactos, interfaz, recompensas y entorno. Escucha la muestra de cada tarjeta y abre el catálogo por escenas si quieres comparar las variantes.
+## Usa OGG en el juego y WAV en el editor
+Cada ZIP incluye los OGG originales y sus versiones WAV decodificadas en PCM de 16 bits, con la frecuencia de muestreo y los canales de origen. Importa el WAV en tu editor si vas a recortar, normalizar o mezclar capas. Si quieres reducir el tamaño de un juego web, OGG suele ocupar menos espacio. Elige una versión de cada archivo para el proyecto de ejecución. Si necesitas dos formatos para distintos navegadores, declara ambos como alternativas del mismo sonido.
+## Ajusta el nivel y el momento de reproducción
+Envía los sonidos de menú a un canal de interfaz y los impactos posicionales a un canal del mundo. Separa sus niveles para poder ajustar el volumen sin perder las señales importantes. Cuando el jugador recoge un objeto, reproduce el sonido en el instante en que cambia el inventario. En un ataque, asigna el silbido al movimiento y el choque al momento de contacto. Prueba el conjunto con música y varias interacciones seguidas. Si los picos distraen, baja el nivel del grupo más activo y limita cuántas veces se puede repetir un sonido por segundo.
+## Comprueba la reproducción en el juego
+En Godot, utiliza AudioStreamPlayer2D para señales que dependen de su posición. En Unity, equilibra los grupos en el mezclador durante una partida real. En Phaser y otros entornos web, inicia el sonido tras una acción del jugador y verifica que el navegador pueda reproducir los archivos elegidos. Conserva los avisos de licencia y los enlaces de origen incluidos en los ZIP dentro del proyecto. Así cualquier integrante del equipo podrá comprobar la procedencia de los archivos utilizados en la versión publicada.
+??
+¿Cuántos sonidos contienen los paquetes?
+Son 20 clips de Kenney repartidos en cuatro paquetes. Cada clip está disponible como OGG y WAV.
+¿Puedo incluirlos en un juego de pago?
+Sí. Los clips son CC0 y los paquetes incluyen datos de procedencia y avisos de licencia.
+¿Dónde descargo un solo sonido?
+Abre el catálogo por escenas para escuchar los clips y descargar los OGG individuales.
+¿El WAV tiene mayor calidad que el OGG de origen?
+El WAV contiene la señal decodificada del OGG. El formato PCM permite editarla con facilidad sin recuperar información descartada antes.
+---
+Iconos gratis para inventarios e interfaces de juego
+Iconos gratis de inventario e interfaz para juegos
+Descarga seis iconos PNG transparentes de mazmorra en CC0 y encuentra colecciones abiertas para interfaces de juegos con información sobre sus licencias.
+## Haz que cada casilla recuerde al objeto del mundo
+Los seis PNG transparentes corresponden a las piezas de la colección de mazmorra. Usa un cofre para contenedores, el oro para monedas, la poción para consumibles y el escudo para equipamiento. La antorcha y el barril pueden servir para herramientas o materiales según tu juego. Asocia cada imagen a un identificador de objeto. Así podrás reutilizarla en el inventario, las recompensas y las recetas de fabricación. Cuando actualices el acabado de una pieza, podrás cambiar su imagen en un solo sitio.
+## Comprueba la lectura al tamaño real
+Prueba los iconos sobre el fondo del inventario e incluye números de cantidad y bordes de selección. Deja un poco de margen alrededor del objeto para que su silueta se distinga del marco. Revisa los reflejos claros de la poción en una interfaz de colores claros y otra de colores oscuros. Para inventarios con una cuadrícula estricta de píxeles, compara el resultado con el sprite de 64 píxeles antes de encoger el icono grande. Usa los estilos de la interfaz para indicar el foco, la rareza y el estado deshabilitado. Podrás conservar la misma imagen en todos los estados.
+## Elige una familia coherente para los controles
+Los elementos de inventario representan objetos. Los símbolos de ajustes, navegación y estado comunican acciones o información. Para estos últimos, escoge una colección SVG con un grosor y una escala similares. Consulta el directorio enlazado para encontrar familias de iconos de juego, pixel art e interfaces. Revisa la licencia de cada colección antes de combinarla con otra. Si debes dar crédito, registra el nombre del autor, la pieza, el enlace original y la licencia a la vez que importas el archivo.
+## Prepara las imágenes para tu motor
+En Godot, coloca el PNG en un TextureRect y conserva la proporción original. En Unity, impórtalo como Sprite para una imagen de interfaz. En Phaser, carga la imagen con una clave que coincida con el identificador de inventario. Puedes reunir muchas imágenes en un atlas más adelante si lo necesita el proyecto. Antes de exportar, comprueba cómo se ven las casillas vacías, desactivadas y enfocadas al lado de las que contienen objetos.
+??
+¿Los seis iconos de mazmorra son CC0?
+Sí. Puedes usar estos PNG transparentes en juegos comerciales y personales bajo CC0 1.0 Universal.
+¿Los paquetes SVG usan todos la misma licencia?
+Cada colección tiene sus propios términos. Consulta su ficha y el sitio de origen, especialmente si pide atribución.
+¿Se pueden recolorear o recortar los PNG?
+Sí. Los seis iconos CC0 admiten cambios. Para iconos de terceros, aplica los términos de la colección correspondiente.
+¿Dónde están los modelos y las hojas de sprites que combinan?
+Abre la colección de objetos o la ficha correspondiente para acceder al modelo GLB, las hojas PNG y la licencia.

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
+import { checkAssetPages } from "./lib/check-asset-pages.mjs";
+import { assetGuidePaths } from "./lib/asset-guides.mjs";
 import { guidePaths, tutorialPaths } from "./lib/r3-guides.mjs";
 import { SITE_URL as site } from "../src/lib/site-origin.mjs";
 
@@ -28,6 +30,7 @@ const noindex = /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bcontent="[^"]*\bnoinde
 const languagePrefixes = ["", "zh/", "ja/", "ko/", "es/"];
 const r2 = [...guidePaths, "vfx-generator/", "free-assets/", "tools/", "damage-numbers/", "dash-ghost/", "templates/upgrade-draft/"];
 for (const locale of languagePrefixes) {
+  await checkAssetPages(dist, locale.slice(0, -1) || "en", sitemapUrls, llms);
   for (const path of r2) {
     const url = site + "/" + locale + path;
     assert.ok(sitemapUrls.has(url), `sitemap: ${url}`);
@@ -122,7 +125,7 @@ async function checkDirectory(dir) {
       }
     }
     if (noindex.test(html)) assert.ok(!sitemapUrls.has(url), file);
-    if (languagePrefixes.some((locale) => [...trust, "free-assets/"].some((slug) => path === locale + slug))) {
+    if (languagePrefixes.some((locale) => [...trust, "free-assets/", ...assetGuidePaths].some((slug) => path === locale + slug))) {
       assert.doesNotMatch(html, noindex, file);
       assert.ok(sitemapUrls.has(url), file);
     }

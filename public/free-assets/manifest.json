@@ -6,7 +6,7 @@
     "vehicles",
     "environment"
   ],
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "base": "/free-assets/",
   "note": "Downloadable CC0 dungeon props and wooden chest variants.",
   "assets": [
@@ -824,7 +824,7 @@
         "barrel-wood/realistic/sprites/turntable-8dir.png": 117574,
         "barrel-wood/realistic/sprites/pixel-sheet.png": 7345,
         "barrel-wood/realistic/icon.png": 14177,
-        "barrel-wood/realistic/thumb.png": 522578,
+        "barrel-wood/realistic/thumb.png": 527926,
         "barrel-wood/realistic/LICENSE.txt": 470
       },
       "polycount_lod0": 11990
@@ -879,7 +879,7 @@
         "gold-pile/realistic/sprites/turntable-8dir.png": 90596,
         "gold-pile/realistic/sprites/pixel-sheet.png": 5979,
         "gold-pile/realistic/icon.png": 10723,
-        "gold-pile/realistic/thumb.png": 539792,
+        "gold-pile/realistic/thumb.png": 544609,
         "gold-pile/realistic/LICENSE.txt": 470
       },
       "polycount_lod0": 11986
@@ -930,11 +930,11 @@
       },
       "file_bytes": {
         "torch-wall/realistic/torch-wall_LOD0.glb": 1343608,
-        "torch-wall/realistic/sprites/idle.png": 28440,
+        "torch-wall/realistic/sprites/idle.png": 35470,
         "torch-wall/realistic/sprites/turntable-8dir.png": 58044,
         "torch-wall/realistic/sprites/pixel-sheet.png": 3682,
         "torch-wall/realistic/icon.png": 7625,
-        "torch-wall/realistic/thumb.png": 462223,
+        "torch-wall/realistic/thumb.png": 486021,
         "torch-wall/realistic/LICENSE.txt": 470
       },
       "polycount_lod0": 11996
@@ -989,7 +989,7 @@
         "potion-health/realistic/sprites/turntable-8dir.png": 80512,
         "potion-health/realistic/sprites/pixel-sheet.png": 6084,
         "potion-health/realistic/icon.png": 10001,
-        "potion-health/realistic/thumb.png": 469300,
+        "potion-health/realistic/thumb.png": 478641,
         "potion-health/realistic/LICENSE.txt": 470
       },
       "polycount_lod0": 11996
@@ -1044,7 +1044,7 @@
         "knight-shield/realistic/sprites/turntable-8dir.png": 66895,
         "knight-shield/realistic/sprites/pixel-sheet.png": 4391,
         "knight-shield/realistic/icon.png": 10460,
-        "knight-shield/realistic/thumb.png": 494088,
+        "knight-shield/realistic/thumb.png": 500234,
         "knight-shield/realistic/LICENSE.txt": 470
       },
       "polycount_lod0": 11994

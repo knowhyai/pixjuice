@@ -1201,7 +1201,7 @@ html.cmdk-open { overflow: hidden; }
   .head .brand .sub { max-width: 180px; }
 }
 @media (max-width: 1020px) {
-  .head .brand .sub { display: none; }
+  .head .brand .sub { white-space: normal; max-width: 190px; }
 }
 /* ≤900px: stack the brand over a wrapping nav. No overflow-x:auto on .head-in
    and no max-content nav — together they forced a sideways scrollbar on ~390px
@@ -2063,3 +2063,49 @@ a.home-cta-primary:hover {
 .effects-hero + .vfx-guide-links a { padding-inline: 7px; font-size: .8125rem; }
 
 .effects-generator-link { display: inline-flex; max-width: 100%; margin-top: 8px; color: var(--acc2); white-space: normal; text-wrap: pretty; }
+
+/* Channel disclosures share a header row and open outside document flow. */
+.head .nav-channels { display: flex; align-items: center; gap: 12px; }
+.head .nav-toggle { display: none; }
+.head .nav-channels > a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.head [data-channel] > summary { gap: 7px; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+.head [data-channel] > summary::after {
+  width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.head [data-channel] > .tools-menu { top: 100%; }
+.head [data-channel="effects"] > .tools-menu,
+.head [data-channel="assets"] > .tools-menu { left: 0; right: auto; transform-origin: top left; }
+.head [data-channel="assets"] > .tools-menu { grid-template-columns: 1fr; width: 226px; }
+.head .nav-channels .tools-menu a { min-height: 40px; display: flex; align-items: center; }
+.head .nav-toggle:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+@media (max-width: 900px) {
+  :root { --head-h: 98px; }
+  .head .head-in { display: grid; height: 98px; padding: 8px 14px; gap: 2px; }
+  .head .nav { margin: 0; gap: 8px; flex-wrap: nowrap; }
+  .head .nav-toggle { display: inline-flex; min-height: 44px; padding-inline: 10px; }
+  .head .nav-channels { display: none; }
+  .head .nav-toggle[aria-expanded="true"] + .nav-channels {
+    display: grid; gap: 2px; position: absolute; inset: 100% 12px auto;
+    max-height: calc(100dvh - var(--head-h) - 12px);
+    overflow-y: auto; padding: 8px 12px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .4);
+  }
+  .head [data-channel] > summary { display: flex; justify-content: space-between; }
+  .head .nav-channels [data-channel] > .tools-menu {
+    position: static; min-width: 0; width: 100%; max-width: none; max-height: none;
+    box-shadow: none; background: var(--bg2);
+  }
+  .head .nav-channels .tools-menu a { min-height: 44px; padding-inline: 8px; }
+  .head .cmdk-trigger-label { display: none; }
+}
+
+.prop-pairs { width: min(1120px, 100%); margin: 30px auto 0; border-top: 1px solid var(--line); padding-top: 16px; }
+.prop-pairs h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.prop-pairs ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.prop-pairs a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 11px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--acc2);
+}
+.prop-origin { color: var(--dim); font-size: .85rem; margin: 4px 0 10px; }

@@ -1,0 +1,24 @@
+const presets = (id, label) => [`/vfx-generator/?template=${id}`, label];
+const coin = presets("coin-burst", "r2.coinBurst");
+const sandbox = ["/game-feel/", "nav.feel"];
+const pairs = {
+  "barrel-wood": [["/effects/barrel-explosion/", "r2.barrelExplosion"], ["/pixel-art-explosion-sprites/", "r3.explosions"], sandbox],
+  "chest-wood": [coin, ["/templates/gacha/", "gx.card.h"]],
+  "gold-pile": [coin, ["/damage-numbers/", "r2.damageH"]],
+  "torch-wall": [presets("ember-fire", "r2.emberFire"), ["/effects/fireball/", "r2.fireballFx"]],
+  "potion-health": [presets("shield-pulse", "r2.shieldPulse"), ["/feel/boss-hp/", "feel.recipe.boss.t"]],
+  "knight-shield": [presets("hit-ring", "r2.hitRing"), sandbox],
+};
+
+export function renderPropPairs(id, lang, t, esc) {
+  if (!pairs[id]) return "";
+  return `<section class="prop-pairs" data-prop-pairs>
+    <h2>${esc(t("r2.pairs"))}</h2>
+    <ul>${pairs[id].map(([href, key]) => {
+      // Individual effect pages exist in English and Chinese.
+      const localized = lang !== "en" && (!href.startsWith("/effects/") || lang === "zh");
+      const target = localized ? `/${lang}${href}` : href;
+      return `<li><a href="${esc(target)}">${esc(t(key))} →</a></li>`;
+    }).join("")}</ul>
+  </section>`;
+}

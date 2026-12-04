@@ -144,8 +144,6 @@ function readLookUrl(style: PlayerStyle, entry: CatalogEntry): string {
 function syncEditorHeading(entry: CatalogEntry): void {
   const name = fxName(entry);
   document.title = t("title.fx", { name });
-  const crumb = document.querySelector("#ed-crumb");
-  if (crumb) crumb.textContent = t("ed.crumbFx", { name });
   const heading = document.querySelector("#ed-heading");
   if (heading) heading.textContent = name;
 }

@@ -1,12 +1,3 @@
-export const effectCollections = [
-  ["fire", "fireball"],
-  ["lightning", "lightning-strike"],
-  ["ice", "frost-nova"],
-  ["melee", "sword-slash"],
-  ["explosions", "big-explosion"],
-  ["critters", "bat"],
-];
-
 export const audioCollections = [
   ["hit", "r2.hitSound"],
   ["ui", "r2.uiSound"],

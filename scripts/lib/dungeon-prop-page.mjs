@@ -1,3 +1,4 @@
+import { fileSize } from "./prop-cards.mjs";
 import { propCopy } from "../../src/data/dungeon-prop-copy.mjs";
 
 export function renderDungeonPropPage(asset, lang, t, esc) {
@@ -5,12 +6,11 @@ export function renderDungeonPropPage(asset, lang, t, esc) {
   const name = asset.name[lang];
   const { idle, turntable, pixel } = asset.sprites;
   const filePaths = [asset.glb.lod0, idle, turntable, pixel, asset.icon];
-  const size = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
   const image = (path, label, width, height, attributes = "") =>
     `<img src="/free-assets/${esc(path)}" alt="${esc(label)}" width="${width}" height="${height}" ${attributes}>`;
   const downloads = filePaths.map((path, index) => {
     const bytes = asset.file_bytes[path];
-    const text = bytes >= 1_000_000 ? `${size.format(bytes / 1_000_000)} MB` : `${size.format(bytes / 1000)} kB`;
+    const text = fileSize(bytes, lang);
     return `<a class="fa-file" href="/free-assets/${esc(path)}" download data-bytes="${bytes}">
       <span class="ext">${index === 0 ? "GLB" : "PNG"}</span>
       <span class="name">${esc(copy.files[index])}</span>
@@ -24,13 +24,13 @@ export function renderDungeonPropPage(asset, lang, t, esc) {
     <p class="prop-intro">${esc(copy.intro)}</p>
     <div class="fa-detail-grid">
       <section class="prop-view">
-        <div class="prop-model" data-prop-model="/free-assets/${esc(asset.glb.lod0)}" aria-label="${esc(copy.preview)}">
+        <div class="prop-model" data-prop-model="/free-assets/${esc(asset.glb.lod0)}" data-prop-profile="${esc(asset.id)}" aria-label="${esc(copy.preview)}">
           ${image(asset.thumb, name, 800, 450, 'fetchpriority="high"')}
         </div>
         <p class="prop-orbit" aria-hidden="true">${esc(copy.orbit)}</p>
       </section>
       <section class="fa-info prop-downloads">
-        <a class="fa-lic" data-prop-license href="/free-assets/${esc(asset.license.file)}" download>CC0 1.0 Universal</a>
+        <p class="prop-origin"><a class="fa-lic" data-prop-license href="/free-assets/${esc(asset.license.file)}" download>CC0 1.0 Universal</a> · ${esc(t("r2.tripoSource"))}</p>
         <p class="body">${esc(t("fa.licenseNotice"))}</p>
         <div class="fa-files">${downloads}</div>
         <button class="tpl-btn tpl-btn-accent" type="button" data-prop-zip="${asset.id}" disabled>${esc(t("fa.downloadAll"))}</button>

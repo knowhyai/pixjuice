@@ -1,4 +1,3 @@
-import { legacyEffectsTarget } from "./effects-routes";
 import { isEffectLanding } from "./effect-landing";
 import { getLocale, onLocaleChange, t, LOCALES, setLocale } from "./i18n";
 import { renderSiteFooter } from "./site-footer";
@@ -42,35 +41,12 @@ export function mountToolsMenu(): void {
   applyTheme();
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme);
 
-  function updateToolsMenuHeight(details: HTMLDetailsElement): void {
-    const menu = details.querySelector<HTMLElement>(".tools-menu");
-    if (!menu) return;
-    if (!details.open) {
-      menu.style.maxHeight = "";
-      return;
-    }
-    if (typeof menu.getBoundingClientRect !== "function" || !Number.isFinite(window.innerHeight)) return;
-    const availableHeight = window.innerHeight - menu.getBoundingClientRect().top - 12;
-    menu.style.maxHeight = `${Math.max(0, Math.floor(availableHeight))}px`;
-  }
-
   function render(): void {
     const l = getLocale();
     let path = location.pathname.replace(/^\/(zh|ja|ko|es)(?=\/|$)/, "") || "/";
     if (path !== "/" && !path.endsWith("/")) path += "/";
-    const atRoot = path === "/";
-    // an effect's landing page (/effects/fireball/) sits inside the library, so Effects stays current
     const effects = path === "/effects/" || isEffectLanding(path);
-    const editor = path === "/editor/";
-    const crumbText = editor ? header.querySelector("#ed-crumb")?.textContent : null;
-    const redirecting = atRoot && legacyEffectsTarget(location.pathname, location.search, location.hash) !== null;
-    header.innerHTML = renderSiteHeader(l, path, t, LOCALES, { effects, redirecting });
-
-    const crumb = header.querySelector("#ed-crumb");
-    if (crumb && crumbText != null) crumb.textContent = crumbText;
-
-    const details = header.querySelector<HTMLDetailsElement>("details.tools");
-    details?.addEventListener("toggle", () => updateToolsMenuHeight(details));
+    header.innerHTML = renderSiteHeader(l, path, t, LOCALES, { effects });
 
     header.querySelector<HTMLButtonElement>(".cmdk-trigger")?.addEventListener("click", () => {
       void import("./quick-search").then((m) => m.openQuickSearch());
@@ -88,7 +64,7 @@ export function mountToolsMenu(): void {
     header.querySelector("select")!.addEventListener("change", (e) => {
       setLocale((e.target as HTMLSelectElement).value as typeof l);
     });
-    document.querySelectorAll(".crumb:not(#ed-crumb)").forEach((el) => {
+    document.querySelectorAll(".crumb").forEach((el) => {
       (el as HTMLElement).hidden = true;
     });
 
@@ -99,13 +75,54 @@ export function mountToolsMenu(): void {
   onLocaleChange(render);
   window.addEventListener("hashchange", render);
   window.addEventListener("popstate", render);
-  window.addEventListener("resize", () => {
-    const details = header.querySelector<HTMLDetailsElement>("details.tools");
-    if (details?.open) updateToolsMenuHeight(details);
+  const desktopHover = matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
+  const menus = () => Array.from(header.querySelectorAll<HTMLDetailsElement>("[data-channel]"));
+  let pinned: HTMLDetailsElement | undefined;
+  function showMenu(next?: HTMLDetailsElement): void {
+    for (const menu of menus()) menu.open = menu === next;
+    if (pinned !== next) pinned = undefined;
+  }
+  function closeNavigation(): boolean {
+    const toggle = header.querySelector(".nav-toggle");
+    const expanded = toggle?.getAttribute("aria-expanded") === "true";
+    toggle?.setAttribute("aria-expanded", "false");
+    showMenu();
+    return expanded;
+  }
+  header.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    const toggle = target.closest(".nav-toggle");
+    if (toggle) {
+      if (!closeNavigation()) toggle.setAttribute("aria-expanded", "true");
+      return;
+    }
+    const summary = target.closest("summary");
+    const menu = summary?.parentElement as HTMLDetailsElement | undefined;
+    if (!menu?.hasAttribute("data-channel")) return;
+    event.preventDefault();
+    const close = menu.open && (pinned === menu || !desktopHover.matches || event.detail === 0);
+    showMenu(close ? undefined : menu);
+    if (!close) pinned = menu;
   });
-  document.addEventListener("click", (e) => {
-    const menu = header.querySelector("details");
-    if (menu && !menu.contains(e.target as Node)) menu.open = false;
+  header.addEventListener("pointerover", (event) => {
+    if (!desktopHover.matches || event.pointerType !== "mouse") return;
+    const menu = (event.target as HTMLElement).closest<HTMLDetailsElement>("[data-channel]");
+    if (menu && !menu.open) showMenu(menu);
+  });
+  header.addEventListener("pointerout", (event) => {
+    if (!desktopHover.matches || event.pointerType !== "mouse") return;
+    const menu = (event.target as HTMLElement).closest<HTMLDetailsElement>("[data-channel]");
+    if (menu && menu !== pinned && !menu.contains(event.relatedTarget as Node) && !menu.contains(document.activeElement)) {
+      showMenu();
+    }
+  });
+  header.addEventListener("focusout", (event) => {
+    const channels = header.querySelector(".nav-channels");
+    if (channels?.contains(event.target as Node) && !channels.contains(event.relatedTarget as Node)) closeNavigation();
+  });
+  desktopHover.addEventListener("change", closeNavigation);
+  document.addEventListener("click", (event) => {
+    if (!(event.target as HTMLElement).closest(".nav-channels, .nav-toggle")) closeNavigation();
   });
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -124,8 +141,13 @@ export function mountToolsMenu(): void {
       }
     }
     if (e.key === "Escape") {
-      const menu = header.querySelector("details");
-      if (menu) menu.open = false;
+      const menu = menus().find(menu => menu.open);
+      if (menu) {
+        showMenu();
+        menu.querySelector("summary")?.focus();
+      } else if (closeNavigation()) {
+        header.querySelector<HTMLButtonElement>(".nav-toggle")?.focus();
+      }
     }
   });
 }

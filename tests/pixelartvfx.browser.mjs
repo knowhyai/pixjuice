@@ -62,7 +62,9 @@ try {
       await screenshot(slug);
 
       if (path === "/") {
-        const menu = page.locator("details.tools");
+        const menu = page.locator('[data-channel="tools"]');
+        const mobileNavigation = page.locator(".nav-toggle");
+        if (await mobileNavigation.isVisible()) await mobileNavigation.click();
         await menu.locator("summary").click();
         const box = await menu.locator(".tools-menu").boundingBox();
         assert.ok(box.x >= 0 && box.x + box.width <= viewport.width && box.y + box.height <= viewport.height, `tools menu fits viewport: ${JSON.stringify(box)}`);

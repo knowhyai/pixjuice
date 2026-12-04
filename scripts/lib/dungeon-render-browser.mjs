@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { dungeonStage, primaryAngle } from "/stage.mjs";
+import { dungeonStage, gradeDungeonModel, primaryAngle } from "/stage.mjs";
 
 function canvas2d(width, height) {
   const canvas = document.createElement("canvas");
@@ -9,13 +9,16 @@ function canvas2d(width, height) {
   return canvas.getContext("2d", { willReadFrequently: true });
 }
 
-window.renderProp = async (thumbOnly) => {
+window.renderProp = async ({ thumbOnly, profile }) => {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
   renderer.setClearColor(0, 0);
-  const stage = dungeonStage(renderer);
+  const stage = dungeonStage(renderer, profile);
   const { scene } = stage;
-
+  const chest = profile === "chest-wood";
+  const torch = profile === "torch-wall";
+  const potion = profile === "potion-health";
   const { scene: model } = await new GLTFLoader().loadAsync("/model.glb");
+  gradeDungeonModel(model, profile);
   scene.add(model);
   const bounds = new THREE.Box3().setFromObject(model);
   const center = bounds.getCenter(new THREE.Vector3());
@@ -31,7 +34,7 @@ window.renderProp = async (thumbOnly) => {
   }
 
   function pointCamera(angle) {
-    camera.position.copy(center).add(new THREE.Vector3(Math.sin(angle), 0.66, Math.cos(angle)).multiplyScalar(radius * 3));
+    camera.position.copy(center).add(new THREE.Vector3(Math.sin(angle), torch ? 0.48 : 0.66, Math.cos(angle)).multiplyScalar(radius * 3));
     camera.lookAt(center);
     camera.updateMatrixWorld();
   }
@@ -59,7 +62,12 @@ window.renderProp = async (thumbOnly) => {
   background.addColorStop(1, "#111116");
   thumb.fillStyle = background;
   thumb.fillRect(0, 0, 800, 450);
-  const render = draw(800, 450, primaryAngle, heightFor(primaryAngle, 800 / 450) * 1.15);
+  const render = draw(800, 450, primaryAngle, heightFor(primaryAngle, 800 / 450) * (torch ? 1.04 : 1.15));
+  // Pixels stay below the silhouette, with the same ground treatment for every prop.
+  for (let y = 265; y < 450; y += 12) {
+    thumb.fillStyle = "rgba(228, 209, 179, 0.09)";
+    for (let x = 4; x < 800; x += 12) thumb.fillRect(x, y, 2, 2);
+  }
   const ground = new THREE.Vector3(center.x, bounds.min.y, center.z).project(camera);
   const shadowY = (1 - ground.y) * 225;
   thumb.save();
@@ -70,13 +78,16 @@ window.renderProp = async (thumbOnly) => {
   thumb.fillStyle = shadow;
   thumb.fillRect(-160, -160, 320, 320);
   thumb.restore();
+  if (chest) thumb.filter = "saturate(0.56) contrast(1.08) brightness(0.89)";
+  if (potion) thumb.filter = "saturate(1.27) contrast(1.13)";
   thumb.drawImage(render, 0, 0);
+  thumb.filter = "none";
   const images = { "thumb.png": thumb.canvas.toDataURL() };
 
   if (!thumbOnly) {
     const angles = Array.from({ length: 8 }, (_, index) => index * Math.PI / 4);
     const span = Math.max(...angles.map(angle => heightFor(angle, 1))) * 1.13;
-    images["sprites/idle.png"] = draw(256, 256, primaryAngle, heightFor(primaryAngle, 1) * 1.14).toDataURL();
+    images["sprites/idle.png"] = draw(256, 256, primaryAngle, heightFor(primaryAngle, 1) * (torch ? 1.04 : 1.14)).toDataURL();
     images["icon.png"] = draw(128, 128, primaryAngle, heightFor(primaryAngle, 1) * 1.2).toDataURL();
     const turntable = canvas2d(1024, 128);
     const pixels = canvas2d(512, 64);
