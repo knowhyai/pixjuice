@@ -10,8 +10,9 @@ const pairs = {
   "knight-shield": [presets("hit-ring", "r2.hitRing"), sandbox],
 };
 
-export function renderPropPairs(id, lang, t, esc) {
+export function renderPropPairs(id, lang, t, esc, sounds = []) {
   if (!pairs[id]) return "";
+  const related = sounds.filter(item => item.id === item.theme && item.pairs_with.includes(id));
   return `<section class="prop-pairs" data-prop-pairs>
     <h2>${esc(t("r2.pairs"))}</h2>
     <ul>${pairs[id].map(([href, key]) => {
@@ -20,5 +21,7 @@ export function renderPropPairs(id, lang, t, esc) {
       const target = localized ? `/${lang}${href}` : href;
       return `<li><a href="${esc(target)}">${esc(t(key))} →</a></li>`;
     }).join("")}</ul>
+    ${related.length ? `<div class="sfx-pairs">${related.map(item => renderSfxPair(item, lang)).join("")}</div>` : ""}
   </section>`;
 }
+import { renderSfxPair } from "./sfx-library.mjs";

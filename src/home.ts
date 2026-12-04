@@ -5,7 +5,7 @@ import { navigateHomeLocale } from "./lib/home-locale";
 import { mountSiteControls } from "./lib/site-controls";
 import { mountPropCards } from "./lib/assets/prop-cards";
 import { redirectLegacyEffects } from "./lib/effects-routes";
-import { mountHomeAudio } from "./home-audio";
+import { mountSfxPlayers } from "./lib/sfx-player";
 
 function redirectBookmark(): boolean {
   return redirectLegacyEffects(location);
@@ -20,7 +20,7 @@ if (!redirectBookmark()) {
   const stage = home?.querySelector<HTMLElement>("[data-hero-preview]");
   if (home && stage) {
     mountPropCards(home);
-    mountHomeAudio(home);
+    mountSfxPlayers(home);
     const poster = stage.querySelector("img")!;
     const start = () => void import("./hero-preview").then(({ mountHeroPreview }) => mountHeroPreview(stage))
       .catch(() => { /* The static poster and editor link remain available. */ });

@@ -29,7 +29,7 @@ export const escapeHtml = value => String(value).replaceAll("&", "&amp;").replac
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
 const LOCALE_PREFIXES = ['/zh/', '/ja/', '/ko/', '/es/', '/zh', '/ja', '/ko', '/es'];
-const STATIC_HREF = /\.(svg|png|jpg|jpeg|webp|gif|css|js|json|xml|ico|woff2?|map|txt|md|glb|wav|ogg|mp3|zip)(\?|$)/i;
+const STATIC_HREF = /\.(svg|png|jpg|jpeg|webp|gif|css|js|json|xml|ico|woff2?|map|txt|md|glb|wav|ogg|m4a|mp3|zip)(\?|$)/i;
 export function prefixLocalizedHrefs(html, lang) {
   if (lang === 'en') return html;
   return html.replace(/href="(\/[^"]*)"/g, (all, href) => {

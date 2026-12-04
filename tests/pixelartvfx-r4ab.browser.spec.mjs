@@ -93,10 +93,11 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
       await expect(page.locator("[data-site-footer] a[href='/zh/credits/']")).toHaveCount(1);
       await expect(page.locator("[data-filter]")).toHaveCount(4);
       await shot(page, "zh-free-assets", width);
-      for (const [key, count] of [["props", 6], ["sounds", 4], ["icons", 7], ["all", 17]]) {
+      for (const [key, count] of [["props", 6], ["sounds", 1], ["icons", 7], ["all", 14]]) {
         await page.locator(`[data-filter="${key}"]`).click();
         await expect(page.locator("[data-asset-category]:visible")).toHaveCount(count);
       }
+      await expect(page.locator("[data-sfx-pack]")).toHaveCount(8);
       const crossChannel = page.locator(".asset-cross-channel");
       await expect(crossChannel.locator("a")).toHaveCount(3);
       await crossChannel.scrollIntoViewIfNeeded();
@@ -140,12 +141,14 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
     test("audio downloads, icon transparency and localized contextual links", async ({ page }) => {
       const check = await monitor(page);
       await page.goto("/zh/free-assets/sounds/");
-      await expect(page.locator(".catalog-sample")).toHaveCount(4);
+      await expect(page.locator("[data-sfx-card]")).toHaveCount(48);
       await shot(page, "zh-sounds", width);
-      const button = page.locator(".catalog-sample button").first();
+      const card = page.locator("#torch-crackle-loop");
+      const button = card.locator("[data-sfx-play]");
       await button.click();
-      await expect.poll(() => button.evaluate(el => el.parentElement.querySelector("audio").currentTime)).toBeGreaterThan(0);
-      const sample = page.locator(".catalog-card a[download]").first();
+      await expect.poll(() => card.locator("audio").evaluate(el => el.currentTime)).toBeGreaterThan(0);
+      await button.click();
+      const sample = page.locator("[data-sfx-pack] a[download]").first();
       const archive = await page.request.get(await sample.getAttribute("href"));
       const sounds = unzipSync(await archive.body());
       const ogg = Object.keys(sounds).find(path => path.endsWith(".ogg"));

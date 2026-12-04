@@ -19,26 +19,24 @@ Puedes elegir las que necesite tu cámara y conservar la misma orientación entr
 ¿Puedo descargar solo el GLB?
 Sí. Abre la ficha de un objeto para acceder a sus archivos por separado.
 ---
-Efectos de sonido gratis para juegos — OGG y WAV CC0
+Efectos de sonido gratis — 48 temas CC0 en WAV y OGG
 Efectos de sonido gratis para juegos
-Escucha y descarga 20 sonidos CC0 en cuatro paquetes OGG y WAV para combates, menús, recompensas y mazmorras. Prueba cada grupo antes de importarlo.
-## Escoge los sonidos según las acciones
-Haz una lista de los eventos que requieren una señal audible. La confirmación de un menú debe distinguirse tanto de la cancelación como de un error. Una recompensa pequeña puede sonar como una moneda y dejar espacio para una señal de victoria más larga. Un impacto debe corresponder al material y coincidir con el fotograma en que se confirma el golpe. Los cuatro paquetes agrupan sonidos de Kenney por impactos, interfaz, recompensas y entorno. Escucha la muestra de cada tarjeta y abre el catálogo por escenas si quieres comparar las variantes.
-## Usa OGG en el juego y WAV en el editor
-Cada ZIP incluye los OGG originales y sus versiones WAV decodificadas en PCM de 16 bits, con la frecuencia de muestreo y los canales de origen. Importa el WAV en tu editor si vas a recortar, normalizar o mezclar capas. Si quieres reducir el tamaño de un juego web, OGG suele ocupar menos espacio. Elige una versión de cada archivo para el proyecto de ejecución. Si necesitas dos formatos para distintos navegadores, declara ambos como alternativas del mismo sonido.
-## Ajusta el nivel y el momento de reproducción
-Envía los sonidos de menú a un canal de interfaz y los impactos posicionales a un canal del mundo. Separa sus niveles para poder ajustar el volumen sin perder las señales importantes. Cuando el jugador recoge un objeto, reproduce el sonido en el instante en que cambia el inventario. En un ataque, asigna el silbido al movimiento y el choque al momento de contacto. Prueba el conjunto con música y varias interacciones seguidas. Si los picos distraen, baja el nivel del grupo más activo y limita cuántas veces se puede repetir un sonido por segundo.
-## Comprueba la reproducción en el juego
-En Godot, utiliza AudioStreamPlayer2D para señales que dependen de su posición. En Unity, equilibra los grupos en el mezclador durante una partida real. En Phaser y otros entornos web, inicia el sonido tras una acción del jugador y verifica que el navegador pueda reproducir los archivos elegidos. Conserva los avisos de licencia y los enlaces de origen incluidos en los ZIP dentro del proyecto. Así cualquier integrante del equipo podrá comprobar la procedencia de los archivos utilizados en la versión publicada.
+Escucha 48 efectos de sonido CC0 en ocho categorías, con 12 variantes. Descarga WAV u OGG por separado, o consigue el paquete completo con M4A.
+## Godot 4
+Importa el WAV y reproduce sonidos de interfaz con AudioStreamPlayer, o eventos posicionales con AudioStreamPlayer2D o AudioStreamPlayer3D. Activa la detección de bucle del WAV para la antorcha y el pulso de vida baja. Si eliges el modo Forward manualmente, consulta los puntos de inicio y fin del archivo README. Desactiva la normalización para conservar las diferencias de nivel.
+## Unity
+Para los efectos cortos que se repiten a menudo, selecciona Decompress On Load en Load Type. Organiza la salida de Audio Source en grupos del mezclador y ajusta el volumen durante una partida con otros efectos y música. Si Unity reproduce el WAV completo, recorta el sonido a los puntos del bucle y activa Loop en Audio Source.
+## Phaser 3
+En preload(), usa this.load.audio('coin', ['OGG/coin.ogg', 'M4A/coin.m4a']) para que el navegador elija el formato compatible. Inicia el audio con una interacción del jugador y pasa { loop: true } al reproducir los bucles. Alterna entre las tomas numeradas de pasos, monedas y golpes cuando sucedan varias veces seguidas.
 ??
-¿Cuántos sonidos contienen los paquetes?
-Son 20 clips de Kenney repartidos en cuatro paquetes. Cada clip está disponible como OGG y WAV.
-¿Puedo incluirlos en un juego de pago?
-Sí. Los clips son CC0 y los paquetes incluyen datos de procedencia y avisos de licencia.
-¿Dónde descargo un solo sonido?
-Abre el catálogo por escenas para escuchar los clips y descargar los OGG individuales.
-¿El WAV tiene mayor calidad que el OGG de origen?
-El WAV contiene la señal decodificada del OGG. El formato PCM permite editarla con facilidad sin recuperar información descartada antes.
+¿Puedo usarlos en un juego comercial?
+Sí. Los sonidos se ofrecen bajo CC0 1.0. Puedes usarlos o modificarlos sin atribución.
+¿Cuántos efectos incluye el ZIP completo?
+Incluye 48 temas y 12 variantes, con un total de 60 clips distintos en WAV, OGG y M4A.
+¿Qué formato me conviene usar?
+WAV es el original PCM de 44,1 kHz y 16 bits. OGG reduce el tamaño de distribución y M4A ofrece AAC como alternativa web.
+¿Cómo hago que suene un bucle?
+Activa la repetición en la tarjeta para escucharlo. En tu motor, usa los puntos de bucle incluidos en el WAV.
 ---
 Iconos gratis para inventarios e interfaces de juego
 Iconos gratis de inventario e interfaz para juegos

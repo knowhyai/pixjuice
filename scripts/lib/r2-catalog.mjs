@@ -1,14 +1,15 @@
-import { fileSize, renderPropCards } from "./prop-cards.mjs";
-import { audioCollections, templateCatalog, feelCatalog } from "../../src/data/assets-catalog.mjs";
+import { renderPropCards } from "./prop-cards.mjs";
+import { templateCatalog, feelCatalog } from "../../src/data/assets-catalog.mjs";
+import { renderSfxPackShelf } from "./sfx-library.mjs";
+import { sfxCopy } from "../../src/data/sfx-copy.mjs";
 
 const media = image => `<div class="catalog-media"><img src="${image}" width="640" height="360" alt="" decoding="async"></div>`;
 const tags = values => `<div class="catalog-tags">${values.map(value => `<span>${value}</span>`).join("")}</div>`;
 const action = (href, label) => `<a class="catalog-cta" href="${href}">${label}</a>`;
 export const templateFile = (slug, lang) => `/downloads/${slug}${slug === "upgrade-draft" ? "." + lang : ""}.html`;
 
-export function renderCatalog(kind, { lang, lookup, esc, products, downloads, groups }) {
+export function renderCatalog(kind, { lang, lookup, esc, products, downloads, groups, sfxPacks }) {
   const t = key => esc(lookup(lang, key));
-  const format = (key, count) => t(key).replace("{count}", new Intl.NumberFormat(lang).format(count));
   const img = path => media(path.replace("/previews/en/", lang === "zh" ? "/previews/zh/" : "/previews/en/"));
   const grid = cards => `<div class="catalog-grid">${cards.join("")}</div>`;
   const card = ({ category, href, title, description, picture, meta, cta, extra = "", download = "", downloadLabel = t("r2.download"), inline = false }) => {
@@ -37,22 +38,6 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   const props = () => renderPropCards(products, { lang, t, esc, downloads: downloads.props });
   if (kind === "props") return grid(props());
 
-  const sounds = audioCollections.map(([filter, title, companion]) => {
-    const pack = downloads.sounds.get(filter);
-    const { clips } = pack;
-    const path = clips.find(clip => clip.filter_id === filter).download_path;
-    const related = companion ? action(`/audio-scenes/?scene=${companion[0]}`, t(companion[1])) : "";
-    return card({
-      category: "sounds", href: `/audio-scenes/?scene=${filter}`, title: t(title),
-      description: format("r2.clips", clips.length), picture: img(`/previews/r2/audio-${filter}.webp`),
-      meta: ["CC0", "OGG", "WAV"], inline: true, cta: t("r2.preview"),
-      download: pack.href, downloadLabel: `ZIP · ${fileSize(pack.bytes, lang)}`,
-      extra: `<div class="catalog-sample"><button class="btn" type="button" aria-label="${t("r2.listen")} · ${t(title)}" aria-pressed="false">${t("r2.listen")}</button><audio class="catalog-player" preload="none" hidden><source src="${esc(path)}" type="audio/ogg"><source src="${esc(path.replace("/samples/", "/wav/").replace(/\.ogg$/, ".wav"))}" type="audio/wav"></audio><span class="catalog-audio-error" role="status"></span></div>${related}`,
-    });
-  });
-
-  if (kind === "sounds") return grid(sounds);
-
   const iconDirectory = card({
     category: "icons", href: "/free-icons/", title: t("r2.icons"), description: t("r2.iconInfo"),
     picture: `<div class="catalog-media catalog-media--icons">${["game-icons/fireball", "pixelarticons/sword", "game-icons/locked-chest", "lucide/palette"]
@@ -77,7 +62,10 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   const filters = [["all", "r2.all"], ["props", "r2.props"], ["sounds", "nav.sounds"], ["icons", "r2.iconFilter"]];
   return `<div class="catalog-filters" role="group" aria-label="${t("nav.allAssets")}">${filters.map(([id, label]) =>
     `<button type="button" class="btn" data-filter="${id}" aria-pressed="${id === "all"}">${t(label)}</button>`).join("")}</div>
-    ${grid([...props(), ...sounds, ...icons, iconDirectory])}
+    ${grid([...props(), `<section class="sfx-pack-section sfx-hub-packs" data-asset-category="sounds">
+      <h2><a href="/free-assets/sounds/">${esc(sfxCopy[lang].packs)}</a></h2>
+      ${renderSfxPackShelf(lang, sfxPacks)}
+    </section>`, ...icons, iconDirectory])}
     <nav class="asset-channel-links" aria-label="${t("r2.assetCollections")}">
       ${action("/free-assets/props/", t("nav.props"))}${action("/free-assets/sounds/", t("nav.sounds"))}${action("/free-assets/icons/", t("nav.icons"))}
     </nav>

@@ -1,0 +1,1618 @@
+{
+  "clips": [
+    {
+      "id": "click",
+      "cat": "ui",
+      "style": "retro",
+      "seconds": 0.074,
+      "seed": 1229,
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 820,
+          "endHz": 430,
+          "duration": 0.064,
+          "gain": 0.7,
+          "wave": "square"
+        },
+        {
+          "type": "noise",
+          "lowHz": 2400,
+          "highHz": 6800,
+          "duration": 0.025,
+          "gain": 0.28
+        }
+      ]
+    },
+    {
+      "id": "hover-tick",
+      "cat": "ui",
+      "style": "retro",
+      "seconds": 0.052,
+      "seed": 1326,
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 1360,
+          "endHz": 1000,
+          "duration": 0.046,
+          "gain": 0.63,
+          "wave": "square"
+        },
+        {
+          "type": "mode",
+          "frequency": 1250,
+          "duration": 0.034,
+          "gain": 0.24
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "cat": "ui",
+      "style": "retro",
+      "seconds": 0.196,
+      "seed": 1423,
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            659,
+            880,
+            1319
+          ],
+          "gain": 0.59
+        },
+        {
+          "type": "noise",
+          "lowHz": 2800,
+          "highHz": 7100,
+          "duration": 0.021,
+          "gain": 0.13
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "cat": "ui",
+      "style": "retro",
+      "seconds": 0.176,
+      "seed": 1520,
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            622,
+            415,
+            277
+          ],
+          "gain": 0.62
+        },
+        {
+          "type": "noise",
+          "lowHz": 700,
+          "highHz": 2600,
+          "duration": 0.044,
+          "gain": 0.12
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "cat": "ui",
+      "style": "retro",
+      "seconds": 0.24,
+      "seed": 1617,
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            247,
+            233,
+            185
+          ],
+          "gain": 0.64
+        },
+        {
+          "type": "osc",
+          "startHz": 135,
+          "endHz": 112,
+          "duration": 0.2,
+          "gain": 0.19,
+          "wave": "saw"
+        }
+      ]
+    },
+    {
+      "id": "popup",
+      "cat": "ui",
+      "style": "retro",
+      "seconds": 0.227,
+      "seed": 1714,
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 250,
+          "endHz": 1160,
+          "duration": 0.209,
+          "gain": 0.67
+        },
+        {
+          "type": "osc",
+          "startHz": 510,
+          "endHz": 930,
+          "duration": 0.162,
+          "gain": 0.21,
+          "wave": "square"
+        }
+      ]
+    },
+    {
+      "id": "coin",
+      "cat": "pickup",
+      "style": "retro",
+      "seconds": 0.31,
+      "seed": 1811,
+      "pairs_with": [
+        "gold-pile"
+      ],
+      "variants": [
+        {
+          "seed": 50079,
+          "pitch": 0.91,
+          "timing": 1.03,
+          "texture": 0.86
+        },
+        {
+          "seed": 50080,
+          "pitch": 1.07,
+          "timing": 0.92,
+          "texture": 1.19
+        },
+        {
+          "seed": 50081,
+          "pitch": 1.14,
+          "timing": 1.09,
+          "texture": 1.06
+        }
+      ],
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 1540,
+          "duration": 0.3,
+          "gain": 0.66
+        },
+        {
+          "type": "note",
+          "notes": [
+            988,
+            1480
+          ],
+          "gain": 0.47
+        }
+      ]
+    },
+    {
+      "id": "coin-pile",
+      "cat": "pickup",
+      "style": "retro",
+      "seconds": 0.52,
+      "seed": 1908,
+      "pairs_with": [
+        "chest-wood",
+        "gold-pile"
+      ],
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 1430,
+          "duration": 0.25,
+          "gain": 0.58
+        },
+        {
+          "type": "mode",
+          "frequency": 2110,
+          "duration": 0.27,
+          "gain": 0.49,
+          "offset": 0.074
+        },
+        {
+          "type": "mode",
+          "frequency": 1750,
+          "duration": 0.33,
+          "gain": 0.52,
+          "offset": 0.155
+        },
+        {
+          "type": "mode",
+          "frequency": 2600,
+          "duration": 0.23,
+          "gain": 0.38,
+          "offset": 0.235
+        }
+      ]
+    },
+    {
+      "id": "gem",
+      "cat": "pickup",
+      "style": "retro",
+      "seconds": 0.48,
+      "seed": 2005,
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 1108,
+          "endHz": 1479,
+          "duration": 0.41,
+          "gain": 0.41
+        },
+        {
+          "type": "mode",
+          "frequency": 2320,
+          "duration": 0.44,
+          "gain": 0.53
+        },
+        {
+          "type": "note",
+          "notes": [
+            831,
+            1245,
+            1661
+          ],
+          "gain": 0.37
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "cat": "pickup",
+      "style": "retro",
+      "seconds": 0.37,
+      "seed": 2102,
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 1110,
+          "duration": 0.19,
+          "gain": 0.68
+        },
+        {
+          "type": "mode",
+          "frequency": 1720,
+          "duration": 0.25,
+          "gain": 0.45,
+          "offset": 0.043
+        },
+        {
+          "type": "noise",
+          "lowHz": 850,
+          "highHz": 4500,
+          "duration": 0.076,
+          "gain": 0.28
+        }
+      ]
+    },
+    {
+      "id": "potion-pickup",
+      "cat": "pickup",
+      "style": "retro",
+      "seconds": 0.45,
+      "seed": 2199,
+      "pairs_with": [
+        "potion-health"
+      ],
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 288,
+          "endHz": 550,
+          "duration": 0.19,
+          "gain": 0.67
+        },
+        {
+          "type": "fm",
+          "startHz": 490,
+          "endHz": 850,
+          "duration": 0.27,
+          "gain": 0.71,
+          "offset": 0.073
+        },
+        {
+          "type": "mode",
+          "frequency": 1270,
+          "duration": 0.25,
+          "gain": 0.34,
+          "offset": 0.105
+        }
+      ]
+    },
+    {
+      "id": "power-up",
+      "cat": "pickup",
+      "style": "retro",
+      "seconds": 0.57,
+      "seed": 2296,
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            392,
+            494,
+            587,
+            784,
+            988
+          ],
+          "gain": 0.66
+        },
+        {
+          "type": "fm",
+          "startHz": 195,
+          "endHz": 783,
+          "duration": 0.49,
+          "gain": 0.41
+        }
+      ]
+    },
+    {
+      "id": "jump",
+      "cat": "movement",
+      "style": "retro",
+      "seconds": 0.26,
+      "seed": 2393,
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 177,
+          "endHz": 640,
+          "duration": 0.24,
+          "gain": 0.72,
+          "wave": "square"
+        },
+        {
+          "type": "fm",
+          "startHz": 290,
+          "endHz": 750,
+          "duration": 0.18,
+          "gain": 0.34
+        },
+        {
+          "type": "noise",
+          "lowHz": 480,
+          "highHz": 2400,
+          "duration": 0.071,
+          "gain": 0.28
+        }
+      ]
+    },
+    {
+      "id": "double-jump",
+      "cat": "movement",
+      "style": "retro",
+      "seconds": 0.39,
+      "seed": 2490,
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 213,
+          "endHz": 590,
+          "duration": 0.159,
+          "gain": 0.64,
+          "wave": "square"
+        },
+        {
+          "type": "osc",
+          "startHz": 383,
+          "endHz": 1050,
+          "duration": 0.243,
+          "gain": 0.67,
+          "wave": "square",
+          "offset": 0.113
+        },
+        {
+          "type": "noise",
+          "lowHz": 1400,
+          "highHz": 4900,
+          "duration": 0.144,
+          "gain": 0.38
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "cat": "movement",
+      "style": "retro",
+      "seconds": 0.27,
+      "seed": 2587,
+      "layers": [
+        {
+          "type": "noise",
+          "lowHz": 110,
+          "highHz": 800,
+          "duration": 0.22,
+          "gain": 0.76
+        },
+        {
+          "type": "osc",
+          "startHz": 113,
+          "endHz": 48,
+          "duration": 0.18,
+          "gain": 0.55,
+          "wave": "sine"
+        },
+        {
+          "type": "mode",
+          "frequency": 286,
+          "duration": 0.16,
+          "gain": 0.27
+        }
+      ]
+    },
+    {
+      "id": "dash",
+      "cat": "movement",
+      "style": "retro",
+      "seconds": 0.34,
+      "seed": 2684,
+      "layers": [
+        {
+          "type": "noise",
+          "lowHz": 350,
+          "highHz": 4400,
+          "duration": 0.31,
+          "gain": 0.8
+        },
+        {
+          "type": "osc",
+          "startHz": 270,
+          "endHz": 61,
+          "duration": 0.23,
+          "gain": 0.41,
+          "wave": "saw"
+        },
+        {
+          "type": "fm",
+          "startHz": 370,
+          "endHz": 760,
+          "duration": 0.24,
+          "gain": 0.29
+        }
+      ]
+    },
+    {
+      "id": "footstep-stone",
+      "cat": "movement",
+      "style": "retro",
+      "seconds": 0.245,
+      "seed": 2781,
+      "variants": [
+        {
+          "seed": 50209,
+          "pitch": 0.91,
+          "timing": 1.03,
+          "texture": 0.86
+        },
+        {
+          "seed": 50210,
+          "pitch": 1.07,
+          "timing": 0.92,
+          "texture": 1.19
+        },
+        {
+          "seed": 50211,
+          "pitch": 1.14,
+          "timing": 1.09,
+          "texture": 1.06
+        }
+      ],
+      "layers": [
+        {
+          "type": "noise",
+          "lowHz": 115,
+          "highHz": 1460,
+          "duration": 0.192,
+          "gain": 0.83
+        },
+        {
+          "type": "mode",
+          "frequency": 391,
+          "duration": 0.114,
+          "gain": 0.35
+        },
+        {
+          "type": "noise",
+          "lowHz": 1760,
+          "highHz": 5200,
+          "duration": 0.073,
+          "gain": 0.41
+        },
+        {
+          "type": "noise",
+          "lowHz": 280,
+          "highHz": 1150,
+          "duration": 0.16,
+          "gain": 0.59,
+          "offset": 0.027
+        }
+      ]
+    },
+    {
+      "id": "damage-thud",
+      "cat": "movement",
+      "style": "retro",
+      "seconds": 0.37,
+      "seed": 2878,
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 125,
+          "endHz": 48,
+          "duration": 0.31,
+          "gain": 0.79,
+          "wave": "sine"
+        },
+        {
+          "type": "noise",
+          "lowHz": 126,
+          "highHz": 1500,
+          "duration": 0.26,
+          "gain": 0.74
+        },
+        {
+          "type": "mode",
+          "frequency": 252,
+          "duration": 0.23,
+          "gain": 0.31
+        }
+      ]
+    },
+    {
+      "id": "sword-whoosh",
+      "cat": "melee",
+      "style": "hybrid",
+      "seconds": 0.37,
+      "seed": 2975,
+      "layers": [
+        {
+          "type": "noise",
+          "lowHz": 390,
+          "highHz": 6900,
+          "duration": 0.34,
+          "gain": 0.87
+        },
+        {
+          "type": "fm",
+          "startHz": 380,
+          "endHz": 1260,
+          "duration": 0.27,
+          "gain": 0.37
+        }
+      ]
+    },
+    {
+      "id": "sword-hit",
+      "cat": "melee",
+      "style": "hybrid",
+      "seconds": 0.46,
+      "seed": 3072,
+      "variants": [
+        {
+          "seed": 50248,
+          "pitch": 0.91,
+          "timing": 1.03,
+          "texture": 0.86
+        },
+        {
+          "seed": 50249,
+          "pitch": 1.07,
+          "timing": 0.92,
+          "texture": 1.19
+        },
+        {
+          "seed": 50250,
+          "pitch": 1.14,
+          "timing": 1.09,
+          "texture": 1.06
+        }
+      ],
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 826,
+          "duration": 0.43,
+          "gain": 0.71
+        },
+        {
+          "type": "noise",
+          "lowHz": 800,
+          "highHz": 8200,
+          "duration": 0.11,
+          "gain": 0.53
+        },
+        {
+          "type": "osc",
+          "startHz": 143,
+          "endHz": 56,
+          "duration": 0.25,
+          "gain": 0.54,
+          "wave": "sine"
+        },
+        {
+          "type": "mode",
+          "frequency": 1290,
+          "duration": 0.28,
+          "gain": 0.29,
+          "offset": 0.013
+        }
+      ]
+    },
+    {
+      "id": "shield-block-clang",
+      "cat": "melee",
+      "style": "hybrid",
+      "seconds": 0.63,
+      "seed": 3169,
+      "pairs_with": [
+        "knight-shield"
+      ],
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 565,
+          "duration": 0.58,
+          "gain": 0.74
+        },
+        {
+          "type": "mode",
+          "frequency": 1150,
+          "duration": 0.47,
+          "gain": 0.54
+        },
+        {
+          "type": "noise",
+          "lowHz": 510,
+          "highHz": 5500,
+          "duration": 0.17,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "punch",
+      "cat": "melee",
+      "style": "hybrid",
+      "seconds": 0.33,
+      "seed": 3266,
+      "variants": [
+        {
+          "seed": 50274,
+          "pitch": 0.91,
+          "timing": 1.03,
+          "texture": 0.86
+        },
+        {
+          "seed": 50275,
+          "pitch": 1.07,
+          "timing": 0.92,
+          "texture": 1.19
+        },
+        {
+          "seed": 50276,
+          "pitch": 1.14,
+          "timing": 1.09,
+          "texture": 1.06
+        }
+      ],
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 160,
+          "endHz": 54,
+          "duration": 0.26,
+          "gain": 0.88,
+          "wave": "sine"
+        },
+        {
+          "type": "noise",
+          "lowHz": 102,
+          "highHz": 1270,
+          "duration": 0.29,
+          "gain": 0.75
+        },
+        {
+          "type": "noise",
+          "lowHz": 1900,
+          "highHz": 6500,
+          "duration": 0.06,
+          "gain": 0.23
+        }
+      ]
+    },
+    {
+      "id": "critical-hit",
+      "cat": "melee",
+      "style": "hybrid",
+      "seconds": 0.62,
+      "seed": 3363,
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 910,
+          "duration": 0.48,
+          "gain": 0.65
+        },
+        {
+          "type": "osc",
+          "startHz": 127,
+          "endHz": 47,
+          "duration": 0.38,
+          "gain": 0.74,
+          "wave": "sine"
+        },
+        {
+          "type": "noise",
+          "lowHz": 420,
+          "highHz": 6600,
+          "duration": 0.29,
+          "gain": 0.72
+        },
+        {
+          "type": "fm",
+          "startHz": 575,
+          "endHz": 193,
+          "duration": 0.37,
+          "gain": 0.36
+        }
+      ]
+    },
+    {
+      "id": "parry",
+      "cat": "melee",
+      "style": "hybrid",
+      "seconds": 0.48,
+      "seed": 3460,
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 1450,
+          "duration": 0.45,
+          "gain": 0.78
+        },
+        {
+          "type": "mode",
+          "frequency": 1890,
+          "duration": 0.32,
+          "gain": 0.43,
+          "offset": 0.03
+        },
+        {
+          "type": "fm",
+          "startHz": 960,
+          "endHz": 1590,
+          "duration": 0.286,
+          "gain": 0.27
+        },
+        {
+          "type": "noise",
+          "lowHz": 1300,
+          "highHz": 5500,
+          "duration": 0.071,
+          "gain": 0.33
+        }
+      ]
+    },
+    {
+      "id": "small-explosion",
+      "cat": "impact",
+      "style": "hybrid",
+      "seconds": 0.86,
+      "seed": 3557,
+      "stereo": true,
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 102,
+          "endHz": 44,
+          "duration": 0.63,
+          "gain": 0.8,
+          "wave": "sine"
+        },
+        {
+          "type": "noise",
+          "lowHz": 53,
+          "highHz": 1100,
+          "duration": 0.74,
+          "gain": 0.79
+        },
+        {
+          "type": "noise",
+          "lowHz": 950,
+          "highHz": 6400,
+          "duration": 0.25,
+          "gain": 0.44
+        },
+        {
+          "type": "crackle",
+          "density": 18,
+          "lowHz": 850,
+          "highHz": 4100,
+          "duration": 0.62,
+          "gain": 0.34
+        }
+      ]
+    },
+    {
+      "id": "big-explosion",
+      "cat": "impact",
+      "style": "hybrid",
+      "seconds": 1.82,
+      "seed": 3654,
+      "stereo": true,
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 88,
+          "endHz": 33,
+          "duration": 1.32,
+          "gain": 0.83,
+          "wave": "sine"
+        },
+        {
+          "type": "noise",
+          "lowHz": 38,
+          "highHz": 850,
+          "duration": 1.67,
+          "gain": 0.9
+        },
+        {
+          "type": "noise",
+          "lowHz": 490,
+          "highHz": 5100,
+          "duration": 0.38,
+          "gain": 0.52
+        },
+        {
+          "type": "crackle",
+          "density": 24,
+          "lowHz": 430,
+          "highHz": 3800,
+          "duration": 1.55,
+          "gain": 0.47
+        }
+      ]
+    },
+    {
+      "id": "barrel-break",
+      "cat": "impact",
+      "style": "hybrid",
+      "seconds": 0.64,
+      "seed": 3751,
+      "pairs_with": [
+        "barrel-wood",
+        "/effects/barrel-explosion/"
+      ],
+      "layers": [
+        {
+          "type": "wood",
+          "frequency": 176,
+          "duration": 0.57,
+          "gain": 0.88
+        },
+        {
+          "type": "noise",
+          "lowHz": 1440,
+          "highHz": 5800,
+          "duration": 0.102,
+          "gain": 0.41
+        },
+        {
+          "type": "osc",
+          "startHz": 126,
+          "endHz": 46,
+          "duration": 0.37,
+          "gain": 0.61,
+          "wave": "sine"
+        }
+      ]
+    },
+    {
+      "id": "potion-shatter",
+      "cat": "impact",
+      "style": "hybrid",
+      "seconds": 0.6,
+      "seed": 3848,
+      "pairs_with": [
+        "potion-health"
+      ],
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 2050,
+          "duration": 0.41,
+          "gain": 0.65
+        },
+        {
+          "type": "mode",
+          "frequency": 3040,
+          "duration": 0.47,
+          "gain": 0.57,
+          "offset": 0.017
+        },
+        {
+          "type": "crackle",
+          "density": 30,
+          "lowHz": 2000,
+          "highHz": 8700,
+          "duration": 0.53,
+          "gain": 0.47
+        },
+        {
+          "type": "noise",
+          "lowHz": 860,
+          "highHz": 8400,
+          "duration": 0.11,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "debris",
+      "cat": "impact",
+      "style": "hybrid",
+      "seconds": 0.81,
+      "seed": 3945,
+      "layers": [
+        {
+          "type": "crackle",
+          "density": 22,
+          "lowHz": 450,
+          "highHz": 3550,
+          "duration": 0.76,
+          "gain": 0.82
+        },
+        {
+          "type": "wood",
+          "frequency": 243,
+          "duration": 0.71,
+          "gain": 0.56
+        },
+        {
+          "type": "mode",
+          "frequency": 416,
+          "duration": 0.33,
+          "gain": 0.29,
+          "offset": 0.13
+        }
+      ]
+    },
+    {
+      "id": "fireball-impact",
+      "cat": "impact",
+      "style": "hybrid",
+      "seconds": 0.76,
+      "seed": 4042,
+      "pairs_with": [
+        "/effects/fireball/"
+      ],
+      "layers": [
+        {
+          "type": "osc",
+          "startHz": 110,
+          "endHz": 37,
+          "duration": 0.58,
+          "gain": 0.78,
+          "wave": "sine"
+        },
+        {
+          "type": "noise",
+          "lowHz": 58,
+          "highHz": 1900,
+          "duration": 0.71,
+          "gain": 0.78
+        },
+        {
+          "type": "fm",
+          "startHz": 370,
+          "endHz": 89,
+          "duration": 0.52,
+          "gain": 0.43
+        },
+        {
+          "type": "crackle",
+          "density": 15,
+          "lowHz": 870,
+          "highHz": 3100,
+          "duration": 0.61,
+          "gain": 0.31
+        }
+      ]
+    },
+    {
+      "id": "fireball-cast",
+      "cat": "magic",
+      "style": "hybrid",
+      "seconds": 0.54,
+      "seed": 4139,
+      "pairs_with": [
+        "/effects/fireball/"
+      ],
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 129,
+          "endHz": 604,
+          "duration": 0.5,
+          "gain": 0.83
+        },
+        {
+          "type": "noise",
+          "lowHz": 160,
+          "highHz": 2860,
+          "duration": 0.48,
+          "gain": 0.63
+        },
+        {
+          "type": "crackle",
+          "density": 14,
+          "lowHz": 540,
+          "highHz": 4800,
+          "duration": 0.43,
+          "gain": 0.41
+        }
+      ]
+    },
+    {
+      "id": "ice-cast",
+      "cat": "magic",
+      "style": "hybrid",
+      "seconds": 0.67,
+      "seed": 4236,
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 1050,
+          "endHz": 1630,
+          "duration": 0.6,
+          "gain": 0.63
+        },
+        {
+          "type": "mode",
+          "frequency": 1810,
+          "duration": 0.58,
+          "gain": 0.4
+        },
+        {
+          "type": "crackle",
+          "density": 25,
+          "lowHz": 2000,
+          "highHz": 7800,
+          "duration": 0.6,
+          "gain": 0.37
+        }
+      ]
+    },
+    {
+      "id": "lightning-zap",
+      "cat": "magic",
+      "style": "hybrid",
+      "seconds": 0.42,
+      "seed": 4333,
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 570,
+          "endHz": 224,
+          "duration": 0.39,
+          "gain": 0.81
+        },
+        {
+          "type": "noise",
+          "lowHz": 510,
+          "highHz": 5400,
+          "duration": 0.35,
+          "gain": 0.75
+        },
+        {
+          "type": "osc",
+          "startHz": 240,
+          "endHz": 118,
+          "duration": 0.34,
+          "gain": 0.28,
+          "wave": "saw"
+        },
+        {
+          "type": "crackle",
+          "density": 27,
+          "lowHz": 1250,
+          "highHz": 6800,
+          "duration": 0.35,
+          "gain": 0.36
+        }
+      ]
+    },
+    {
+      "id": "heal-chime",
+      "cat": "magic",
+      "style": "hybrid",
+      "seconds": 0.88,
+      "seed": 4430,
+      "pairs_with": [
+        "/feel/boss-hp/"
+      ],
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            392,
+            523,
+            659,
+            784
+          ],
+          "gain": 0.71
+        },
+        {
+          "type": "fm",
+          "startHz": 392,
+          "endHz": 590,
+          "duration": 0.82,
+          "gain": 0.43
+        },
+        {
+          "type": "mode",
+          "frequency": 1290,
+          "duration": 0.72,
+          "gain": 0.27
+        }
+      ]
+    },
+    {
+      "id": "poison-bubble",
+      "cat": "magic",
+      "style": "hybrid",
+      "seconds": 0.64,
+      "seed": 4527,
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 168,
+          "endHz": 360,
+          "duration": 0.34,
+          "gain": 0.7
+        },
+        {
+          "type": "fm",
+          "startHz": 115,
+          "endHz": 285,
+          "duration": 0.38,
+          "gain": 0.63,
+          "offset": 0.121
+        },
+        {
+          "type": "crackle",
+          "density": 13,
+          "lowHz": 420,
+          "highHz": 2500,
+          "duration": 0.54,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "charge-up",
+      "cat": "magic",
+      "style": "hybrid",
+      "seconds": 1.1,
+      "seed": 4624,
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 140,
+          "endHz": 795,
+          "duration": 1.06,
+          "gain": 0.78
+        },
+        {
+          "type": "osc",
+          "startHz": 75,
+          "endHz": 389,
+          "duration": 0.98,
+          "gain": 0.3,
+          "wave": "saw"
+        },
+        {
+          "type": "noise",
+          "lowHz": 210,
+          "highHz": 2700,
+          "duration": 1.04,
+          "gain": 0.44
+        }
+      ]
+    },
+    {
+      "id": "chest-open",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "seconds": 0.76,
+      "seed": 4721,
+      "pairs_with": [
+        "chest-wood"
+      ],
+      "layers": [
+        {
+          "type": "wood",
+          "frequency": 210,
+          "duration": 0.54,
+          "gain": 0.78
+        },
+        {
+          "type": "mode",
+          "frequency": 636,
+          "duration": 0.31,
+          "gain": 0.44
+        },
+        {
+          "type": "noise",
+          "lowHz": 300,
+          "highHz": 1600,
+          "duration": 0.48,
+          "gain": 0.59,
+          "offset": 0.086
+        },
+        {
+          "type": "mode",
+          "frequency": 896,
+          "duration": 0.44,
+          "gain": 0.5,
+          "offset": 0.185
+        }
+      ]
+    },
+    {
+      "id": "lever-pull",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "seconds": 0.49,
+      "seed": 4818,
+      "layers": [
+        {
+          "type": "wood",
+          "frequency": 145,
+          "duration": 0.41,
+          "gain": 0.63
+        },
+        {
+          "type": "mode",
+          "frequency": 702,
+          "duration": 0.22,
+          "gain": 0.47
+        },
+        {
+          "type": "noise",
+          "lowHz": 180,
+          "highHz": 1550,
+          "duration": 0.29,
+          "gain": 0.75
+        },
+        {
+          "type": "mode",
+          "frequency": 960,
+          "duration": 0.25,
+          "gain": 0.48,
+          "offset": 0.144
+        }
+      ]
+    },
+    {
+      "id": "torch-ignite",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "seconds": 0.64,
+      "seed": 4915,
+      "pairs_with": [
+        "torch-wall"
+      ],
+      "layers": [
+        {
+          "type": "noise",
+          "lowHz": 140,
+          "highHz": 2550,
+          "duration": 0.59,
+          "gain": 0.81
+        },
+        {
+          "type": "crackle",
+          "density": 28,
+          "lowHz": 650,
+          "highHz": 5000,
+          "duration": 0.47,
+          "gain": 0.6
+        },
+        {
+          "type": "fm",
+          "startHz": 185,
+          "endHz": 81,
+          "duration": 0.44,
+          "gain": 0.38
+        }
+      ]
+    },
+    {
+      "id": "torch-crackle-loop",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "seconds": 2.6,
+      "seed": 5012,
+      "stereo": true,
+      "loop": true,
+      "pairs_with": [
+        "torch-wall"
+      ],
+      "layers": [
+        {
+          "type": "bed",
+          "lowHz": 150,
+          "highHz": 4800,
+          "gain": 0.7
+        },
+        {
+          "type": "crackle",
+          "density": 72,
+          "lowHz": 410,
+          "highHz": 6100,
+          "duration": 2.7,
+          "gain": 0.69
+        }
+      ]
+    },
+    {
+      "id": "trap-click",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "seconds": 0.31,
+      "seed": 5109,
+      "layers": [
+        {
+          "type": "mode",
+          "frequency": 914,
+          "duration": 0.24,
+          "gain": 0.66
+        },
+        {
+          "type": "noise",
+          "lowHz": 1180,
+          "highHz": 4900,
+          "duration": 0.083,
+          "gain": 0.48
+        },
+        {
+          "type": "mode",
+          "frequency": 1290,
+          "duration": 0.18,
+          "gain": 0.48,
+          "offset": 0.057
+        }
+      ]
+    },
+    {
+      "id": "shield-equip",
+      "cat": "dungeon",
+      "style": "hybrid",
+      "seconds": 0.5,
+      "seed": 5206,
+      "pairs_with": [
+        "knight-shield"
+      ],
+      "layers": [
+        {
+          "type": "noise",
+          "lowHz": 310,
+          "highHz": 2700,
+          "duration": 0.37,
+          "gain": 0.66
+        },
+        {
+          "type": "mode",
+          "frequency": 441,
+          "duration": 0.44,
+          "gain": 0.65
+        },
+        {
+          "type": "mode",
+          "frequency": 867,
+          "duration": 0.31,
+          "gain": 0.57,
+          "offset": 0.087
+        }
+      ]
+    },
+    {
+      "id": "level-up",
+      "cat": "game-state",
+      "style": "retro",
+      "seconds": 0.92,
+      "seed": 5303,
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            523,
+            659,
+            784,
+            1047,
+            1319
+          ],
+          "gain": 0.72
+        },
+        {
+          "type": "mode",
+          "frequency": 1325,
+          "duration": 0.65,
+          "gain": 0.2
+        }
+      ]
+    },
+    {
+      "id": "victory-stinger",
+      "cat": "game-state",
+      "style": "hybrid",
+      "seconds": 1.34,
+      "seed": 5400,
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            392,
+            523,
+            659,
+            784,
+            1047
+          ],
+          "gain": 0.73
+        },
+        {
+          "type": "note",
+          "notes": [
+            196,
+            262,
+            330,
+            392,
+            523
+          ],
+          "gain": 0.39
+        },
+        {
+          "type": "mode",
+          "frequency": 1110,
+          "duration": 0.84,
+          "gain": 0.23,
+          "offset": 0.35
+        }
+      ]
+    },
+    {
+      "id": "game-over",
+      "cat": "game-state",
+      "style": "retro",
+      "seconds": 1.2,
+      "seed": 5497,
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            494,
+            392,
+            311,
+            196
+          ],
+          "gain": 0.67
+        },
+        {
+          "type": "fm",
+          "startHz": 159,
+          "endHz": 72,
+          "duration": 1.08,
+          "gain": 0.42
+        },
+        {
+          "type": "osc",
+          "startHz": 94,
+          "endHz": 58,
+          "duration": 1.05,
+          "gain": 0.26,
+          "wave": "saw"
+        }
+      ]
+    },
+    {
+      "id": "low-hp-loop",
+      "cat": "game-state",
+      "style": "hybrid",
+      "seconds": 1.36,
+      "seed": 5594,
+      "stereo": true,
+      "loop": true,
+      "layers": [
+        {
+          "type": "heartbeat",
+          "frequency": 63,
+          "gain": 0.83
+        },
+        {
+          "type": "bed",
+          "lowHz": 45,
+          "highHz": 185,
+          "gain": 0.09
+        }
+      ]
+    },
+    {
+      "id": "menu-open",
+      "cat": "game-state",
+      "style": "retro",
+      "seconds": 0.32,
+      "seed": 5691,
+      "layers": [
+        {
+          "type": "note",
+          "notes": [
+            349,
+            523,
+            698
+          ],
+          "gain": 0.66
+        },
+        {
+          "type": "fm",
+          "startHz": 196,
+          "endHz": 523,
+          "duration": 0.27,
+          "gain": 0.42
+        },
+        {
+          "type": "noise",
+          "lowHz": 380,
+          "highHz": 3500,
+          "duration": 0.18,
+          "gain": 0.26
+        }
+      ]
+    },
+    {
+      "id": "gacha-reveal",
+      "cat": "game-state",
+      "style": "hybrid",
+      "seconds": 1.23,
+      "seed": 5788,
+      "pairs_with": [
+        "/templates/gacha/"
+      ],
+      "layers": [
+        {
+          "type": "fm",
+          "startHz": 183,
+          "endHz": 910,
+          "duration": 0.94,
+          "gain": 0.56
+        },
+        {
+          "type": "note",
+          "notes": [
+            440,
+            587,
+            740,
+            880,
+            1175
+          ],
+          "gain": 0.67
+        },
+        {
+          "type": "mode",
+          "frequency": 1410,
+          "duration": 0.62,
+          "gain": 0.48,
+          "offset": 0.5
+        }
+      ]
+    }
+  ]
+}
