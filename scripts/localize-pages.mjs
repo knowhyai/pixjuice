@@ -1,3 +1,7 @@
+import { assetGuidePaths, loadAssetGuides, renderAssetGuide } from "./lib/asset-guides.mjs";
+import { buildAssetDownloads, dungeonProducts } from "./lib/asset-products.mjs";
+import { fileSize } from "./lib/prop-cards.mjs";
+import { renderPropPairs } from "./lib/prop-pairs.mjs";
 import { renderDungeonPropPage } from "./lib/dungeon-prop-page.mjs";
 import { propCopy } from "../src/data/dungeon-prop-copy.mjs";
 import { renderCatalog, templateFile } from "./lib/r2-catalog.mjs";
@@ -28,6 +32,7 @@ const sandbox = await readDictionary('src/feel/sandbox-params.ts');
 const { LAYERS, renderSandboxControls, statusParts } = await readDictionary('src/feel/sandbox-controls.ts');
 const { r3Text } = await readDictionary('src/data/r3-ui.ts');
 const guides = Object.fromEntries(await Promise.all(langs.map(async lang => [lang, await loadGuides(lang)])));
+const assetGuides = Object.fromEntries(await Promise.all(langs.map(async lang => [lang, await loadAssetGuides(lang)])));
 const names = Object.fromEntries(await Promise.all(langs.filter(lang => lang !== "en").map(async lang =>
   [lang, JSON.parse(await readFile(`src/lib/locales/fx-${lang}.json`, "utf8"))])));
 const { vfxText }=await readDictionary('src/vfx-gen/copy.ts');
@@ -44,6 +49,8 @@ const strip=s=>s.replace(/<[^>]*>/g,'');
 const manifest=JSON.parse(await readFile('public/free-assets/manifest.json','utf8'));
 const { isPublicListing }=await readDictionary('src/lib/assets/manifest.ts');
 const audio=JSON.parse(await readFile('public/audio-scenes/catalog.json','utf8'));
+const dungeon = dungeonProducts(manifest.assets, isPublicListing);
+const downloads = await buildAssetDownloads(outDir, dungeon, audio);
 const guideLinkAnchors = {
   '': '<section class="home-band" id="tools"',
   'effects/': '<div class="effects-shell"',
@@ -60,9 +67,9 @@ const r2Pages = {
 };
 const products=[...new Set(manifest.assets.map(a=>a.product_id).filter(Boolean))];
 const COMPLIANCE_PATHS=['about/','privacy/','terms/','contact/'];
-const paths=['','effects/','credits/',...COMPLIANCE_PATHS,...guidePaths,'vfx-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/','free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
+const paths=['','effects/','credits/',...COMPLIANCE_PATHS,...guidePaths,'vfx-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
 const listedPaths=paths.filter(path=>{
-  if(!path.startsWith('free-assets/')||path==='free-assets/')return true;
+  if(!path.startsWith('free-assets/')||path==='free-assets/'||assetGuidePaths.includes(path))return true;
   const id=path.slice('free-assets/'.length).replace(/\/$/,'');
   const asset=manifest.assets.find(a=>a.id===id);
   if(asset)return isPublicListing(asset);
@@ -152,6 +159,7 @@ for(const path of paths) {
  const isCompliance=COMPLIANCE_PATHS.includes(path);
  for(const lang of langs) {
   const guide = guides[lang].get(path);
+  const assetGuide = assetGuides[lang].get(path);
   const generatorGuide = path === 'vfx-generator/' ? vfxGuides[lang] : undefined;
   const d=seo[lang],key=path==='templates/gacha/'?'gx':path==='templates/save-load/'?'sv':path==='templates/settlement/'?'se':path==='templates/'?'tplIndex':path==='free-resources/'?'fr':path==='free-icons/'?'fi':path==='game-feel/'?'gf':path==='feel/'?'feelIndex':path==='feel/hit/'?'feelHit':path==='feel/boss-hp/'?'feelBoss':path==='feel/jump/'?'jump':path==='feel/move/'?'move':path==='feel/camera/'?'camera':path==='feel/spring/'?'spring':path==='effects/'?'effects':tool?.copy?'lab':'fa';
   const asset=manifest.assets.find(a=>path===`free-assets/${a.id}/`) || manifest.assets.find(a=>path===`free-assets/${a.product_id}/`);
@@ -186,10 +194,10 @@ for(const path of paths) {
     desc=translate(lang,'r2.'+r2Pages[path][1]);
     if(key==='gf') title+=' – PixelArtVFX';
   }
-  if (isGuide) ({ title, description: desc } = guide);
+  if (isGuide || assetGuide) ({ title, description: desc } = guide ?? assetGuide);
   let html=original.replace('<html lang="en">',`<html lang="${lang}">`);
   html=html.replace(/<div data-catalog="([^"]+)"><\/div>/g, (_,kind) =>
-    renderCatalog(kind,{ lang, lookup:translate, esc, manifest, isPublicListing, audio, effects:fxMods, groups:TOOL_GROUPS }));
+    renderCatalog(kind,{ lang, lookup:translate, esc, products:dungeon, downloads, groups:TOOL_GROUPS }));
   if(path==='damage-numbers/' || path==='dash-ghost/'){
     const isDamage=path==='damage-numbers/';
     const mode=isDamage?'damage':'dash';
@@ -233,7 +241,7 @@ for(const path of paths) {
       html=html.replace(marked,(all,tag,attrs,k)=>`<${tag}${attrs}>${esc(tool.copy[lang][k])}</${tag}>`);
     }
   }
-  title += isGuide || path==='' || key==='effects' || key==='gf' || TOOL_SEO[path] || /PixelArtVFX/i.test(title) ? '' : ' – PixelArtVFX';
+  title += isGuide || assetGuide || path==='' || key==='effects' || key==='gf' || TOOL_SEO[path] || /PixelArtVFX/i.test(title) ? '' : ' – PixelArtVFX';
   const imagePath=html.match(/<meta property="og:image" content="https:\/\/pixelartvfx\.com([^"]+)"/)?.[1] ?? '/og.png';
   const image=SITE+imagePath;
   html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`)
@@ -241,8 +249,8 @@ for(const path of paths) {
    .replace(/<meta\b(?=[^>]*\s(?:name|property)="(?:og:(?:title|description|image|url|site_name)|twitter:(?:card|title|description|image|url))")[^>]*>\s*/gi,'')
    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'')
    .replace(/<link\b(?=[^>]*\srel="canonical")[^>]*>|<link\b(?=[^>]*\srel="alternate")(?=[^>]*\shreflang=")[^>]*>/gi,'');
-  const questions=generatorGuide?.faq ?? (asset?.icon ? [[`${name} — ${translate(lang,'v3.license')}`,d.assetA],[propCopy[lang].formats,propCopy[lang].formatAnswer]] : null) ?? guide?.faq ?? (isCompliance||(r2Pages[path]&&!['game-feel/','templates/'].includes(path))?[]:path===''?[[translate(lang,'homeFaq.q1'),translate(lang,'homeFaq.a1')],[translate(lang,'homeFaq.q2'),translate(lang,'homeFaq.a2')],[translate(lang,'homeFaq.q3'),translate(lang,'homeFaq.a3')]]:key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2]]:key==='lab'||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='gf'?[[translate(lang,'gf.faq1q'),translate(lang,'gf.faq1a')],[translate(lang,'gf.faq2q'),translate(lang,'gf.faq2a')],[translate(lang,'gf.faq3q'),translate(lang,'gf.faq3a')],[translate(lang,'gf.faq4q'),translate(lang,'gf.faq4a')],[translate(lang,'gf.faq5q'),translate(lang,'gf.faq5a')],[translate(lang,'gf.faq6q'),translate(lang,'gf.faq6a')],[translate(lang,'gf.faq7q'),translate(lang,'gf.faq7a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]);
-  const json=[{'@context':'https://schema.org','@type':path===''||key==='fr'||key==='fi'||['free-assets/','tools/'].includes(path)?'CollectionPage':isGuide?'Article':'CreativeWork',name:title,description:desc,url:url(lang,path),inLanguage:lang,isAccessibleForFree:true,license:asset?.license.file?`${SITE}/free-assets/${asset.license.file}`:undefined}];
+  const questions=assetGuide?.faq ?? generatorGuide?.faq ?? (asset?.icon ? [[`${name} — ${translate(lang,'v3.license')}`,d.assetA],[propCopy[lang].formats,propCopy[lang].formatAnswer]] : null) ?? guide?.faq ?? (isCompliance||(r2Pages[path]&&!['game-feel/','templates/'].includes(path))?[]:path===''?[[translate(lang,'homeFaq.q1'),translate(lang,'homeFaq.a1')],[translate(lang,'homeFaq.q2'),translate(lang,'homeFaq.a2')],[translate(lang,'homeFaq.q3'),translate(lang,'homeFaq.a3')]]:key==='se'?[[translate(lang,'se.faq.q'),translate(lang,'se.faq.a')],[d.q1,d.a1]]:key==='tplIndex'?[[d.q1,d.a1],[d.q2,d.a2]]:key==='lab'||key==='jump'||key==='move'||key==='camera'||key==='spring'||key==='effects'?[]:asset?[[`${name} — ${translate(lang,'v3.license')}`,d.assetA]]:(key==='fr'||key==='fi')?[[translate(lang,key+'.q'),translate(lang,key+'.a')]]:key==='feelIndex'||key==='feelHit'?[[translate(lang,'feel.faq1q'),translate(lang,'feel.faq1a')],[translate(lang,'feel.faq2q'),translate(lang,'feel.faq2a')],[translate(lang,'feel.faq3q'),translate(lang,'feel.faq3a')]]:key==='gf'?[[translate(lang,'gf.faq1q'),translate(lang,'gf.faq1a')],[translate(lang,'gf.faq2q'),translate(lang,'gf.faq2a')],[translate(lang,'gf.faq3q'),translate(lang,'gf.faq3a')],[translate(lang,'gf.faq4q'),translate(lang,'gf.faq4a')],[translate(lang,'gf.faq5q'),translate(lang,'gf.faq5a')],[translate(lang,'gf.faq6q'),translate(lang,'gf.faq6a')],[translate(lang,'gf.faq7q'),translate(lang,'gf.faq7a')]]:key==='feelBoss'?[[translate(lang,'boss.faq1q'),translate(lang,'boss.faq1a')],[translate(lang,'boss.faq2q'),translate(lang,'boss.faq2a')],[translate(lang,'boss.faq3q'),translate(lang,'boss.faq3a')]]:TOOL_SEO[path]?[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]:key==='fa'?[[d.assetQ,d.assetA]]:[[d.q1,d.a1],[d.q2,d.a2],[d.q3,d.a3]]);
+  const json=[{'@context':'https://schema.org','@type':path===''||assetGuide||key==='fr'||key==='fi'||['free-assets/','tools/'].includes(path)?'CollectionPage':isGuide?'Article':'CreativeWork',name:title,description:desc,url:url(lang,path),inLanguage:lang,isAccessibleForFree:true,license:asset?.license.file?`${SITE}/free-assets/${asset.license.file}`:undefined}];
   if(path==='') json.push({'@context':'https://schema.org','@type':'WebSite',name:'PixelArtVFX',url:url(lang,path),inLanguage:lang});
   if(SOFTWARE_APP_PATHS.has(path)) {
     json.push({
@@ -295,6 +303,24 @@ for(const path of paths) {
       ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
     });
   }
+  if (assetGuide) {
+    html = renderAssetGuide(html,assetGuide,path,t,esc);
+    json.push({
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        [t('nav.home'), url(lang,'')],
+        [t('nav.assets'), url(lang,'free-assets/')],
+        [assetGuide.heading, url(lang,path)],
+      ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    });
+  }
+  if (path === 'audio-scenes/') {
+    html = html.replace('</main>', () =>
+      `<p><a href="/free-assets/sounds/">${esc(t('nav.sounds'))} · CC0 OGG / WAV →</a></p></main>`);
+  }
+  if (path === 'free-icons/') {
+    html = html.replace('</main>', () => `<p><a href="/free-assets/icons/">${esc(t('nav.icons'))} · CC0 PNG →</a></p></main>`);
+  }
   if (asset?.icon) {
     html = html.replace(/<!-- prop:start -->[\s\S]*?<!-- prop:end -->/, () => renderDungeonPropPage(asset, lang, t, esc));
     html = html.replace('<span id="fa-crumb">asset</span>', `<span id="fa-crumb">${esc(name)}</span>`);
@@ -312,7 +338,7 @@ for(const path of paths) {
   const head=`${unpublished?'<meta name="robots" content="noindex, nofollow">\n':''}<meta property="og:url" content="${url(lang,path)}">
 <meta property="og:site_name" content="PixelArtVFX">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:description" content="${esc(path === "" ? t("nav.tagline") : desc)}">
 <meta property="og:image" content="${esc(image)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
@@ -326,7 +352,7 @@ for(const path of paths) {
   const faqClass=path===''?'tpl-faq home-faq':'tpl-faq';
   const faq=questions.length?`<section class="${faqClass}"${guide ? " data-r3-faq" : ""}><h2>${esc(d.faq)}</h2>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>\n`:'';
   if(generatorGuide) html=html.replace('</article>',faq+'</article>');
-  else if(isGuide || key==='fi') html=html.replace('</main>',faq+'</main>');
+  else if(isGuide || assetGuide || key==='fi') html=html.replace('</main>',faq+'</main>');
   else html=insertBeforeLastFooter(html,faq);
   if(path==='game-feel/'){
     const t=(key,vars={})=>Object.entries(vars).reduce((value,[name,replacement])=>
@@ -340,9 +366,24 @@ for(const path of paths) {
       attrs+'>'+esc(t('gf.statusReady',{parts:statusParts(sandbox.DEFAULT_PARAMS,t,sandbox.SANDBOX_SLIDERS)})));
   }
   if(lang!=='en') html=prefixLocalizedHrefs(html, lang);
+  const catalogProp = asset && dungeon.find(prop => prop.id === (asset.product_id ?? asset.id));
+  if (catalogProp && asset.product_id === 'chest-wood') {
+    html = html.replace('<span id="fa-crumb">asset</span>', `<span id="fa-crumb">${esc(name)}</span>`);
+  }
+  if (catalogProp) {
+    const archive = downloads.props.get(catalogProp.id);
+    const pairs = renderPropPairs(catalogProp.id, lang, t, esc);
+    const supplements = asset.product_id === 'chest-wood' ? `<section class="prop-pairs" aria-label="${esc(t('r2.assetCollections'))}">
+      <h2>Pixel-ready · 64px</h2>
+      <ul><li><a href="/free-assets/${catalogProp.sprites.pixel}" download>64px PNG ↓</a></li>
+      <li><a href="/free-assets/${catalogProp.icon}" download>${esc(t('r2.inventoryPng'))} · 128px ↓</a></li>
+      <li><a href="${archive.href}" download>ZIP · ${fileSize(archive.bytes, lang)} ↓</a></li></ul>
+    </section>` : '';
+    html = html.replace('</main>', () => supplements + pairs + '</main>');
+  }
   html=html.replace(/(<header class="head">)[\s\S]*?(<\/header>)/, (_,open,close)=>
     open+renderSiteHeader(lang, '/'+path, (key)=>translate(lang,key), SITE_LOCALES)+close);
-  if(asset) html=html.replace(/(<h1 data-asset-heading>).*?(<\/h1>)/, (_,open,close)=>open+esc(name)+close);
+  if(asset) html=html.replace(/(<h1 data-asset-heading(?: [^>]+)?>).*?(<\/h1>)/, (_,open,close)=>open+esc(name)+close);
   // Inject localized site footer (already carries locale-prefixed internal paths)
   html=injectIntoLastFooter(html, renderSiteFooter(lang, (key) => translate(lang, key)));
   const folder=join(outDir,lang==='en'?'':lang,path);
@@ -370,10 +411,10 @@ const localizedUrls=[...listedPaths.flatMap(p=>langs.map(l=>url(l,p))),...effect
 sitemap=sitemap.replace('</urlset>',localizedUrls.map(loc=>`  <url><loc>${loc}</loc></url>`).join('\n')+'\n</urlset>');
 await writeFile(join(outDir,'sitemap.xml'),sitemap);
 const llms = await readFile('public/llms.txt','utf8');
-const highlights = [...guidePaths, 'vfx-generator/', 'free-assets/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/'];
+const highlights = [...guidePaths, 'vfx-generator/', 'free-assets/', ...assetGuidePaths,'tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/'];
 const localizedLinks = langs.map(lang => SITE_LOCALES.find(locale => locale.code===lang).native + '\n' +
   highlights.map(path => {
-    const guide = guides[lang].get(path);
+    const guide = assetGuides[lang].get(path) ?? guides[lang].get(path);
     const [name, description] = path === 'vfx-generator/' ? [vfxText(lang, 'h1'), vfxText(lang, 'card')] : guide?.description ? [guide.title, guide.description] : r2Pages[path].map(key => translate(lang, 'r2.'+key));
     return `- [${name}](${url(lang,path)}): ${description}`;
   }).concat(manifest.assets.filter(a => a.icon && isPublicListing(a)).map(a =>

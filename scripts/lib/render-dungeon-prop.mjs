@@ -5,7 +5,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { chromium } from "@playwright/test";
 
-export async function renderDungeonProp({ root, model, output, thumbOnly = false, thumbName = "thumb.png" }) {
+export async function renderDungeonProp({ root, model, output, thumbOnly = false, thumbName = "thumb.png", profile = "", files }) {
   const server = createServer(async (req, res) => {
     try {
       if (req.url === "/") {
@@ -36,9 +36,10 @@ export async function renderDungeonProp({ root, model, output, thumbOnly = false
     const page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.waitForFunction(() => typeof window.renderProp === "function");
-    const images = await page.evaluate(thumbOnly => window.renderProp(thumbOnly), thumbOnly);
+    const images = await page.evaluate(options => window.renderProp(options), { thumbOnly, profile });
     if (!thumbOnly) await mkdir(join(output, "sprites"), { recursive: true });
     for (const [path, data] of Object.entries(images)) {
+      if (files && !files.includes(path)) continue;
       const bytes = Buffer.from(data.split(",")[1], "base64");
       const png = path.endsWith("/pixel-sheet.png")
         ? await sharp(bytes).png({ palette: true, colours: 40, dither: 0 }).toBuffer()

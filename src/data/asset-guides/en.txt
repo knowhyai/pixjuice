@@ -1,0 +1,62 @@
+Free 2D & 3D Game Props — CC0 GLB & Pixel Sprite Sheets
+Free 2D & 3D Game Props for Godot, Unity and Phaser
+Download six matching CC0 dungeon props with GLB models, 64px pixel sprite sheets and transparent inventory icons. Browse files and compare previews.
+## Pick the format for your scene
+Use the GLB when a prop needs to turn in a lit 3D room. Use the transparent 2D sprite sheet when the camera and art are built around a fixed grid. Both representations depict the same item, so a shield picked up in a 3D scene can use the corresponding inventory icon. The collection covers a barrel, a wooden chest, a pile of gold, a wall torch, a health potion and a knight shield. Hover over a card or tap its 64px button to inspect the sheet at a readable size.
+## Set up a consistent 2D baseline
+Each pixel sheet has eight directions in one horizontal row of 64 by 64 cells. Slice the sheet at those exact dimensions and select the direction that faces the player or camera. Store the cell index with each instance if you want to vary direction across a room. Choose nearest filtering and keep coordinates on whole pixels at the target resolution. Put the collision rectangle near the feet or base of an object for top-down movement. A tall torch can extend well above that rectangle without blocking an entire corridor.
+## Import the models and define gameplay separately
+In Godot 4, place the GLB in the project and instance the imported scene. In Unity, use a glTF importer for the GLB and the Sprite Editor to slice the PNG. For Phaser, load the pixel sheet with a frame width and height of 64, then set the renderer to pixel art mode. Give a barrel its own hitbox and destruction state so you can swap the visual freely. A chest can keep its opened state in save data while its sprite or model is replaced independently.
+## Download exactly what your project uses
+The card archive includes a GLB, sprite files, the inventory icon and the CC0 license. Asset detail pages offer individual files if you only need one format. Match each asset to its player event before exporting your build. Remove files for unused directions or variants from the production bundle if your import pipeline keeps them. Keep the license files alongside the source art in the project so teammates can check provenance later.
+??
+Can I use the dungeon props in a commercial game?
+Yes. The props are released under CC0 1.0 Universal. You can modify them and include them in paid games without attribution.
+Which file should I use for an inventory slot?
+Use the transparent 128px PNG icon. Use the 64px sheet if your slot art needs the same pixel grid as the world.
+Do I need all eight directions?
+No. Use the frames that match your camera and keep consistent facing across the props you place together.
+Can I download the GLB by itself?
+Yes. Open a prop detail page for individual files, or grab its ZIP for the model, 2D art, and license together.
+---
+Free Game Sound Effects — 4 CC0 OGG & WAV SFX Packs
+Free Game Sound Effects for UI, Hits and Pickups
+Preview and download 20 CC0 game sounds in four themed OGG and WAV packs. Find clips for menu feedback, combat impacts, rewards and dungeon interactions.
+## Choose sounds by the events players can hear
+Start with a list of actions that need audible feedback. A menu confirmation should be distinct from a cancellation or an error. A reward can use a short coin sound that leaves room for a longer victory cue later. An impact should match its target material and arrive at the moment the hit is registered. The four packs group the existing Kenney clips by impact, interface, reward and environment. Preview one clip on each card, then follow its scene link to compare and download the individual recordings.
+## Use OGG for distribution and WAV for editing
+The archives include the original OGG clips and 16-bit PCM WAV decodes of the same sounds, with the original sample rates and channel counts. Use WAV to trim, layer or normalize a sound in an editor. Converting an OGG clip to WAV keeps the decoded waveform convenient to edit. For web distribution and larger libraries, OGG usually saves space. Import a single version of each clip into the runtime project to avoid putting duplicate sounds in the game build.
+## Tune volume and timing in context
+Put interface cues on a UI bus, route positional impacts to a world sound bus, and give players separate volume controls if those effects compete. Play a clip at the same time as the relevant state change. For a pickup, trigger the sound when the inventory count changes. For a sword hit, wait for the hit event and keep a whoosh on the swing itself. Run through a busy area with music and several overlapping events. If peaks are harsh, lower the busiest bus and limit repeated sounds with a short cooldown.
+## Import and verify on the devices you ship to
+In Godot, assign audio to an AudioStreamPlayer or AudioStreamPlayer2D depending on its role. In Unity, balance cue levels through mixer groups and listen during gameplay. For Phaser or another web runtime, start audio from a user gesture and test with the browser and device combinations you support. There is no autoplay on these pages. Keep copies of the CC0 notices and pack source links from the ZIP together with the files you decide to ship.
+??
+How many sounds are available?
+The four starter packs contain 20 Kenney clips. Each pack contains the same clips in OGG and WAV.
+Can I use them commercially?
+Yes. The 20 clips are CC0. The archives include their source information and license notices.
+Where can I preview or download a single clip?
+Open Audio Scenes to filter the original sound catalog and download the individual OGG files.
+Does converting to WAV improve recording quality?
+No. The WAV files are PCM decodes of the available OGG recordings and are convenient for editing and engine import.
+---
+Free Inventory & UI Game Icons — Open-Source Packs
+Free Inventory and UI Game Icons
+Download six transparent CC0 inventory icons for dungeon items, and explore open-source game UI icon packs with their formats and licenses explained.
+## Pair a slot image with the item players recognize
+The six transparent PNGs match the objects in the dungeon prop collection. Use the chest for a container, the gold pile for currency, the potion for a consumable, the shield for equipment, the torch for a light source, and the barrel for a world item or crafting material. Work from a named item ID and map it to one icon. That makes it possible to use the same picture in an inventory, a loot tooltip and a crafting recipe while updating the art from one place.
+## Keep slot artwork legible at the target size
+Preview a few icons on the real inventory background, with a count and a selection border. At small sizes, prioritize the silhouette. Keep empty spacing around the subject so it does not touch the edge when the item is selected. Check the light potion highlights against both dark and light panels. If your project uses a strict 64px world grid, compare the matching sprite sheet before shrinking the larger icon. Let focus, rarity and disabled states come from interface styles so the same image works in each state.
+## Choose a separate family for interface controls
+A rendered potion and a monochrome settings symbol have different jobs. Use the PNG for inventory items and pick one consistent SVG family for buttons, navigation and status indicators. The linked icon directory covers game symbols, pixel families and general-purpose UI packs. Check every source entry for format and license before combining packs. Where a license requires attribution, capture the creator, asset or pack name, source link and license so you can include the credit in your release.
+## Bring the icons into the engine
+In Godot, place the PNG in a TextureRect and choose a stretch mode that keeps its aspect ratio. In Unity, import it as a Sprite to use it in UI Image components. In Phaser, load each image with a stable key that corresponds to the inventory item ID, or combine the images into a texture atlas when the collection grows. Test the empty, focused and disabled slots along with the full ones before exporting a build.
+??
+Are the six dungeon inventory icons CC0?
+Yes. They are transparent PNG files released under CC0 1.0 Universal for commercial and personal use.
+Do the linked SVG packs have the same license?
+License terms vary by pack. Check the directory entry and source, including any attribution requirements.
+Can I change the icon colors or crop them?
+The six CC0 PNGs can be edited freely. Check the license for any third-party icon before modifying it.
+Where do I get the matching models and pixel sheets?
+Open the props collection or a prop’s detail page to find the GLB, sprite sheets and license.

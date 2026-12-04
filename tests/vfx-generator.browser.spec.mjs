@@ -194,7 +194,9 @@ test("procedural studio, settings restoration, and real downloads", async ({ pag
     await expect(page.locator(".vfx-guide details")).toHaveCount(4);
     await frame(page, 5);
     expect(await signature(page)).toBe(beforeShare);
-    const menu = page.locator("details.tools");
+    const menu = page.locator('[data-channel="effects"]');
+    const mobileNavigation = page.locator(".nav-toggle");
+    if (await mobileNavigation.isVisible()) await mobileNavigation.click();
     await menu.locator("summary").click();
     await expect(menu.locator(`a[href="/${locale}/vfx-generator/"]`)).toBeVisible();
     await checkLayout();

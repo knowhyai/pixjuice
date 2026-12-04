@@ -5,10 +5,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import ts from "typescript";
+import { unzipSync } from "fflate";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
+import { assetGuidePaths } from "../scripts/lib/asset-guides.mjs";
+import { checkAssetPages } from "../scripts/lib/check-asset-pages.mjs";
 import { guidePaths, guideEffectIds, tutorialPaths } from "../scripts/lib/r3-guides.mjs";
 import { effects } from "pixelfx/fx/index";
 import { categories } from "pixelfx/fx/categories";
@@ -39,11 +42,11 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   const compliancePages = ["about", "privacy", "terms", "contact"];
   const sourcePages = new Set([
     "tools", "damage-numbers", "dash-ghost", "templates/upgrade-draft",
-    "", "free-resources", ...compliancePages, ...unlicensedPages, ...assets.map(({ id }) => `free-assets/${id}`),
+    "", "free-resources", ...assetGuidePaths.map(path => path.slice(0, -1)), ...compliancePages, ...unlicensedPages, ...assets.map(({ id }) => `free-assets/${id}`),
     ...assets.filter(({ product_id }) => product_id).map(({ product_id }) => `free-assets/${product_id}`),
   ]);
   const imageTools = ["image-to-pixel-art", "normal-map", "pixel-art-upscaler", "sprite-sheet"];
-  const sourceFixtures = new Set([...tutorialPaths.map(path => path.slice(0, -1)), "", "credits", ...compliancePages, iconDirectory, "free-assets", "free-resources", "vfx-generator", ...imageTools]);
+  const sourceFixtures = new Set([...[...tutorialPaths, ...assetGuidePaths].map(path => path.slice(0, -1)), "", "credits", ...compliancePages, iconDirectory, "free-assets", "free-resources", "vfx-generator", ...imageTools]);
   for (const page of sourcePages) {
     const dir = join(outDir, page);
     fs.mkdirSync(dir, { recursive: true });
@@ -61,6 +64,21 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     else process.env.PIXJUICE_OUTDIR = previousOutDir;
   }
 
+  const oggFiles = [];
+  const sounds = JSON.parse(fs.readFileSync("public/audio-scenes/catalog.json", "utf8"));
+  for (const pack of ["hit", "ui", "reward", "environment"]) {
+    const zip = unzipSync(fs.readFileSync(join(outDir, "free-assets/downloads", `${pack}-sounds.zip`)));
+    for (const path of Object.keys(zip).filter(path => path.endsWith(".ogg"))) {
+      const filename = path.split("/").pop();
+      const wav = `WAV/${filename.replace(/\.ogg$/, ".wav")}`;
+      assert.ok(zip[wav], wav);
+      assert.equal(Buffer.from(zip[wav]).subarray(0, 4).toString(), "RIFF");
+      oggFiles.push(filename);
+    }
+  }
+  assert.deepEqual(oggFiles.sort(), sounds.items.map(clip => clip.download_path.split("/").pop()).sort());
+  assert.equal(oggFiles.length, 20);
+
   const site = "https://pixelartvfx.com";
   const langs = ["en", "zh", "ja", "ko", "es"];
   const pageUrlFor = (lang, page) => `${site}/${lang === "en" ? "" : `${lang}/`}${page}/`;
@@ -72,6 +90,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   assert.ok(redirects.includes("/en/free-icons/ /free-icons/ 301"));
   const llms = fs.readFileSync(join(outDir, "llms.txt"), "utf8");
   for (const lang of langs) {
+    await checkAssetPages(outDir, lang, sitemapUrls, llms);
     const prefix = lang === "en" ? "" : lang;
     // Verify homepage unique H1, SoftwareApplication + FAQPage JSON-LD, zero pages.dev
     const homeHtml = fs.readFileSync(join(outDir, prefix, "index.html"), "utf8");
@@ -188,21 +207,6 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   }
 });
 
-test("shell: shared header lists real sections and a site tagline, not the assets-only subtitle", () => {
-  const src = fs.readFileSync("src/lib/site-header.ts", "utf8");
-  assert.match(src, /label\("nav\.tagline"\)/, "brand sub uses nav.tagline");
-  assert.match(src, /label\("nav\.home"\)/);
-  assert.match(src, /label\("nav\.effects"\)/, "effects is a first-class nav item");
-  assert.match(src, /label\("nav\.feel"\)/);
-  assert.match(src, /label\("nav\.templates"\)/);
-  assert.match(src, /label\("nav\.assets"\)/);
-  assert.match(src, /theme-toggle/, "light/dark control stays in the shared header");
-  assert.match(src, /class="mark"/, "pixel mark is remounted, not dropped");
-  assert.ok(!/Free game assets/.test(src), "hardcoded assets-only tagline is gone");
-  assert.match(src, /link\("\/".*link\("\/effects\/".*link\("\/game-feel\/".*link\("\/templates\/".*link\("\/free-assets\/"/,
-    "nav order is home → effects → feel → templates → assets");
-});
-
 const navScript = ts.transpileModule(fs.readFileSync("src/lib/navmenu.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
@@ -234,23 +238,15 @@ runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/effect-landing.ts", 
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports: landing });
 
-function mountHeader(pathname, hash, locale, dict, tools = null) {
+function mountHeader(pathname, hash, locale, dict) {
   const window = new EventTarget();
   const location = { pathname, hash, search: "" };
   let html = "";
-  let crumb = null;
   const header = {
     get innerHTML() { return html; },
-    set innerHTML(value) {
-      html = value;
-      const match = value.match(/<p([^>]*id="ed-crumb"[^>]*)>([^<]*)<\/p>/);
-      crumb = match ? { textContent: match[2], hidden: /\bhidden\b/.test(match[1]) } : null;
-    },
-    querySelector(selector) {
-      if (selector === "#ed-crumb") return crumb;
-      if (selector === "details.tools") return tools;
-      return new EventTarget();
-    },
+    set innerHTML(value) { html = value; },
+    querySelector() { return new EventTarget(); },
+    addEventListener() {},
   };
   const exports = {};
   runInNewContext(navScript, {
@@ -258,7 +254,7 @@ function mountHeader(pathname, hash, locale, dict, tools = null) {
     document: {
       documentElement: { dataset: {} },
       querySelector: () => header,
-      querySelectorAll: (selector) => selector.includes(", #ed-crumb") && crumb ? [crumb] : [],
+      querySelectorAll: () => [],
       addEventListener() {},
     },
     localStorage: { getItem: () => null },
@@ -295,49 +291,8 @@ function mountHeader(pathname, hash, locale, dict, tools = null) {
       }
     },
     get html() { return header.innerHTML; },
-    get crumb() { return crumb; },
   };
 }
-
-test("shell: open tools menu fits below a wrapped header and updates on resize", () => {
-  let top = 140;
-  const menu = { style: { maxHeight: "" }, getBoundingClientRect: () => ({ top }) };
-  const tools = new EventTarget();
-  tools.querySelector = (selector) => selector === ".tools-menu" ? menu : null;
-  const { window } = mountHeader("/", "", "en", {}, tools);
-  window.innerHeight = 650;
-
-  tools.open = true;
-  tools.dispatchEvent(new Event("toggle"));
-  assert.equal(menu.style.maxHeight, "498px");
-
-  top = 80.5;
-  window.innerHeight = 600;
-  window.dispatchEvent(new Event("resize"));
-  assert.equal(menu.style.maxHeight, "507px");
-
-  top = 140;
-  window.innerHeight = 200;
-  window.dispatchEvent(new Event("resize"));
-  assert.equal(menu.style.maxHeight, "48px");
-
-  tools.open = false;
-  tools.dispatchEvent(new Event("toggle"));
-  window.dispatchEvent(new Event("resize"));
-  assert.equal(menu.style.maxHeight, "");
-});
-
-test("shell: editor header keeps the effect crumb writable and visible across renders", () => {
-  for (const [path, locale] of [["/editor/", "en"], ["/zh/editor/", "zh"]]) {
-    const header = mountHeader(path, "#fire", locale, {});
-    assert.equal(header.crumb?.hidden, false);
-    header.crumb.textContent = "Fireball";
-    header.changeHash("#ice", "hashchange");
-    assert.equal(header.crumb?.hidden, false);
-    assert.equal(header.crumb.textContent, "Fireball");
-  }
-  assert.equal(mountHeader("/feel/", "", "en", {}).crumb, null);
-});
 
 const editorSource = fs.readFileSync("src/editor.ts", "utf8");
 
@@ -349,18 +304,19 @@ function editorFunction(name) {
   }).outputText;
 }
 
-test("shell: a missing editor crumb does not interrupt boot before export bindings", () => {
+test("shell: editor updates its heading before binding export controls", () => {
   const boot = editorSource.slice(editorSource.indexOf("function runEditor("));
   assert.match(boot, /syncEditorHeading\(entry\);[\s\S]*expBtns\[0\]\.addEventListener/);
   assert.match(boot, /onLocaleChange\(\(\) => \{\s*syncEditorHeading\(entry\)/);
-  assert.doesNotMatch(boot, /\$\("#ed-crumb"\)\.textContent/);
-  const document = { title: "", querySelector: () => null };
+  const heading = { textContent: "" };
+  const document = { title: "", querySelector: selector => selector === "#ed-heading" ? heading : null };
   runInNewContext(editorFunction("syncEditorHeading") + '\nsyncEditorHeading({ name: "Fireball" });', {
     document,
     fxName: (entry) => entry.name,
     t: (key, { name }) => `${key}: ${name}`,
   });
   assert.equal(document.title, "title.fx: Fireball");
+  assert.equal(heading.textContent, "Fireball");
 });
 
 test("shell: editor locale follows its URL and returns to the same library and category", () => {
@@ -394,30 +350,34 @@ test("shell: editor locale follows its URL and returns to the same library and c
   }
 });
 
-test("shell: localized Home, Effects and brand links preserve locale roots and select one item", async () => {
-  for (const [locale, label] of Object.entries({ en: "Home", zh: "首页", ja: "ホーム", ko: "홈", es: "Inicio" })) {
+test("shell: five localized channels share the brand link and keep Credits in the footer", async () => {
+  for (const locale of ["en", "zh", "ja", "ko", "es"]) {
     const dict = await loadTs(`./src/lib/locales/${locale}.ts`);
     const root = locale === "en" ? "/" : `/${locale}/`;
-    assert.equal(dict.nav.home, label);
     const home = mountHeader(root, "", locale, dict);
-    assert.ok(home.html.includes(`<a class="brand" href="${root}" aria-label="PixelArtVFX home">`));
-    assert.ok(home.html.includes(`<a href="${root}effects/">${dict.nav.effects}</a>`));
-    home.assertCurrent(root);
-    const library = mountHeader(root + "effects/", "#fire", locale, dict);
-    library.assertCurrent(root + "effects/");
+    assert.ok(home.html.includes(`<a class="brand" href="${root}"`));
+    assert.ok(home.html.includes(`<p class="sub">${dict.nav.tagline}</p>`));
+    assert.doesNotMatch(home.html, /href="[^"]*\/credits\//);
+    const nav = home.html.split('id="site-channels">')[1].split('<button class="cmdk-trigger"')[0];
+    const channels = [...nav.matchAll(/data-channel="([^"]+)"|<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+      .filter(([, id, href]) => id || [`${root}game-feel/`, `${root}templates/`].includes(href))
+      .map(([, id, href]) => id || href.slice(root.length, -1));
+    assert.deepEqual(channels, ["effects", "assets", "game-feel", "templates", "tools"]);
+    for (const path of ["effects/", "editor/", "vfx-generator/", "free-assets/", "free-assets/props/", "free-assets/sounds/", "free-assets/icons/"]) {
+      assert.ok(nav.includes(`href="${root}${path}"`), path);
+    }
+    home.assertCurrent(null);
+    assert.ok(footerMod.renderSiteFooter(locale, key => key).includes(`href="${root}credits/"`));
+    mountHeader(root + "effects/", "#fire", locale, dict).assertCurrent(root + "effects/");
   }
 });
 
-test("shell: Home section anchors and library categories preserve the current nav item", async () => {
+test("shell: Home section anchors and library categories preserve channel selection", async () => {
   const dict = await loadTs("./src/lib/locales/en.ts");
   const home = mountHeader("/", "", "en", dict);
   const library = mountHeader("/effects/", "", "en", dict);
   for (const event of ["hashchange", "popstate"]) {
-    for (const hash of ["", "#", "#recipes", "#live", "#libraries", "#tools", "#coverage", "#effects-other"]) {
-      home.changeHash(hash, event);
-      home.assertCurrent("/");
-    }
-    for (const hash of ["#effects", "#fire"]) {
+    for (const hash of ["", "#", "#recipes", "#live", "#layers", "#effects-other", "#effects", "#fire"]) {
       home.changeHash(hash, event);
       home.assertCurrent(null);
       library.changeHash(hash, event);

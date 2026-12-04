@@ -14,7 +14,7 @@ export async function mountPropPreview(host: HTMLElement) {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0, 0);
-    const stage = dungeonStage(renderer);
+    const stage = dungeonStage(renderer, host.dataset.propProfile);
     cleanupStage = stage.dispose;
     stage.scene.add(model);
     const activeRenderer = renderer;
@@ -22,8 +22,9 @@ export async function mountPropPreview(host: HTMLElement) {
     const center = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3()).length();
     const camera = new THREE.PerspectiveCamera(32, 1, size / 50, size * 50);
-    const direction = new THREE.Vector3(Math.sin(primaryAngle), 0.66, Math.cos(primaryAngle)).normalize();
-    camera.position.copy(center).addScaledVector(direction, size * 1.78);
+    const torch = host.dataset.propProfile === "torch-wall";
+    const direction = new THREE.Vector3(Math.sin(primaryAngle), torch ? 0.48 : 0.66, Math.cos(primaryAngle)).normalize();
+    camera.position.copy(center).addScaledVector(direction, size * (torch ? 1.55 : 1.78));
 
     const controls = new OrbitControls(camera, canvas);
     controls.target.copy(center);

@@ -2,16 +2,23 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { t } from '../i18n';
+import { dungeonStage, gradeDungeonModel } from './dungeon-stage.mjs';
 
 export function mountModel(host: HTMLElement, url: string, filename: string, assembled = false) {
   let disposed=false, revision=0, source: ArrayBuffer | null=null, current: Uint8Array<ArrayBuffer> | null=null;
   const cache=new Map<number,{bytes:Uint8Array<ArrayBuffer>;triangles:number}>();
   const canvas=document.createElement('canvas');canvas.className='fa-model';host.append(canvas);
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
-  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.01,1000);
+  const profile = host.dataset.propProfile;
+  const stage = profile ? dungeonStage(renderer, profile) : undefined;
+  const scene=stage?.scene ?? new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.01,1000);
   const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;
-  scene.add(new THREE.HemisphereLight(0xe9f1ff,0x756044,3));
-  const key=new THREE.DirectionalLight(0xffe7bc,4);key.position.set(4,7,5);scene.add(key);
+  if (!stage) {
+    scene.add(new THREE.HemisphereLight(0xe9f1ff,0x756044,3));
+    const key = new THREE.DirectionalLight(0xffe7bc,4);
+    key.position.set(4,7,5);
+    scene.add(key);
+  }
   let model: THREE.Group | null=null;
   const resize=new ResizeObserver(()=>{const w=host.clientWidth;renderer.setSize(w,360,false);camera.aspect=w/360;camera.updateProjectionMatrix();});resize.observe(host);
   renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
@@ -28,7 +35,7 @@ export function mountModel(host: HTMLElement, url: string, filename: string, ass
   async function display(bytes:Uint8Array<ArrayBuffer>,triangles:number,id:number){
     const gltf=await new GLTFLoader().parseAsync(bytes.slice().buffer,'');
     if(disposed||id!==revision){release(gltf.scene);return;}
-    if(model){scene.remove(model);release(model);}model=gltf.scene;scene.add(model);
+    if(model){scene.remove(model);release(model);}model=gltf.scene;gradeDungeonModel(model, profile);scene.add(model);
     const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()).length();
     controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(size*.9,size*.6,size*1.3));camera.near=size/100;camera.far=size*100;camera.updateProjectionMatrix();controls.update();
     current=bytes;stats.textContent=t('v3.stats',{n:triangles.toLocaleString(),size:(bytes.byteLength/1048576).toFixed(2)});stats.dataset.triangles=String(triangles);stats.dataset.bytes=String(bytes.byteLength);stats.dataset.ratio=String(ratio);download.disabled=false;
@@ -44,5 +51,5 @@ export function mountModel(host: HTMLElement, url: string, filename: string, ass
   worker.onerror=()=>{stats.textContent=t('v3.error');};
   download.onclick=()=>{if(!current)return;const a=document.createElement('a'),blob=new Blob([current],{type:'model/gltf-binary'});a.href=URL.createObjectURL(blob);a.download=`${filename}-${ratio*100}.glb`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
   void update();
-  return ()=>{if(disposed)return;disposed=true;revision++;worker.terminate();resize.disconnect();renderer.setAnimationLoop(null);controls.dispose();if(model)release(model);renderer.dispose();};
+  return ()=>{if(disposed)return;disposed=true;revision++;worker.terminate();resize.disconnect();renderer.setAnimationLoop(null);controls.dispose();if(model)release(model);stage?.dispose();renderer.dispose();};
 }
