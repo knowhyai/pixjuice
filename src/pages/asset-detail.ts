@@ -6,6 +6,8 @@ import "../style.css";
 import "../templates/shared/skins.css";
 import "../templates/templates.css";
 import "./sfx-library.css";
+import "./prop-workbench.css";
+import { mountPropWorkbenches } from "../lib/assets/prop-workbench";
 import { applyStaticText, getLocale, mountLangSwitcher, onLocaleChange, t } from "../lib/i18n";
 import { mountToolsMenu } from "../lib/navmenu";
 import { loadManifest, kindOf, productId, type FaAsset } from "../lib/assets/manifest";
@@ -17,6 +19,7 @@ import { mountSfxPlayers } from "../lib/sfx-player";
 mountToolsMenu();
 mountLangSwitcher();
 mountSfxPlayers();
+mountPropWorkbenches();
 
 
 function assetName(a: FaAsset): string {
@@ -53,7 +56,7 @@ function extOf(path: string): string {
   const root = document.getElementById("asset-root");
   if (!root) return;
   const chestDetail = root.hasAttribute("data-chest-detail");
-  const propHost = root.querySelector<HTMLElement>("[data-prop-model]");
+  const propHost = root.querySelector<HTMLElement>(".prop-detail");
   if (propHost) {
     const zip = root.querySelector<HTMLButtonElement>("[data-prop-zip]");
     const status = root.querySelector<HTMLElement>(".prop-download-status");
@@ -79,8 +82,6 @@ function extOf(path: string): string {
         }
       };
     }
-    const { mountPropPreview } = await import("../lib/assets/prop-preview");
-    await mountPropPreview(propHost);
     return;
   }
   const id = decodeURIComponent(location.pathname.replace(/\/+$/, "").split("/").pop() || "");
@@ -136,10 +137,27 @@ function extOf(path: string): string {
       if (a.id === "chest-wood-realistic-wood-intact") mount.dataset.propProfile = "chest-wood";
     }
     preview.appendChild(mount);
-    void import('../lib/assets/model-preview').then(({mountModel})=>{
-      if(token!==generation)return;
-      try{cleanupModel=mountModel(mount,`/free-assets/${a.glb!.lod0}`,a.id);}catch{mount.textContent=t('v3.error');}
-    });
+    const loadModel = () => {
+      void import("../lib/assets/model-preview").then(({ mountModel }) => {
+        if (token !== generation) return;
+        try {
+          cleanupModel = mountModel(mount, `/free-assets/${a.glb!.lod0}`, a.id);
+        } catch {
+          mount.textContent = t("v3.error");
+        }
+      });
+    };
+    if (chestDetail && document.getElementById("workbench")) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadModel();
+      }, { rootMargin: "150px" });
+      observer.observe(mount);
+      cleanupModel = () => observer.disconnect();
+    } else {
+      loadModel();
+    }
   }
   if (a.sprites?.idle) {
     const strip = el("div", { className: "fa-sprite-strip" });

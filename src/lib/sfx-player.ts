@@ -13,8 +13,7 @@ function stop(audio: HTMLAudioElement): void {
 }
 
 export function stopHiddenSfx(card: ParentNode): void {
-  const audio = card.querySelector("audio");
-  if (audio) stop(audio);
+  for (const audio of card.querySelectorAll("audio")) stop(audio);
 }
 
 export function mountSfxPlayers(root: ParentNode = document): void {

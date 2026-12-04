@@ -113,13 +113,109 @@
     <div id="asset-root"><!-- prop:start --><article class="prop-detail">
     <h1 data-asset-heading>Forged Iron Wall Torch</h1>
     <p class="prop-intro">A semi-realistic dark fantasy prop with a game-ready 3D model and matching transparent PNGs.</p>
-    <div class="fa-detail-grid">
-      <section class="prop-view">
-        <div class="prop-model" data-prop-model="/free-assets/torch-wall/realistic/torch-wall_LOD0.glb" data-prop-profile="torch-wall" aria-label="3D model preview">
-          <img src="/free-assets/torch-wall/realistic/thumb.png" alt="Forged Iron Wall Torch" width="800" height="450" fetchpriority="high">
+    <section class="game-workbench" id="workbench" data-workbench="torch-wall" aria-label="2D Game Views / 3D Free Orbit">
+    <div class="game-view-modes" role="group" aria-label="2D Game Views / 3D Free Orbit">
+      <button type="button" class="btn" data-view-mode="preset" aria-pressed="true">2D Game Views</button>
+      <button type="button" class="btn" data-view-mode="orbit" aria-pressed="false">3D Free Orbit</button>
+    </div>
+    <div class="game-view-tiles" role="group" aria-label="2D Game Views"><button type="button" class="game-view-tile" data-view="front-ortho" data-png-256="/free-assets/torch-wall/realistic/views/front-ortho.png" data-png-64="/free-assets/torch-wall/realistic/views/front-ortho-64px.png" data-png-128="/free-assets/torch-wall/realistic/views/front-ortho-128px.png" aria-pressed="false">
+      <img src="/free-assets/torch-wall/realistic/views/front-ortho.png" width="256" height="256" alt="" decoding="async">
+      <span class="game-view-name">Front Orthographic</span>
+      <span class="game-view-angle">0° / 0°</span>
+      <span class="game-view-genre">Platformers · side-scrollers</span>
+    </button><button type="button" class="game-view-tile" data-view="low-angle" data-png-256="/free-assets/torch-wall/realistic/views/low-angle.png" data-png-64="/free-assets/torch-wall/realistic/views/low-angle-64px.png" data-png-128="/free-assets/torch-wall/realistic/views/low-angle-128px.png" aria-pressed="false">
+      <img src="/free-assets/torch-wall/realistic/views/low-angle.png" width="256" height="256" alt="" decoding="async">
+      <span class="game-view-name">Low-Angle Perspective</span>
+      <span class="game-view-angle">0° / -18°</span>
+      <span class="game-view-genre">Bosses · landmarks</span>
+    </button><button type="button" class="game-view-tile" data-view="topdown-30" data-png-256="/free-assets/torch-wall/realistic/views/topdown-30.png" data-png-64="/free-assets/torch-wall/realistic/views/topdown-30-64px.png" data-png-128="/free-assets/torch-wall/realistic/views/topdown-30-128px.png" aria-pressed="false">
+      <img src="/free-assets/torch-wall/realistic/views/topdown-30.png" width="256" height="256" alt="" decoding="async">
+      <span class="game-view-name">Front Top-Down 30°</span>
+      <span class="game-view-angle">0° / 30°</span>
+      <span class="game-view-genre">Top-down RPGs</span>
+    </button><button type="button" class="game-view-tile" data-view="iso-standard" data-png-256="/free-assets/torch-wall/realistic/views/iso-standard.png" data-png-64="/free-assets/torch-wall/realistic/views/iso-standard-64px.png" data-png-128="/free-assets/torch-wall/realistic/views/iso-standard-128px.png" aria-pressed="true">
+      <img src="/free-assets/torch-wall/realistic/views/iso-standard.png" width="256" height="256" alt="" decoding="async">
+      <span class="game-view-name">Standard Isometric 2:1</span>
+      <span class="game-view-angle">45° / 35.3°</span>
+      <span class="game-view-genre">Tactical RPGs · strategy</span>
+    </button><button type="button" class="game-view-tile" data-view="iso-low-20" data-png-256="/free-assets/torch-wall/realistic/views/iso-low-20.png" data-png-64="/free-assets/torch-wall/realistic/views/iso-low-20-64px.png" data-png-128="/free-assets/torch-wall/realistic/views/iso-low-20-128px.png" aria-pressed="false">
+      <img src="/free-assets/torch-wall/realistic/views/iso-low-20.png" width="256" height="256" alt="" decoding="async">
+      <span class="game-view-name">Low Isometric 20°</span>
+      <span class="game-view-angle">45° / 20°</span>
+      <span class="game-view-genre">City builders · sims</span>
+    </button><button type="button" class="game-view-tile" data-view="iso-high-60" data-png-256="/free-assets/torch-wall/realistic/views/iso-high-60.png" data-png-64="/free-assets/torch-wall/realistic/views/iso-high-60-64px.png" data-png-128="/free-assets/torch-wall/realistic/views/iso-high-60-128px.png" aria-pressed="false">
+      <img src="/free-assets/torch-wall/realistic/views/iso-high-60.png" width="256" height="256" alt="" decoding="async">
+      <span class="game-view-name">High Isometric 60°</span>
+      <span class="game-view-angle">45° / 60°</span>
+      <span class="game-view-genre">RTS · tower defense</span>
+    </button></div>
+    <div class="game-view-layout">
+      <div class="prop-model" data-prop-model="/free-assets/torch-wall/realistic/torch-wall_LOD0.glb" data-prop-profile="torch-wall" aria-label="Drag to orbit · scroll to zoom · arrow keys and +/−">
+        <img src="/free-assets/torch-wall/realistic/views/iso-standard.png" width="256" height="256" alt="Standard Isometric 2:1" fetchpriority="high">
+        <p class="game-view-hint" data-orbit-hint hidden>Drag to orbit · scroll to zoom · arrow keys and +/−</p>
+      </div>
+      <div class="game-view-controls">
+        <div class="game-view-selects">
+          <label>Output style
+            <select data-view-style>
+              <option value="256">Semi-realistic PNG · 256px</option><option value="512">Semi-realistic PNG · 512px</option>
+              <option value="64">Pixel Art · 64px</option><option value="128">Pixel Art · 128px</option>
+            </select>
+          </label>
+          <label data-direction-wrap>Direction
+            <select data-view-direction><option value="0">Front · 0°</option><option value="90">Right · 90°</option><option value="180">Back · 180°</option><option value="270">Left · 270°</option></select>
+          </label>
+          <label data-projection-wrap hidden>Projection
+            <select data-view-projection>
+              <option value="orthographic">Orthographic</option><option value="perspective">Perspective</option>
+            </select>
+          </label>
         </div>
-        <p class="prop-orbit" aria-hidden="true">Drag to rotate · scroll or pinch to zoom</p>
-      </section>
+        <p class="game-view-readout">Azimuth <span data-view-azimuth>45°</span> · Elevation <span data-view-elevation>35.3°</span></p>
+        <div class="game-view-downloads">
+          <a class="tpl-btn tpl-btn-accent" href="/free-assets/torch-wall/realistic/views/iso-standard.png" download="torch-wall-iso-standard-256px.png" data-view-png>Download current view PNG</a>
+          <div class="game-view-sheet-buttons">
+            <button type="button" class="btn" data-view-sheet="4" disabled>Export 4-dir sheet</button>
+            <button type="button" class="btn" data-view-sheet="8" disabled>Export 8-dir sheet</button>
+          </div>
+          <a class="btn game-view-zip" href="/free-assets/torch-wall/realistic/views-6pack.zip" download data-view-zip><span>Download all 6 views ZIP</span><span class="prop-bytes">219.3 kB</span></a>
+
+        </div>
+        <p class="game-view-status" role="status" data-view-status data-messages="{&quot;loading&quot;:&quot;Loading 3D model…&quot;,&quot;error&quot;:&quot;3D rendering is unavailable. Preset PNGs and the ZIP are still available.&quot;,&quot;downloading&quot;:&quot;Preparing PNG…&quot;,&quot;ready&quot;:&quot;PNG ready.&quot;,&quot;copied&quot;:&quot;Prompt copied.&quot;,&quot;copyError&quot;:&quot;Select the prompt text to copy it.&quot;}"></p>
+      </div>
+    </div>
+    <details class="game-view-reference">
+      <summary>Camera settings &amp; AI reference prompt</summary>
+      <p data-view-prompt>Standard Isometric 2:1 — Orthographic · Azimuth 45° · Elevation 35.264°
+true isometric orthographic projection, 45° azimuth, 35.264° downward pitch, vertical edges strictly parallel, 2:1 ground grid, zero perspective foreshortening</p>
+      <div class="game-view-copy-buttons">
+        <button type="button" class="btn" data-copy-prompt="local">Copy prompt</button>
+
+        <button type="button" class="btn" data-copy-prompt="zh">Copy Chinese</button>
+      </div>
+      <p class="game-view-copy-status" role="status" data-copy-status></p>
+      <template data-view-reference="front-ortho"><span data-prompt="local">Front Orthographic — Orthographic · Azimuth 0° · Elevation 0°
+front orthographic view, camera straight-on 0° azimuth 0° elevation, flat elevation showing front facade only, no side walls or roof top</span><span data-prompt="en" lang="en">Front Orthographic — Orthographic · Azimuth 0° · Elevation 0°
+front orthographic view, camera straight-on 0° azimuth 0° elevation, flat elevation showing front facade only, no side walls or roof top</span><span data-prompt="zh" lang="zh">正面平视角 — 正交 · 方位角 0° · 俯仰角 0°
+建筑/物体正面平视，正交投影，镜头正对正面，不显示左右侧面和屋顶上表面</span></template><template data-view-reference="low-angle"><span data-prompt="local">Low-Angle Perspective — Perspective · Azimuth 0° · Elevation -18° · Vertical FOV 42°
+low-angle hero perspective shot looking upward from ground level, dramatic perspective emphasizing height and grandeur</span><span data-prompt="en" lang="en">Low-Angle Perspective — Perspective · Azimuth 0° · Elevation -18° · Vertical FOV 42°
+low-angle hero perspective shot looking upward from ground level, dramatic perspective emphasizing height and grandeur</span><span data-prompt="zh" lang="zh">低机位仰视角 — 透视 · 方位角 0° · 俯仰角 -18° · 垂直视场角 42°
+低机位仰视角，从下方向上观察，突出高度、宏伟感与压迫感，具有明显透视关系</span></template><template data-view-reference="topdown-30"><span data-prompt="local">Front Top-Down 30° — Orthographic · Azimuth 0° · Elevation 30°
+front top-down orthographic view, 0° azimuth, 30° downward pitch, showing front face and roof top surface without side walls</span><span data-prompt="en" lang="en">Front Top-Down 30° — Orthographic · Azimuth 0° · Elevation 30°
+front top-down orthographic view, 0° azimuth, 30° downward pitch, showing front face and roof top surface without side walls</span><span data-prompt="zh" lang="zh">正面斜俯视角 — 正交 · 方位角 0° · 俯仰角 30°
+正面斜俯视，水平旋转角度为 0 度，镜头向下俯视 30 度，同时展示正面和屋顶上表面，不显示左右侧面，正交投影</span></template><template data-view-reference="iso-standard"><span data-prompt="local">Standard Isometric 2:1 — Orthographic · Azimuth 45° · Elevation 35.264°
+true isometric orthographic projection, 45° azimuth, 35.264° downward pitch, vertical edges strictly parallel, 2:1 ground grid, zero perspective foreshortening</span><span data-prompt="en" lang="en">Standard Isometric 2:1 — Orthographic · Azimuth 45° · Elevation 35.264°
+true isometric orthographic projection, 45° azimuth, 35.264° downward pitch, vertical edges strictly parallel, 2:1 ground grid, zero perspective foreshortening</span><span data-prompt="zh" lang="zh">标准等距视角 2:1 — 正交 · 方位角 45° · 俯仰角 35.264°
+正交投影，右前方 45 度，向下俯视约 35.3 度，竖直边保持垂直，地面两组轴线分别与水平线呈 30 度夹角，无透视收缩</span></template><template data-view-reference="iso-low-20"><span data-prompt="local">Low Isometric 20° — Orthographic · Azimuth 45° · Elevation 20°
+low-angle isometric orthographic view, 45° azimuth, 20° downward pitch, emphasizing front and side facades with minimal roof area</span><span data-prompt="en" lang="en">Low Isometric 20° — Orthographic · Azimuth 45° · Elevation 20°
+low-angle isometric orthographic view, 45° azimuth, 20° downward pitch, emphasizing front and side facades with minimal roof area</span><span data-prompt="zh" lang="zh">斜 45° 低俯视角 — 正交 · 方位角 45° · 俯仰角 20°
+右前方 45 度视角，向下俯视 20 度，正面和右侧面展示充分，少量展示屋顶上表面，正交投影</span></template><template data-view-reference="iso-high-60"><span data-prompt="local">High Isometric 60° — Orthographic · Azimuth 45° · Elevation 60°
+high-angle isometric orthographic view, 45° azimuth, 60° downward pitch, roof top surface dominates with compact side walls</span><span data-prompt="en" lang="en">High Isometric 60° — Orthographic · Azimuth 45° · Elevation 60°
+high-angle isometric orthographic view, 45° azimuth, 60° downward pitch, roof top surface dominates with compact side walls</span><span data-prompt="zh" lang="zh">斜 45° 高俯视角 — 正交 · 方位角 45° · 俯仰角 60°
+右前方 45 度视角，向下俯视 60 度，正交投影，屋顶上表面占主要视觉面积，正面和侧面墙体可见面积较小</span></template>
+    </details>
+  </section>
+    <div class="fa-detail-grid">
       <section class="fa-info prop-downloads">
         <p class="prop-origin"><a class="fa-lic" data-prop-license href="/free-assets/torch-wall/realistic/LICENSE.txt" download>CC0 1.0 Universal</a> · AI-assisted (Tripo), hand-curated &amp; engine-verified</p>
         <p class="body">CC0 1.0 allows commercial use and modification without attribution.</p>

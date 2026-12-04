@@ -1,3 +1,4 @@
+import { renderPropWorkbench } from "./prop-workbench.mjs";
 import { fileSize } from "./prop-cards.mjs";
 import { propCopy } from "../../src/data/dungeon-prop-copy.mjs";
 
@@ -22,13 +23,8 @@ export function renderDungeonPropPage(asset, lang, t, esc) {
   return `<article class="prop-detail">
     <h1 data-asset-heading>${esc(name)}</h1>
     <p class="prop-intro">${esc(copy.intro)}</p>
+    ${renderPropWorkbench(asset, lang, esc)}
     <div class="fa-detail-grid">
-      <section class="prop-view">
-        <div class="prop-model" data-prop-model="/free-assets/${esc(asset.glb.lod0)}" data-prop-profile="${esc(asset.id)}" aria-label="${esc(copy.preview)}">
-          ${image(asset.thumb, name, 800, 450, 'fetchpriority="high"')}
-        </div>
-        <p class="prop-orbit" aria-hidden="true">${esc(copy.orbit)}</p>
-      </section>
       <section class="fa-info prop-downloads">
         <p class="prop-origin"><a class="fa-lic" data-prop-license href="/free-assets/${esc(asset.license.file)}" download>CC0 1.0 Universal</a> · ${esc(t("r2.tripoSource"))}</p>
         <p class="body">${esc(t("fa.licenseNotice"))}</p>
@@ -45,7 +41,7 @@ export function renderDungeonPropPage(asset, lang, t, esc) {
     </div>
     <section class="prop-guide" data-prop-guide>
       <h2>${esc(copy.guide)}</h2>
-      <p>${esc(copy.notes[asset.id])}</p>
+      <p>${esc(copy.notes[asset.id] ?? "")}</p>
       <p>${esc(copy.order)}</p>
       ${["Godot 4", "Unity", "Phaser 3"].map((engine, i) =>
         `<h3>${engine}</h3><p>${esc(copy.engines[i])}</p>`).join("")}

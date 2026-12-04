@@ -49,3 +49,5 @@ import "./pixelartvfx-r4ab.test.mjs";
 
 import "./home-stage.test.mjs";
 import "./sfx-library.test.mjs";
+
+import "./game-views.test.mjs";

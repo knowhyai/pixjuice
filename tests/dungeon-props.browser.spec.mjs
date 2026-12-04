@@ -62,6 +62,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
         const check = await setup(page);
         await page.goto(`/zh/free-assets/${id}/`);
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(name.zh);
+        await page.locator('[data-view-mode="orbit"]').click();
         const canvas = page.locator('[data-model-ready="true"] canvas');
         await expect(canvas).toBeVisible();
         const before = await canvas.screenshot();
