@@ -52,7 +52,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
       await expect(page.locator(".nav-channels > a").first()).toHaveText("首页");
       for (const [channel, expected, target] of [
         ["effects", 7, "/zh/effects/"], ["assets", 4, "/zh/free-assets/props/"],
-        ["tools", 9, "/zh/tools/"],
+        ["tools", 10, "/zh/tools/"],
       ]) {
         const details = page.locator(`.nav-channels [data-channel="${channel}"]`);
         const summary = details.locator("summary");
@@ -63,6 +63,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
         await expect(menu).toBeVisible();
         await expect(menu.locator("a")).toHaveCount(expected);
         await expect(menu.locator(`a[href="${target}"]`)).toBeVisible();
+        if (channel === "tools") await expect(menu.locator('a[href="/zh/tree-generator/"]')).toBeVisible();
         await checkMenuBounds(page, menu);
         await shot(page, `nav-${channel}`, width);
         if (!touch) {

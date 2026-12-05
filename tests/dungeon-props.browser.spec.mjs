@@ -48,7 +48,9 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
       for (const card of await cards.all()) {
         const img = card.locator(".prop-card-model");
         await img.scrollIntoViewIfNeeded();
-        await expect.poll(() => img.evaluate(el => el.naturalWidth / el.naturalHeight)).toBeCloseTo(16 / 9);
+        await expect(img).toHaveAttribute("src", /\/views\/iso-standard\.png$/);
+        await expect.poll(() => img.evaluate(el => [el.naturalWidth, el.naturalHeight])).toEqual([256, 256]);
+        await expect(card.locator(".prop-card-stage")).toHaveCSS("aspect-ratio", "16 / 10");
         const href = await card.locator("a").first().getAttribute("href");
         expect(href).toMatch(/^\/zh\/free-assets\//);
       }

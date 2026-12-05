@@ -1,6 +1,6 @@
 import { gameViewCopy } from "../../src/data/game-view-copy.mjs";
 import { propFormats } from "../../src/lib/assets/prop-formats.mjs";
-import { renderPropCards } from "./prop-cards.mjs";
+import { renderPropShelf } from "./prop-cards.mjs";
 import { templateCatalog, feelCatalog } from "../../src/data/assets-catalog.mjs";
 import { renderSfxPackShelf } from "./sfx-library.mjs";
 import { sfxCopy } from "../../src/data/sfx-copy.mjs";
@@ -37,7 +37,7 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
     cta: t("tplIndex.open"), inline: true, download: templateFile(slug, lang),
   })));
 
-  const props = () => renderPropCards(products, { lang, t, esc, downloads: downloads.props });
+  const props = () => renderPropShelf(products, { lang, t, esc, downloads: downloads.props });
   const formats = () => {
     const copy = gameViewCopy[lang];
     const kinds = ["prop", "building", "character"].filter(type => products.some(asset => (asset.assetKind ?? "prop") === type));
@@ -54,7 +54,7 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
       </div>` : ""}
     </div>`;
   };
-  if (kind === "props") return formats() + grid(props());
+  if (kind === "props") return formats() + props();
 
   const iconDirectory = card({
     category: "icons", href: "/free-icons/", title: t("r2.icons"), description: t("r2.iconInfo"),
@@ -81,7 +81,8 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   return `<div class="catalog-filters" role="group" aria-label="${t("nav.allAssets")}">${filters.map(([id, label]) =>
     `<button type="button" class="btn" data-filter="${id}" aria-pressed="${id === "all"}">${t(label)}</button>`).join("")}</div>
     ${formats()}
-    ${grid([...props(), `<section class="sfx-pack-section sfx-hub-packs" data-asset-category="sounds">
+    ${props()}
+    ${grid([`<section class="sfx-pack-section sfx-hub-packs" data-asset-category="sounds">
       <h2><a href="/free-assets/sounds/">${esc(sfxCopy[lang].packs)}</a></h2>
       ${renderSfxPackShelf(lang, sfxPacks)}
     </section>`, ...icons, iconDirectory])}

@@ -3,7 +3,7 @@ import "./pages/catalog.css";
 import "./home.css";
 import { navigateHomeLocale } from "./lib/home-locale";
 import { mountSiteControls } from "./lib/site-controls";
-import { mountPropCards } from "./lib/assets/prop-cards";
+import { mountPropShelves } from "./lib/assets/prop-shelf";
 import { redirectLegacyEffects } from "./lib/effects-routes";
 import { mountSfxPlayers } from "./lib/sfx-player";
 
@@ -19,7 +19,7 @@ if (!redirectBookmark()) {
   const home = document.querySelector<HTMLElement>(".home-page");
   const stage = home?.querySelector<HTMLElement>("[data-hero-preview]");
   if (home && stage) {
-    mountPropCards(home);
+    mountPropShelves(home);
     mountSfxPlayers(home);
     const poster = stage.querySelector("img")!;
     const start = () => void import("./hero-preview").then(({ mountHeroPreview }) => mountHeroPreview(stage))

@@ -56,3 +56,5 @@ import "./game-views.test.mjs";
 import "./action-bars-r8.test.mjs";
 
 import "./tree-generator.test.mjs";
+
+import "./prop-shelf-2d3d.test.mjs";

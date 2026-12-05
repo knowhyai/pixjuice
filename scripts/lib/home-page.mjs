@@ -1,5 +1,5 @@
 import { guideChunks, renderGuideBento, renderFaqItems } from "./guide-cards.mjs";
-import { renderPropCards } from "./prop-cards.mjs";
+import { renderPropShelf } from "./prop-cards.mjs";
 import { shelfEffects } from "./home-media.mjs";
 import { templateCatalog } from "../../src/data/assets-catalog.mjs";
 import { numberText, soundAudio } from "./sfx-library.mjs";
@@ -88,7 +88,7 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, sf
   }).join("");
   const icons = products.map(asset => tileImage(`/free-assets/${asset.icon}`, 128, 128)).join("");
   const assets = section("assets", c("assets"), c("assetsIntro"), `
-    <div class="catalog-grid">${renderPropCards(products, { lang, t, esc, downloads: downloads.props, workbenchCta: false }).join("")}</div>
+    ${renderPropShelf(products, { lang, t, esc, downloads: downloads.props, workbenchCta: false })}
     <h3 class="home-sound-heading"><a href="/free-assets/sounds/">${c("sounds")}</a></h3>
     <div class="home-sounds">${soundTiles}</div>
     <a class="home-icon-strip" href="/free-assets/icons/"><span aria-hidden="true">${icons}</span><b>${c("icons")}</b></a>
