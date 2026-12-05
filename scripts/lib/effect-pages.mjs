@@ -282,8 +282,9 @@ export function renderFooter(siteFooter = "") {
   </footer>`;
 }
 
-const card = (m, f) => `        <li><a class="fxp-card" href="${m.prefix}/effects/${f.slug}/">
-          <img src="/previews/fx/${f.slug}.png" alt="" width="${m.image.width}" height="${m.image.height}" loading="lazy" decoding="async">
+// The still sits in a positioned box, so the hover preview (src/hover/) can play over it.
+const card = (m, f) => `        <li><a class="fxp-card" href="${m.prefix}/effects/${f.slug}/" data-hover-preview="effect:${f.id}">
+          <span class="fxp-media" data-hover-stage><img src="/previews/fx/${f.slug}.png" alt="" width="${m.image.width}" height="${m.image.height}" loading="lazy" decoding="async"></span>
           <b>${esc(m.entryName(f))}</b>
           <small>${f.w} × ${f.h} · ${f.n} ${m.frameWord} · ${f.loop ? m.typeLoop : m.typeOnce}</small>
         </a></li>`;

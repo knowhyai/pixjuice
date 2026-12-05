@@ -12,6 +12,7 @@ import { getLocale, setLocaleFallback, t } from "../lib/i18n";
 import { effectEditorPath } from "../lib/effect-landing";
 import { mountToolsMenu } from "../lib/navmenu";
 import { mountEngineTabs } from "../lib/engine-tabs";
+import { mountHoverPreviews } from "../lib/hover-preview";
 import { syncHeaderOffset } from "../lib/header-offset";
 
 // the effect modules, lazy: the page fetches only the one it describes (same chunks the editor uses)
@@ -20,6 +21,7 @@ const fxMods = import.meta.glob("/node_modules/pixelfx/src/fx/**/*.js", { exhaus
 mountToolsMenu();
 mountEngineTabs();
 syncHeaderOffset();
+mountHoverPreviews();
 
 const id = document.body.dataset.fx ?? "";
 

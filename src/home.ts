@@ -6,12 +6,14 @@ import { mountSiteControls } from "./lib/site-controls";
 import { mountPropShelves } from "./lib/assets/prop-shelf";
 import { redirectLegacyEffects } from "./lib/effects-routes";
 import { mountSfxPlayers } from "./lib/sfx-player";
+import { mountHoverPreviews } from "./lib/hover-preview";
 
 function redirectBookmark(): boolean {
   return redirectLegacyEffects(location);
 }
 
 if (!redirectBookmark()) {
+  mountHoverPreviews();
   const header = document.querySelector<HTMLElement>("header.head");
   if (header) mountSiteControls(header, next => {
     if (next !== document.documentElement.lang) navigateHomeLocale(next);

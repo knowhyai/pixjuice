@@ -139,8 +139,8 @@ export function renderGuide(path, guide, { lang, t, esc, effects, fxName }) {
     const href = esc(`/editor/?fx=${id}`);
     const details = LANDING_LANGS.includes(lang) ? landingPath(id, lang) : `../..${landingPath(id)}`;
     const [width, height] = effects[id].meta.size;
-    return `<article class="catalog-card" data-guide-effect="${id}">
-      <a class="vfx-guide-image" href="${href}" aria-label="${name}">
+    return `<article class="catalog-card" data-guide-effect="${id}" data-hover-preview="fx:${id}">
+      <a class="vfx-guide-image" href="${href}" aria-label="${name}" data-hover-stage>
         <img src="/previews/fx/${effectSlug(id)}.png" alt="" width="1200" height="630" loading="lazy" decoding="async">
       </a>
       <div class="catalog-body"><h3>${name}</h3>

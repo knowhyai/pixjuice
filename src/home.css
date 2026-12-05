@@ -190,7 +190,8 @@
 }
 .home-icon-strip span { display: flex; flex-wrap: wrap; gap: 5px; }
 .home-icon-strip img { display: block; width: 34px; height: 34px; object-fit: contain; }
-.home-tool { display: flex; align-items: flex-start; padding: 12px; gap: 10px; }
+.home-tool { display: flex; flex-direction: column; overflow: hidden; }
+.home-tool-body { display: flex; align-items: flex-start; padding: 11px 12px 12px; gap: 10px; }
 .home-tool > span { flex: 0 0 19px; height: 19px; background: var(--acc2); mask: var(--tool-icon) center / contain no-repeat; }
 .home-guide, .home-faq-list { padding-block: 36px; border-top: 1px solid var(--line); }
 .home-guide > h2, .home-faq-list > h2 { margin-bottom: 14px; }
@@ -224,6 +225,6 @@
   .home-sounds { gap: 8px; }
   .home-sound { padding-inline: 7px; }
   .home-sound-controls { gap: 5px; }
-  .home-tool { padding: 8px; gap: 4px; }
+  .home-tool-body { padding: 8px; gap: 4px; }
   .home-tool > span { flex-basis: 15px; height: 15px; }
 }
