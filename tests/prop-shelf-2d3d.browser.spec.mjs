@@ -139,8 +139,11 @@ for (const [width, height] of viewports) {
           await imagesMatch(shelf, view);
         }
         await shelf.locator('[data-prop-view="front-ortho"]').click();
-        await shelf.locator('[data-prop-size="64"]').click();
+        const pixel64 = shelf.locator('[data-prop-size="64"]');
+        await pixel64.click();
         await imagesMatch(shelf, "front-ortho", 64);
+        const activeBorder = await mode2D.evaluate(button => getComputedStyle(button).borderTopColor);
+        await expect(pixel64).toHaveCSS("border-top-color", activeBorder);
         if (lang === "zh" && width === 1440 && route === "home-s3") await capture(shelf, stem + "-2d-front-64px");
         await shelf.locator('[data-prop-size="128"]').click();
         await imagesMatch(shelf, "front-ortho", 128);

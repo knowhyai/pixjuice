@@ -136,7 +136,9 @@ nav.asset-channel-links { margin-block: 18px; }
   background: transparent; box-shadow: none; font-size: .8rem; line-height: 1.2;
   white-space: normal; overflow-wrap: anywhere;
 }
-.prop-shelf-sidebar .btn:not(:disabled):hover { background: var(--panel2); border-color: var(--line); }
+.prop-shelf-sidebar .btn:not(:disabled, [aria-selected="true"], [aria-pressed="true"]):hover {
+  background: var(--panel2); border-color: var(--line);
+}
 .prop-shelf-sidebar .btn:is([aria-selected="true"], [aria-pressed="true"]) {
   background: var(--panel2); border-color: var(--acc2); color: var(--acc2);
 }
