@@ -3,11 +3,11 @@ import "./catalog.css";
 import "./sfx-library.css";
 import { matchesAssetFilters } from "../lib/assets/prop-formats.mjs";
 import { mountToolsMenu } from "../lib/navmenu";
-import { mountPropCards } from "../lib/assets/prop-cards";
+import { mountPropShelves } from "../lib/assets/prop-shelf";
 import { mountSfxPlayers, stopHiddenSfx } from "../lib/sfx-player";
 
 mountToolsMenu();
-mountPropCards();
+const updatePropVisibility = mountPropShelves();
 mountSfxPlayers();
 const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
 const formats = [...document.querySelectorAll<HTMLButtonElement>("[data-format-filter]")];
@@ -40,6 +40,7 @@ if (tabs.length || formats.length) {
       if (!visible && !card.element.hidden) stopHiddenSfx(card.element);
       card.element.hidden = !visible;
     }
+    updatePropVisibility();
   }
 
   for (const button of tabs) button.addEventListener("click", () => {

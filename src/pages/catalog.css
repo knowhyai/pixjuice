@@ -86,8 +86,8 @@ a.catalog-card:hover, .catalog-card:focus-within { border-color: var(--acc2); te
 .prop-card.is-pixel .prop-card-model { opacity: 0; }
 .prop-card.is-pixel .prop-card-sprite { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .prop-card:hover .prop-card-model { opacity: 0; }
-  .prop-card:hover .prop-card-sprite { opacity: 1; }
+  .prop-card.can-hover-pixel:hover .prop-card-model { opacity: 0; }
+  .prop-card.can-hover-pixel:hover .prop-card-sprite { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .prop-card-stage img { transition: opacity 150ms var(--ease-out); }
@@ -115,4 +115,90 @@ nav.asset-channel-links { margin-block: 18px; }
 @media (prefers-reduced-motion: no-preference) {
   .catalog-formats .btn { transition: transform 140ms var(--ease-out); }
   .catalog-formats .btn:active { transform: scale(.97); }
+}
+
+/* The mode panels share a grid cell so loading, switching and exiting keep the shelf in place. */
+.prop-shelf { display: grid; gap: 14px; min-width: 0; }
+.prop-shelf + .catalog-grid { margin-top: 14px; }
+.prop-shelf > * { min-width: 0; }
+.prop-shelf-sidebar {
+  align-self: start; padding: 12px; border: 1px solid var(--line); border-radius: var(--card-radius);
+  background: var(--panel); color: var(--text);
+}
+.prop-shelf-modes, .prop-shelf-styles {
+  display: grid; gap: 4px; padding: 3px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--bg);
+}
+.prop-shelf-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prop-shelf-styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prop-shelf-sidebar .btn {
+  min-width: 0; min-height: 38px; padding: 4px 7px; border: 1px solid transparent;
+  background: transparent; box-shadow: none; font-size: .8rem; line-height: 1.2;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.prop-shelf-sidebar .btn:not(:disabled, [aria-selected="true"], [aria-pressed="true"]):hover {
+  background: var(--panel2); border-color: var(--line);
+}
+.prop-shelf-sidebar .btn:is([aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--panel2); border-color: var(--acc2); color: var(--acc2);
+}
+.prop-shelf :is(button, canvas):focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.prop-shelf-panels { display: grid; margin-top: 12px; }
+.prop-shelf-panel { grid-area: 1 / 1; min-width: 0; }
+.prop-shelf-panel[inert] { visibility: hidden; }
+.prop-shelf-label, .prop-shelf-hint { margin: 0 0 7px; color: var(--dim); font-size: .8rem; }
+.prop-shelf-label { font-weight: 650; }
+.prop-shelf-hint { line-height: 1.5; margin-bottom: 10px; }
+.prop-shelf-views { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 8px; scrollbar-width: thin; }
+.prop-shelf-views .btn { display: grid; flex: 0 0 auto; justify-items: start; gap: 2px; }
+.prop-shelf-views small { font-size: .7rem; font-variant-numeric: tabular-nums; color: var(--dim); }
+.prop-shelf-styles .btn { font-size: .72rem; padding-inline: 2px; }
+.prop-shelf-styles .btn span { white-space: nowrap; }
+.prop-shelf-sidebar .prop-shelf-exit { border-color: var(--line); }
+.prop-shelf-exit:disabled { opacity: .55; }
+@media (min-width: 1024px) {
+  .prop-shelf { grid-template-columns: 220px minmax(0, 1fr); gap: 16px; }
+  .prop-shelf-panel[inert] { display: none; }
+  .prop-shelf-styles .btn span { display: block; }
+  .prop-shelf-views { display: grid; overflow: visible; }
+  .prop-shelf-views .btn {
+    grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 5px;
+    text-align: start;
+  }
+}
+.prop-shelf .prop-card-stage { aspect-ratio: 16 / 10; }
+.prop-shelf .prop-card-stage :is(.prop-card-model, .prop-card-sprite) {
+  inset: 0; width: 100%; height: 100%; object-fit: contain; transform: none;
+  filter: drop-shadow(0 7px 6px #0008);
+}
+.prop-card-model.is-pixel { image-rendering: pixelated; }
+.prop-shelf[data-mode="3d"] .prop-card-switch, .prop-shelf[data-mode="2d"] .prop-card-orbit { display: none; }
+.prop-card-orbit, .prop-card-viewport { position: absolute; inset: 0; }
+.prop-card-orbit {
+  display: flex; justify-content: end; align-items: start; width: 100%; height: 100%;
+  padding: 8px; border: 0; background: transparent; color: #f3f0eb; font: inherit; cursor: pointer;
+}
+.prop-card-orbit-label {
+  padding: 3px 6px; border: 1px solid #6d6268; border-radius: 6px; background: #201b22;
+  font-size: .73rem; font-weight: 650;
+}
+.prop-card-orbit-label span { color: #65d4eb; }
+.prop-card-orbit:hover { box-shadow: inset 0 0 0 1px #65d4eb80; }
+.prop-card-viewport canvas {
+  display: block; width: 100%; height: 100%; touch-action: none; cursor: grab;
+}
+.prop-card-viewport canvas:active { cursor: grabbing; }
+.prop-card-controls { position: absolute; inset: 6px 6px auto auto; display: flex; flex-wrap: wrap; justify-content: end; gap: 4px; }
+.prop-card-controls .btn {
+  min-height: 34px; padding: 4px 7px; color: #f3f0eb; background: #201b22;
+  border: 1px solid #6d6268; box-shadow: none; font-size: .72rem;
+}
+.prop-card-controls .btn:disabled { opacity: .65; }
+.prop-card-status:not(:empty) {
+  position: absolute; inset: auto 8px 8px; margin: 0; padding: 6px 8px;
+  background: #201b22; color: #f3f0eb; border: 1px solid #6d6268; border-radius: 6px;
+  font-size: .75rem; line-height: 1.3; pointer-events: none;
+}
+@media (pointer: coarse) {
+  .prop-shelf-sidebar .btn, .prop-card-controls .btn { min-height: 44px; }
 }

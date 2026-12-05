@@ -2,6 +2,7 @@ import { readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import { createRoutingMiddleware } from "./scripts/preview-routing.mjs";
+import { propShelfBundle } from "./scripts/lib/prop-shelf-bundle.mjs";
 import { treeBundle } from "./scripts/lib/tree-bundle.mjs";
 
 // Multi-page static build for Cloudflare Pages:
@@ -40,6 +41,7 @@ function assetDetailInputs(): Record<string, string> {
 export default defineConfig({
   plugins: [
     treeBundle,
+    propShelfBundle,
     {
       name: "static-home-dev",
       async configureServer(server) {

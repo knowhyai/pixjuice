@@ -9,7 +9,7 @@ import { buildAssetDownloads, dungeonProducts } from "./asset-products.mjs";
 import { prepareHomeMedia } from "./home-media.mjs";
 import { renderHome } from "./home-page.mjs";
 import { buildSfxDownloads, readSfxLibrary, renderSfxPage, sfxCategoryGuide, sfxPath } from "./sfx-library.mjs";
-import { loadAssetGuides } from "./asset-guides.mjs";
+import { loadAssetGuides, renderAssetGuide } from "./asset-guides.mjs";
 import { renderCatalog } from "./r2-catalog.mjs";
 import { soundCategories } from "../../src/data/sfx-copy.mjs";
 import { escapeHtml, loadSiteTranslation, prefixLocalizedHrefs, readDictionary } from "./site-copy.mjs";
@@ -28,7 +28,7 @@ export async function configureHomeDev(server) {
   const products = dungeonProducts(assets, isPublicListing);
   const downloads = await buildAssetDownloads(temp, products, audio);
   const sfxPacks = await buildSfxDownloads(temp, sfx);
-  const soundGuides = new Map(await Promise.all(languages.map(async lang => [lang, (await loadAssetGuides(lang)).get(sfxPath)])));
+  const assetGuides = new Map(await Promise.all(languages.map(async lang => [lang, await loadAssetGuides(lang)])));
   await prepareHomeMedia(temp, downloads, effects);
   const pages = new Map();
   for (const lang of languages) {
@@ -58,7 +58,7 @@ export async function configureHomeDev(server) {
     const pathname = new URL(req.url, "http://vite.local").pathname;
     try {
       const home = /^\/(?:(zh|ja|ko|es)\/)?(?:index\.html)?$/.exec(pathname);
-      const assetsRoute = /^\/(?:(zh|ja|ko|es)\/)?free-assets\/(sounds\/(?:([\w-]+)\/)?)?(?:index\.html)?$/.exec(pathname);
+      const assetsRoute = /^\/(?:(zh|ja|ko|es)\/)?free-assets\/(props\/|sounds\/(?:([\w-]+)\/)?)?(?:index\.html)?$/.exec(pathname);
       const tree = /^\/(?:(zh|ja|ko|es)\/)?tree-generator\/(?:index\.html)?$/.exec(pathname);
       if (tree) {
         const lang = tree[1] || "en";
@@ -74,12 +74,20 @@ export async function configureHomeDev(server) {
         const document = input.replace('<main class="home-page" data-home-content></main>', () => `<main class="home-page">${content}</main>`);
         await send(res, req.url, htmlFor(document, lang, "/", copy.title, copy.description));
       } else if (assetsRoute) {
-        const [, language, soundPath, category] = assetsRoute;
+        const [, language, channel, category] = assetsRoute;
         const lang = language || "en";
         const t = key => translate(lang, key);
         if (category && !soundCategories.includes(category)) return next();
-        if (soundPath) {
-          const root = soundGuides.get(lang);
+        if (channel === "props/") {
+          const path = "free-assets/props/";
+          const guide = assetGuides.get(lang).get(path);
+          const original = await readFile(join(path, "index.html"), "utf8");
+          const content = renderCatalog("props", { lang, lookup: translate, esc: escapeHtml, products, downloads });
+          const document = renderAssetGuide(original, guide, path, t, escapeHtml, lang)
+            .replace('data-catalog="props"></div>', () => `data-catalog="props">${content}</div>`);
+          await send(res, req.url, htmlFor(prefixLocalizedHrefs(document, lang), lang, "/" + path, guide.title, guide.description));
+        } else if (channel) {
+          const root = assetGuides.get(lang).get(sfxPath);
           const guide = category ? sfxCategoryGuide(lang, category, root) : root;
           const original = await readFile(join(sfxPath, "index.html"), "utf8");
           const content = renderSfxPage(original, { lang, guide, library: sfx, packs: sfxPacks, category, t });
