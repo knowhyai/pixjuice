@@ -4,6 +4,7 @@ import { shelfEffects } from "./home-media.mjs";
 import { templateCatalog } from "../../src/data/assets-catalog.mjs";
 import { numberText, soundAudio } from "./sfx-library.mjs";
 import { sfxCopy } from "../../src/data/sfx-copy.mjs";
+import { previewFor } from "../../src/data/hover-previews.mjs";
 import { defaultEffect, heroEffects, heroPalettes, heroPoster, stageHeight, stageWidth } from "../../src/home-stage.mjs";
 
 const guidePaths = {
@@ -25,8 +26,9 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, sf
   </section>`;
   const link = (href, label, className = "home-section-link") => `<a class="${className}" href="${href}">${label}</a>`;
   const tileImage = (src, width = 640, height = 360) => `<img src="${src}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async">`;
-  const tile = (href, title, desc, image, attrs = "") => `<a class="home-tile" href="${href}"${attrs}>
-    <div class="home-tile-media">${image}</div>
+  // a tile with a hover preview marks its media box as the stage the canvas overlays (src/hover/)
+  const tile = (href, title, desc, image, attrs = "", preview = null) => `<a class="home-tile" href="${href}"${attrs}${preview ? ` data-hover-preview="${preview}"` : ""}>
+    <div class="home-tile-media"${preview ? " data-hover-stage" : ""}>${image}</div>
     <div class="home-tile-copy"><b>${title}</b>${desc ? `<p>${desc}</p>` : ""}<span aria-hidden="true">↗</span></div>
   </a>`;
   const paletteButtons = heroPalettes.map(([id, label, swatch]) => `<button type="button" disabled data-hero-pal="${id}" aria-pressed="${!id}">
@@ -99,16 +101,21 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, sf
     ["/game-feel/#hit-sandbox", "gf.card", "/previews/home/hit.webp"],
     ["/damage-numbers/", "r2.damageD", "/previews/r2/damage-numbers.webp"],
     ["/feel/boss-hp/", "feel.recipe.boss.solves", `/previews/home/boss-${lang}.webp`],
-  ].map(([href, desc, picture], i) => tile(href, esc(copy.labNames[i]), t(desc), tileImage(picture, 800, 450)));
+  ].map(([href, desc, picture], i) => tile(href, esc(copy.labNames[i]), t(desc), tileImage(picture, 800, 450), "", previewFor(href)));
   const labs = section("live", c("lab"), c("labIntro"), `<div class="home-labs" id="recipes">${labTiles.join("")}</div>`,
     link("/game-feel/", c("labBrowse")));
   const templates = section("templates", c("templates"), "", `<div class="home-templates">${templateCatalog.map(([slug, title, description]) =>
-    tile(`/templates/${slug}/`, t(title), t(description), tileImage(`/previews/r2/${slug}.webp`))).join("")}</div>`,
+    tile(`/templates/${slug}/`, t(title), t(description), tileImage(`/previews/r2/${slug}.webp`), "", previewFor(`/templates/${slug}/`))).join("")}</div>`,
     link("/templates/", t("home.heroCtaTemplates") + " →"));
-  const toolCards = tools.flatMap(group => group.tools).filter(([href]) => href !== "/tree-generator/").map(([href, title, desc, , query], i) => `<a class="home-tool" href="${href + (query ?? "")}">
-    <span aria-hidden="true" style="--tool-icon:url('/free-icons/samples/${toolIcons[i]}.svg')"></span>
-    <div><b>${t(title)}</b><p>${t(desc)}</p></div>
-  </a>`).join("");
+  // every tool card carries its still and plays its hover preview over it
+  const toolCards = tools.flatMap(group => group.tools).filter(([href]) => href !== "/tree-generator/").map(([href, title, desc, picture, query], i) => {
+    const preview = previewFor(href);
+    return `<a class="home-tool" href="${href + (query ?? "")}" data-hover-preview="${preview}">
+    <div class="home-tile-media" data-hover-stage>${tileImage(`/previews/r2/${picture}.webp`)}</div>
+    <div class="home-tool-body"><span aria-hidden="true" style="--tool-icon:url('/free-icons/samples/${toolIcons[i]}.svg')"></span>
+      <div><b>${t(title)}</b><p>${t(desc)}</p></div></div>
+  </a>`;
+  }).join("");
   const toolShelf = section("tools", c("tools"), c("toolsIntro"), `<div class="home-tools-grid">${toolCards}</div>`,
     link("/tools/", c("toolBrowse")));
 

@@ -5,8 +5,10 @@ import { matchesAssetFilters } from "../lib/assets/prop-formats.mjs";
 import { mountToolsMenu } from "../lib/navmenu";
 import { mountPropShelves } from "../lib/assets/prop-shelf";
 import { mountSfxPlayers, stopHiddenSfx } from "../lib/sfx-player";
+import { mountHoverPreviews } from "../lib/hover-preview";
 
 mountToolsMenu();
+mountHoverPreviews();
 const updatePropVisibility = mountPropShelves();
 mountSfxPlayers();
 const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];

@@ -13,6 +13,7 @@ import "./catalog.css";
 import { applyStaticText, mountLangSwitcher, onLocaleChange, t } from "../lib/i18n";
 import { mountToolsMenu } from "../lib/navmenu";
 import { syncHeaderOffset } from "../lib/header-offset";
+import { mountHoverPreviews } from "../lib/hover-preview";
 import { el } from "../lib/el";
 import {
   FLASH_COLORS,
@@ -35,6 +36,7 @@ import { buildRecipeUrl, parseSandbox, readRecipeParam, serializeSandbox } from 
 import { createSandboxDemo, type SandboxDemo } from "../feel/sandbox-demo";
 
 mountToolsMenu();
+mountHoverPreviews();
 mountLangSwitcher();
 syncHeaderOffset();
 

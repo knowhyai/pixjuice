@@ -153,6 +153,7 @@
 }
 .fxp-card:hover { border-color: var(--acc2); text-decoration: none; }
 .fxp-card:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.fxp-media { display: block; }
 .fxp-card img { display: block; width: 100%; height: auto; background: #0b0a10; }
 .fxp-card b { display: block; padding: 7px 10px 0; font-size: 13px; }
 .fxp-card small { display: block; padding: 2px 10px 8px; color: var(--faint); font: 600 11px/1.5 var(--mono); }

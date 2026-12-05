@@ -4,38 +4,43 @@ import { renderPropShelf } from "./prop-cards.mjs";
 import { templateCatalog, feelCatalog } from "../../src/data/assets-catalog.mjs";
 import { renderSfxPackShelf } from "./sfx-library.mjs";
 import { sfxCopy } from "../../src/data/sfx-copy.mjs";
+import { previewFor } from "../../src/data/hover-previews.mjs";
 
-const media = image => `<div class="catalog-media"><img src="${image}" width="640" height="360" alt="" decoding="async"></div>`;
+// A card with a hover preview (src/hover/) marks its media box as the stage the canvas overlays.
+const media = (image, preview) => `<div class="catalog-media"${preview ? " data-hover-stage" : ""}><img src="${image}" width="640" height="360" alt="" decoding="async"></div>`;
 const tags = values => `<div class="catalog-tags">${values.map(value => `<span>${value}</span>`).join("")}</div>`;
 const action = (href, label) => `<a class="site-action site-action-primary" href="${href}">${label}</a>`;
 export const templateFile = (slug, lang) => `/downloads/${slug}${slug === "upgrade-draft" ? "." + lang : ""}.html`;
 
 export function renderCatalog(kind, { lang, lookup, esc, products, downloads, groups, sfxPacks }) {
   const t = key => esc(lookup(lang, key));
-  const img = path => media(path.replace("/previews/en/", lang === "zh" ? "/previews/zh/" : "/previews/en/"));
+  const img = (path, preview) => media(path.replace("/previews/en/", lang === "zh" ? "/previews/zh/" : "/previews/en/"), preview);
   const grid = cards => `<div class="catalog-grid">${cards.join("")}</div>`;
-  const card = ({ category, href, title, description, picture, meta, cta, extra = "", download = "", downloadLabel = t("r2.download"), inline = false }) => {
+  const card = ({ category, href, title, description, picture, meta, cta, extra = "", download = "", downloadLabel = t("r2.download"), inline = false, preview = null }) => {
     const outer = inline ? "article" : "a";
     const attributes = inline ? "" : ` href="${href}"`;
-    return `<${outer} class="catalog-card"${category ? ` data-asset-category="${category}"` : ""}${attributes}>
+    return `<${outer} class="catalog-card"${category ? ` data-asset-category="${category}"` : ""}${attributes}${preview ? ` data-hover-preview="${preview}"` : ""}>
       ${picture}<div class="catalog-body"><b class="catalog-title">${title}</b><p>${description}</p>${extra}
       ${tags(meta)}${inline ? `<div class="catalog-actions">${action(href, cta)}${download ? `<a class="btn catalog-download" href="${download}" download>${downloadLabel}</a>` : ""}</div>` : `<span class="catalog-cta">${cta}</span>`}</div>
     </${outer}>`;
   };
 
   if (kind === "feel") return grid(feelCatalog.map(([href, title, desc, picture, badge]) => card({
-    href, title: t(title), description: t(desc), picture: img(picture), meta: [t(badge)], cta: t("r2.openLab"),
+    href, title: t(title), description: t(desc), picture: img(picture, previewFor(href)), meta: [t(badge)], cta: t("r2.openLab"), preview: previewFor(href),
   })));
 
   if (kind === "tools") return groups.map(({title, tools}) => `<section class="catalog-section"><h2>${t(title)}</h2>${grid(tools.map(([href, name, desc, picture, query]) => card({
-    href: href + (query ?? ""), title: t(name), description: t(desc), picture: img(`/previews/r2/${picture}.webp`), meta: [], cta: t("r2.openTool"),
+    href: href + (query ?? ""), title: t(name), description: t(desc), picture: img(`/previews/r2/${picture}.webp`, previewFor(href)), meta: [], cta: t("r2.openTool"), preview: previewFor(href),
   })))}</section>`).join("");
 
-  if (kind === "template") return grid(templateCatalog.map(([slug, title, desc]) => card({
-    href: `/templates/${slug}/`, title: t(title), description: t(desc),
-    picture: img(`/previews/r2/${slug}.webp`), meta: ["CC0", t("r2.singleFile"), t("r2.playable")],
-    cta: t("tplIndex.open"), inline: true, download: templateFile(slug, lang),
-  })));
+  if (kind === "template") return grid(templateCatalog.map(([slug, title, desc]) => {
+    const preview = previewFor(`/templates/${slug}/`);
+    return card({
+      href: `/templates/${slug}/`, title: t(title), description: t(desc),
+      picture: img(`/previews/r2/${slug}.webp`, preview), meta: ["CC0", t("r2.singleFile"), t("r2.playable")],
+      cta: t("tplIndex.open"), inline: true, download: templateFile(slug, lang), preview,
+    });
+  }));
 
   const props = () => renderPropShelf(products, { lang, t, esc, downloads: downloads.props });
   const formats = () => {

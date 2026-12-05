@@ -7,8 +7,10 @@ import "../templates/templates.css";
 import "./feel.css";
 import { applyStaticText, mountLangSwitcher, onLocaleChange, t } from "../lib/i18n";
 import { mountToolsMenu } from "../lib/navmenu";
+import { mountHoverPreviews } from "../lib/hover-preview";
 
 mountToolsMenu();
+mountHoverPreviews();
 mountLangSwitcher();
 applyStaticText(document);
 onLocaleChange(() => {
