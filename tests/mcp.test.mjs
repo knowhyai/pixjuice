@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import test from "node:test";
 import Ajv from "ajv";
 import { onRequest } from "../functions/api/mcp.ts";
-import { ENDPOINT, PROTOCOL_VERSIONS, TOOLS } from "../src/lib/mcp-contract.ts";
+import { ENDPOINT, PROTOCOL_VERSIONS, SERVER_INFO, TOOLS } from "../src/lib/mcp-contract.ts";
 import { PRESETS, SANDBOX_SLIDERS, FLASH_COLORS } from "../src/feel/sandbox-params.ts";
 import { readDictionary } from "../scripts/lib/site-copy.mjs";
 
@@ -181,6 +181,9 @@ test("official MCP registry schema validates server.json and the only Function r
   const validate = ajv.compile(schema);
   assert.ok(validate(registry), ajv.errorsText(validate.errors));
   assert.equal(registry.name, "com.pixelartvfx/pixelartvfx");
+  assert.equal(registry.name.split("/").at(-1), SERVER_INFO.name);
+  assert.equal(registry.title, SERVER_INFO.title);
+  assert.equal(registry.version, SERVER_INFO.version);
   assert.deepEqual(registry.remotes, [{ type: "streamable-http", url: ENDPOINT }]);
   assert.deepEqual(routes, { version: 1, include: ["/api/mcp"], exclude: [] });
 });
