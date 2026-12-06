@@ -8,6 +8,7 @@ const tools = [
   ["/image-to-pixel-art/", "nav.pixel"],
   ["/pixel-art-upscaler/", "nav.upscale"],
   ["/normal-map/", "nav.normal"],
+  ["/mcp/", "MCP"],
 ];
 
 const guides = [

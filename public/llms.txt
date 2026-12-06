@@ -4,6 +4,8 @@
 
 ## Core Sections
 
+- [PixelArtVFX MCP](https://pixelartvfx.com/mcp/): Connect a coding assistant to the read-only catalog and try live tools. The [registry manifest](https://pixelartvfx.com/server.json) lists the Streamable HTTP endpoint.
+
 - [Home](https://pixelartvfx.com/): Overview of live feel recipes, 244 pixel effects, playable UI templates, CC0 assets, and browser tools.
 - [Pixel Effects Library](https://pixelartvfx.com/effects/): Browse and search 244 pixel VFX across 21 categories (fire, explosions, ice, melee, impacts, arcane, UI, etc.).
 - [Effects Editor](https://pixelartvfx.com/editor/): Recolor any effect with custom palettes, seed, flip, angle, and glow; export PNG sprite sheets, Aseprite-style JSON, GIFs, JS source, and jsfxr WAV/OGG/MP3 audio.

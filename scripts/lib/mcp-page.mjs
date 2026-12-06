@@ -1,0 +1,103 @@
+import { SITE_URL } from "../../src/lib/site-origin.mjs";
+import { mcpCopy } from "../../src/lib/mcp-copy.mjs";
+import { escapeHtml as esc } from "./site-copy.mjs";
+
+const endpoint = SITE_URL + "/api/mcp";
+const claude = `claude mcp add --transport http pixelartvfx ${endpoint}`;
+const heroCommand = esc(claude).replace("/api/mcp", "<wbr>/api<wbr>/mcp");
+const pretty = value => JSON.stringify(value, null, 2);
+const clients = [
+  ["Claude Code", "Terminal", claude],
+  ["Codex CLI", "Terminal", `codex mcp add pixelartvfx --url ${endpoint}`],
+  ["Cursor", ".cursor/mcp.json", pretty({ mcpServers: { pixelartvfx: { url: endpoint } } })],
+  ["Windsurf", "~/.codeium/windsurf/mcp_config.json", pretty({ mcpServers: { pixelartvfx: { serverUrl: endpoint } } })],
+  ["VS Code", ".vscode/mcp.json", pretty({ servers: { pixelartvfx: { type: "http", url: endpoint } } })],
+  ["HTTP / JSON-RPC", "Terminal · curl", [
+    `curl ${endpoint} -H 'Content-Type: application/json' \\`,
+    "  -H 'Accept: application/json, text/event-stream' \\",
+    "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1\"}}}'",
+    "",
+    `curl ${endpoint} -H 'Content-Type: application/json' \\`,
+    "  -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' \\",
+    "  -d '{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}'",
+    "",
+    `curl ${endpoint} -H 'Content-Type: application/json' \\`,
+    "  -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' \\",
+    "  -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}'",
+  ].join("\n")],
+];
+
+const tools = [
+  ["search_free_assets", { query: "宝箱", type: "2d", view: "iso-standard", limit: 2 }],
+  ["get_vfx_recipe", { query: "sword slash", kind: "effect", engine: "godot", limit: 1 }],
+  ["get_game_feel_recipe", { preset: "crisp", engine: "godot" }],
+  ["search_templates_and_guides", { query: "godot", type: "guide", limit: 2 }],
+  ["compose_juice_pack", { genre: "action-roguelike", event: "melee sword hit", engine: "godot" }],
+];
+
+const tab = (id, label, controls, i, extra = "") =>
+  `<button type="button" role="tab" id="${id}" aria-controls="${controls}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" ${extra}>${esc(label)}</button>`;
+const copyButton = (copy, id) =>
+  `<button class="mcp-button" type="button" data-mcp-copy="${id}">${esc(copy.copy)}</button><span class="mcp-copy-status visually-hidden" role="status"></span>`;
+
+export function renderMcpPage(lang) {
+  const c = mcpCopy[lang];
+  return `
+  <section class="mcp-hero" aria-labelledby="mcp-title">
+    <div>
+      <p class="mcp-endpoint"><span></span> Streamable HTTP <span aria-hidden="true">·</span> /api/mcp</p>
+      <h1 id="mcp-title">PixelArt<span>VFX</span> MCP</h1>
+      <p class="mcp-lead">${esc(c.lead)}</p>
+      <div class="mcp-quick"><code id="mcp-quick-command">${heroCommand}</code>${copyButton(c, "mcp-quick-command")}</div>
+      <div class="mcp-links"><a href="#inspector">${esc(c.try)} <span aria-hidden="true">↓</span></a><a href="/server.json">${esc(c.manifest)} <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="mcp-art" aria-hidden="true">
+      <div class="mcp-art-tile mcp-art-slash"><img src="/previews/home/slash.webp" width="480" height="270" alt=""></div>
+      <div class="mcp-art-tile mcp-art-chest"><img src="/free-assets/chest-wood/realistic/views/iso-standard-128px.png" width="128" height="128" alt=""></div>
+      <div class="mcp-art-tile mcp-art-fire"><img src="/previews/home/fire.webp" width="480" height="270" alt=""></div>
+    </div>
+  </section>
+  <section class="mcp-section" aria-labelledby="mcp-setup">
+    <h2 id="mcp-setup">${esc(c.setup)}</h2>
+    <div class="mcp-surface">
+      <div class="mcp-tabs" role="tablist" aria-labelledby="mcp-setup">
+        ${clients.map(([name], i) => tab(`setup-tab-${i}`, name, `setup-panel-${i}`, i)).join("")}
+      </div>
+      ${clients.map(([, file, snippet], i) => `<div class="mcp-config" id="setup-panel-${i}" role="tabpanel" aria-labelledby="setup-tab-${i}"${i ? " hidden" : ""}>
+        <div class="mcp-label-row"><p>${esc(file)}</p>${copyButton(c, `setup-code-${i}`)}</div>
+        <pre tabindex="0"><code id="setup-code-${i}">${esc(snippet)}</code></pre>
+      </div>`).join("")}
+    </div>
+  </section>
+  <section class="mcp-section" id="inspector" aria-labelledby="mcp-inspector-title">
+    <h2 id="mcp-inspector-title">${esc(c.inspector)}</h2>
+    <p class="mcp-section-intro">${esc(c.inspectorLead)}</p>
+    <div class="mcp-surface">
+      <div class="mcp-tabs" role="tablist" aria-labelledby="mcp-inspector-title">
+        ${tools.map(([name, args], i) => tab(`tool-tab-${i}`, c.tools[i], "mcp-tool-panel", i,
+          `data-tool="${name}" data-args="${esc(pretty(args))}"`)).join("")}
+      </div>
+      <div id="mcp-tool-panel" role="tabpanel" aria-labelledby="tool-tab-0" class="mcp-inspector">
+        <p class="mcp-tool-name"><code>${tools[0][0]}</code></p>
+        <form class="mcp-editor">
+          <div class="mcp-pane">
+            <label for="mcp-args">${esc(c.args)}</label>
+            <textarea id="mcp-args" autocomplete="off" spellcheck="false" maxlength="12000">${esc(pretty(tools[0][1]))}</textarea>
+          </div>
+          <div class="mcp-pane">
+            <span id="mcp-response-label">${esc(c.response)}</span>
+            <pre id="mcp-output" tabindex="0" aria-labelledby="mcp-response-label">${esc(c.idle)}</pre>
+          </div>
+          <div class="mcp-run-row">
+            <button class="mcp-button mcp-run" type="submit"><span aria-hidden="true">▶</span> <span>${esc(c.run)}</span></button>
+            <span id="mcp-status" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="mcp-section mcp-examples" aria-labelledby="mcp-examples">
+    <h2 id="mcp-examples">${esc(c.examples)}</h2>
+    <ul>${c.prompts.map((prompt, i) => `<li><p id="mcp-prompt-${i}">${esc(prompt)}</p>${copyButton(c, `mcp-prompt-${i}`)}</li>`).join("")}</ul>
+  </section>`;
+}

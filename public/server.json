@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.pixelartvfx/pixelartvfx",
+  "title": "PixelArtVFX",
+  "description": "Find CC0 game assets, pixel VFX presets, Game Feel recipes, and engine integration guides.",
+  "version": "1.0.0",
+  "websiteUrl": "https://pixelartvfx.com/mcp/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pixelartvfx.com/api/mcp"
+    }
+  ]
+}

@@ -44,6 +44,25 @@ The Vite build produces a static site in `dist/`. The canonical origin is
 bootstrap requests the review script only on that hostname, with ad requests
 paused. Site contact is [hello@pixelartvfx.com](mailto:hello@pixelartvfx.com).
 
+## Remote MCP
+
+Open the setup and live Inspector at `/mcp/`. The Pages Function at `/api/mcp`
+uses Streamable HTTP and reads the catalog indexes generated into `dist/api/`
+during the regular build. Pages serves the indexes, setup pages, and registry
+manifest statically. The Function has no database, API key, or external service
+dependency.
+
+To preview the live endpoint and run the browser checks from the repository root:
+
+```sh
+npm run build
+npx wrangler pages dev dist --ip 127.0.0.1 --port 4186 --compatibility-date 2025-11-25
+```
+
+In a second terminal, run `npx playwright test --config tests/mcp.playwright.config.mjs`.
+Set `MCP_SCREENSHOT_DIR` to save the desktop, mobile, Inspector, and homepage
+captures.
+
 ## Layout
 
 ```

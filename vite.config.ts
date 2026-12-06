@@ -66,6 +66,7 @@ export default defineConfig({
       input: {
         main: "index.html",
         effects: "effects/index.html",
+        mcp: "mcp/index.html",
         vfxGenerator: "vfx-generator/index.html",
         treeGenerator: "tree-generator/index.html",
         editor: "editor/index.html",

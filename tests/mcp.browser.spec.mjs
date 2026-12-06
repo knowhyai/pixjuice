@@ -1,0 +1,193 @@
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { expect, test } from "@playwright/test";
+
+const desktop = { width: 1440, height: 900 };
+const mobile = { width: 390, height: 844 };
+const url = process.env.TEST_URL || "http://127.0.0.1:4186";
+const screenshots = process.env.MCP_SCREENSHOT_DIR;
+const endpoint = "https://pixelartvfx.com/api/mcp";
+const exampleTools = [
+  ["search_free_assets", data => {
+    expect(data.results[0].titleZh).toContain("宝箱");
+    expect(data.results[0].viewDownloadUrl).toMatch(/iso-standard-64px\.png$/);
+    expect(data.results[0].license).toBe("CC0-1.0");
+  }],
+  ["get_vfx_recipe", data => {
+    expect(data.results[0].id).toBe("melee/sword-slash");
+    expect(data.results[0].parameters.frames).toBeGreaterThan(1);
+    expect(data.results[0].editorUrl).toContain("fx=melee%2Fsword-slash");
+  }],
+  ["get_game_feel_recipe", data => {
+    expect(data.parameters.hitStop.hitstopMs).toBe(70);
+    expect(data.code).toContain("func play_hit");
+  }],
+  ["search_templates_and_guides", data => {
+    expect(data.results[0].pageUrl).toBe("https://pixelartvfx.com/godot-pixel-art-vfx/");
+  }],
+  ["compose_juice_pack", data => {
+    expect(data.assets[0].downloads.sfx).toMatch(/sword-hit\.wav$/);
+    expect(data.vfx.id).toBe("melee/sword-slash");
+    expect(data.feel.hitstopFrames).toBe(4);
+    expect(data.feel.code).toContain("Camera2D");
+  }],
+];
+
+function observe(page) {
+  const issues = [];
+  page.on("pageerror", error => issues.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") issues.push(message.text());
+  });
+  page.on("requestfailed", request => {
+    if (request.url().startsWith(url)) issues.push(`${request.method()} ${request.url()} ${request.failure()?.errorText}`);
+  });
+  page.on("response", response => {
+    if (response.url().startsWith(url) && response.status() >= 400) issues.push(`${response.status()} ${response.url()}`);
+  });
+  return issues;
+}
+
+async function load(page, path) {
+  expect((await page.goto(path, { waitUntil: "networkidle" })).status()).toBe(200);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+async function noOverflow(page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+}
+
+async function oneHeaderRow(page) {
+  const geometry = await page.locator(".head-in").evaluate(header => {
+    const nodes = header.querySelectorAll(".brand, .nav-channels > a, .nav-channels summary, .cmdk-trigger, .lang, .theme-toggle");
+    return [...nodes].map(node => {
+      const { top, height, right } = node.getBoundingClientRect();
+      return { center: top + height / 2, right };
+    });
+  });
+  const centers = geometry.map(item => item.center);
+  expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(6);
+  expect(Math.max(...geometry.map(item => item.right))).toBeLessThan(1440);
+}
+
+async function save(page, name) {
+  if (!screenshots) return;
+  await mkdir(screenshots, { recursive: true });
+  await page.screenshot({ path: join(screenshots, name), animations: "disabled" });
+}
+
+async function runTool(page, name, check) {
+  const tab = page.locator(`[data-tool="${name}"]`);
+  await tab.click();
+  const returned = page.waitForResponse(res =>
+    res.url() === `${url}/api/mcp` && res.request().postDataJSON()?.method === "tools/call" &&
+    res.request().postDataJSON().params.name === name);
+  await page.locator(".mcp-run").click();
+  expect((await returned).status()).toBe(200);
+  await expect(page.locator("#mcp-status")).toHaveAttribute("data-state", "ok");
+  const output = JSON.parse(await page.locator("#mcp-output").textContent());
+  check(output);
+  await noOverflow(page);
+}
+
+test("desktop setup, clipboard, keyboard tabs and all five live tools", async ({ page, context }) => {
+  await page.setViewportSize(desktop);
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const issues = observe(page);
+  const methods = [];
+  page.on("request", request => {
+    if (request.url() === `${url}/api/mcp` && request.method() === "POST") methods.push(request.postDataJSON().method);
+  });
+  await load(page, "/mcp/");
+  await expect(page.getByRole("heading", { name: "PixelArtVFX MCP" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Registry manifest" })).toHaveAttribute("href", "/server.json");
+  await oneHeaderRow(page);
+  await noOverflow(page);
+  await save(page, "mcp-desktop.png");
+  const quickCopy = page.locator('[data-mcp-copy="mcp-quick-command"]');
+  await quickCopy.click();
+  await expect(quickCopy).toHaveText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`claude mcp add --transport http pixelartvfx ${endpoint}`);
+
+  const setup = page.getByRole("tablist", { name: "Connect a client" });
+  await setup.getByRole("tab", { name: "Claude Code" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(setup.getByRole("tab", { name: "Codex CLI" })).toHaveAttribute("aria-selected", "true");
+  const expected = [
+    ["Codex CLI", /codex mcp add pixelartvfx --url/],
+    ["Cursor", /"url":/],
+    ["Windsurf", /"serverUrl":/],
+    ["VS Code", /"type": "http"/],
+    ["HTTP / JSON-RPC", /notifications\/initialized/],
+  ];
+  for (const [name, code] of expected) {
+    await setup.getByRole("tab", { name, exact: true }).click();
+    await expect(page.getByRole("tabpanel", { name, exact: true })).toContainText(code);
+    await expect(page.getByRole("tabpanel", { name, exact: true })).toContainText(endpoint);
+  }
+  await setup.getByRole("tab", { name: "Claude Code" }).click();
+
+  const args = page.locator("#mcp-args");
+  await args.fill("{");
+  await page.locator(".mcp-run").click();
+  await expect(args).toHaveAttribute("aria-invalid", "true");
+  expect(methods).toHaveLength(0);
+  await args.fill(JSON.stringify({ query: "宝箱", type: "2d", view: "iso-standard", limit: 2 }, null, 2));
+
+  for (const [name, check] of exampleTools) await runTool(page, name, check);
+  expect(methods).toEqual(["initialize", "notifications/initialized", ...Array(5).fill("tools/call")]);
+  await page.locator("#inspector").evaluate(node => node.scrollIntoView({ block: "start" }));
+  await save(page, "mcp-inspector-desktop.png");
+  await page.locator('[data-tool="search_free_assets"]').click();
+  await expect(args).toHaveValue(/宝箱/);
+  await expect(page.locator("#mcp-output")).toContainText("iso-standard");
+  expect(issues).toEqual([]);
+});
+
+test("390px mobile runs all tools and keeps localization, theme, and layout working", async ({ page }) => {
+  await page.setViewportSize(mobile);
+  const issues = observe(page);
+  await load(page, "/mcp/");
+  await noOverflow(page);
+  await save(page, "mcp-mobile.png");
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await expect(page.getByRole("link", { name: "Home", exact: true }).first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.locator(".theme-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await noOverflow(page);
+  for (const [name, check] of exampleTools) await runTool(page, name, check);
+  await page.getByLabel("Language", { exact: true }).selectOption("zh");
+  await expect(page).toHaveURL(/\/zh\/mcp\/$/);
+  await expect(page.getByRole("heading", { name: "工具检查器" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://pixelartvfx.com/zh/mcp/");
+  await page.setViewportSize({ width: 320, height: 680 });
+  await noOverflow(page);
+  expect(issues).toEqual([]);
+});
+
+for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
+  test(`${device} homepage and free asset shelf load and retain view controls`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const issues = observe(page);
+    await load(page, "/");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".home-stage")).toBeVisible();
+    await expect(page.locator("footer").getByRole("link", { name: "MCP", exact: true })).toHaveAttribute("href", "/mcp/");
+    await noOverflow(page);
+    if (device === "desktop") {
+      await oneHeaderRow(page);
+      await save(page, "home-regression-desktop.png");
+    }
+    await load(page, "/free-assets/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/free game asset library/i);
+    await expect(page.locator("[data-prop-id]")).toHaveCount(6);
+    const shelf = page.locator("[data-prop-shelf]");
+    await shelf.locator('[data-prop-view="front-ortho"]').click();
+    await expect(shelf.locator('[data-prop-view="front-ortho"]')).toHaveAttribute("aria-pressed", "true");
+    await noOverflow(page);
+    if (device === "desktop") await oneHeaderRow(page);
+    expect(issues).toEqual([]);
+  });
+}

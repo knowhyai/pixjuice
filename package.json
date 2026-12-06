@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-outfit-demo.mjs && node scripts/gen-asset-pages.mjs && node scripts/render-fx-previews.mjs && tsc --noEmit && node scripts/check-sfx-presets.mjs && vite build && node scripts/gen-effect-pages.mjs && node scripts/localize-pages.mjs && node scripts/check-site.mjs",
+    "build": "node scripts/generate-outfit-demo.mjs && node scripts/gen-asset-pages.mjs && node scripts/render-fx-previews.mjs && tsc --noEmit && node scripts/check-sfx-presets.mjs && vite build && node scripts/gen-effect-pages.mjs && node scripts/localize-pages.mjs && node scripts/build-mcp-index.mjs && node scripts/check-site.mjs",
     "preview": "vite preview",
     "test": "node --test tests/index.mjs",
     "check": "tsc --noEmit",
@@ -31,6 +31,7 @@
     "@playwright/test": "1.65.2",
     "@types/node": "^26.6.6",
     "@types/three": "^0.187.0",
+    "ajv": "8.20.0",
     "fake-indexeddb": "^6.2.7",
     "sharp": "0.35.5",
     "typescript": "^5.9.3",

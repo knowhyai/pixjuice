@@ -7,3 +7,6 @@ dist/
 .mimosa/
 .v2c/
 .video_agent/
+
+# Local Cloudflare Pages preview state
+.wrangler/
