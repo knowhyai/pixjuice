@@ -1,7 +1,7 @@
 import { contentStandards, technologyDisclosure } from './lib/content-standards.mjs';
 import { commercialCopy, commercialPage, commercialTerms } from './lib/commercial.mjs';
 import { mcpCopy } from "../src/lib/mcp-copy.mjs";
-import { renderMcpPage } from "./lib/mcp-page.mjs";
+import { renderMcpPage, skillPath } from "./lib/mcp-page.mjs";
 import { treeCopy } from "../src/tree-gen/copy.mjs";
 import { treeGuides } from "../src/tree-gen/guides.mjs";
 import { renderTreePage } from "./lib/tree-page.mjs";
@@ -31,7 +31,7 @@ import { guidePaths, loadGuides, renderGuide, renderGuideLinks, renderTutorial, 
 import { AD_BOOTSTRAP } from "./lib/site-head.mjs";
 import { SITE_URL as SITE } from "../src/lib/site-origin.mjs";
 // Produce crawlable static pages in five languages after Vite, without runtime SSR.
-import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises';
+import {cp,readFile,writeFile,mkdir,unlink} from 'node:fs/promises';
 import {join} from 'node:path';
 const outDir=process.env.PIXJUICE_OUTDIR || 'dist';
 const langs=['en','zh','ja','ko','es'];
@@ -475,6 +475,7 @@ const localizedLinks = langs.map(lang => SITE_LOCALES.find(locale => locale.code
   )).join('\n')).join('\n\n');
 await writeFile(join(outDir,'llms.txt'),llms.trimEnd()+'\n\n## Pricing and refunds\n\n'+commercialLinks+'\n\n## Localized Collections, Guides and Labs\n\n'+localizedLinks+'\n');
 await writeTemplateDownloads(outDir,langs);
+await cp(skillPath, join(outDir, skillPath), { recursive: true });
 
 console.log(`Localized ${paths.length} library pages × ${langs.length} languages, with canonical/hreflang, FAQ, SoftwareApplication and sitemap.`);
 

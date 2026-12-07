@@ -165,6 +165,49 @@
   padding: 8px 10px 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md);
 }
 .mcp-examples li p { color: var(--dim); }
+.mcp-skill {
+  padding: clamp(14px, 2.5vw, 26px);
+  border-top: 2px solid var(--acc2);
+}
+.mcp-skill-intro { color: var(--dim); max-width: 74ch; }
+.mcp-skill-command { margin-top: 14px; }
+.mcp-skill-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  margin-block: 20px 14px;
+}
+.mcp-skill-detail h3 { font-size: .85rem; margin: 0 0 5px; }
+.mcp-skill-steps {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding-inline-start: 1.6em;
+  margin: 0;
+}
+.mcp-skill-steps li { padding-inline-start: .3em; }
+.mcp-skill-steps li::marker { font-weight: 700; color: var(--acc2); }
+.mcp-skill-guides { list-style: none; padding: 0; margin: 0; }
+.mcp-skill-guides li + li { border-top: 1px solid var(--line); }
+.mcp-skill-guides a, .mcp-skill-credit a { color: var(--acc2); text-underline-offset: 3px; }
+.mcp-skill-guides a { display: grid; padding-block: 6px; }
+.mcp-guide-summary, .mcp-skill .mcp-skill-credit { font-size: .85rem; color: var(--dim); }
+.mcp-skill .mcp-skill-credit { padding-top: 12px; border-top: 1px solid var(--line); }
+.mcp-copy-slot { display: grid; }
+.mcp-copy-slot > .mcp-button { grid-area: 1 / 1; }
+.mcp-copy-size { visibility: hidden; }
+.mcp-agent-panels { display: grid; }
+.mcp-agent-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+}
+/* Keep the tallest prompt in the grid so tabs never move neighboring sections. */
+.mcp-agent-panel[inert] { visibility: hidden; }
+.mcp-agent-panel p { max-width: 82ch; overflow-wrap: anywhere; }
 @media (hover: hover) and (pointer: fine) {
   .mcp-page .mcp-button:not(.mcp-run):hover, .mcp-tabs button:hover { background: var(--surface-hover, var(--panel2)); }
   .mcp-page .mcp-run:not(:disabled):hover { background: color-mix(in srgb, var(--acc2) 88%, var(--text)); }
@@ -178,6 +221,10 @@
   .mcp-pane textarea { height: 168px; }
   .mcp-run-row { grid-row: 2; }
   .mcp-tabs button { padding-inline: 8px; }
+}
+@media (max-width: 620px) {
+  .mcp-skill-command, .mcp-skill-detail, .mcp-agent-panel { grid-template-columns: minmax(0, 1fr); }
+  .mcp-skill-command .mcp-copy-slot, .mcp-agent-panel .mcp-copy-slot { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mcp-page .mcp-button { transition: none; }

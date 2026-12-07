@@ -195,7 +195,11 @@ test("source, public, Functions and existing build output have zero former-brand
   if ((await readdir(cwd)).includes("dist")) dirs.push("dist");
   const scan = spawnSync("grep", ["-rilE", "knowhy|uidesignmd|noaitell", ...dirs], { cwd, encoding: "utf8" });
   assert.ifError(scan.error);
-  assert.equal(scan.status, 1, scan.stdout + scan.stderr);
+  assert.ok(scan.status === 0 || scan.status === 1, scan.stderr);
+  for (const file of scan.stdout.trim().split("\n").filter(Boolean)) {
+    const content = await readFile(resolve(cwd, file), "latin1");
+    assert.doesNotMatch(content.replaceAll("knowhyai/pixjuice", ""), /knowhy|uidesignmd|noaitell/i, file);
+  }
 });
 test("VFX generator presets and share parameters round-trip", async () => {
   const { TEMPLATES, defaults, writeSettings, readSettings } = await readDictionary("src/vfx-gen/settings.ts");

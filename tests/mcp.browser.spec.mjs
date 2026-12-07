@@ -191,3 +191,82 @@ for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
     expect(issues).toEqual([]);
   });
 }
+
+for (const [locale, path, copied] of [["en", "/mcp/", "Copied"], ["zh", "/zh/mcp/", "已复制"]]) {
+  for (const [device, viewport] of [["desktop", desktop], ["mobile", { width: 375, height: 812 }]]) {
+    for (const theme of ["light", "dark"]) {
+      test(`Agent Skill ${locale} ${device} ${theme} copies every prompt and preserves the live Inspector`, async ({ page, context }) => {
+        await page.setViewportSize(viewport);
+        await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+        await page.addInitScript(theme => {
+          localStorage.setItem("pixjuice-theme", theme);
+          window.layoutShifts = [];
+          new PerformanceObserver(list => {
+            window.layoutShifts.push(...list.getEntries().map(entry => [entry.value, entry.hadRecentInput]));
+          }).observe({ type: "layout-shift", buffered: true });
+        }, theme);
+        const issues = observe(page);
+        await load(page, path);
+        await expect(page.locator("html")).toHaveAttribute("lang", locale);
+        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+
+        const skill = page.locator("#agent-skill");
+        const prompts = page.locator("#agent-prompts");
+        await expect(skill.locator("ol li")).toHaveCount(4);
+        const references = skill.locator(".mcp-skill-guides a");
+        await expect(references).toHaveCount(3);
+        for (const link of await references.all()) {
+          const response = await context.request.get(await link.getAttribute("href"));
+          expect(response.status()).toBe(200);
+          expect(await response.text()).toMatch(/^# /);
+        }
+        const install = skill.locator('[data-mcp-copy="mcp-skill-command"]');
+        const command = skill.locator("#mcp-skill-command");
+        const initialCommand = await command.boundingBox();
+        await install.click();
+        await expect(install).toHaveText(copied);
+        expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npx skills add knowhyai/pixjuice");
+        expect((await command.boundingBox()).width).toBe(initialCommand.width);
+        expect((await command.boundingBox()).height).toBe(initialCommand.height);
+
+        const tabs = prompts.getByRole("tab");
+        const originalHeight = (await prompts.boundingBox()).height;
+        await expect(tabs).toHaveCount(3);
+        for (let i = 0; i < 3; i++) {
+          const tab = tabs.nth(i);
+          if (i === 1) {
+            await tabs.first().focus();
+            await page.keyboard.press("ArrowRight");
+            await expect(tab).toBeFocused();
+          } else {
+            await tab.click();
+          }
+          await expect(tab).toHaveAttribute("aria-selected", "true");
+          await expect(prompts.getByRole("tabpanel")).toHaveCount(1);
+          const body = await prompts.locator(`#agent-prompt-${i}`).textContent();
+          const button = prompts.getByRole("tabpanel").getByRole("button");
+          await button.click();
+          await expect(button).toHaveText(copied);
+          expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(body);
+          expect((await prompts.boundingBox()).height).toBe(originalHeight);
+          await noOverflow(page);
+        }
+        await tabs.first().click();
+        await expect(install).not.toHaveText(copied);
+        await expect(prompts.getByRole("tabpanel").getByRole("button")).not.toHaveText(copied);
+        if (screenshots) {
+          await mkdir(screenshots, { recursive: true });
+          const prefix = `skill-${locale}-${device}-${theme}`;
+          await page.screenshot({ path: join(screenshots, `${prefix}-full.png`), fullPage: true, animations: "disabled" });
+          await skill.evaluate(node => node.scrollIntoView({ block: "start" }));
+          await save(page, `${prefix}.png`);
+        }
+        for (const [name, check] of exampleTools) await runTool(page, name, check);
+        await noOverflow(page);
+        const shifts = await page.evaluate(() => window.layoutShifts.filter(([, recentInput]) => !recentInput));
+        expect(shifts).toEqual([]);
+        expect(issues).toEqual([]);
+      });
+    }
+  }
+}

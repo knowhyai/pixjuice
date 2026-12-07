@@ -56,13 +56,15 @@ function mountTabs(list: HTMLElement, onSelect: (tab: HTMLButtonElement) => void
     select(tabs[next]);
   });
 }
-const [setupTabs, toolTabs] = document.querySelectorAll<HTMLElement>(".mcp-tabs");
-mountTabs(setupTabs, tab => {
-  for (const pane of document.querySelectorAll<HTMLElement>(".mcp-config")) {
-    pane.hidden = pane.id !== tab.getAttribute("aria-controls");
-  }
-});
+for (const [heading, inactive] of [["mcp-setup", "hidden"], ["mcp-agent-prompts-title", "inert"]]) {
+  const list = document.querySelector<HTMLElement>(`[role="tablist"][aria-labelledby="${heading}"]`)!;
+  const panes = list.parentElement!.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+  mountTabs(list, tab => {
+    for (const pane of panes) pane.toggleAttribute(inactive, pane.id !== tab.getAttribute("aria-controls"));
+  });
+}
 
+const toolTabs = document.querySelector<HTMLElement>('[role="tablist"][aria-labelledby="mcp-inspector-title"]')!;
 const panel = document.querySelector<HTMLElement>("#mcp-tool-panel")!;
 const form = panel.querySelector<HTMLFormElement>("form")!;
 const args = panel.querySelector<HTMLTextAreaElement>("#mcp-args")!;
