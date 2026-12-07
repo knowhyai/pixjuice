@@ -116,7 +116,8 @@ async function checkDirectory(dir) {
     }
     const bytes = await readFile(file);
     assert.ok(bytes.length < 15_000_000, file + " must be smaller than 15 MB");
-    assert.doesNotMatch(bytes.toString("latin1"), formerBrand, file);
+    // The install command contains the GitHub repository ID, which is also required on the localized pages.
+    assert.doesNotMatch(bytes.toString("latin1").replaceAll("knowhyai/pixjuice", ""), formerBrand, file);
     if (!/\.(html|xml|txt|json)$/i.test(file) && !entry.name.startsWith("manifest")) continue;
     const html = bytes.toString("utf8");
     assert.doesNotMatch(html, /\bPIXJUICE\s*\//, file);

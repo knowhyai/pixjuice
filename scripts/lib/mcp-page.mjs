@@ -1,6 +1,11 @@
 import { SITE_URL } from "../../src/lib/site-origin.mjs";
 import { mcpCopy } from "../../src/lib/mcp-copy.mjs";
 import { escapeHtml as esc } from "./site-copy.mjs";
+import { mcpSkillCopy } from "./mcp-skill-copy.mjs";
+
+export const skillPath = "skills/pixelartvfx";
+const installSkill = "npx skills add knowhyai/pixjuice";
+const references = ["game-feel-recipes", "vfx-sfx-pairing", "six-view-sprites"];
 
 const endpoint = SITE_URL + "/api/mcp";
 const claude = `claude mcp add --transport http pixelartvfx ${endpoint}`;
@@ -40,8 +45,57 @@ const tab = (id, label, controls, i, extra = "") =>
 const copyButton = (copy, id) =>
   `<button class="mcp-button" type="button" data-mcp-copy="${id}">${esc(copy.copy)}</button><span class="mcp-copy-status visually-hidden" role="status"></span>`;
 
+const stableCopyButton = (copy, id) => `<div class="mcp-copy-slot">
+  ${[copy.copy, copy.copied, copy.manual].map(label =>
+    `<span class="mcp-button mcp-copy-size" aria-hidden="true">${esc(label)}</span>`).join("")}
+  ${copyButton(copy, id)}
+</div>`;
+
+function renderSkill(copy, skill) {
+  return `
+  <section class="mcp-section" id="agent-skill" aria-labelledby="mcp-skill-title">
+    <h2 id="mcp-skill-title">${esc(skill.title)}</h2>
+    <div class="mcp-surface mcp-skill">
+      <p class="mcp-skill-intro">${esc(skill.intro)}</p>
+      <div class="mcp-quick mcp-skill-command">
+        <code id="mcp-skill-command">${esc(installSkill)}</code>
+        ${stableCopyButton(copy, "mcp-skill-command")}
+      </div>
+      <div class="mcp-skill-detail">
+        <ol class="mcp-skill-steps">${skill.workflow.map(step => `<li>${esc(step)}</li>`).join("")}</ol>
+        <div>
+          <h3>${esc(skill.references)}</h3>
+          <ul class="mcp-skill-guides">${references.map((name, i) => `<li>
+            <a href="/${skillPath}/references/${name}.md">
+              <span>${esc(skill.guides[i][0])} <span aria-hidden="true">→</span></span>
+              <span class="mcp-guide-summary">${esc(skill.guides[i][1])}</span>
+            </a>
+          </li>`).join("")}</ul>
+        </div>
+      </div>
+      <p class="mcp-skill-credit">${esc(skill.credit)} <a href="https://github.com/Xyloforge/claude-game-skills">claude-game-skills</a> (MIT)</p>
+    </div>
+  </section>
+  <section class="mcp-section" id="agent-prompts" aria-labelledby="mcp-agent-prompts-title">
+    <h2 id="mcp-agent-prompts-title">${esc(skill.promptsTitle)}</h2>
+    <p class="mcp-section-intro">${esc(skill.promptsIntro)}</p>
+    <div class="mcp-surface">
+      <div class="mcp-tabs" role="tablist" aria-labelledby="mcp-agent-prompts-title">
+        ${skill.prompts.map(([label], i) => tab(`agent-tab-${i}`, label, `agent-panel-${i}`, i)).join("")}
+      </div>
+      <div class="mcp-agent-panels">
+        ${skill.prompts.map(([, prompt], i) => `<div class="mcp-agent-panel" id="agent-panel-${i}" role="tabpanel" aria-labelledby="agent-tab-${i}"${i ? " inert" : ""}>
+          <p id="agent-prompt-${i}">${esc(prompt)}</p>
+          ${stableCopyButton(copy, `agent-prompt-${i}`)}
+        </div>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
 export function renderMcpPage(lang) {
   const c = mcpCopy[lang];
+  const skill = mcpSkillCopy[lang];
   return `
   <section class="mcp-hero" aria-labelledby="mcp-title">
     <div>
@@ -49,7 +103,7 @@ export function renderMcpPage(lang) {
       <h1 id="mcp-title">PixelArt<span>VFX</span> MCP</h1>
       <p class="mcp-lead">${esc(c.lead)}</p>
       <div class="mcp-quick"><code id="mcp-quick-command">${heroCommand}</code>${copyButton(c, "mcp-quick-command")}</div>
-      <div class="mcp-links"><a href="#inspector">${esc(c.try)} <span aria-hidden="true">↓</span></a><a href="/server.json">${esc(c.manifest)} <span aria-hidden="true">↗</span></a></div>
+      <div class="mcp-links"><a href="#inspector">${esc(c.try)} <span aria-hidden="true">↓</span></a><a href="#agent-skill">${esc(skill.jump)} <span aria-hidden="true">↓</span></a><a href="/server.json">${esc(c.manifest)} <span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="mcp-art" aria-hidden="true">
       <div class="mcp-art-tile mcp-art-slash"><img src="/previews/home/slash.webp" width="480" height="270" alt=""></div>
@@ -69,6 +123,7 @@ export function renderMcpPage(lang) {
       </div>`).join("")}
     </div>
   </section>
+  ${renderSkill(c, skill)}
   <section class="mcp-section" id="inspector" aria-labelledby="mcp-inspector-title">
     <h2 id="mcp-inspector-title">${esc(c.inspector)}</h2>
     <p class="mcp-section-intro">${esc(c.inspectorLead)}</p>

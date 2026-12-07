@@ -64,3 +64,5 @@ import "./hover-previews.test.mjs";
 import "./mcp.test.mjs";
 
 import "./commercial.test.mjs";
+
+import "./agent-skill.test.mjs";

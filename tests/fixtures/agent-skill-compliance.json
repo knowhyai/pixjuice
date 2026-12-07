@@ -1,0 +1,44 @@
+{
+  "baseline": "aa19ae972ab25a9a67307a39708b002577b2bc83",
+  "files": {
+    "ads.txt": "12c6a5786aee791c469fc66a85cf7b5db8f91d47e54dc9be3370fababc081584",
+    "adsense.js": "da8ad10147ba6752bb81e13cbb3de86bc147392d199d670c15ae66ebd0d4d412",
+    "pricing/index.html": "32e372d2573d45dc354578a100120f58ac38de0e56b68a85ee0ba089b31e06f0",
+    "refund/index.html": "3be53a0308cf2b058de3968bcd1100651f3b90b2bfb3a7cdaadbc118369c58b4",
+    "terms/index.html": "cf507dc38f4a87378a8e711f12177839d5bacd7b9c808fd4abe371c741dd2536",
+    "zh/pricing/index.html": "74cd63a2627bb80260e74b92f9eed14a995a3414e006177e83f9a90c359fc108",
+    "zh/refund/index.html": "6ce3815df2fcc51be498e977fffa5bdc18862ae3daf08e38ecfbf4b69fe9bb8c",
+    "zh/terms/index.html": "7ba3026692ab4ac5f730d78b77cc9f8354900364947d6bb8739cd9027bb221f0",
+    "ja/pricing/index.html": "fb2ff3f928c553057efc1becc9e00c7d519b9102ebfc5d3d0491e5ad2eef3565",
+    "ja/refund/index.html": "b7a8937d4ee64ecb73145cedb9e19cd85e304a4fb342bef885629ad0300630ba",
+    "ja/terms/index.html": "1bbab4995031e437e505feeaadde15b8d41533647a59c9cd7b5f73367510ded4",
+    "ko/pricing/index.html": "91e734a3fe2467ba7a6efe96c3322c2e4a5b4c08bd86fa98292906bceff2295b",
+    "ko/refund/index.html": "63d182f502edf6bddb4e13bba3e7e59d2be5a3c9297c30ac877f5ad6c3f04b1d",
+    "ko/terms/index.html": "d43155ca2380462ca918857f4e381aac270b152f562156ce7ef5be4c3bc8ff12",
+    "es/pricing/index.html": "62ee34734952bdb25d984c83f00e29f3dde73a66918c0fcb5f91c9c453d93255",
+    "es/refund/index.html": "75000a4ea93bc41777787d0c5b95058119c67ef301bc419e0a4998ae78b36931",
+    "es/terms/index.html": "b2e49b56f0c49057b42d07ca86a73bfb6d88b0d7448131398e84eb45c05b68f3"
+  },
+  "mcp": {
+    "mcp/index.html": {
+      "footer": "2475fcbf39ca204b17095aaac407451162037e59790a2383d358335b452a5d12",
+      "adsense": "99faea80b80f21971c8fb2959c62748523d7ee2e6707e82f445cf9e89beacd96"
+    },
+    "zh/mcp/index.html": {
+      "footer": "cb46008b5dfd2dda14e335df818e54d29180e2e0394c1ff2d9462e9ce3cecd94",
+      "adsense": "99faea80b80f21971c8fb2959c62748523d7ee2e6707e82f445cf9e89beacd96"
+    },
+    "ja/mcp/index.html": {
+      "footer": "5cc260b17e93ff39b0c0b33515f58d57b9436b640212a2786946b66c829f073c",
+      "adsense": "99faea80b80f21971c8fb2959c62748523d7ee2e6707e82f445cf9e89beacd96"
+    },
+    "ko/mcp/index.html": {
+      "footer": "d2f15273eb0c649a7c62d05c4b4420f32962304c66da926ba54a1af96faeaa97",
+      "adsense": "99faea80b80f21971c8fb2959c62748523d7ee2e6707e82f445cf9e89beacd96"
+    },
+    "es/mcp/index.html": {
+      "footer": "72bb59702f948bb4fdfe1a00c565de2d6d9c95f1820adec068af17757721122f",
+      "adsense": "99faea80b80f21971c8fb2959c62748523d7ee2e6707e82f445cf9e89beacd96"
+    }
+  }
+}
