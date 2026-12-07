@@ -8,6 +8,12 @@ const pairs = {
   "torch-wall": [presets("ember-fire", "r2.emberFire"), ["/effects/fireball/", "r2.fireballFx"]],
   "potion-health": [presets("shield-pulse", "r2.shieldPulse"), ["/feel/boss-hp/", "feel.recipe.boss.t"]],
   "knight-shield": [presets("hit-ring", "r2.hitRing"), sandbox],
+  "stone-watchtower": [presets("ember-fire", "r2.emberFire"), ["/effects/fireball/", "r2.fireballFx"]],
+  "blacksmith-forge-hut": [presets("ember-fire", "r2.emberFire"), presets("hit-ring", "r2.hitRing")],
+  "dungeon-stone-arch": [presets("hit-ring", "r2.hitRing"), presets("shield-pulse", "r2.shieldPulse")],
+  "rune-altar-shrine": [presets("shield-pulse", "r2.shieldPulse"), ["/feel/boss-hp/", "feel.recipe.boss.t"]],
+  "potion-mana": [presets("shield-pulse", "r2.shieldPulse"), ["/feel/boss-hp/", "feel.recipe.boss.t"]],
+  "dungeon-iron-sword": [presets("hit-ring", "r2.hitRing"), sandbox],
 };
 
 export function renderPropPairs(id, lang, t, esc, sounds = []) {

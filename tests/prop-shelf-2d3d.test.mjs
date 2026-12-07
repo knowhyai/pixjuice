@@ -26,15 +26,16 @@ const downloads = { props: new Map(products.map(({ id }) => [id, {
 }])) };
 
 for (const lang of languages) {
-  test(`${lang} renders the 2D/3D controls and six real props on all three shelves`, async () => {
+  test(`${lang} renders the 2D/3D controls and the catalog mix on all three shelves`, async () => {
     const copy = (await import(`../src/data/home/${lang}.mjs`)).default;
     const options = { lang, esc: escapeHtml, products, downloads, sfx };
     const content = [
       renderHome({ ...options, copy, translate, tools: [], faqHeading: "" }),
       ...["assets", "props"].map(kind => renderCatalog(kind, { ...options, lookup: translate, sfxPacks })),
     ];
-    for (const html of content) {
-      assert.equal([...html.matchAll(/class="catalog-card prop-card"/g)].length, 6);
+    for (const [index, html] of content.entries()) {
+      const shown = index === 2 ? products.filter(item => item.category === "props") : products;
+      assert.equal([...html.matchAll(/class="catalog-card prop-card"/g)].length, index === 2 ? 8 : 12);
       assert.deepEqual([...html.matchAll(/data-prop-mode="([^"]+)"/g)].map(([, mode]) => mode), ["2d", "3d"]);
       assert.match(html, /data-prop-view="iso-standard" aria-pressed="true"/);
       assert.match(html, /data-prop-size="256" aria-pressed="true"/);
@@ -44,7 +45,7 @@ for (const lang of languages) {
       for (const value of [...labels.names, labels.sprite, labels.model, labels.semi, labels.pixel, labels.reset, labels.exit, labels.launch, labels.hint]) {
         assert.ok(html.includes(escapeHtml(value)), value);
       }
-      for (const asset of products) {
+      for (const asset of shown) {
         assert.ok(html.includes(`data-shelf-model="/free-assets/${asset.glb.lod0}"`), asset.id);
         for (const images of Object.values(asset.game_views.presets)) {
           for (const size of viewSizes) assert.ok(html.includes(`/free-assets/${images[size]}`), images[size]);
@@ -58,7 +59,7 @@ for (const lang of languages) {
   });
 }
 
-test("all 108 registered shelf PNGs and six LOD0 models exist", async () => {
+test("all 216 registered shelf PNGs and twelve LOD0 models exist", async () => {
   for (const asset of products) {
     const glb = await readFile(join("public/free-assets", asset.glb.lod0));
     assert.equal(glb.toString("ascii", 0, 4), "glTF", asset.id);

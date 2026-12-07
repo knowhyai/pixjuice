@@ -84,14 +84,14 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
           const check = await monitor(page);
           expect((await page.goto(prefix + route)).status()).toBe(200);
           const cards = page.locator('.prop-card:visible');
-          await expect(cards).toHaveCount(6);
+          await expect(cards).toHaveCount(kind === "assets" ? 12 : 8);
           await expect(cards.first().locator(".catalog-cta")).toHaveText(gameViewCopy[lang].pick + " →");
           await expect(page.locator("[data-kind-filter]")).toHaveCount(0);
           await snap(page, `${lang}-${width}-${kind}-default`);
           for (const format of ["views", "pixel", "glb"]) {
             await page.locator(`[data-format-filter="${format}"]`).click();
             await expect(page.locator(`[data-format-filter="${format}"]`)).toHaveAttribute("aria-pressed", "true");
-            await expect(cards).toHaveCount(6);
+            await expect(cards).toHaveCount(kind === "assets" ? 12 : 8);
             await expect(page.locator('[data-asset-category="icons"]:visible')).toHaveCount(0);
           }
           await snap(page, `${lang}-${width}-${kind}-filtered`);
@@ -106,12 +106,12 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
         });
       }
 
-      test(`${lang} home S3 preserves the six-card grid`, async ({ page }) => {
+      test(`${lang} home S3 preserves the twelve-card grid`, async ({ page }) => {
         const check = await monitor(page);
         expect((await page.goto(prefix + "/")).status()).toBe(200);
         const shelf = page.locator("#assets .catalog-grid");
         const cards = shelf.locator("> .prop-card");
-        await expect(cards).toHaveCount(6);
+        await expect(cards).toHaveCount(12);
         const layout = await shelf.evaluate(grid => ({
           columns: getComputedStyle(grid).gridTemplateColumns.split(" ").length,
           text: [...grid.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent.trim()).join(""),
@@ -264,7 +264,7 @@ test.describe("narrow and offline rendering", () => {
 });
 
 
-test("all six workbenches download their own LOD0 and all five locales fit their controls", async ({ page }) => {
+test("all twelve workbenches download their own LOD0 and all five locales fit their controls", async ({ page }) => {
   const check = await monitor(page);
   const { assets } = JSON.parse(await readFile("public/free-assets/manifest.json", "utf8"));
   for (const asset of assets.filter(asset => asset.game_views)) {

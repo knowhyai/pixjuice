@@ -10,14 +10,14 @@ import { SITE_URL } from "../src/lib/site-origin.mjs";
 const stripBrand = /knowhy|pixjuice\.pages\.dev/i;
 const manifest = JSON.parse(await readFile("public/free-assets/manifest.json", "utf8"));
 
-for (const { id, name } of dungeonProps) {
+for (const { id, name, assetKind, model, source } of dungeonProps) {
   const asset = manifest.assets.find(asset => asset.id === id);
   test(`${id} ships a budgeted PBR GLB and five correctly sized PNGs`, async () => {
     assert.ok(asset && !asset.placeholder);
     assert.deepEqual(asset.name, name);
-    assert.equal(asset.category, "props");
+    assert.equal(asset.category, assetKind === "building" ? "buildings" : "props");
     const glb = await readFile(`public/free-assets/${asset.glb.lod0}`);
-    assert.ok(glb.byteLength > 0 && glb.byteLength <= MAX_PROP_BYTES);
+    assert.ok(glb.byteLength > 0 && glb.byteLength <= (model.maxBytes ?? MAX_PROP_BYTES));
     assert.equal(glb.toString("ascii", 0, 4), "glTF");
     assert.equal(glb.readUInt32LE(4), 2);
     assert.equal(glb.readUInt32LE(8), glb.byteLength);
@@ -25,7 +25,7 @@ for (const { id, name } of dungeonProps) {
     const primitive = data.meshes[0].primitives[0];
     const triangles = data.accessors[primitive.indices].count / 3;
     assert.equal(asset.polycount_lod0, triangles);
-    assert.ok(triangles >= 6_000 && triangles <= 15_000);
+    assert.ok(triangles >= (source === "tripo-h3.5" ? 10_000 : 6_000) && triangles <= 15_000);
     assert.deepEqual(data.extensionsRequired ?? [], []);
     const position = data.accessors[primitive.attributes.POSITION];
     const uv = data.accessors[primitive.attributes.TEXCOORD_0];
@@ -34,7 +34,8 @@ for (const { id, name } of dungeonProps) {
     assert.equal(position.min[1], 0, "Y-up base rests on the floor");
     for (const axis of [0, 2]) assert.ok(Math.abs(position.min[axis] + position.max[axis]) < 1e-6);
     const longest = Math.max(...position.max.map((value, axis) => value - position.min[axis]));
-    assert.ok(Math.abs(longest - dungeonProps.find(prop => prop.id === id).model.size) < 1e-6);
+    assert.ok(Math.abs(longest - model.size) < 1e-6);
+    if (id === "dungeon-iron-sword") assert.equal(position.max[1], longest);
     const material = data.materials[primitive.material];
     assert.ok(material.pbrMetallicRoughness.baseColorTexture && material.pbrMetallicRoughness.metallicRoughnessTexture && material.normalTexture);
     for (const image of data.images) {
@@ -43,6 +44,7 @@ for (const { id, name } of dungeonProps) {
       const offset = 28 + glb.readUInt32LE(12) + (view.byteOffset ?? 0);
       const { width, height } = await sharp(glb.subarray(offset, offset + view.byteLength)).metadata();
       assert.ok(width <= 1024 && height <= 1024);
+      if (source === "tripo-h3.5") assert.equal(Math.max(width, height), 1024);
     }
     for (const [path, cellWidth, height, columns, transparent] of [
       [asset.thumb, 800, 450, 1, false], [asset.sprites.idle, 256, 256, 1, true],

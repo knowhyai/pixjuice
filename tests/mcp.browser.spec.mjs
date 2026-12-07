@@ -182,7 +182,7 @@ for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
     }
     await load(page, "/free-assets/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/free game asset library/i);
-    await expect(page.locator("[data-prop-id]")).toHaveCount(6);
+    await expect(page.locator("[data-prop-id]")).toHaveCount(12);
     const shelf = page.locator("[data-prop-shelf]");
     await shelf.locator('[data-prop-view="front-ortho"]').click();
     await expect(shelf.locator('[data-prop-view="front-ortho"]')).toHaveAttribute("aria-pressed", "true");

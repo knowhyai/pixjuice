@@ -90,15 +90,15 @@ for (const viewport of viewports) {
       expect(strayText, "homepage grids contain no stray direct text").toEqual([]);
 
       const cards = page.locator("#assets .catalog-grid > .prop-card");
-      await expect(cards).toHaveCount(6);
+      await expect(cards).toHaveCount(12);
       if (!mobile) {
         const positions = await cards.evaluateAll(elements => elements.map(card => {
           const { x, y, right, bottom } = card.getBoundingClientRect();
           return { x, y, right, bottom };
         }));
         const [first, second, third, fourth] = positions;
-        expect(positions.map(({ x }) => x)).toEqual([first.x, second.x, third.x, first.x, second.x, third.x]);
-        expect(positions.map(({ y }) => y)).toEqual([first.y, first.y, first.y, fourth.y, fourth.y, fourth.y]);
+        expect(positions.map(({ x }) => x)).toEqual(positions.map((_, index) => positions[index % 3].x));
+        expect(positions.map(({ y }) => y)).toEqual(positions.map((_, index) => positions[index - index % 3].y));
         expect(second.x).toBeGreaterThan(first.right);
         expect(third.x).toBeGreaterThan(second.right);
         expect(fourth.y).toBeGreaterThan(first.bottom);

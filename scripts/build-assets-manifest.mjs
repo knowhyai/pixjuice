@@ -162,7 +162,7 @@ async function gameViewMetadata(base, kind = "prop") {
   return { assetKind: kind, game_views, file_bytes };
 }
 
-async function buildDungeonProp({ id, palette, name, summary, tags, assetKind }) {
+async function buildDungeonProp({ id, palette, name, summary, tags, assetKind, model, source }) {
   const base = `${id}/realistic`;
   const glb = { lod0: `${base}/${id}_LOD0.glb`, lod1: null };
   const sprites = {
@@ -178,14 +178,14 @@ async function buildDungeonProp({ id, palette, name, summary, tags, assetKind })
       path, (await stat(join(OUT, path))).size,
     ])
   ));
-  if (file_bytes[glb.lod0] > MAX_PROP_BYTES) throw Error(`GLB exceeds limit: ${glb.lod0}`);
+  if (file_bytes[glb.lod0] > (model?.maxBytes ?? MAX_PROP_BYTES)) throw Error(`GLB exceeds limit: ${glb.lod0}`);
   const bytes = await readFile(join(OUT, glb.lod0));
   const data = JSON.parse(bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)));
   const polycount_lod0 = data.meshes.flatMap(mesh => mesh.primitives)
     .reduce((total, primitive) => total + data.accessors[primitive.indices].count / 3, 0);
   return {
-    id, name, summary, category: "props", style_tier: "realistic", palette, tags,
-    placeholder: false, animations: [], glb, fbx: [], sprites, icon, thumb, license,
+    id, name, summary, category: assetKind === "building" ? "buildings" : "props", style_tier: "realistic", palette, tags,
+    placeholder: false, animations: [], glb, fbx: [], sprites, icon, thumb, license, source,
     ...views, file_bytes: { ...file_bytes, ...views.file_bytes }, polycount_lod0,
   };
 }
@@ -215,10 +215,10 @@ if (chest) {
 
 const manifest = {
   version: 1,
-  categories: ["props", "characters", "vehicles", "environment"],
+  categories: ["props", "buildings", "characters", "vehicles", "environment"],
   generated: new Date().toISOString().slice(0, 10),
   base: "/free-assets/",
-  note: "Downloadable CC0 dungeon props and wooden chest variants.",
+  note: "Downloadable CC0 dungeon props, medieval buildings, and wooden chest variants.",
   assets: [...entries, ...props],
 };
 await writeFile(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");

@@ -1,5 +1,5 @@
 import { gameViewCopy } from "../../src/data/game-view-copy.mjs";
-import { propFormats } from "../../src/lib/assets/prop-formats.mjs";
+import { getCatalogSelection, matchesAssetFilters, modelCategories, propFormats } from "../../src/lib/assets/prop-formats.mjs";
 import { renderPropShelf } from "./prop-cards.mjs";
 import { templateCatalog, feelCatalog } from "../../src/data/assets-catalog.mjs";
 import { renderSfxPackShelf } from "./sfx-library.mjs";
@@ -11,6 +11,38 @@ const media = (image, preview) => `<div class="catalog-media"${preview ? " data-
 const tags = values => `<div class="catalog-tags">${values.map(value => `<span>${value}</span>`).join("")}</div>`;
 const action = (href, label) => `<a class="site-action site-action-primary" href="${href}">${label}</a>`;
 export const templateFile = (slug, lang) => `/downloads/${slug}${slug === "upgrade-draft" ? "." + lang : ""}.html`;
+
+// Apply query filters while parsing the static catalog, before the deferred
+// interactive bundle can reflow a shelf that has already painted.
+export const catalogFilterGate = `<script>
+  if (/[?&](type|format|kind)=/.test(location.search)) document.currentScript.parentElement.hidden = true;
+</script>`;
+
+const initialFilters = `<script>
+  (() => {
+    const root = document.currentScript.closest(".catalog-page");
+    if (!root.hidden) return;
+    const modelCategories = ${JSON.stringify(modelCategories)};
+    ${getCatalogSelection}
+    ${matchesAssetFilters}
+    const find = selector => [...root.querySelectorAll(selector)];
+    const selection = getCatalogSelection(find("[data-filter]"), find("[data-format-filter]"),
+      find("[data-kind-filter]"), new URLSearchParams(location.search));
+    const showFormats = selection.category === "all" || modelCategories.includes(selection.category);
+    const filters = showFormats ? selection : { ...selection, format: "all", kind: "all" };
+    root.querySelector("[data-catalog-formats]").hidden = !showFormats;
+    for (const card of find("[data-asset-category]")) {
+      card.hidden = !matchesAssetFilters({
+        category: card.dataset.assetCategory,
+        formats: card.dataset.assetFormats?.split(" ") ?? [],
+        kind: card.dataset.assetKind,
+      }, filters);
+    }
+    const shelf = root.querySelector("[data-prop-shelf]");
+    shelf.hidden = !shelf.querySelector("[data-asset-category]:not([hidden])");
+    root.hidden = false;
+  })();
+</script>`;
 
 export function renderCatalog(kind, { lang, lookup, esc, products, downloads, groups, sfxPacks }) {
   const t = key => esc(lookup(lang, key));
@@ -42,10 +74,12 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
     });
   }));
 
-  const props = () => renderPropShelf(products, { lang, t, esc, downloads: downloads.props });
+  const modelProducts = kind === "props" ? products.filter(asset => asset.category !== "buildings") : products;
+  const props = () => renderPropShelf(modelProducts, { lang, t, esc, downloads: downloads.props });
   const formats = () => {
     const copy = gameViewCopy[lang];
-    const kinds = ["prop", "building", "character"].filter(type => products.some(asset => (asset.assetKind ?? "prop") === type));
+    const kinds = ["prop", "building", "character"].filter(type =>
+      modelProducts.some(asset => asset.category !== "buildings" && (asset.assetKind ?? "prop") === type));
     const buttons = (items, attr) => items.map(([id, label]) =>
       `<button type="button" class="btn" ${attr}="${id}" aria-pressed="${id === "all"}">${esc(label)}</button>`).join("");
     const formatLabels = { views: copy.views, pixel: `64px ${copy.pixel}`, glb: copy.model };
@@ -59,7 +93,7 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
       </div>` : ""}
     </div>`;
   };
-  if (kind === "props") return formats() + props();
+  if (kind === "props") return formats() + props() + initialFilters;
 
   const iconDirectory = card({
     category: "icons", href: "/free-icons/", title: t("r2.icons"), description: t("r2.iconInfo"),
@@ -82,9 +116,9 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   });
   if (kind === "icons") return grid([...icons, iconDirectory]);
 
-  const filters = [["all", "r2.all"], ["props", "r2.props"], ["sounds", "nav.sounds"], ["icons", "r2.iconFilter"]];
+  const filters = [["all", t("r2.all")], ["props", t("r2.props")], ["buildings", esc(gameViewCopy[lang].building)], ["sounds", t("nav.sounds")], ["icons", t("r2.iconFilter")]];
   return `<div class="catalog-filters" role="group" aria-label="${t("nav.allAssets")}">${filters.map(([id, label]) =>
-    `<button type="button" class="btn" data-filter="${id}" aria-pressed="${id === "all"}">${t(label)}</button>`).join("")}</div>
+    `<button type="button" class="btn" data-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("")}</div>
     ${formats()}
     ${props()}
     ${grid([`<section class="sfx-pack-section sfx-hub-packs" data-asset-category="sounds">
@@ -99,5 +133,5 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
       <div class="asset-channel-links">
         ${action("/effects/", t("nav.effectLibrary"))}${action("/vfx-generator/", t("vfx.name"))}${action("/templates/", t("r2.cc0Templates"))}
       </div>
-    </section>`;
+    </section>${initialFilters}`;
 }

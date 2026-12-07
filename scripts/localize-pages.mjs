@@ -21,7 +21,7 @@ import { renderPropPairs } from "./lib/prop-pairs.mjs";
 import { renderPixelReady } from "./lib/prop-ready.mjs";
 import { renderDungeonPropPage, renderPropGuide } from "./lib/dungeon-prop-page.mjs";
 import { propCopy } from "../src/data/dungeon-prop-copy.mjs";
-import { renderCatalog, templateFile } from "./lib/r2-catalog.mjs";
+import { catalogFilterGate, renderCatalog, templateFile } from "./lib/r2-catalog.mjs";
 import { buildSfxDownloads, readSfxLibrary, renderSfxPage, sfxCategoryGuide, sfxCategoryPaths, sfxPath } from "./lib/sfx-library.mjs";
 import { soundCategories } from "../src/data/sfx-copy.mjs";
 import { writeTemplateDownloads } from "./lib/r2-downloads.mjs";
@@ -218,6 +218,9 @@ for(const path of paths) {
   let html=original.replace('<html lang="en">',`<html lang="${lang}">`);
   if(path==='mcp/') html=html.replace('data-mcp-page></main>',()=>`data-mcp-page>${renderMcpPage(lang)}</main>`);
   if(treePage) html=html.replace('data-tree-page></main>',()=>`data-tree-page>${renderTreePage(lang,key=>translate(lang,key),d.faq)}</main>`);
+  if (path === 'free-assets/' || path === 'free-assets/props/') {
+    html=html.replace('<main class="catalog-page">', opening => opening+catalogFilterGate);
+  }
   html=html.replace(/<div data-catalog="([^"]+)"><\/div>/g, (_,kind) =>
     renderCatalog(kind,{ lang, lookup:translate, esc, products:dungeon, downloads, groups:TOOL_GROUPS, sfxPacks }));
   if (path === "") html = html.replace('<main class="home-page" data-home-content></main>', () =>
@@ -468,7 +471,7 @@ const localizedLinks = langs.map(lang => SITE_LOCALES.find(locale => locale.code
     const [name, description] = path === 'vfx-generator/' ? [vfxText(lang, 'h1'), vfxText(lang, 'card')] : guide?.description ? [guide.title, guide.description] : r2Pages[path].map(key => translate(lang, 'r2.'+key));
     return `- [${name}](${url(lang,path)}): ${description}`;
   }).concat(manifest.assets.filter(a => a.icon && isPublicListing(a)).map(a =>
-    `- [${a.name[lang]}](${url(lang,`free-assets/${a.id}/`)}): ${propCopy[lang].intro}`
+    `- [${a.name[lang]}](${url(lang,`free-assets/${a.id}/`)}): ${a.summary?.[lang] ?? propCopy[lang].intro}`
   )).join('\n')).join('\n\n');
 await writeFile(join(outDir,'llms.txt'),llms.trimEnd()+'\n\n## Pricing and refunds\n\n'+commercialLinks+'\n\n## Localized Collections, Guides and Labs\n\n'+localizedLinks+'\n');
 await writeTemplateDownloads(outDir,langs);
