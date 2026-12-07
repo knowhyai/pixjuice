@@ -5,7 +5,7 @@ export default {
   heading: "Free Pixel Art VFX for Indie Games",
   intro: "Recolor and export 244 pixel effects in 3 seconds. Generate procedural particles, tune game feel, and download matching CC0 props and sound effects for Godot, Unity, and Phaser.",
   download: "Download this sprite sheet",
-  facts: "244 effects · 8 procedural templates · 6 cohesive props · 10 feel labs · {sounds} · No signup",
+  facts: "244 effects · 8 procedural templates · 12 matching props and buildings · 10 feel labs · {sounds} · No signup",
   library: "Pixel Art VFX Library",
   libraryBrowse: "Browse all 244 effects →",
   categories: ["Fire", "Ice", "Lightning", "Slash", "Explosion", "Heal", "Poison", "Magic"],

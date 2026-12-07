@@ -141,12 +141,15 @@ test("nine downloads contain the exact released audio, CC0 text and the three en
   }
 });
 
-test("all six prop pairs link to the correct localized sound browser and individual files", () => {
+test("all twelve asset pairings link to the localized sound browser and individual files", () => {
   const pairs = {
     "barrel-wood": ["barrel-break"], "chest-wood": ["chest-open", "coin-pile"],
     "gold-pile": ["coin", "coin-pile"], "torch-wall": ["torch-ignite", "torch-crackle-loop"],
     "potion-health": ["potion-pickup", "potion-shatter"],
     "knight-shield": ["shield-block-clang", "shield-equip"],
+    "stone-watchtower": ["footstep-stone"], "blacksmith-forge-hut": ["torch-crackle-loop"],
+    "dungeon-stone-arch": ["lever-pull"], "rune-altar-shrine": ["ice-cast"],
+    "potion-mana": ["potion-pickup"], "dungeon-iron-sword": ["sword-whoosh", "sword-hit"],
   };
   for (const lang of langs) for (const [prop, ids] of Object.entries(pairs)) {
     const html = renderPropPairs(prop, lang, key => key, escapeHtml, library.items);

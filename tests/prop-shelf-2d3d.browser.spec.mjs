@@ -24,7 +24,7 @@ async function imagesMatch(shelf, view, size = 256) {
   await images.evaluateAll(elements => { for (const image of elements) image.loading = "eager"; });
   await expect.poll(() => images.evaluateAll(elements => elements.map(image => [
     image.getAttribute("src").split("/").at(-1), image.naturalWidth, getComputedStyle(image).imageRendering,
-  ]))).toEqual(Array.from({ length: 6 }, () => [
+  ]))).toEqual(Array.from({ length: await images.count() }, () => [
     `${view}${size === 256 ? "" : `-${size}px`}.png`, size, size === 256 ? "auto" : "pixelated",
   ]));
 }
@@ -111,7 +111,7 @@ for (const [width, height] of viewports) {
         const mode3D = shelf.locator('[data-prop-mode="3d"]');
         const torch = shelf.locator('[data-prop-id="torch-wall"]');
         const chest = shelf.locator('[data-prop-id="chest-wood"]');
-        await expect(cards).toHaveCount(6);
+        await expect(cards).toHaveCount(route === "props" ? 8 : 12);
         await expect(mode2D).toHaveAttribute("aria-selected", "true");
         const ids = await page.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
         expect(new Set(ids).size).toBe(ids.length);
@@ -127,8 +127,15 @@ for (const [width, height] of viewports) {
         } else {
           expect(panel.width).toBe(220);
           expect(panel.x + panel.width).toBeLessThan(positions[0].x);
-          expect(positions.map(p => p.x)).toEqual([0, 1, 2, 0, 1, 2].map(i => positions[i].x));
-          expect(positions.map(p => p.y)).toEqual([0, 0, 0, 3, 3, 3].map(i => positions[i].y));
+          const fullRows = positions.slice(0, Math.floor(positions.length / 3) * 3);
+          expect(fullRows.map(p => p.x)).toEqual(fullRows.map((_, i) => positions[i % 3].x));
+          expect(positions.map(p => p.y)).toEqual(positions.map((_, i) => positions[i - i % 3].y));
+          if (route === "props") {
+            const [left, right] = positions.slice(-2);
+            expect(left.x).toBe(positions[0].x);
+            expect(left.width).toBeCloseTo(right.width, 1);
+            expect(right.x + right.width).toBeCloseTo(positions[2].x + positions[2].width, 1);
+          }
         }
         const stem = `${lang}-${width}-${route}`;
         if (width === 1440 && route === "home-s3" && lang === "zh") await capture(shelf, stem + "-2d-iso");

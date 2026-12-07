@@ -14,8 +14,8 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Document, NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
-import { reorder } from "@gltf-transform/functions";
-import { MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer";
+import { dequantize, reorder } from "@gltf-transform/functions";
+import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer";
 import sharp from "sharp";
 import { renderDungeonProp } from "./lib/render-dungeon-prop.mjs";
 import { dungeonProps, MAX_PROP_BYTES } from "../src/data/dungeon-props.mjs";
@@ -35,9 +35,12 @@ as-is without warranty. CC0 does not waive trademark or patent rights.
 https://creativecommons.org/publicdomain/zero/1.0/legalcode
 `;
 
-async function optimize(input, model, { size = 1, yaw = 0 }) {
-  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+async function optimize(input, model, { size = 1, yaw = 0, maxBytes = MAX_PROP_BYTES }) {
+  await MeshoptDecoder.ready;
+  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
+    .registerDependencies({ "meshopt.decoder": MeshoptDecoder });
   const source = await io.read(input);
+  await source.transform(dequantize());
   const meshes = source.getRoot().listMeshes();
   const primitives = meshes.flatMap(mesh => mesh.listPrimitives());
   if (primitives.length !== 1) throw Error("Expected one baked Tripo primitive");
@@ -118,15 +121,23 @@ async function optimize(input, model, { size = 1, yaw = 0 }) {
   const uv16 = accessor(Uint16Array.from(
     vertices.flatMap(index => [uv[index*2], uv[index*2+1]]), value => Math.round(value * 65535)
   ), "VEC2").setNormalized(true);
+  // Dequantizing signed-byte Tripo normals restores their range, but not
+  // unit length. Normalize the surviving normals before writing float glTF.
+  const unitNormals = Float32Array.from(vertices.flatMap(index => {
+    const direction = rotate(normals, index);
+    const length = Math.hypot(...direction);
+    if (!length) throw Error(`Zero-length source normal at vertex ${index}`);
+    return direction.map(value => value / length);
+  }));
   const primitive = document.createPrimitive().setMaterial(material).setIndices(accessor(compact, "SCALAR"))
     .setAttribute("POSITION", accessor(points.map((n, i) => (n - origin[i % 3]) * scale), "VEC3"))
-    .setAttribute("NORMAL", accessor(new Float32Array(vertices.flatMap(index => rotate(normals, index))), "VEC3"))
+    .setAttribute("NORMAL", accessor(unitNormals, "VEC3"))
     .setAttribute("TEXCOORD_0", uv16);
   const scene = document.createScene().addChild(document.createNode().setMesh(document.createMesh().addPrimitive(primitive)));
   document.getRoot().setDefaultScene(scene);
   await document.transform(reorder({ encoder: MeshoptEncoder }));
   const bytes = await io.writeBinary(document);
-  if (bytes.byteLength > MAX_PROP_BYTES) throw Error(`GLB exceeds limit: ${bytes.byteLength} bytes`);
+  if (bytes.byteLength > maxBytes) throw Error(`GLB exceeds limit: ${bytes.byteLength} bytes`);
   await writeFile(model, bytes);
   console.log(`${input}: ${indices.length / 3} → ${triangles} triangles, ${bytes.byteLength} bytes`);
 }

@@ -5,7 +5,7 @@ export default {
   heading: "Efectos pixel art gratis para juegos indie",
   intro: "Recolorea y exporta 244 efectos en 3 segundos. Genera partículas, afina la respuesta del juego y descarga objetos y sonidos CC0 a juego para Godot, Unity y Phaser.",
   download: "Descargar esta hoja de sprites",
-  facts: "244 efectos · 8 plantillas procedurales · 6 objetos a juego · 10 laboratorios · {sounds} · Sin registro",
+  facts: "244 efectos · 8 plantillas procedurales · 12 objetos y edificios a juego · 10 laboratorios · {sounds} · Sin registro",
   library: "Biblioteca de efectos pixel art",
   libraryBrowse: "Ver los 244 efectos →",
   categories: ["Fuego", "Hielo", "Rayos", "Corte", "Explosión", "Curación", "Veneno", "Magia"],

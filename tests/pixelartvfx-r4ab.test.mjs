@@ -11,8 +11,8 @@ const { isPublicListing } = (await runnerImport("./src/lib/assets/manifest.ts"))
 const manifest = JSON.parse(await readFile("public/free-assets/manifest.json", "utf8"));
 const props = dungeonProducts(manifest.assets, isPublicListing);
 
-test("all six props have a usable 64px sheet, transparent icon and independent preview toggle", async () => {
-  assert.equal(props.length, 6);
+test("all twelve shelf assets have a usable 64px sheet, transparent icon and independent preview toggle", async () => {
+  assert.equal(props.length, 12);
   for (const prop of props) {
     const pixel = await sharp(`public/free-assets/${prop.sprites.pixel}`).metadata();
     assert.deepEqual([pixel.width, pixel.height], [512, 64], prop.id);
@@ -42,7 +42,7 @@ test("all six props have a usable 64px sheet, transparent icon and independent p
   }
 });
 
-test("all six props pair with the requested recipes, templates and effects in each language", () => {
+test("the initial six props pair with the requested recipes, templates and effects in each language", () => {
   const expected = {
     "barrel-wood": ["/effects/barrel-explosion/", "/pixel-art-explosion-sprites/", "/game-feel/"],
     "chest-wood": ["/vfx-generator/?template=coin-burst", "/templates/gacha/"],
@@ -51,7 +51,7 @@ test("all six props pair with the requested recipes, templates and effects in ea
     "potion-health": ["/vfx-generator/?template=shield-pulse", "/feel/boss-hp/"],
     "knight-shield": ["/vfx-generator/?template=hit-ring", "/game-feel/"],
   };
-  assert.deepEqual(new Set(props.map(prop => prop.id)), new Set(Object.keys(expected)));
+  assert.deepEqual(Object.keys(expected).every(id => props.some(prop => prop.id === id)), true);
   for (const lang of ["en", "zh", "ja", "ko", "es"]) for (const [id, urls] of Object.entries(expected)) {
     const html = renderPropPairs(id, lang, key => key, value => value);
     const actual = [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]);

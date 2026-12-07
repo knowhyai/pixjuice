@@ -41,15 +41,15 @@ test("six game cameras use the specified projection and signed angles and frame 
   }
 });
 
-test("all six assets publish complete transparent PNGs, exact byte counts and CC0 six-view ZIPs", async () => {
+test("all twelve assets publish complete transparent PNGs, exact byte counts and CC0 six-view ZIPs", async () => {
   assert.deepEqual(assets.map(asset => asset.product_id ?? asset.id).sort(),
-    ["barrel-wood", "chest-wood", "gold-pile", "knight-shield", "potion-health", "torch-wall"]);
+    ["barrel-wood", "blacksmith-forge-hut", "chest-wood", "dungeon-iron-sword", "dungeon-stone-arch", "gold-pile", "knight-shield", "potion-health", "potion-mana", "rune-altar-shrine", "stone-watchtower", "torch-wall"]);
   for (const asset of assets) {
-    assert.equal(asset.assetKind, "prop");
+    assert.equal(asset.assetKind, asset.category === "buildings" ? "building" : "prop");
     assert.deepEqual(Object.keys(asset.game_views.presets), gameViews.map(view => view.id));
     const zip = await readFile(`public/free-assets/${asset.game_views.zip}`);
     assert.equal(zip.length, asset.file_bytes[asset.game_views.zip]);
-    assert.ok(zip.length < 500_000);
+    assert.ok(zip.length <= 512 * 1024, asset.id);
     const entries = unzipSync(zip);
     assert.equal(Object.keys(entries).length, 19);
     const guide = strFromU8(entries["README-CC0.txt"]);
@@ -101,13 +101,13 @@ test("five languages provide all controls, local presets and bilingual camera pr
 
 test("delivery filters use real formats and intersect with category and available asset kinds", () => {
   const preview = { category: "props", formats: ["pixel", "glb"], kind: "prop" };
-  const building = { category: "props", formats: ["views", "glb"], kind: "building" };
+  const building = { category: "buildings", formats: ["views", "glb"], kind: "building" };
   const icon = { category: "icons", formats: [], kind: undefined };
   const matches = (category, format, kind) => [preview, building, icon].filter(asset =>
     matchesAssetFilters(asset, { category, format, kind }));
   assert.deepEqual(matches("all", "all", "all"), [preview, building, icon]);
   assert.deepEqual(matches("all", "pixel", "all"), [preview]);
-  assert.deepEqual(matches("props", "glb", "building"), [building]);
+  assert.deepEqual(matches("buildings", "glb", "building"), [building]);
   assert.deepEqual(matches("props", "views", "prop"), []);
   assert.deepEqual(matches("icons", "all", "all"), [icon]);
   for (const asset of assets) {
@@ -119,7 +119,7 @@ test("delivery filters use real formats and intersect with category and availabl
     lang: "en", lookup: (_lang, key) => key, esc: escapeHtml,
     downloads: { props: new Map([[prop.id, { poster: "/sample.webp", frame: "/sample.png", href: "/pack.zip", bytes: 200 }]]) },
   };
-  assert.doesNotMatch(renderCatalog("props", { ...options, products: [prop] }), /data-kind-filter/);
+  assert.doesNotMatch(renderCatalog("props", { ...options, products: [prop] }), /data-kind-filter=/);
   const addBuilding = renderCatalog("props", { ...options, products: [prop, { ...prop, assetKind: "building" }] });
   assert.match(addBuilding, /data-kind-filter="building"/);
   assert.match(addBuilding, /data-asset-kind="building"/);

@@ -31,6 +31,7 @@ export async function buildAssetDownloads(outDir, products, audio) {
       .resize(640).webp({ quality: 86 }).toFile(join(outDir, poster));
 
     const files = [asset.glb.lod0, ...Object.values(asset.sprites), asset.icon, asset.license.file];
+    if (asset.game_views?.zip) files.push(asset.game_views.zip);
     const entries = Object.fromEntries(await Promise.all(files.map(async path => [
       path.split("/realistic/")[1], await readFile(join(source, "free-assets", path)),
     ])));

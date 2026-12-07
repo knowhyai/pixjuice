@@ -8,6 +8,8 @@ import { onRequest } from "../functions/api/mcp.ts";
 import { ENDPOINT, PROTOCOL_VERSIONS, SERVER_INFO, TOOLS } from "../src/lib/mcp-contract.ts";
 import { PRESETS, SANDBOX_SLIDERS, FLASH_COLORS } from "../src/feel/sandbox-params.ts";
 import { readDictionary } from "../scripts/lib/site-copy.mjs";
+import { callTool } from "../src/lib/mcp-tools.ts";
+import { dungeonProps } from "../src/data/dungeon-props.mjs";
 
 const root = new URL("../", import.meta.url);
 const readJson = path => readFile(new URL(path, root), "utf8").then(JSON.parse);
@@ -198,4 +200,18 @@ test("source, public, Functions and existing build output have zero former-brand
 test("VFX generator presets and share parameters round-trip", async () => {
   const { TEMPLATES, defaults, writeSettings, readSettings } = await readDictionary("src/vfx-gen/settings.ts");
   for (const preset of Object.keys(TEMPLATES)) assert.deepEqual(readSettings(writeSettings(defaults(preset))), defaults(preset));
+});
+
+test("the built MCP index finds all twelve dungeon downloads by slug and preserves buildings", async t => {
+  const assets = await readJson("dist/api/mcp-assets.json").catch(error => {
+    if (error.code !== "ENOENT") throw error;
+    return null;
+  });
+  if (!assets) return t.skip("Run the site build to generate the MCP index");
+  for (const { id, assetKind } of [{ id: "chest-wood" }, ...dungeonProps]) {
+    const { results } = await callTool("search_free_assets", { query: id, type: "3d" }, async () => assets);
+    const result = results.find(asset => asset.id === id);
+    assert.equal(result?.category, assetKind === "building" ? "buildings" : "props", id);
+    assert.match(result.bundleUrl, new RegExp(`/downloads/${id}\\.zip$`));
+  }
 });

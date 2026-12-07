@@ -1,7 +1,7 @@
 import "../style.css";
 import "./catalog.css";
 import "./sfx-library.css";
-import { matchesAssetFilters } from "../lib/assets/prop-formats.mjs";
+import { getCatalogSelection, matchesAssetFilters, modelCategories } from "../lib/assets/prop-formats.mjs";
 import { mountToolsMenu } from "../lib/navmenu";
 import { mountPropShelves } from "../lib/assets/prop-shelf";
 import { mountSfxPlayers, stopHiddenSfx } from "../lib/sfx-player";
@@ -22,15 +22,10 @@ const cards = [...document.querySelectorAll<HTMLElement>("[data-asset-category]"
   kind: element.dataset.assetKind,
 }));
 if (tabs.length || formats.length) {
-  const requested = new URLSearchParams(location.search);
-  const getSelection = (buttons: HTMLButtonElement[], key: string, value: string | null) =>
-    buttons.find(button => button.dataset[key] === value)?.dataset[key] ?? "all";
-  let category = getSelection(tabs, "filter", requested.get("type"));
-  let format = getSelection(formats, "formatFilter", requested.get("format"));
-  let kind = getSelection(kinds, "kindFilter", requested.get("kind"));
+  let { category, format, kind } = getCatalogSelection(tabs, formats, kinds, new URLSearchParams(location.search));
 
   function apply() {
-    const showFormats = category === "all" || category === "props";
+    const showFormats = category === "all" || modelCategories.includes(category);
     if (formatBar) formatBar.hidden = !showFormats;
     for (const [buttons, key, selected] of [
       [tabs, "filter", category], [formats, "formatFilter", format], [kinds, "kindFilter", kind],
@@ -47,7 +42,8 @@ if (tabs.length || formats.length) {
 
   for (const button of tabs) button.addEventListener("click", () => {
     category = button.dataset.filter!;
-    if (category === "all") format = kind = "all";
+    kind = "all";
+    if (category === "all") format = "all";
     apply();
   });
   for (const button of formats) button.addEventListener("click", () => {

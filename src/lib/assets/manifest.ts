@@ -4,7 +4,7 @@
 // degrades to "coming soon" cards instead of throwing. The pure part runs in
 // node --test.
 
-export const ASSET_CATEGORIES = ["props", "characters", "vehicles", "environment"] as const;
+export const ASSET_CATEGORIES = ["props", "buildings", "characters", "vehicles", "environment"] as const;
 export type AssetCategory = typeof ASSET_CATEGORIES[number];
 export function categoryOf(value: unknown): AssetCategory {
   if (value === "structure") return "environment";

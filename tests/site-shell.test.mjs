@@ -116,7 +116,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     assert.match(homeHtml, /data-hero-download/);
     assert.equal([...homeHtml.matchAll(/data-shelf-preview/g)].length, 8);
     assert.equal([...homeHtml.matchAll(/data-generator-card/g)].length, 1);
-    assert.equal([...homeHtml.matchAll(/class="catalog-card prop-card"/g)].length, 6);
+    assert.equal([...homeHtml.matchAll(/class="catalog-card prop-card"/g)].length, 12);
     assert.doesNotMatch(homeHtml, /<\/article>\s*,\s*<article class="catalog-card prop-card"/);
     assert.equal([...homeHtml.matchAll(/<audio preload="none" data-ogg="\/sfx-library\//g)].length, 4);
     assert.equal([...homeHtml.matchAll(/class="home-waveform"/g)].length, 4);

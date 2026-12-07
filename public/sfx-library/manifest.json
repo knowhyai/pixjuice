@@ -1415,7 +1415,8 @@
         "pickup"
       ],
       "pairs_with": [
-        "potion-health"
+        "potion-health",
+        "potion-mana"
       ],
       "license": "CC0-1.0",
       "peaks": [
@@ -2049,7 +2050,9 @@
         "footstep",
         "stone"
       ],
-      "pairs_with": [],
+      "pairs_with": [
+        "stone-watchtower"
+      ],
       "license": "CC0-1.0",
       "peaks": [
         1.0,
@@ -2579,7 +2582,9 @@
         "sword",
         "whoosh"
       ],
-      "pairs_with": [],
+      "pairs_with": [
+        "dungeon-iron-sword"
+      ],
       "license": "CC0-1.0",
       "peaks": [
         1.0,
@@ -2685,7 +2690,9 @@
         "sword",
         "hit"
       ],
-      "pairs_with": [],
+      "pairs_with": [
+        "dungeon-iron-sword"
+      ],
       "license": "CC0-1.0",
       "peaks": [
         1.0,
@@ -4599,7 +4606,9 @@
         "ice",
         "cast"
       ],
-      "pairs_with": [],
+      "pairs_with": [
+        "rune-altar-shrine"
+      ],
       "license": "CC0-1.0",
       "peaks": [
         1.0,
@@ -5239,7 +5248,9 @@
         "lever",
         "pull"
       ],
-      "pairs_with": [],
+      "pairs_with": [
+        "dungeon-stone-arch"
+      ],
       "license": "CC0-1.0",
       "peaks": [
         0.962,
@@ -5458,7 +5469,8 @@
         "loop"
       ],
       "pairs_with": [
-        "torch-wall"
+        "torch-wall",
+        "blacksmith-forge-hut"
       ],
       "license": "CC0-1.0",
       "peaks": [

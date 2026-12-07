@@ -34,17 +34,34 @@ async function setup(page) {
 for (const [width, height] of [[1440, 900], [375, 812]]) {
   test.describe(`${width}×${height}`, () => {
     test.use({ viewport: { width, height }, isMobile: width === 375, hasTouch: width === 375 });
-    test("catalog filters to six coordinated props", async ({ page }) => {
+    test("catalog filters to eight coordinated props", async ({ page }) => {
       const check = await setup(page);
       await page.goto("/zh/free-assets/");
       await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+      await expect(page.locator(".prop-card:visible")).toHaveCount(12);
+      const buildings = page.locator('[data-filter="buildings"]');
+      if (out) {
+        const catalogImages = page.locator(".catalog-page img");
+        await catalogImages.evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
+        await expect.poll(() => catalogImages.evaluateAll(images =>
+          images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+        await page.screenshot({ path: join(out, `catalog-all-zh-${width}.png`), fullPage: true });
+      }
+      await buildings.click();
+      await expect(buildings).toHaveAttribute("aria-pressed", "true");
+      const visibleBuildings = page.locator(".prop-card:visible");
+      await expect(visibleBuildings).toHaveCount(4);
+      for (const { id } of dungeonProps.filter(asset => asset.assetKind === "building")) {
+        await expect(visibleBuildings.locator(`a[href="/zh/free-assets/${id}/"]`)).toBeVisible();
+      }
+      if (out) await page.screenshot({ path: join(out, `catalog-buildings-zh-${width}.png`), fullPage: true });
       const filter = page.locator('[data-filter="props"]');
       await expect(filter).toHaveText("2D 与 3D 道具");
       await filter.click();
       await expect(filter).toHaveAttribute("aria-pressed", "true");
-      await expect(page.locator("[data-asset-category]:visible")).toHaveCount(6);
+      await expect(page.locator("[data-asset-category]:visible")).toHaveCount(8);
       const cards = page.locator('[data-asset-category="props"]:visible');
-      await expect(cards).toHaveCount(6);
+      await expect(cards).toHaveCount(8);
       for (const card of await cards.all()) {
         const img = card.locator(".prop-card-model");
         await img.scrollIntoViewIfNeeded();
@@ -59,11 +76,25 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
       await check();
     });
 
-    for (const { id, name } of dungeonProps) {
+    for (const { id, name, source } of dungeonProps) {
       test(`${id} loads and orbits in 3D with four sprite previews and five exact downloads`, async ({ page }) => {
         const check = await setup(page);
         await page.goto(`/zh/free-assets/${id}/`);
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(name.zh);
+        if (id === "blacksmith-forge-hut") {
+          const tiles = page.locator(".game-view-tile");
+          await expect(tiles).toHaveCount(6);
+          for (const tile of await tiles.all()) {
+            const view = await tile.getAttribute("data-view");
+            await tile.click();
+            await expect(tile).toHaveAttribute("aria-pressed", "true");
+            await expect(page.locator("[data-view-png]")).toHaveAttribute("href",
+              await tile.getAttribute("data-png-256"));
+            if (out && ["front-ortho", "iso-high-60"].includes(view)) {
+              await page.locator(".game-view-layout").screenshot({ path: join(out, `forge-${view}-zh-${width}.png`) });
+            }
+          }
+        }
         await page.locator('[data-view-mode="orbit"]').click();
         const canvas = page.locator('[data-model-ready="true"] canvas');
         await expect(canvas).toBeVisible();
@@ -120,7 +151,9 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
           ].sort());
         }
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-        if (out) await page.screenshot({ path: join(out, `${id}-zh-${width}.png`), fullPage: true });
+        if (out && source === "tripo-h3.5") {
+          await page.screenshot({ path: join(out, `${id}-zh-${width}.png`), fullPage: true });
+        }
         await check();
       });
     }

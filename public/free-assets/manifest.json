@@ -2,13 +2,14 @@
   "version": 1,
   "categories": [
     "props",
+    "buildings",
     "characters",
     "vehicles",
     "environment"
   ],
-  "generated": "2026-12-04",
+  "generated": "2026-12-07",
   "base": "/free-assets/",
-  "note": "Downloadable CC0 dungeon props and wooden chest variants.",
+  "note": "Downloadable CC0 dungeon props, medieval buildings, and wooden chest variants.",
   "assets": [
     {
       "id": "chest-wood-realistic-wood-intact",
@@ -1381,6 +1382,678 @@
         "knight-shield/realistic/views-6pack.zip": 350263
       },
       "polycount_lod0": 11994
+    },
+    {
+      "id": "stone-watchtower",
+      "name": {
+        "en": "Stone Watchtower",
+        "zh": "中世纪石制瞭望塔",
+        "ja": "中世の石造り見張り塔",
+        "ko": "중세 석조 망루",
+        "es": "Torre de vigilancia de piedra"
+      },
+      "summary": {
+        "en": "A slate-roofed stone tower with an oak door and arrow slits.",
+        "zh": "石板尖顶下有橡木拱门和窄箭窗。",
+        "ja": "粘板岩の屋根、オークの扉、狭間を備えた石の見張り塔。",
+        "ko": "슬레이트 지붕과 참나무 문, 화살 구멍이 있는 석조 망루.",
+        "es": "Torre de piedra con tejado de pizarra, puerta de roble y saeteras."
+      },
+      "category": "buildings",
+      "style_tier": "realistic",
+      "palette": "stone",
+      "tags": [
+        "medieval",
+        "building",
+        "tower",
+        "stone",
+        "arrow slit"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "stone-watchtower/realistic/stone-watchtower_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "stone-watchtower/realistic/sprites/idle.png",
+        "turntable": "stone-watchtower/realistic/sprites/turntable-8dir.png",
+        "pixel": "stone-watchtower/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "stone-watchtower/realistic/icon.png",
+      "thumb": "stone-watchtower/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "stone-watchtower/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "source": "tripo-h3.5",
+      "assetKind": "building",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "stone-watchtower/realistic/views/front-ortho-64px.png",
+            "128": "stone-watchtower/realistic/views/front-ortho-128px.png",
+            "256": "stone-watchtower/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "stone-watchtower/realistic/views/low-angle-64px.png",
+            "128": "stone-watchtower/realistic/views/low-angle-128px.png",
+            "256": "stone-watchtower/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "stone-watchtower/realistic/views/topdown-30-64px.png",
+            "128": "stone-watchtower/realistic/views/topdown-30-128px.png",
+            "256": "stone-watchtower/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "stone-watchtower/realistic/views/iso-standard-64px.png",
+            "128": "stone-watchtower/realistic/views/iso-standard-128px.png",
+            "256": "stone-watchtower/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "stone-watchtower/realistic/views/iso-low-20-64px.png",
+            "128": "stone-watchtower/realistic/views/iso-low-20-128px.png",
+            "256": "stone-watchtower/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "stone-watchtower/realistic/views/iso-high-60-64px.png",
+            "128": "stone-watchtower/realistic/views/iso-high-60-128px.png",
+            "256": "stone-watchtower/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "stone-watchtower/realistic/views-6pack.zip"
+      },
+      "file_bytes": {
+        "stone-watchtower/realistic/stone-watchtower_LOD0.glb": 1728796,
+        "stone-watchtower/realistic/sprites/idle.png": 56049,
+        "stone-watchtower/realistic/sprites/turntable-8dir.png": 113488,
+        "stone-watchtower/realistic/sprites/pixel-sheet.png": 6686,
+        "stone-watchtower/realistic/icon.png": 13998,
+        "stone-watchtower/realistic/thumb.png": 530252,
+        "stone-watchtower/realistic/LICENSE.txt": 470,
+        "stone-watchtower/realistic/views/front-ortho-64px.png": 2576,
+        "stone-watchtower/realistic/views/front-ortho-128px.png": 7640,
+        "stone-watchtower/realistic/views/front-ortho.png": 56369,
+        "stone-watchtower/realistic/views/low-angle-64px.png": 2122,
+        "stone-watchtower/realistic/views/low-angle-128px.png": 6358,
+        "stone-watchtower/realistic/views/low-angle.png": 47302,
+        "stone-watchtower/realistic/views/topdown-30-64px.png": 2240,
+        "stone-watchtower/realistic/views/topdown-30-128px.png": 7039,
+        "stone-watchtower/realistic/views/topdown-30.png": 51358,
+        "stone-watchtower/realistic/views/iso-standard-64px.png": 2499,
+        "stone-watchtower/realistic/views/iso-standard-128px.png": 7966,
+        "stone-watchtower/realistic/views/iso-standard.png": 50621,
+        "stone-watchtower/realistic/views/iso-low-20-64px.png": 2758,
+        "stone-watchtower/realistic/views/iso-low-20-128px.png": 8118,
+        "stone-watchtower/realistic/views/iso-low-20.png": 56614,
+        "stone-watchtower/realistic/views/iso-high-60-64px.png": 2379,
+        "stone-watchtower/realistic/views/iso-high-60-128px.png": 8161,
+        "stone-watchtower/realistic/views/iso-high-60.png": 50516,
+        "stone-watchtower/realistic/views-6pack.zip": 375702
+      },
+      "polycount_lod0": 11996
+    },
+    {
+      "id": "blacksmith-forge-hut",
+      "name": {
+        "en": "Blacksmith Forge Hut",
+        "zh": "中世纪铁匠小屋",
+        "ja": "中世の鍛冶小屋",
+        "ko": "중세 대장간",
+        "es": "Fragua medieval"
+      },
+      "summary": {
+        "en": "A half-timbered forge with a stone chimney, glowing hearth and anvil.",
+        "zh": "半木结构的铁匠铺，前檐下摆着炭火炉膛与铁砧。",
+        "ja": "石の煙突、熾火の炉、金床を備えた木骨造りの鍛冶場。",
+        "ko": "돌 굴뚝과 잉걸불 화덕, 모루를 갖춘 목골 대장간.",
+        "es": "Fragua entramada con chimenea de piedra, brasas y yunque."
+      },
+      "category": "buildings",
+      "style_tier": "realistic",
+      "palette": "wood",
+      "tags": [
+        "medieval",
+        "building",
+        "forge",
+        "blacksmith",
+        "workshop"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "blacksmith-forge-hut/realistic/blacksmith-forge-hut_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "blacksmith-forge-hut/realistic/sprites/idle.png",
+        "turntable": "blacksmith-forge-hut/realistic/sprites/turntable-8dir.png",
+        "pixel": "blacksmith-forge-hut/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "blacksmith-forge-hut/realistic/icon.png",
+      "thumb": "blacksmith-forge-hut/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "blacksmith-forge-hut/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "source": "tripo-h3.5",
+      "assetKind": "building",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "blacksmith-forge-hut/realistic/views/front-ortho-64px.png",
+            "128": "blacksmith-forge-hut/realistic/views/front-ortho-128px.png",
+            "256": "blacksmith-forge-hut/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "blacksmith-forge-hut/realistic/views/low-angle-64px.png",
+            "128": "blacksmith-forge-hut/realistic/views/low-angle-128px.png",
+            "256": "blacksmith-forge-hut/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "blacksmith-forge-hut/realistic/views/topdown-30-64px.png",
+            "128": "blacksmith-forge-hut/realistic/views/topdown-30-128px.png",
+            "256": "blacksmith-forge-hut/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "blacksmith-forge-hut/realistic/views/iso-standard-64px.png",
+            "128": "blacksmith-forge-hut/realistic/views/iso-standard-128px.png",
+            "256": "blacksmith-forge-hut/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "blacksmith-forge-hut/realistic/views/iso-low-20-64px.png",
+            "128": "blacksmith-forge-hut/realistic/views/iso-low-20-128px.png",
+            "256": "blacksmith-forge-hut/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "blacksmith-forge-hut/realistic/views/iso-high-60-64px.png",
+            "128": "blacksmith-forge-hut/realistic/views/iso-high-60-128px.png",
+            "256": "blacksmith-forge-hut/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "blacksmith-forge-hut/realistic/views-6pack.zip"
+      },
+      "file_bytes": {
+        "blacksmith-forge-hut/realistic/blacksmith-forge-hut_LOD0.glb": 1764468,
+        "blacksmith-forge-hut/realistic/sprites/idle.png": 73604,
+        "blacksmith-forge-hut/realistic/sprites/turntable-8dir.png": 143099,
+        "blacksmith-forge-hut/realistic/sprites/pixel-sheet.png": 8807,
+        "blacksmith-forge-hut/realistic/icon.png": 18467,
+        "blacksmith-forge-hut/realistic/thumb.png": 558822,
+        "blacksmith-forge-hut/realistic/LICENSE.txt": 470,
+        "blacksmith-forge-hut/realistic/views/front-ortho-64px.png": 3996,
+        "blacksmith-forge-hut/realistic/views/front-ortho-128px.png": 12842,
+        "blacksmith-forge-hut/realistic/views/front-ortho.png": 92686,
+        "blacksmith-forge-hut/realistic/views/low-angle-64px.png": 2599,
+        "blacksmith-forge-hut/realistic/views/low-angle-128px.png": 7636,
+        "blacksmith-forge-hut/realistic/views/low-angle.png": 55170,
+        "blacksmith-forge-hut/realistic/views/topdown-30-64px.png": 3058,
+        "blacksmith-forge-hut/realistic/views/topdown-30-128px.png": 9136,
+        "blacksmith-forge-hut/realistic/views/topdown-30.png": 74498,
+        "blacksmith-forge-hut/realistic/views/iso-standard-64px.png": 3106,
+        "blacksmith-forge-hut/realistic/views/iso-standard-128px.png": 9518,
+        "blacksmith-forge-hut/realistic/views/iso-standard.png": 64556,
+        "blacksmith-forge-hut/realistic/views/iso-low-20-64px.png": 3481,
+        "blacksmith-forge-hut/realistic/views/iso-low-20-128px.png": 10438,
+        "blacksmith-forge-hut/realistic/views/iso-low-20.png": 76203,
+        "blacksmith-forge-hut/realistic/views/iso-high-60-64px.png": 3010,
+        "blacksmith-forge-hut/realistic/views/iso-high-60-128px.png": 9271,
+        "blacksmith-forge-hut/realistic/views/iso-high-60.png": 59502,
+        "blacksmith-forge-hut/realistic/views-6pack.zip": 503772
+      },
+      "polycount_lod0": 11994
+    },
+    {
+      "id": "dungeon-stone-arch",
+      "name": {
+        "en": "Dungeon Stone Arch",
+        "zh": "地牢石拱门",
+        "ja": "地下迷宮の石造アーチ門",
+        "ko": "던전 석조 아치문",
+        "es": "Arco de piedra de mazmorra"
+      },
+      "summary": {
+        "en": "A granite gateway with an iron portcullis and bronze crest.",
+        "zh": "花岗岩拱门配有黑铁吊闸和古铜盾徽。",
+        "ja": "鉄格子の落とし戸と青銅の紋章を備えた花崗岩の門。",
+        "ko": "철제 낙하문과 청동 문장이 달린 화강암 관문.",
+        "es": "Portal de granito con rastrillo de hierro y blasón de bronce."
+      },
+      "category": "buildings",
+      "style_tier": "realistic",
+      "palette": "stone",
+      "tags": [
+        "dungeon",
+        "building",
+        "gate",
+        "portcullis",
+        "stone"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "dungeon-stone-arch/realistic/dungeon-stone-arch_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "dungeon-stone-arch/realistic/sprites/idle.png",
+        "turntable": "dungeon-stone-arch/realistic/sprites/turntable-8dir.png",
+        "pixel": "dungeon-stone-arch/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "dungeon-stone-arch/realistic/icon.png",
+      "thumb": "dungeon-stone-arch/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "dungeon-stone-arch/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "source": "tripo-h3.5",
+      "assetKind": "building",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "dungeon-stone-arch/realistic/views/front-ortho-64px.png",
+            "128": "dungeon-stone-arch/realistic/views/front-ortho-128px.png",
+            "256": "dungeon-stone-arch/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "dungeon-stone-arch/realistic/views/low-angle-64px.png",
+            "128": "dungeon-stone-arch/realistic/views/low-angle-128px.png",
+            "256": "dungeon-stone-arch/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "dungeon-stone-arch/realistic/views/topdown-30-64px.png",
+            "128": "dungeon-stone-arch/realistic/views/topdown-30-128px.png",
+            "256": "dungeon-stone-arch/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "dungeon-stone-arch/realistic/views/iso-standard-64px.png",
+            "128": "dungeon-stone-arch/realistic/views/iso-standard-128px.png",
+            "256": "dungeon-stone-arch/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "dungeon-stone-arch/realistic/views/iso-low-20-64px.png",
+            "128": "dungeon-stone-arch/realistic/views/iso-low-20-128px.png",
+            "256": "dungeon-stone-arch/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "dungeon-stone-arch/realistic/views/iso-high-60-64px.png",
+            "128": "dungeon-stone-arch/realistic/views/iso-high-60-128px.png",
+            "256": "dungeon-stone-arch/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "dungeon-stone-arch/realistic/views-6pack.zip"
+      },
+      "file_bytes": {
+        "dungeon-stone-arch/realistic/dungeon-stone-arch_LOD0.glb": 1680712,
+        "dungeon-stone-arch/realistic/sprites/idle.png": 50983,
+        "dungeon-stone-arch/realistic/sprites/turntable-8dir.png": 96373,
+        "dungeon-stone-arch/realistic/sprites/pixel-sheet.png": 6009,
+        "dungeon-stone-arch/realistic/icon.png": 13226,
+        "dungeon-stone-arch/realistic/thumb.png": 513534,
+        "dungeon-stone-arch/realistic/LICENSE.txt": 470,
+        "dungeon-stone-arch/realistic/views/front-ortho-64px.png": 3221,
+        "dungeon-stone-arch/realistic/views/front-ortho-128px.png": 9943,
+        "dungeon-stone-arch/realistic/views/front-ortho.png": 75418,
+        "dungeon-stone-arch/realistic/views/low-angle-64px.png": 2518,
+        "dungeon-stone-arch/realistic/views/low-angle-128px.png": 7660,
+        "dungeon-stone-arch/realistic/views/low-angle.png": 55141,
+        "dungeon-stone-arch/realistic/views/topdown-30-64px.png": 2883,
+        "dungeon-stone-arch/realistic/views/topdown-30-128px.png": 8844,
+        "dungeon-stone-arch/realistic/views/topdown-30.png": 63278,
+        "dungeon-stone-arch/realistic/views/iso-standard-64px.png": 2112,
+        "dungeon-stone-arch/realistic/views/iso-standard-128px.png": 6242,
+        "dungeon-stone-arch/realistic/views/iso-standard.png": 42280,
+        "dungeon-stone-arch/realistic/views/iso-low-20-64px.png": 2504,
+        "dungeon-stone-arch/realistic/views/iso-low-20-128px.png": 7148,
+        "dungeon-stone-arch/realistic/views/iso-low-20.png": 51404,
+        "dungeon-stone-arch/realistic/views/iso-high-60-64px.png": 1757,
+        "dungeon-stone-arch/realistic/views/iso-high-60-128px.png": 5287,
+        "dungeon-stone-arch/realistic/views/iso-high-60.png": 34855,
+        "dungeon-stone-arch/realistic/views-6pack.zip": 385561
+      },
+      "polycount_lod0": 12000
+    },
+    {
+      "id": "rune-altar-shrine",
+      "name": {
+        "en": "Rune Altar Shrine",
+        "zh": "符文祭坛神龛",
+        "ja": "ルーン祭壇の祠",
+        "ko": "룬 제단 성소",
+        "es": "Santuario con altar rúnico"
+      },
+      "summary": {
+        "en": "A carved basalt altar beneath an ice-blue rune, flanked by iron braziers.",
+        "zh": "冰蓝符文石碑前立着玄武岩祭坛，两侧是黑铁火盆。",
+        "ja": "氷青色のルーンを刻んだ石碑の前に玄武岩の祭壇と鉄の火鉢が並ぶ。",
+        "ko": "얼음빛 룬 석비 앞에 현무암 제단과 철 화로 두 개가 놓인 성소.",
+        "es": "Altar de basalto tallado, con una runa azul hielo y dos braseros de hierro."
+      },
+      "category": "buildings",
+      "style_tier": "realistic",
+      "palette": "stone",
+      "tags": [
+        "dungeon",
+        "building",
+        "rune",
+        "shrine",
+        "altar"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "rune-altar-shrine/realistic/rune-altar-shrine_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "rune-altar-shrine/realistic/sprites/idle.png",
+        "turntable": "rune-altar-shrine/realistic/sprites/turntable-8dir.png",
+        "pixel": "rune-altar-shrine/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "rune-altar-shrine/realistic/icon.png",
+      "thumb": "rune-altar-shrine/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "rune-altar-shrine/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "source": "tripo-h3.5",
+      "assetKind": "building",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "rune-altar-shrine/realistic/views/front-ortho-64px.png",
+            "128": "rune-altar-shrine/realistic/views/front-ortho-128px.png",
+            "256": "rune-altar-shrine/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "rune-altar-shrine/realistic/views/low-angle-64px.png",
+            "128": "rune-altar-shrine/realistic/views/low-angle-128px.png",
+            "256": "rune-altar-shrine/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "rune-altar-shrine/realistic/views/topdown-30-64px.png",
+            "128": "rune-altar-shrine/realistic/views/topdown-30-128px.png",
+            "256": "rune-altar-shrine/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "rune-altar-shrine/realistic/views/iso-standard-64px.png",
+            "128": "rune-altar-shrine/realistic/views/iso-standard-128px.png",
+            "256": "rune-altar-shrine/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "rune-altar-shrine/realistic/views/iso-low-20-64px.png",
+            "128": "rune-altar-shrine/realistic/views/iso-low-20-128px.png",
+            "256": "rune-altar-shrine/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "rune-altar-shrine/realistic/views/iso-high-60-64px.png",
+            "128": "rune-altar-shrine/realistic/views/iso-high-60-128px.png",
+            "256": "rune-altar-shrine/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "rune-altar-shrine/realistic/views-6pack.zip"
+      },
+      "file_bytes": {
+        "rune-altar-shrine/realistic/rune-altar-shrine_LOD0.glb": 1524896,
+        "rune-altar-shrine/realistic/sprites/idle.png": 46571,
+        "rune-altar-shrine/realistic/sprites/turntable-8dir.png": 100011,
+        "rune-altar-shrine/realistic/sprites/pixel-sheet.png": 6012,
+        "rune-altar-shrine/realistic/icon.png": 11930,
+        "rune-altar-shrine/realistic/thumb.png": 500781,
+        "rune-altar-shrine/realistic/LICENSE.txt": 470,
+        "rune-altar-shrine/realistic/views/front-ortho-64px.png": 3188,
+        "rune-altar-shrine/realistic/views/front-ortho-128px.png": 8658,
+        "rune-altar-shrine/realistic/views/front-ortho.png": 68261,
+        "rune-altar-shrine/realistic/views/low-angle-64px.png": 2332,
+        "rune-altar-shrine/realistic/views/low-angle-128px.png": 6864,
+        "rune-altar-shrine/realistic/views/low-angle.png": 51529,
+        "rune-altar-shrine/realistic/views/topdown-30-64px.png": 2486,
+        "rune-altar-shrine/realistic/views/topdown-30-128px.png": 7385,
+        "rune-altar-shrine/realistic/views/topdown-30.png": 54228,
+        "rune-altar-shrine/realistic/views/iso-standard-64px.png": 2082,
+        "rune-altar-shrine/realistic/views/iso-standard-128px.png": 6221,
+        "rune-altar-shrine/realistic/views/iso-standard.png": 38985,
+        "rune-altar-shrine/realistic/views/iso-low-20-64px.png": 2151,
+        "rune-altar-shrine/realistic/views/iso-low-20-128px.png": 6428,
+        "rune-altar-shrine/realistic/views/iso-low-20.png": 44755,
+        "rune-altar-shrine/realistic/views/iso-high-60-64px.png": 2149,
+        "rune-altar-shrine/realistic/views/iso-high-60-128px.png": 6616,
+        "rune-altar-shrine/realistic/views/iso-high-60.png": 38249,
+        "rune-altar-shrine/realistic/views-6pack.zip": 355633
+      },
+      "polycount_lod0": 12000
+    },
+    {
+      "id": "potion-mana",
+      "name": {
+        "en": "Sapphire Mana Potion",
+        "zh": "蓝宝石魔力药水瓶",
+        "ja": "サファイア色の魔力薬",
+        "ko": "사파이어빛 마나 물약",
+        "es": "Poción de maná zafiro"
+      },
+      "summary": {
+        "en": "Sapphire potion in a corked glass flask with an iron cage and leather collar.",
+        "zh": "蓝宝石色药液装在软木塞玻璃瓶中，瓶外有铁箍和皮颈圈。",
+        "ja": "鉄枠と革帯をあしらったコルク栓付きの薬瓶。",
+        "ko": "철제 보호틀과 가죽 띠, 코르크 마개가 달린 유리 물약병.",
+        "es": "Frasco de vidrio con poción zafiro, jaula de hierro y collar de cuero."
+      },
+      "category": "props",
+      "style_tier": "realistic",
+      "palette": "blue",
+      "tags": [
+        "dungeon",
+        "potion",
+        "mana",
+        "magic",
+        "inventory"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "potion-mana/realistic/potion-mana_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "potion-mana/realistic/sprites/idle.png",
+        "turntable": "potion-mana/realistic/sprites/turntable-8dir.png",
+        "pixel": "potion-mana/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "potion-mana/realistic/icon.png",
+      "thumb": "potion-mana/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "potion-mana/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "source": "tripo-h3.5",
+      "assetKind": "prop",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "potion-mana/realistic/views/front-ortho-64px.png",
+            "128": "potion-mana/realistic/views/front-ortho-128px.png",
+            "256": "potion-mana/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "potion-mana/realistic/views/low-angle-64px.png",
+            "128": "potion-mana/realistic/views/low-angle-128px.png",
+            "256": "potion-mana/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "potion-mana/realistic/views/topdown-30-64px.png",
+            "128": "potion-mana/realistic/views/topdown-30-128px.png",
+            "256": "potion-mana/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "potion-mana/realistic/views/iso-standard-64px.png",
+            "128": "potion-mana/realistic/views/iso-standard-128px.png",
+            "256": "potion-mana/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "potion-mana/realistic/views/iso-low-20-64px.png",
+            "128": "potion-mana/realistic/views/iso-low-20-128px.png",
+            "256": "potion-mana/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "potion-mana/realistic/views/iso-high-60-64px.png",
+            "128": "potion-mana/realistic/views/iso-high-60-128px.png",
+            "256": "potion-mana/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "potion-mana/realistic/views-6pack.zip"
+      },
+      "file_bytes": {
+        "potion-mana/realistic/potion-mana_LOD0.glb": 1669188,
+        "potion-mana/realistic/sprites/idle.png": 39232,
+        "potion-mana/realistic/sprites/turntable-8dir.png": 85191,
+        "potion-mana/realistic/sprites/pixel-sheet.png": 6637,
+        "potion-mana/realistic/icon.png": 10042,
+        "potion-mana/realistic/thumb.png": 487231,
+        "potion-mana/realistic/LICENSE.txt": 470,
+        "potion-mana/realistic/views/front-ortho-64px.png": 2905,
+        "potion-mana/realistic/views/front-ortho-128px.png": 8642,
+        "potion-mana/realistic/views/front-ortho.png": 63792,
+        "potion-mana/realistic/views/low-angle-64px.png": 2110,
+        "potion-mana/realistic/views/low-angle-128px.png": 5992,
+        "potion-mana/realistic/views/low-angle.png": 41980,
+        "potion-mana/realistic/views/topdown-30-64px.png": 2254,
+        "potion-mana/realistic/views/topdown-30-128px.png": 6388,
+        "potion-mana/realistic/views/topdown-30.png": 43162,
+        "potion-mana/realistic/views/iso-standard-64px.png": 1760,
+        "potion-mana/realistic/views/iso-standard-128px.png": 5161,
+        "potion-mana/realistic/views/iso-standard.png": 32563,
+        "potion-mana/realistic/views/iso-low-20-64px.png": 2074,
+        "potion-mana/realistic/views/iso-low-20-128px.png": 6064,
+        "potion-mana/realistic/views/iso-low-20.png": 39307,
+        "potion-mana/realistic/views/iso-high-60-64px.png": 1537,
+        "potion-mana/realistic/views/iso-high-60-128px.png": 4816,
+        "potion-mana/realistic/views/iso-high-60.png": 28790,
+        "potion-mana/realistic/views-6pack.zip": 302363
+      },
+      "polycount_lod0": 12000
+    },
+    {
+      "id": "dungeon-iron-sword",
+      "name": {
+        "en": "Forged Iron Dungeon Broadsword",
+        "zh": "锻铁地牢阔剑",
+        "ja": "鍛鉄の地下迷宮用幅広剣",
+        "ko": "단철 던전 브로드소드",
+        "es": "Espada ancha de hierro forjado"
+      },
+      "summary": {
+        "en": "A worn straight blade with a leather grip and bronze guard stud.",
+        "zh": "带战损的直阔剑，配有皮缠剑柄和古铜剑格圆徽。",
+        "ja": "革巻きの柄と青銅の鋲を備えた、使い込まれた直剣。",
+        "ko": "가죽 손잡이와 청동 장식의 닳은 직선 양날검.",
+        "es": "Hoja recta desgastada con empuñadura de cuero y remache de bronce."
+      },
+      "category": "props",
+      "style_tier": "realistic",
+      "palette": "iron",
+      "tags": [
+        "dungeon",
+        "sword",
+        "broadsword",
+        "iron",
+        "equipment"
+      ],
+      "placeholder": false,
+      "animations": [],
+      "glb": {
+        "lod0": "dungeon-iron-sword/realistic/dungeon-iron-sword_LOD0.glb",
+        "lod1": null
+      },
+      "fbx": [],
+      "sprites": {
+        "idle": "dungeon-iron-sword/realistic/sprites/idle.png",
+        "turntable": "dungeon-iron-sword/realistic/sprites/turntable-8dir.png",
+        "pixel": "dungeon-iron-sword/realistic/sprites/pixel-sheet.png"
+      },
+      "icon": "dungeon-iron-sword/realistic/icon.png",
+      "thumb": "dungeon-iron-sword/realistic/thumb.png",
+      "license": {
+        "id": "CC0 1.0",
+        "file": "dungeon-iron-sword/realistic/LICENSE.txt",
+        "commercial_use": true
+      },
+      "source": "tripo-h3.5",
+      "assetKind": "prop",
+      "game_views": {
+        "presets": {
+          "front-ortho": {
+            "64": "dungeon-iron-sword/realistic/views/front-ortho-64px.png",
+            "128": "dungeon-iron-sword/realistic/views/front-ortho-128px.png",
+            "256": "dungeon-iron-sword/realistic/views/front-ortho.png"
+          },
+          "low-angle": {
+            "64": "dungeon-iron-sword/realistic/views/low-angle-64px.png",
+            "128": "dungeon-iron-sword/realistic/views/low-angle-128px.png",
+            "256": "dungeon-iron-sword/realistic/views/low-angle.png"
+          },
+          "topdown-30": {
+            "64": "dungeon-iron-sword/realistic/views/topdown-30-64px.png",
+            "128": "dungeon-iron-sword/realistic/views/topdown-30-128px.png",
+            "256": "dungeon-iron-sword/realistic/views/topdown-30.png"
+          },
+          "iso-standard": {
+            "64": "dungeon-iron-sword/realistic/views/iso-standard-64px.png",
+            "128": "dungeon-iron-sword/realistic/views/iso-standard-128px.png",
+            "256": "dungeon-iron-sword/realistic/views/iso-standard.png"
+          },
+          "iso-low-20": {
+            "64": "dungeon-iron-sword/realistic/views/iso-low-20-64px.png",
+            "128": "dungeon-iron-sword/realistic/views/iso-low-20-128px.png",
+            "256": "dungeon-iron-sword/realistic/views/iso-low-20.png"
+          },
+          "iso-high-60": {
+            "64": "dungeon-iron-sword/realistic/views/iso-high-60-64px.png",
+            "128": "dungeon-iron-sword/realistic/views/iso-high-60-128px.png",
+            "256": "dungeon-iron-sword/realistic/views/iso-high-60.png"
+          }
+        },
+        "zip": "dungeon-iron-sword/realistic/views-6pack.zip"
+      },
+      "file_bytes": {
+        "dungeon-iron-sword/realistic/dungeon-iron-sword_LOD0.glb": 1599364,
+        "dungeon-iron-sword/realistic/sprites/idle.png": 18392,
+        "dungeon-iron-sword/realistic/sprites/turntable-8dir.png": 32906,
+        "dungeon-iron-sword/realistic/sprites/pixel-sheet.png": 2276,
+        "dungeon-iron-sword/realistic/icon.png": 4880,
+        "dungeon-iron-sword/realistic/thumb.png": 451860,
+        "dungeon-iron-sword/realistic/LICENSE.txt": 470,
+        "dungeon-iron-sword/realistic/views/front-ortho-64px.png": 822,
+        "dungeon-iron-sword/realistic/views/front-ortho-128px.png": 2484,
+        "dungeon-iron-sword/realistic/views/front-ortho.png": 17508,
+        "dungeon-iron-sword/realistic/views/low-angle-64px.png": 838,
+        "dungeon-iron-sword/realistic/views/low-angle-128px.png": 2230,
+        "dungeon-iron-sword/realistic/views/low-angle.png": 15586,
+        "dungeon-iron-sword/realistic/views/topdown-30-64px.png": 888,
+        "dungeon-iron-sword/realistic/views/topdown-30-128px.png": 2597,
+        "dungeon-iron-sword/realistic/views/topdown-30.png": 18195,
+        "dungeon-iron-sword/realistic/views/iso-standard-64px.png": 772,
+        "dungeon-iron-sword/realistic/views/iso-standard-128px.png": 2053,
+        "dungeon-iron-sword/realistic/views/iso-standard.png": 13496,
+        "dungeon-iron-sword/realistic/views/iso-low-20-64px.png": 749,
+        "dungeon-iron-sword/realistic/views/iso-low-20-128px.png": 1961,
+        "dungeon-iron-sword/realistic/views/iso-low-20.png": 12992,
+        "dungeon-iron-sword/realistic/views/iso-high-60-64px.png": 941,
+        "dungeon-iron-sword/realistic/views/iso-high-60-128px.png": 2509,
+        "dungeon-iron-sword/realistic/views/iso-high-60.png": 16405,
+        "dungeon-iron-sword/realistic/views-6pack.zip": 116092
+      },
+      "polycount_lod0": 11998
     }
   ]
 }

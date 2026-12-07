@@ -55,7 +55,7 @@ function renderPropCards(products, { lang, t, esc, downloads, workbenchCta = tru
     const previewPaths = presets && Object.fromEntries(gameViews.map(({ id }) =>
       [id, viewSizes.map(size => path(presets[id][size]))]));
     const hasModel = Boolean(asset.glb?.lod0);
-    return `<article class="catalog-card prop-card" data-asset-category="props" data-asset-formats="${formats.join(" ")}" data-asset-kind="${esc(asset.assetKind ?? "prop")}" data-prop-id="${esc(asset.id)}"${previewPaths ? ` data-prop-images="${esc(JSON.stringify(previewPaths))}"` : ""}>
+    return `<article class="catalog-card prop-card" data-asset-category="${asset.category === "buildings" ? "buildings" : "props"}" data-asset-formats="${formats.join(" ")}" data-asset-kind="${esc(asset.assetKind ?? "prop")}" data-prop-id="${esc(asset.id)}"${previewPaths ? ` data-prop-images="${esc(JSON.stringify(previewPaths))}"` : ""}>
       <div class="catalog-media prop-card-stage"${hasModel ? ` data-shelf-model="${path(asset.glb.lod0)}"` : ""}>
         <img class="prop-card-model" src="${initial ? path(initial[256]) : archive.poster}" width="256" height="256" alt="" loading="lazy" decoding="async">
         <img class="prop-card-sprite" src="${initial ? path(initial[64]) : archive.frame}" width="64" height="64" alt="" loading="lazy" decoding="async">

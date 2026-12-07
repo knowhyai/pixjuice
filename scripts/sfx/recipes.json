@@ -300,7 +300,8 @@
       "seconds": 0.45,
       "seed": 2199,
       "pairs_with": [
-        "potion-health"
+        "potion-health",
+        "potion-mana"
       ],
       "layers": [
         {
@@ -534,6 +535,9 @@
           "gain": 0.59,
           "offset": 0.027
         }
+      ],
+      "pairs_with": [
+        "stone-watchtower"
       ]
     },
     {
@@ -587,6 +591,9 @@
           "duration": 0.27,
           "gain": 0.37
         }
+      ],
+      "pairs_with": [
+        "dungeon-iron-sword"
       ]
     },
     {
@@ -644,6 +651,9 @@
           "gain": 0.29,
           "offset": 0.013
         }
+      ],
+      "pairs_with": [
+        "dungeon-iron-sword"
       ]
     },
     {
@@ -1089,6 +1099,9 @@
           "duration": 0.6,
           "gain": 0.37
         }
+      ],
+      "pairs_with": [
+        "rune-altar-shrine"
       ]
     },
     {
@@ -1300,6 +1313,9 @@
           "gain": 0.48,
           "offset": 0.144
         }
+      ],
+      "pairs_with": [
+        "dungeon-stone-arch"
       ]
     },
     {
@@ -1345,7 +1361,8 @@
       "stereo": true,
       "loop": true,
       "pairs_with": [
-        "torch-wall"
+        "torch-wall",
+        "blacksmith-forge-hut"
       ],
       "layers": [
         {
