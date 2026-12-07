@@ -14,6 +14,7 @@ import ts from "typescript";
 import { effects as mods } from "pixelfx/fx/index";
 import { buildModel, renderPage, CATEGORY_IDS, effectSlug, effectFacts, chainedParts } from "./lib/effect-pages.mjs";
 import { pngSize } from "./lib/png.mjs";
+import { loadSiteTranslation } from "./lib/site-copy.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, process.env.PIXJUICE_OUTDIR || "dist");
@@ -27,15 +28,12 @@ async function importTs(path) {
   return import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
 }
 
-const lookup = (dict, key) => key.split(".").reduce((node, k) => (node && typeof node === "object" ? node[k] : undefined), dict);
-const dicts = {};
-for (const lang of ["en", "zh"]) dicts[lang] = (await importTs(`src/lib/locales/${lang}.ts`)).default;
+const siteTranslate = await loadSiteTranslation(["en", "zh"]);
 const fxZh = JSON.parse(await readFile(join(ROOT, "src/lib/locales/fx-zh.json"), "utf8"));
 const { renderSiteFooter } = await importTs("src/lib/site-footer.ts");
 const { renderSiteHeader, SITE_LOCALES } = await importTs("src/lib/site-header.ts");
-const { r3Text } = await importTs("src/data/r3-ui.ts");
 const translate = (lang) => (key, vars) => {
-  let s = (key.startsWith("r3.") ? r3Text(lang, key.slice(3)) : undefined) ?? lookup(dicts[lang], key) ?? lookup(dicts.en, key) ?? key;
+  let s = siteTranslate(lang, key);
   if (typeof s !== "string") throw new Error(`gen-effect-pages: missing string ${lang}:${key}`);
   for (const [k, v] of Object.entries(vars ?? {})) s = s.replaceAll(`{${k}}`, String(v));
   return s;

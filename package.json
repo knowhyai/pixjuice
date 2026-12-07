@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "node scripts/generate-outfit-demo.mjs && node scripts/gen-asset-pages.mjs && node scripts/render-fx-previews.mjs && tsc --noEmit && node scripts/check-sfx-presets.mjs && vite build && node scripts/gen-effect-pages.mjs && node scripts/localize-pages.mjs && node scripts/build-mcp-index.mjs && node scripts/check-site.mjs",
     "preview": "vite preview",
-    "test": "node --test tests/index.mjs",
+    "test": "node --test tests/index.mjs && npm run test:dist",
+    "test:dist": "vitest run tests/i18n-dist.test.mjs --maxWorkers=1",
     "check": "tsc --noEmit",
     "check:sfx": "node scripts/check-sfx-presets.mjs",
     "check:sfx-library": "python3 scripts/generate-sfx-library.py --verify"
@@ -33,9 +34,11 @@
     "@types/three": "^0.187.0",
     "ajv": "8.20.0",
     "fake-indexeddb": "^6.2.7",
+    "htmlparser2": "10.0.0",
     "sharp": "0.35.5",
     "typescript": "^5.9.3",
-    "vite": "^7.1.0"
+    "vite": "^7.1.0",
+    "vitest": "3.2.4"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

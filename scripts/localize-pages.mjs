@@ -84,6 +84,14 @@ const r2Pages = {
 };
 const products=[...new Set(manifest.assets.map(a=>a.product_id).filter(Boolean))];
 const COMPLIANCE_PATHS=['about/','privacy/','terms/','contact/','pricing/','refund/'];
+// Appended to the existing privacy text; no consent-management interface is implied.
+const advertisingDisclosure = {
+  en: ['Third-Party Advertising Cookies & Consent Withdrawal', 'Google and third-party advertisers may use cookies or local identifiers to deliver or measure ads. Manage Google ad personalization in <a href="https://adssettings.google.com">Google Ads Settings</a>. To withdraw consent or stop ad requests on this site, use <a href="/privacy/?noads=1">the no-ads preference</a>, enable Global Privacy Control.'],
+  zh: ['第三方广告 Cookie 与撤回同意', 'Google 和第三方广告商可能使用 Cookie 或本地标识符投放或衡量广告。您可以在 <a href="https://adssettings.google.com">Google 广告设置</a>中管理广告个性化。如需撤回同意或停止本站广告请求，可使用<a href="/zh/privacy/?noads=1">不显示广告的偏好设置</a>、启用全球隐私控制（Global Privacy Control）。'],
+  ja: ['第三者の広告 Cookie と同意の撤回', 'Google および第三者の広告事業者は、広告の配信や効果測定に Cookie やローカル識別子を使用する場合があります。広告のパーソナライズは <a href="https://adssettings.google.com">Google 広告設定</a>で管理できます。同意の撤回や本サイトの広告リクエストの停止には、<a href="/ja/privacy/?noads=1">広告を表示しない設定</a>、Global Privacy Control の有効化をご利用ください。'],
+  ko: ['제3자 광고 쿠키 및 동의 철회', 'Google과 제3자 광고주는 광고를 게재하거나 효과를 측정하기 위해 쿠키 또는 로컬 식별자를 사용할 수 있습니다. <a href="https://adssettings.google.com">Google 광고 설정</a>에서 맞춤 광고를 관리할 수 있습니다. 동의를 철회하거나 이 사이트의 광고 요청을 중지하려면 <a href="/ko/privacy/?noads=1">광고 표시 안 함 설정</a>을 사용하거나 Global Privacy Control을 켜세요.'],
+  es: ['Cookies publicitarias de terceros y retirada del consentimiento', 'Google y otros anunciantes pueden usar cookies o identificadores locales para mostrar anuncios o medir su eficacia. Gestiona la personalización en <a href="https://adssettings.google.com">Configuración de anuncios de Google</a>. Para retirar tu consentimiento o detener las solicitudes de anuncios de este sitio, usa la <a href="/es/privacy/?noads=1">preferencia sin anuncios</a>, activa Global Privacy Control.'],
+};
 const paths=['','effects/','credits/',...COMPLIANCE_PATHS,'mcp/',...guidePaths,'vfx-generator/','tree-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,...sfxCategoryPaths,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
 const listedPaths=paths.filter(path=>{
   if(!path.startsWith('free-assets/')||path==='free-assets/'||assetGuidePaths.includes(path)||sfxCategories.has(path))return true;
@@ -432,6 +440,10 @@ for(const path of paths) {
     // Every prop closes on the same pair of cards: the pixel quick grabs beside what it pairs with.
     const ready = asset.icon || asset.product_id === 'chest-wood' ? await renderPixelReady(catalogProp, lang, t, esc, archive) : '';
     html = html.replace('</main>', () => `${guide}<div class="prop-duo">${ready}${pairs}</div></main>`);
+  }
+  if (path === 'privacy/') {
+    const [heading, paragraph] = advertisingDisclosure[lang];
+    html = html.replace('</main>', `<h2>${heading}</h2><p>${paragraph}</p></main>`);
   }
   html=html.replace(/(<header class="head">)[\s\S]*?(<\/header>)/, (_,open,close)=>
     open+renderSiteHeader(lang, '/'+path, (key)=>translate(lang,key), SITE_LOCALES)+close);
