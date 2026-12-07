@@ -36,17 +36,17 @@ const FX: Partial<Record<Locale, Record<string, FxEntry>>> = {
 };
 
 const STORAGE_KEY = "pixjuice-lang";
-const PREFIXED_PAGES = /^\/(templates|tools|mcp|unity-pixel-art-vfx|godot-pixel-art-vfx|phaser-pixel-art-vfx|pixel-art-explosion-sprites|damage-numbers|dash-ghost|free-assets|free-resources|free-icons|feel|game-feel|effects|credits|vfx-generator|tree-generator|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact|pricing|refund)(\/|$)/;
+const PREFIXED_PAGES = /^\/(templates|tools|mcp|unity-pixel-art-vfx|godot-pixel-art-vfx|phaser-pixel-art-vfx|pixel-art-explosion-sprites|damage-numbers|dash-ghost|free-assets|free-resources|free-icons|feel|game-feel|effects|credits|vfx-generator|tree-generator|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact|pricing|refund|pixel-art-upscaler)(\/|$)/;
 
 function detect(): Locale {
   const prefix = location.pathname.split("/")[1];
   if (["zh", "ja", "ko", "es"].includes(prefix)) return prefix as Locale;
-  if (location.pathname === "/" || PREFIXED_PAGES.test(location.pathname)) return "en";
   if (location.pathname === "/sprite-sheet/" || location.pathname === "/pixel-art-upscaler/") {
     const query = new URLSearchParams(location.search);
     const language = LOCALES.find(({ code }) => code === query.get("handoff-lang"));
     if (query.has("handoff") && language) return language.code;
   }
+  if (location.pathname === "/" || PREFIXED_PAGES.test(location.pathname)) return "en";
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && saved in DICTS) return saved as Locale;

@@ -1,3 +1,4 @@
+import { contentStandards, technologyDisclosure } from './lib/content-standards.mjs';
 import { commercialCopy, commercialPage, commercialTerms } from './lib/commercial.mjs';
 import { mcpCopy } from "../src/lib/mcp-copy.mjs";
 import { renderMcpPage } from "./lib/mcp-page.mjs";
@@ -244,7 +245,8 @@ for(const path of paths) {
   else html=html.replaceAll('/previews/zh/','/previews/en/');
   // Translate static text and rich text (the same data keys the browser uses).
   if (path === 'pricing/' || path === 'refund/') html=html.replace(/<main class="prose compliance-prose">[\s\S]*?<\/main>/, commercialPage(lang, path));
-  if (path === 'terms/') html=html.replace('</main>', commercialTerms(lang) + '</main>');
+  if (path === 'terms/') html=html.replace('</main>', commercialTerms(lang) + contentStandards(lang) + '</main>');
+  if (['about/', 'pricing/', 'terms/', 'pixel-art-upscaler/'].includes(path)) html=html.replace('</main>', technologyDisclosure(lang) + '</main>');
   html=html.replace(/<([a-z][\w-]*)\b([^>]*\bdata-i18n(?:-html)?="([^"]+)"[^>]*)>[\s\S]*?<\/\1>/gi,(all,tag,attrs,k)=>`<${tag}${attrs}>${attrs.includes('data-i18n-html=')?translate(lang,k):esc(translate(lang,k))}</${tag}>`);
   html=html.replace(/aria-label="[^"]*" data-i18n-aria="([^"]+)"/g, (all,k)=>`aria-label="${esc(translate(lang,k))}" data-i18n-aria="${k}"`);
   // per-locale link targets (an effect's landing page exists in en + zh only; other locales point at the localized editor)

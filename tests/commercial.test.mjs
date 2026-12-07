@@ -19,3 +19,27 @@ test('commercial pages, footer, home and discovery cover every locale', {skip: !
   assert.match(readFileSync('dist/terms/index.html','utf8'),/Breach, Suspension, and Termination/);
   assert.match(readFileSync('dist/refund/index.html','utf8'),/14 calendar days/);
 });
+
+test('localized standards include every prohibited category and human reporting process', {skip: !existsSync('dist/terms/index.html')}, () => {
+  const expected = {
+    '': [/pornography/i, /graphic violence/i, /hate speech/i, /CSAM/, /deepfakes/i, /copyright or trademark/i, /human reviews/i, /2 business days/i, /immediately/i, /appeal/i],
+    'zh/': [/色情/, /血腥暴力/, /仇恨言论/, /CSAM/, /深度伪造/, /版权或商标/, /人工审核/, /2 个工作日/, /立即/, /申诉/],
+    'ja/': [/ポルノ/, /暴力/, /ヘイトスピーチ/, /CSAM/, /ディープフェイク/, /著作権または商標/, /人が審査/, /2営業日/, /直ちに/, /異議/],
+    'ko/': [/음란물/, /폭력/, /혐오 발언/, /CSAM/, /딥페이크/, /저작권 또는 상표권/, /사람이 검토/, /2일/, /즉시/, /이의/],
+    'es/': [/pornografía/i, /violencia gráfica/i, /discurso de odio/i, /CSAM/, /ultrafalsificaciones/i, /derechos de autor o marcas/i, /persona revisa/i, /2 días hábiles/i, /inmediatamente/i, /apelar/i],
+  };
+  for (const [prefix, patterns] of Object.entries(expected)) {
+    const html = readFileSync(`dist/${prefix}terms/index.html`, 'utf8');
+    const section = html;
+    for (const pattern of patterns) assert.match(section, pattern, `${prefix} ${pattern}`);
+    assert.match(section, /mailto:support@pixelartvfx\.com/);
+  }
+});
+
+test('all four localized pages disclose local algorithms and offline Tripo asset provenance', {skip: !existsSync('dist/pricing/index.html')}, () => {
+  for (const prefix of ['', 'zh/', 'ja/', 'ko/', 'es/']) for (const path of ['about/', 'pricing/', 'terms/', 'pixel-art-upscaler/']) {
+    const html = readFileSync(`dist/${prefix}${path}index.html`, 'utf8');
+    const section = html;
+    for (const term of ['100%', 'Scale2x/EPX', 'xBR', 'Bayer', 'Sobel', 'Canvas2D', 'Tripo 3D', 'Blender/Three.js']) assert.ok(section.includes(term), `${prefix}${path} ${term}`);
+  }
+});
