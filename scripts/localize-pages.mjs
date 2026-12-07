@@ -1,3 +1,4 @@
+import { commercialCopy, commercialPage, commercialTerms } from './lib/commercial.mjs';
 import { mcpCopy } from "../src/lib/mcp-copy.mjs";
 import { renderMcpPage } from "./lib/mcp-page.mjs";
 import { treeCopy } from "../src/tree-gen/copy.mjs";
@@ -81,7 +82,7 @@ const r2Pages = {
   'game-feel/': ['feelH','feelD'],
 };
 const products=[...new Set(manifest.assets.map(a=>a.product_id).filter(Boolean))];
-const COMPLIANCE_PATHS=['about/','privacy/','terms/','contact/'];
+const COMPLIANCE_PATHS=['about/','privacy/','terms/','contact/','pricing/','refund/'];
 const paths=['','effects/','credits/',...COMPLIANCE_PATHS,'mcp/',...guidePaths,'vfx-generator/','tree-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,...sfxCategoryPaths,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
 const listedPaths=paths.filter(path=>{
   if(!path.startsWith('free-assets/')||path==='free-assets/'||assetGuidePaths.includes(path)||sfxCategories.has(path))return true;
@@ -212,6 +213,7 @@ for(const path of paths) {
     desc=treeCopy[lang].intro;
   }
   if (path==='mcp/') ({ title, description: desc } = mcpCopy[lang]);
+  if (path === 'pricing/' || path === 'refund/') { title = commercialCopy[lang][path.slice(0,-1)] + ' — PixelArtVFX'; desc = commercialCopy[lang].notice; }
   let html=original.replace('<html lang="en">',`<html lang="${lang}">`);
   if(path==='mcp/') html=html.replace('data-mcp-page></main>',()=>`data-mcp-page>${renderMcpPage(lang)}</main>`);
   if(treePage) html=html.replace('data-tree-page></main>',()=>`data-tree-page>${renderTreePage(lang,key=>translate(lang,key),d.faq)}</main>`);
@@ -241,6 +243,8 @@ for(const path of paths) {
   if(lang==='zh') html=html.replaceAll('/previews/en/','/previews/zh/');
   else html=html.replaceAll('/previews/zh/','/previews/en/');
   // Translate static text and rich text (the same data keys the browser uses).
+  if (path === 'pricing/' || path === 'refund/') html=html.replace(/<main class="prose compliance-prose">[\s\S]*?<\/main>/, commercialPage(lang, path));
+  if (path === 'terms/') html=html.replace('</main>', commercialTerms(lang) + '</main>');
   html=html.replace(/<([a-z][\w-]*)\b([^>]*\bdata-i18n(?:-html)?="([^"]+)"[^>]*)>[\s\S]*?<\/\1>/gi,(all,tag,attrs,k)=>`<${tag}${attrs}>${attrs.includes('data-i18n-html=')?translate(lang,k):esc(translate(lang,k))}</${tag}>`);
   html=html.replace(/aria-label="[^"]*" data-i18n-aria="([^"]+)"/g, (all,k)=>`aria-label="${esc(translate(lang,k))}" data-i18n-aria="${k}"`);
   // per-locale link targets (an effect's landing page exists in en + zh only; other locales point at the localized editor)
@@ -455,6 +459,7 @@ sitemap=sitemap.replace('</urlset>',localizedUrls.map(loc=>`  <url><loc>${loc}</
 await writeFile(join(outDir,'sitemap.xml'),sitemap);
 const llms = await readFile('public/llms.txt','utf8');
 const highlights = [...guidePaths, 'vfx-generator/', 'free-assets/', ...assetGuidePaths,...sfxCategoryPaths,'tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/'];
+const commercialLinks = langs.map(lang => ['pricing/', 'refund/'].map(path => `- [${commercialCopy[lang][path.slice(0,-1)]}](${url(lang,path)})`).join('\n')).join('\n');
 const localizedLinks = langs.map(lang => SITE_LOCALES.find(locale => locale.code===lang).native + '\n' +
   highlights.map(path => {
     const guide = assetGuides[lang].get(path) ?? guides[lang].get(path);
@@ -463,7 +468,7 @@ const localizedLinks = langs.map(lang => SITE_LOCALES.find(locale => locale.code
   }).concat(manifest.assets.filter(a => a.icon && isPublicListing(a)).map(a =>
     `- [${a.name[lang]}](${url(lang,`free-assets/${a.id}/`)}): ${propCopy[lang].intro}`
   )).join('\n')).join('\n\n');
-await writeFile(join(outDir,'llms.txt'),llms.trimEnd()+'\n\n## Localized Collections, Guides and Labs\n\n'+localizedLinks+'\n');
+await writeFile(join(outDir,'llms.txt'),llms.trimEnd()+'\n\n## Pricing and refunds\n\n'+commercialLinks+'\n\n## Localized Collections, Guides and Labs\n\n'+localizedLinks+'\n');
 await writeTemplateDownloads(outDir,langs);
 
 console.log(`Localized ${paths.length} library pages × ${langs.length} languages, with canonical/hreflang, FAQ, SoftwareApplication and sitemap.`);

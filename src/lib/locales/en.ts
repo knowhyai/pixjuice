@@ -2,6 +2,7 @@
 // missing keys fall back here, so raw key paths can never reach the user.
 
 const en = {
+  commercial: { pricing: 'Pricing', refund: 'Refunds' },
   fi: {
     h1: "Open-source icon libraries",
     lede: "Preview a few icons, then download from the official site and check the license.",
@@ -119,6 +120,7 @@ const en = {
     moreH: "More PixelArtVFX tools",
   },
   title: {
+    pricing: 'Pricing — PixelArtVFX', refund: 'Refunds — PixelArtVFX',
     freeIcons: "Open-source icon libraries – PixelArtVFX",
     freeIconsDesc: "Preview a few icons, then download from the official site and check the license.",
     textFit: "Will translated UI text still fit? — PixelArtVFX",
@@ -1734,7 +1736,7 @@ Effects:
       analyticsH: "3. Analytics & hosting logs",
       analyticsP: "Our static hosting provider may record standard access logs (such as IP address, user agent, and requested path) for security and reliability. When optional web analytics are configured for deployment, only aggregated usage metrics are collected to improve tool quality; we never sell personal information.",
       linksH: "External links & contact",
-      linksP: "Links to other sites follow those sites’ own privacy policies. For privacy questions, email <a href=\"mailto:hello@pixelartvfx.com\">hello@pixelartvfx.com</a>.",
+      linksP: "Links to other sites follow those sites’ own privacy policies. For privacy questions, email <a href=\"mailto:support@pixelartvfx.com\">support@pixelartvfx.com</a>.",
       adsH: "Cookies and Google AdSense",
       adsP: "We use Google AdSense as our third-party advertising service. Ad serving is paused during review. When ads are enabled, Google and its advertising partners may use cookies or similar identifiers to serve and measure ads, including ads based on visits to this and other websites. Read <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses data on partner sites</a>.",
       adsOpt: "To opt out of personalized Google ads, visit <a href=\"https://adssettings.google.com/\">Google Ads Settings</a>. To opt out of interest-based ads from participating companies, visit <a href=\"https://optout.aboutads.info/\">aboutads.info</a>. PixelArtVFX also honors Global Privacy Control by skipping the AdSense script.",
@@ -1755,7 +1757,7 @@ Effects:
       h1: "Contact",
       lede: "Have a question about a tool, export, or license? Found a bug? Send us an email.",
       directH: "Direct channels",
-      emailLi: `Email: <a href="mailto:hello@pixelartvfx.com">hello@pixelartvfx.com</a>`,
+      emailLi: `Email: <a href="mailto:support@pixelartvfx.com">support@pixelartvfx.com</a>`,
       topicsH: "How we can help",
       topicsP: "Please include the page URL and browser version when reporting an issue with an effect, feel lab, or template export. For copyright or attribution updates, send the affected path and reference link and we will review it promptly.",
       moreH: "Helpful links",

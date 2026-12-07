@@ -41,7 +41,7 @@ test("localized pages have accurate license metadata, canonical links, and sitem
   const outDir = fs.mkdtempSync(join(tmpdir(), "pixjuice-json-ld-"));
   t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
   fs.copyFileSync("r3-guide.html", join(outDir, "r3-guide.html"));
-  const compliancePages = ["about", "privacy", "terms", "contact"];
+  const compliancePages = ["about", "privacy", "terms", "contact", "pricing", "refund"];
   const sourcePages = new Set([
     "tools", "damage-numbers", "dash-ghost", "templates/upgrade-draft",
     "", "free-resources", ...assetGuidePaths.map(path => path.slice(0, -1)), ...compliancePages, ...unlicensedPages, ...assets.map(({ id }) => `free-assets/${id}`),

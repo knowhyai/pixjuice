@@ -62,3 +62,5 @@ import "./prop-shelf-2d3d.test.mjs";
 import "./hover-previews.test.mjs";
 
 import "./mcp.test.mjs";
+
+import "./commercial.test.mjs";

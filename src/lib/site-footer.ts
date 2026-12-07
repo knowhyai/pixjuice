@@ -19,6 +19,8 @@ const guides = [
 ];
 
 const legal = [
+  ["/pricing/", "commercial.pricing"],
+  ["/refund/", "commercial.refund"],
   ["/about/", "legal.about.h1"],
   ["/contact/", "legal.contact.h1"],
   ["/privacy/", "legal.privacy.h1"],
@@ -40,6 +42,7 @@ export function renderSiteFooter(locale: string, t: (key: string) => string): st
     <nav class="foot-tools" aria-label="${escapeHtml(t("nav.tools"))}">${links(tools)}</nav>
     <nav class="foot-tools" aria-label="${escapeHtml(t("r3.guides"))}">${links(guides)}</nav>
     <nav class="foot-legal" aria-label="${escapeHtml(t("legal.footerLabel"))}">${links(legal)}</nav>
+    <a href="mailto:support@pixelartvfx.com">support@pixelartvfx.com</a>
     <p class="foot-credit">${escapeHtml(t("foot.credit"))}</p>
   </div>`;
 }

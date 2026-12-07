@@ -2,6 +2,7 @@
 import type { Dict } from "./en";
 
 const ko: Partial<Dict> = {
+  commercial: { pricing: '가격', refund: '환불' },
   fi: {
     h1: "오픈 소스 아이콘 라이브러리",
     lede: "아이콘을 미리 보고 공식 사이트에서 다운로드한 뒤 라이선스를 확인하세요.",
@@ -119,6 +120,7 @@ const ko: Partial<Dict> = {
     moreH: "PixelArtVFX의 다른 도구",
   },
   title: {
+    pricing: '가격 — PixelArtVFX', refund: '환불 — PixelArtVFX',
     freeIcons: "오픈 소스 아이콘 라이브러리 – PixelArtVFX",
     freeIconsDesc: "아이콘을 미리 보고 공식 사이트에서 다운로드한 뒤 라이선스를 확인하세요.",
     textFit: "번역한 UI 문구가 상자 안에 들어갈까요? — PixelArtVFX",
@@ -1638,7 +1640,7 @@ LICENSE.txt는 pixelfx의 MIT 라이선스(Copyright (c) 2026 Patch, Hugo Duprez
       analyticsH: "3. 접속 로그 및 선택적 통계",
       analyticsP: "정적 호스팅 제공자는 보안 및 안정성을 위해 기본 접속 로그를 기록할 수 있습니다. 배포 환경에 웹 분석이 명시적으로 설정된 경우에도 도구 품질 개선을 위한 익명 집계 지표만 수집하며 개인정보를 판매하지 않습니다.",
       linksH: "외부 링크 및 문의",
-      linksP: "외부 사이트에는 해당 사이트의 개인정보처리방침이 적용됩니다. 개인정보 관련 문의는 다음 이메일로 보내 주세요. <a href=\"mailto:hello@pixelartvfx.com\">hello@pixelartvfx.com</a>.",
+      linksP: "외부 사이트에는 해당 사이트의 개인정보처리방침이 적용됩니다. 개인정보 관련 문의는 다음 이메일로 보내 주세요. <a href=\"mailto:support@pixelartvfx.com\">support@pixelartvfx.com</a>.",
       adsH: "쿠키와 Google AdSense",
       adsP: "이 사이트는 제3자 광고 서비스로 Google AdSense를 사용합니다. 심사 중에는 광고 게재가 중지됩니다. 광고가 활성화되면 Google과 광고 파트너가 쿠키 또는 유사한 식별자로 광고를 게재하고 측정할 수 있습니다. <a href=\"https://policies.google.com/technologies/partner-sites\">Google의 파트너 사이트 데이터 사용 방식</a>을 확인하세요.",
       adsOpt: "<a href=\"https://adssettings.google.com/\">Google Ads Settings</a>에서 Google 맞춤 광고를 끄거나 <a href=\"https://optout.aboutads.info/\">aboutads.info</a>에서 참여 업체의 관심 기반 광고를 거부할 수 있습니다. Global Privacy Control이 활성화되면 AdSense 스크립트를 불러오지 않습니다.",
@@ -1659,7 +1661,7 @@ LICENSE.txt는 pixelfx의 MIT 라이선스(Copyright (c) 2026 Patch, Hugo Duprez
       h1: "문의하기",
       lede: "도구 오류, 내보내기, 라이선스 확인이나 개선 제안은 이메일로 보내 주세요.",
       directH: "공식 연락처",
-      emailLi: `이메일: <a href="mailto:hello@pixelartvfx.com">hello@pixelartvfx.com</a>`,
+      emailLi: `이메일: <a href="mailto:support@pixelartvfx.com">support@pixelartvfx.com</a>`,
       topicsH: "문의 시 안내",
       topicsP: "이펙트, 게임 필 랩, 템플릿 내보내기 오류를 제보할 때는 페이지 URL과 브라우저 버전을 함께 적어 주시면 빠르게 확인할 수 있습니다. 저작권 또는 출처 표기 수정 요청도 신속히 검토합니다.",
       moreH: "관련 안내",

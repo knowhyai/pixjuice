@@ -2,6 +2,7 @@
 import type { Dict } from "./en";
 
 const es: Partial<Dict> = {
+  commercial: { pricing: 'Precios', refund: 'Reembolsos' },
   fi: {
     h1: "Bibliotecas de iconos de código abierto",
     lede: "Mira algunos iconos, descárgalos del sitio oficial y revisa su licencia.",
@@ -119,6 +120,7 @@ const es: Partial<Dict> = {
     moreH: "Más herramientas de PixelArtVFX",
   },
   title: {
+    pricing: 'Precios — PixelArtVFX', refund: 'Reembolsos — PixelArtVFX',
     freeIcons: "Bibliotecas de iconos de código abierto – PixelArtVFX",
     freeIconsDesc: "Mira algunos iconos, descárgalos del sitio oficial y revisa su licencia.",
     textFit: "¿Cabrán los textos de la interfaz después de traducirlos? — PixelArtVFX",
@@ -1638,7 +1640,7 @@ Efectos:
       analyticsH: "3. Analítica y registros de alojamiento",
       analyticsP: "Nuestro proveedor de alojamiento estático puede registrar logs de acceso estándar por seguridad y disponibilidad. Cuando se habilita analítica web opcional en el despliegue, solo se recopilan métricas agregadas para mejorar las herramientas; nunca vendemos datos personales.",
       linksH: "Enlaces externos y contacto",
-      linksP: "Los sitios externos se rigen por sus propias políticas. Para consultas de privacidad, escribe a <a href=\"mailto:hello@pixelartvfx.com\">hello@pixelartvfx.com</a>.",
+      linksP: "Los sitios externos se rigen por sus propias políticas. Para consultas de privacidad, escribe a <a href=\"mailto:support@pixelartvfx.com\">support@pixelartvfx.com</a>.",
       adsH: "Cookies y Google AdSense",
       adsP: "Usamos Google AdSense como servicio publicitario de terceros. La publicación de anuncios está pausada durante la revisión. Una vez activada, Google y sus socios pueden usar cookies u otros identificadores para mostrar y medir anuncios según tus visitas a este y otros sitios. Consulta <a href=\"https://policies.google.com/technologies/partner-sites\">cómo usa Google los datos de sitios asociados</a>.",
       adsOpt: "Puedes desactivar los anuncios personalizados de Google en <a href=\"https://adssettings.google.com/\">Google Ads Settings</a> y los de empresas participantes en <a href=\"https://optout.aboutads.info/\">aboutads.info</a>. Si activas Global Privacy Control, el sitio omite el script de AdSense.",
@@ -1659,7 +1661,7 @@ Efectos:
       h1: "Contacto",
       lede: "¿Tienes dudas sobre una herramienta, una exportación o una licencia? Si encuentras un fallo, escríbenos.",
       directH: "Canales directos",
-      emailLi: `Correo electrónico: <a href="mailto:hello@pixelartvfx.com">hello@pixelartvfx.com</a>`,
+      emailLi: `Correo electrónico: <a href="mailto:support@pixelartvfx.com">support@pixelartvfx.com</a>`,
       topicsH: "Cómo podemos ayudarte",
       topicsP: "Incluye la URL de la página y la versión de tu navegador al reportar fallos en efectos, laboratorios o exportaciones. Para correcciones de derechos o atribución, indícanos la ruta afectada y la referencia original para revisarlo con rapidez.",
       moreH: "Enlaces útiles",

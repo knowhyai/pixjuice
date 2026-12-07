@@ -36,7 +36,7 @@ const FX: Partial<Record<Locale, Record<string, FxEntry>>> = {
 };
 
 const STORAGE_KEY = "pixjuice-lang";
-const PREFIXED_PAGES = /^\/(templates|tools|mcp|unity-pixel-art-vfx|godot-pixel-art-vfx|phaser-pixel-art-vfx|pixel-art-explosion-sprites|damage-numbers|dash-ghost|free-assets|free-resources|free-icons|feel|game-feel|effects|credits|vfx-generator|tree-generator|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact)(\/|$)/;
+const PREFIXED_PAGES = /^\/(templates|tools|mcp|unity-pixel-art-vfx|godot-pixel-art-vfx|phaser-pixel-art-vfx|pixel-art-explosion-sprites|damage-numbers|dash-ghost|free-assets|free-resources|free-icons|feel|game-feel|effects|credits|vfx-generator|tree-generator|editor|text-fit|audio-envelope|camera-shake|audio-scenes|weapon-switch|reload|typewriter|about|privacy|terms|contact|pricing|refund)(\/|$)/;
 
 function detect(): Locale {
   const prefix = location.pathname.split("/")[1];

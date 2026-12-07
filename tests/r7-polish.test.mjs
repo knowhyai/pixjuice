@@ -118,7 +118,7 @@ test("R7: the site footer is one block in every locale and ends with the pixelfx
     for (const path of ["effects/", "free-assets/", "templates/", "game-feel/", "credits/", "privacy/", "unity-pixel-art-vfx/"]) {
       assert.ok(footer.includes(`href="${root}${path}"`), `${locale}: ${path}`);
     }
-    for (const [, href] of footer.matchAll(/href="([^"]+)"/g)) assert.ok(href.startsWith(root), `${locale}: ${href}`);
+    for (const [, href] of footer.matchAll(/href="([^"]+)"/g)) assert.ok(href.startsWith(root) || href === "mailto:support@pixelartvfx.com", `${locale}: ${href}`);
     // the retired second bar left no unused strings behind
     assert.deepEqual(Object.keys(dictionary.foot), ["credit"], locale);
   }

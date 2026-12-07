@@ -2,6 +2,7 @@
 import type { Dict } from "./en";
 
 const zh: Partial<Dict> = {
+  commercial: { pricing: '价格', refund: '退款' },
   fi: {
     h1: "开源图标库",
     lede: "先看几枚图标，再到官网下载并查看许可。",
@@ -119,6 +120,7 @@ const zh: Partial<Dict> = {
     moreH: "更多 PixelArtVFX 工具",
   },
   title: {
+    pricing: '价格 — PixelArtVFX', refund: '退款 — PixelArtVFX',
     freeIcons: "开源图标库 – PixelArtVFX",
     freeIconsDesc: "先看几枚图标，再到官网下载并查看许可。",
     textFit: "翻译后的界面文案还装得进框吗？ — PixelArtVFX",
@@ -1733,7 +1735,7 @@ LICENSE.txt 为 pixelfx 的 MIT 许可证（版权所有 (c) 2026 Patch、Hugo D
       analyticsH: "3. 访问日志与可选统计",
       analyticsP: "静态托管服务商可能为保障安全与稳定性记录标准访问日志（如 IP、浏览器标识与请求路径）。如部署环境显式配置了统计服务，仅收集汇总后的匿名页面访问指标用于优化工具体验；我们绝不出售任何个人信息。",
       linksH: "外部链接与隐私联系",
-      linksP: "外部资源适用各自的隐私政策。如有隐私疑问，请发送邮件至 <a href=\"mailto:hello@pixelartvfx.com\">hello@pixelartvfx.com</a>.",
+      linksP: "外部资源适用各自的隐私政策。如有隐私疑问，请发送邮件至 <a href=\"mailto:support@pixelartvfx.com\">support@pixelartvfx.com</a>.",
       adsH: "Cookie 与 Google AdSense",
       adsP: "Google AdSense 是本站的第三方广告服务，审核期间暂停广告投放。启用广告后，Google 及其合作伙伴可能使用 Cookie 或类似标识符，根据你访问本站和其他网站的情况投放与衡量广告。请参阅 <a href=\"https://policies.google.com/technologies/partner-sites\">Google 如何使用合作伙伴网站的数据</a>。",
       adsOpt: "你可在 <a href=\"https://adssettings.google.com/\">Google Ads Settings</a> 关闭 Google 个性化广告，或在 <a href=\"https://optout.aboutads.info/\">aboutads.info</a> 退出参与企业的兴趣广告。启用全球隐私控制（GPC）时，本站不会加载 AdSense 脚本。",
@@ -1754,7 +1756,7 @@ LICENSE.txt 为 pixelfx 的 MIT 许可证（版权所有 (c) 2026 Patch、Hugo D
       h1: "联系我们",
       lede: "遇到工具故障、导出格式疑问、授权核实或功能建议？欢迎发邮件给我们。",
       directH: "官方联系渠道",
-      emailLi: `电子邮箱：<a href="mailto:hello@pixelartvfx.com">hello@pixelartvfx.com</a>`,
+      emailLi: `电子邮箱：<a href="mailto:support@pixelartvfx.com">support@pixelartvfx.com</a>`,
       topicsH: "反馈建议与处理说明",
       topicsP: "反馈特效编辑器、手感实验室或模板导出问题时，请附上页面链接与浏览器版本以便快速复现。涉及版权或署名更正的请求，请注明对应页面路径和原始出处，我们将及时核查处理。",
       moreH: "相关文档",

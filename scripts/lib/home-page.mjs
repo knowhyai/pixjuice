@@ -1,3 +1,4 @@
+import { commercialStrip } from "./commercial.mjs";
 import { guideChunks, renderGuideBento, renderFaqItems } from "./guide-cards.mjs";
 import { renderPropShelf } from "./prop-cards.mjs";
 import { shelfEffects } from "./home-media.mjs";
@@ -134,5 +135,5 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, sf
     <h2 id="home-faq-heading">${esc(faqHeading)}</h2>
     ${renderFaqItems(copy.faq)}
   </section>`;
-  return hero + library + assets + labs + templates + toolShelf + guide + faq;
+  return hero + library + assets + labs + templates + toolShelf + guide + faq + commercialStrip(lang);
 }

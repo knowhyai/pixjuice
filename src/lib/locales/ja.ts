@@ -2,6 +2,7 @@
 import type { Dict } from "./en";
 
 const ja: Partial<Dict> = {
+  commercial: { pricing: '料金', refund: '返金' },
   fi: {
     h1: "オープンソースのアイコンライブラリ",
     lede: "アイコンをプレビューし、公式サイトでダウンロードしてライセンスを確認できます。",
@@ -119,6 +120,7 @@ const ja: Partial<Dict> = {
     moreH: "PixelArtVFX の他のツール",
   },
   title: {
+    pricing: '料金 — PixelArtVFX', refund: '返金 — PixelArtVFX',
     freeIcons: "オープンソースのアイコンライブラリ – PixelArtVFX",
     freeIconsDesc: "アイコンをプレビューし、公式サイトでダウンロードしてライセンスを確認できます。",
     textFit: "翻訳した UI テキストは枠に収まりますか？ — PixelArtVFX",
@@ -1638,7 +1640,7 @@ LICENSE.txt は pixelfx の MIT ライセンス（Copyright (c) 2026 Patch, Hugo
       analyticsH: "3. アクセスログと任意の統計",
       analyticsP: "静的ホスティング基盤はセキュリティと安定運用のため標準的なアクセスログを記録する場合があります。デプロイ時に任意の解析が有効化された場合でも、品質改善のための集計データのみを取得し、個人情報を販売することはありません。",
       linksH: "外部リンクとお問い合わせ",
-      linksP: "外部サイトには各サイトのプライバシーポリシーが適用されます。プライバシーについては次のメールアドレスまで。 <a href=\"mailto:hello@pixelartvfx.com\">hello@pixelartvfx.com</a>.",
+      linksP: "外部サイトには各サイトのプライバシーポリシーが適用されます。プライバシーについては次のメールアドレスまで。 <a href=\"mailto:support@pixelartvfx.com\">support@pixelartvfx.com</a>.",
       adsH: "Cookie と Google AdSense",
       adsP: "Google AdSense は当サイトの第三者広告サービスです。審査中は広告配信を停止しています。配信開始後は、Google と広告パートナーが Cookie などを使い、当サイトや他のサイトへのアクセスに応じた広告の配信と測定を行うことがあります。 <a href=\"https://policies.google.com/technologies/partner-sites\">Google によるデータの使用</a>をご覧ください。",
       adsOpt: "Google のパーソナライズ広告は <a href=\"https://adssettings.google.com/\">Google Ads Settings</a>、参加企業の興味関心に基づく広告は <a href=\"https://optout.aboutads.info/\">aboutads.info</a> で無効にできます。Global Privacy Control が有効な場合は AdSense スクリプトを読み込みません。",
@@ -1659,7 +1661,7 @@ LICENSE.txt は pixelfx の MIT ライセンス（Copyright (c) 2026 Patch, Hugo
       h1: "お問い合わせ",
       lede: "不具合、書き出し形式、ライセンス、改善要望についてはメールでご連絡ください。",
       directH: "公式連絡先",
-      emailLi: `メール：<a href="mailto:hello@pixelartvfx.com">hello@pixelartvfx.com</a>`,
+      emailLi: `メール：<a href="mailto:support@pixelartvfx.com">support@pixelartvfx.com</a>`,
       topicsH: "ご連絡時のお願い",
       topicsP: "不具合報告の際は対象ページのURLとご利用のブラウザ環境を添えていただくと調査がスムーズです。著作権やクレジット表記の修正依頼についても速やかに確認します。",
       moreH: "関連ページ",

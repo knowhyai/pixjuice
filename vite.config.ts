@@ -85,6 +85,8 @@ export default defineConfig({
         about: "about/index.html",
         privacy: "privacy/index.html",
         terms: "terms/index.html",
+        pricing: "pricing/index.html",
+        refund: "refund/index.html",
         contact: "contact/index.html",
         templates: "templates/index.html",
         tools: "tools/index.html",

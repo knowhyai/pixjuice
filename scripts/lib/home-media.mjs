@@ -83,5 +83,13 @@ async function writeShelf(outDir, slug, mod) {
 export async function prepareHomeMedia(outDir, downloads, mods) {
   await mkdir(join(outDir, "previews/home"), { recursive: true });
   await writeStage(outDir, downloads.props.get("barrel-wood").frame);
+  const source = await sharp("public/previews/home/generator.webp").ensureAlpha().raw().toBuffer();
+  for (let i = 0; i < source.length; i += 4) {
+    // The old preview baked a near-black transparency checker into the image.
+    // Its portal pixels are much brighter, so retain those over the shared stage.
+    if (Math.max(source[i], source[i + 1], source[i + 2]) < 60) source[i + 3] = 0;
+  }
+  const background = await pixelResize(sharp(dungeon(), raw(stageWidth, stageHeight)), 480, 270).png().toBuffer();
+  await sharp(background).composite([{ input: source, raw: { width: 480, height: 270, channels: 4 } }]).webp(webp).toFile(join(outDir, "previews/home/generator.webp"));
   for (const [id, slug] of shelfEffects) await writeShelf(outDir, slug, mods[id]);
 }
