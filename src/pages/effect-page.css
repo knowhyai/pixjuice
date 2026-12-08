@@ -49,6 +49,8 @@
   image-rendering: pixelated;
 }
 .fxp-live { aspect-ratio: 1200 / 630; object-fit: contain; }
+.fxp-still[hidden],
+.fxp-live[hidden] { display: none; }
 .fxp-caption {
   padding: 8px 12px;
   border-top: 1px solid var(--line);

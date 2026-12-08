@@ -57,6 +57,8 @@ function mountLivePreview(entry: ReturnType<typeof normalizeEntry>): void {
   };
   const canvas = document.createElement("canvas");
   canvas.className = "fxp-live";
+  // Keep the generated preview's dimensions when swapping in the live canvas.
+  canvas.style.aspectRatio = `${still.getAttribute("width")} / ${still.getAttribute("height")}`;
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", t("fxp.liveCaption", vars));
   canvas.hidden = true;
