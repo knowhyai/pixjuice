@@ -15,8 +15,9 @@ assert.ok(sitemapUrls.size > 500, "sitemap contains the localized pages and per-
 assert.ok([...sitemapUrls].every((url) => url.startsWith(site + "/") && url.endsWith("/")));
 assert.equal(await readFile(join(dist, "ads.txt"), "utf8"),
   "google.com, pub-6985995128507886, DIRECT, f08c47fec0942fa0\n");
-assert.equal(await readFile(join(dist, "robots.txt"), "utf8"),
-  `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+const robots = await readFile(join(dist, "robots.txt"), "utf8");
+assert.ok(robots.startsWith("User-agent: *\nAllow: /\n\n"));
+assert.ok(robots.endsWith(`\nSitemap: ${site}/sitemap.xml\n`));
 const llms = await readFile(join(dist, "llms.txt"), "utf8");
 assert.ok(llms.startsWith("# PixelArtVFX "));
 assert.ok(llms.includes(`[Home](${site}/)`));

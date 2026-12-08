@@ -1,4 +1,27 @@
 User-agent: *
 Allow: /
 
+# AI crawler reference: https://pixelartvfx.com/llms.txt
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://pixelartvfx.com/sitemap.xml
