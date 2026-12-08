@@ -12,7 +12,7 @@ async function capture(page, name) {
   if (!folder) return;
   await mkdir(folder, { recursive: true });
   await page.evaluate(() => scrollTo(0, 0));
-  await page.screenshot({ path: join(folder, name) });
+  await page.screenshot({ path: join(folder, name), animations: "disabled" });
 }
 
 for (const [size, viewport] of Object.entries(screen)) {

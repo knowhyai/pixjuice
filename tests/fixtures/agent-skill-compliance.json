@@ -1,23 +1,8 @@
 {
-  "baseline": "aa19ae972ab25a9a67307a39708b002577b2bc83",
+  "baseline": "7d70a0240b238ee732f6e3f3e52e0d0413ae8b16",
   "files": {
     "ads.txt": "12c6a5786aee791c469fc66a85cf7b5db8f91d47e54dc9be3370fababc081584",
-    "adsense.js": "da8ad10147ba6752bb81e13cbb3de86bc147392d199d670c15ae66ebd0d4d412",
-    "pricing/index.html": "32e372d2573d45dc354578a100120f58ac38de0e56b68a85ee0ba089b31e06f0",
-    "refund/index.html": "3be53a0308cf2b058de3968bcd1100651f3b90b2bfb3a7cdaadbc118369c58b4",
-    "terms/index.html": "cf507dc38f4a87378a8e711f12177839d5bacd7b9c808fd4abe371c741dd2536",
-    "zh/pricing/index.html": "74cd63a2627bb80260e74b92f9eed14a995a3414e006177e83f9a90c359fc108",
-    "zh/refund/index.html": "6ce3815df2fcc51be498e977fffa5bdc18862ae3daf08e38ecfbf4b69fe9bb8c",
-    "zh/terms/index.html": "7ba3026692ab4ac5f730d78b77cc9f8354900364947d6bb8739cd9027bb221f0",
-    "ja/pricing/index.html": "fb2ff3f928c553057efc1becc9e00c7d519b9102ebfc5d3d0491e5ad2eef3565",
-    "ja/refund/index.html": "b7a8937d4ee64ecb73145cedb9e19cd85e304a4fb342bef885629ad0300630ba",
-    "ja/terms/index.html": "1bbab4995031e437e505feeaadde15b8d41533647a59c9cd7b5f73367510ded4",
-    "ko/pricing/index.html": "91e734a3fe2467ba7a6efe96c3322c2e4a5b4c08bd86fa98292906bceff2295b",
-    "ko/refund/index.html": "63d182f502edf6bddb4e13bba3e7e59d2be5a3c9297c30ac877f5ad6c3f04b1d",
-    "ko/terms/index.html": "d43155ca2380462ca918857f4e381aac270b152f562156ce7ef5be4c3bc8ff12",
-    "es/pricing/index.html": "62ee34734952bdb25d984c83f00e29f3dde73a66918c0fcb5f91c9c453d93255",
-    "es/refund/index.html": "75000a4ea93bc41777787d0c5b95058119c67ef301bc419e0a4998ae78b36931",
-    "es/terms/index.html": "b2e49b56f0c49057b42d07ca86a73bfb6d88b0d7448131398e84eb45c05b68f3"
+    "adsense.js": "da8ad10147ba6752bb81e13cbb3de86bc147392d199d670c15ae66ebd0d4d412"
   },
   "mcp": {
     "mcp/index.html": {
@@ -40,5 +25,37 @@
       "footer": "72bb59702f948bb4fdfe1a00c565de2d6d9c95f1820adec068af17757721122f",
       "adsense": "99faea80b80f21971c8fb2959c62748523d7ee2e6707e82f445cf9e89beacd96"
     }
+  },
+  "pages": {
+    "pricing/index.html": "a843bec866e5e204ee8eb34eefe4b78cc6c88a5a1f2c706b58f76e4c8d11e935",
+    "refund/index.html": "94b1962b5f912df56aca95ab8d9162506fa09a235c0e5ca9e65acd8b60c1648d",
+    "terms/index.html": "61cf265d71b91353327bdc8c68a0c5905b91a5346928d2a74eec8bd33185cc4a",
+    "privacy/index.html": "e3c63478fd08043aad7d0c8a76bd42d45c8e506e2c3361effad3f14dc7130be4",
+    "about/index.html": "e1f4d995daf67b5073e52d6356a27155327ec517e4f03318bf7f483b618e9716",
+    "contact/index.html": "ffb3d9ac834ae932e2571e34f156cbb0e3a19f22955cd3ab56e4861d85f85777",
+    "zh/pricing/index.html": "5df8bb5a2061bc819c79469ad1b3449c13735c892537b3bd8ea0fff712d220e5",
+    "zh/refund/index.html": "4cd062b4bf452fc0f3d0032d40343e9c63ac686d1e2ac4b701c091819544006b",
+    "zh/terms/index.html": "c4b9e65a61c46bd89f27b018abce5e019b51e8275a1967f373db181d44e09a80",
+    "zh/privacy/index.html": "8e6ba119208a638dbd7225c40fa90bebddfcb51b708de3e01df5416486128c50",
+    "zh/about/index.html": "a27deab451c4ca1a7d9dec0b61f88a43a9c0ba678c9d3aa201212c553fcc8d70",
+    "zh/contact/index.html": "7df003c0d48517b2e337c651232fd037f6426c0c110f3ee988422d59733bd1bd",
+    "ja/pricing/index.html": "9c9757710298d94db63d5c7fe1adc3855b4813fb3ba1f699fa4af3bab3aba9a6",
+    "ja/refund/index.html": "4804df05f9c18ad1f56e7ac9de31167d4989af9e92ae13358324cc3e0e5b2586",
+    "ja/terms/index.html": "5a86b572c72c5ef2aedabc77bf4ac6d7b6a4cd718991dc3524bc9b2fb6a701fe",
+    "ja/privacy/index.html": "ddd9f38b6f78ca703d25e52d2e87ce8edfd7c6433330b6c33c78251f0915b191",
+    "ja/about/index.html": "b74d7349a09d10818a88ef60387399cedaea59070190c5a5edb1de413d2a3531",
+    "ja/contact/index.html": "cf523b4449fde3ad914803fd88dccf544949e779428dcb508dfbef8d045d7e1b",
+    "ko/pricing/index.html": "2392a795b0472311317a4e59664959335a2ec266813a925d0b46db34b6146e73",
+    "ko/refund/index.html": "2c2705f70cf35dd40df37ee2a1cefd37c76183f0844b80c38328957db0737af0",
+    "ko/terms/index.html": "c23617d225751fa48ffbbc085a2113f8179f535eed41662fc9ac6c7de3ad8c5e",
+    "ko/privacy/index.html": "a6427d07b9a909fcac41be8973ada50ae5630c82afe49b25f2228c10782fe16a",
+    "ko/about/index.html": "5e0adf5fdbfddb206ed63bab57cc93d12b2cb1c7790b9f3f41e790109de31601",
+    "ko/contact/index.html": "ea62140a4d88b8654bf51c6d790eca6a973c3c8d8786b63c5d61c8963ab3473d",
+    "es/pricing/index.html": "25c53ed3f0c3bb8d0433637ea0f219eaf4782e64a6ca550ea3f9471aee38a622",
+    "es/refund/index.html": "c492399884dd4540f00d44fabbdab623cf0a473485bb34f3fca4c50304f1167f",
+    "es/terms/index.html": "dccf2df2563a7fe2544f047cc5a45d9b33abb58552ba4016a2b680e06969d9cc",
+    "es/privacy/index.html": "013977f9be5a3b4184d92998dacb10fa44489aa3f830608d9637ef06887efc94",
+    "es/about/index.html": "48144c970c4629719ae44b9d73cf631b2d50b9faa5c4740de3ff33658cde3761",
+    "es/contact/index.html": "2a24ae8d575a4042dc28476fabb4aebfdb0337cbe248275c4d0353fec3d78223"
   }
 }

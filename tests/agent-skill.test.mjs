@@ -94,6 +94,17 @@ test("Waffo pages, support footers and AdSense retain the origin/main build SHA-
   for (const [path, expected] of Object.entries(compliance.files)) {
     assert.equal(hash(readFileSync(`dist/${path}`)), expected, `${path} against ${compliance.baseline}`);
   }
+  for (const [path, expected] of Object.entries(compliance.pages)) {
+    const html = read(`dist/${path}`);
+    // A shared UI edit changes Vite's fingerprints. Keep the rest of the document byte-exact.
+    const normalized = html.replace(/<head>[\s\S]*?<\/head>/, head =>
+      head.replace(/((?:src|href)=")((\/assets\/[^"/]+)-[\w-]{8}(\.(?:css|js)))"/g, (_, prefix, url, stem, extension) => {
+        assert.ok(existsSync(`dist${url}`), `${path} references ${url}`);
+        return `${prefix}${stem}-[fingerprint]${extension}"`;
+      }),
+    );
+    assert.equal(hash(normalized), expected, `${path} against ${compliance.baseline}`);
+  }
   for (const [path, expected] of Object.entries(compliance.mcp)) {
     const html = read(`dist/${path}`);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
