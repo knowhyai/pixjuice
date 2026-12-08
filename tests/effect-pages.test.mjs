@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
+import sharp from "sharp";
 import { effects as mods } from "pixelfx/fx/index";
 import { PAL } from "pixelfx";
 import {
@@ -281,7 +282,7 @@ test("R4-B: related links stay inside the category and never include the page it
   }
 });
 
-test("R4-B: preview cards are real renders of the effect and match the committed PNGs", () => {
+test("R4-B: preview cards match the decoded pixels of the committed renders", async () => {
   const fireball = BY_ID["fire/fireball"], iris = BY_ID["transitions/iris"], throw_ = BY_ID["moves/fireball-throw"];
   assert.deepEqual(stageGeometry(fireball), { W: 136, H: 56, x: 112, y: 28 }); // the exported frame itself
   assert.deepEqual(stageGeometry(iris), { W: 320, H: 180, x: 0, y: 0 }); // a screen effect's origin is its corner
@@ -299,13 +300,19 @@ test("R4-B: preview cards are real renders of the effect and match the committed
   assert.deepEqual(tileLayout(stills, 4, PREVIEW.width - 48, PREVIEW.height - PREVIEW.band - 48, PREVIEW.gap), { cols: 2, rows: 2, k: 4 });
   const card = composePreview(fireball, stills);
   assert.deepEqual([card.width, card.height], [1200, 630]);
-  // (a byte loop, not deepEqual: a 40 KB diff would take the runner a minute to print)
-  const sameBytes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
-  const committed = (entry) => readFileSync(join(ROOT, "public/previews/fx", `${effectSlug(entry.id)}.png`));
-  assert.ok(sameBytes(card.png, committed(fireball)), "committed card is stale — run scripts/render-fx-previews.mjs --force");
+  // Compression bytes vary with the platform's zlib build. The image data must match exactly.
+  const samePixels = async (render, entry) => {
+    const committed = readFileSync(join(ROOT, "public/previews/fx", `${effectSlug(entry.id)}.png`));
+    assert.deepEqual(pngSize(render), pngSize(committed), entry.id);
+    const [actual, expected] = await Promise.all([render, committed].map(image =>
+      sharp(image).ensureAlpha().raw().toBuffer(),
+    ));
+    assert.ok(actual.equals(expected), `${entry.id} card is stale — run scripts/render-fx-previews.mjs --force`);
+  };
+  await samePixels(card.png, fireball);
   for (const entry of [iris, throw_, BY_ID["explosions/nuke"], BY_ID["ui/level-up"]]) {
     const c = composePreview(entry, renderStills(entry));
-    assert.ok(sameBytes(c.png, committed(entry)), `${entry.id} card is stale — run scripts/render-fx-previews.mjs --force`);
+    await samePixels(c.png, entry);
     assert.ok(c.width >= 1200 && c.height >= 630);
   }
   // every card exists with a declared size, and the IHDR matches the generator's reading

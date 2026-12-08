@@ -9,6 +9,15 @@ test('commercial pages, footer, home and discovery cover every locale', {skip: !
       const html=readFileSync(`dist/${prefix}${path}index.html`,'utf8');
       assert.match(html,/support@pixelartvfx\.com/);
       assert.match(html,/15/);
+      assert.match(html,/Waffo\.com Limited/);
+      assert.doesNotMatch(html, /(?:knowhy\.net|noaitell\.com|uidesignmd\.com)/i);
+      if (path === 'pricing/') {
+        assert.match(html, /\$15 USD/);
+        assert.match(html, /type="button" data-pack-buy/);
+        assert.match(html, /<form data-pack-restore/);
+        assert.match(html, /<label for="pack-order">/);
+        assert.match(html, /<input id="pack-email" name="email" type="email"/);
+      }
       assert.match(html,/<footer[\s\S]*?href="mailto:support@pixelartvfx\.com"/);
       if (path !== 'terms/') for (const file of [sitemap,llms]) assert.ok(file.includes(`https://pixelartvfx.com/${prefix}${path}`));
     }

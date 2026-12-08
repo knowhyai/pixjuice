@@ -1,0 +1,76 @@
+.pack-purchase,
+.pack-download {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: .625rem .875rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pack-purchase:hover,
+.pack-download:hover {
+  background: var(--primary-hover);
+}
+
+.pack-purchase:disabled,
+.pack-download:disabled {
+  cursor: wait;
+}
+
+.pack-restore {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.pack-restore h2 {
+  margin-block-start: 0;
+  scroll-margin-block-start: calc(var(--head-h) + 2rem);
+}
+
+.pack-restore-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .875rem;
+  margin-block: 1rem;
+}
+
+.pack-restore label {
+  display: block;
+  margin-block-end: .375rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pack-restore input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .625rem .75rem;
+  border: 1px solid var(--dim);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.pack-purchase:focus-visible,
+.pack-download:focus-visible,
+.pack-restore :focus-visible {
+  outline: 2px solid var(--acc2);
+  outline-offset: 3px;
+}
+
+.prose .pack-status {
+  min-block-size: 1.5em;
+  margin-block: .375rem 0;
+  color: var(--text);
+}
