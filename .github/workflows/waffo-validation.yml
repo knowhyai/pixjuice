@@ -41,16 +41,12 @@ jobs:
       - name: Install test dependencies
         run: |
           corepack pnpm@12.25.1 install --frozen-lockfile
-          python -m pip install Pillow
-      - name: Check Chrome and install FFmpeg
-        timeout-minutes: 3
-        run: |
+          python -m pip install --only-binary=:all: Pillow imageio-ffmpeg==0.6.0
+          mkdir -p "$RUNNER_TEMP/pixelartvfx-tools"
+          ln -s "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/pixelartvfx-tools/ffmpeg"
+          "$RUNNER_TEMP/pixelartvfx-tools/ffmpeg" -version
+          printf '%s\n' "$RUNNER_TEMP/pixelartvfx-tools" >> "$GITHUB_PATH"
           google-chrome --version
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update
-            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y --no-install-recommends ffmpeg
-          fi
-          ffmpeg -version
       - name: Build and test the site, archive and Worker
         run: |
           npm run build
