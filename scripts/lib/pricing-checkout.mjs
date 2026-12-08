@@ -56,7 +56,8 @@ export const merchantDisclosure = lang => `<p>${copy[lang].merchant}</p>`;
 export function purchaseButton(lang) {
   const c = copy[lang];
   return `<button class="pack-purchase" type="button" data-pack-buy aria-describedby="pack-purchase-status" data-loading="${c.loading}" data-unavailable="${c.unavailable}" disabled>${c.buy}</button>
-  <p id="pack-purchase-status" class="pack-status" role="status"></p>`;
+  <p id="pack-purchase-status" class="pack-status" role="status"></p>
+  <a href="#pack-restore-title">${c.title}</a>`;
 }
 
 export function restoreForm(lang) {

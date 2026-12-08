@@ -59,7 +59,8 @@ for (const lang of ['en', 'zh']) {
         const buy = page.locator('[data-pack-buy]');
         await expect(buy).toBeEnabled();
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-        await expect(page.locator('.commercial-price').last()).toHaveText('$15 USD');
+        await expect(page.locator('.commercial-price').first()).toHaveText('$15 USD');
+        expect(await buy.evaluate(node => node.getBoundingClientRect().bottom)).toBeLessThan(viewport.height);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 
         if ((lang === 'en' && screen === 'desktop') || (lang === 'zh' && screen === 'mobile' && theme === 'dark')) {

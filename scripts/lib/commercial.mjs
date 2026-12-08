@@ -16,8 +16,8 @@ export function commercialPage(lang, path) {
     return `<main class="prose compliance-prose"><h1>${c.refundH}</h1><p class="commercial-notice">${c.notice}</p><p>${c.refundP}</p>${merchantDisclosure(lang)}<h2>${c.requestH}</h2><p>${email(c.requestP)}</p><h2>${c.licenseH}</h2><p>${c.licenseP}</p>${links(c)}</main>`;
   }
   return `<main class="prose compliance-prose"><h1>${c.pricing}</h1><div class="commercial-grid">
-    <article class="commercial-card"><h2>${c.free}</h2><p class="commercial-price">$0 · ${c.live}</p><ul>${c.freeItems.map(x => `<li>${x}</li>`).join('')}</ul><a href="/free-assets/">${c.browse} →</a></article>
     <article class="commercial-card"><h2>${c.pack}</h2><p class="commercial-price">$15 USD</p><p>${c.once}</p>${purchaseButton(lang)}<ul>${c.paidItems.map(x => `<li>${x}</li>`).join('')}</ul>${merchantDisclosure(lang)}</article>
+    <article class="commercial-card"><h2>${c.free}</h2><p class="commercial-price">$0 · ${c.live}</p><ul>${c.freeItems.map(x => `<li>${x}</li>`).join('')}</ul><a href="/free-assets/">${c.browse} →</a></article>
   </div>${restoreForm(lang)}<p class="commercial-notice">${c.notice}</p>${links(c)}</main>`;
 }
 
