@@ -117,7 +117,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .sfx-play, .sfx-chips button, [data-sfx-loop] { transition: transform 130ms var(--ease-out); }
-  :is(.sfx-play, .sfx-chips button, [data-sfx-loop]):active { transform: scale(.97); }
+  .sfx-play:active, .sfx-chips button:active, [data-sfx-loop]:active { transform: scale(.97); }
 }
 @media (max-width: 850px) {
   .sfx-grid, .sfx-pack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -127,4 +127,8 @@
   .sfx-card { padding-inline: 12px; }
   .sfx-pack { display: grid; align-content: start; }
   .sfx-pack .sfx-pack-name { min-block-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfx-play, .sfx-chips button, [data-sfx-loop] { transition: none; }
 }

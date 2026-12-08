@@ -3,10 +3,10 @@ import { guideChunks, renderGuideBento, renderFaqItems } from "./guide-cards.mjs
 import { renderPropShelf } from "./prop-cards.mjs";
 import { shelfEffects } from "./home-media.mjs";
 import { templateCatalog } from "../../src/data/assets-catalog.mjs";
-import { numberText, soundAudio } from "./sfx-library.mjs";
+import { soundAudio } from "./sfx-library.mjs";
 import { sfxCopy } from "../../src/data/sfx-copy.mjs";
 import { previewFor } from "../../src/data/hover-previews.mjs";
-import { defaultEffect, heroEffects, heroPalettes, heroPoster, stageHeight, stageWidth } from "../../src/home-stage.mjs";
+import { renderFoundry } from "./home-foundry.mjs";
 
 const guidePaths = {
   explosions: "/pixel-art-explosion-sprites/",
@@ -32,31 +32,7 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, sf
     <div class="home-tile-media"${preview ? " data-hover-stage" : ""}>${image}</div>
     <div class="home-tile-copy"><b>${title}</b>${desc ? `<p>${desc}</p>` : ""}<span aria-hidden="true">↗</span></div>
   </a>`;
-  const paletteButtons = heroPalettes.map(([id, label, swatch]) => `<button type="button" disabled data-hero-pal="${id}" aria-pressed="${!id}">
-    <span class="hero-swatch" aria-hidden="true" style="--swatch:${swatch}"></span>${t("r3." + label)}</button>`).join("");
-  const effectButtons = Object.entries(heroEffects).map(([id, effect]) => `<button type="button" disabled data-hero-fx="${id}"
-    aria-pressed="${id === defaultEffect}">${t("r3." + effect.label)}</button>`).join("");
-  const initialEditor = `/editor/?fx=${defaultEffect}`;
-  const hero = `<section class="home-hero">
-    <div class="home-hero-copy">
-      <h1>${c("heading")}</h1>
-      <p class="home-hero-intro">${c("intro")}</p>
-      <div class="home-hero-actions">
-        <a class="home-action home-action-primary" href="${initialEditor}" data-hero-download>${c("download")}</a>
-        ${link("/effects/", t("home.heroCtaFx"), "home-action")}
-        <a class="home-section-link" href="${initialEditor}" data-hero-editor>${t("r3.editor")}</a>
-      </div>
-      <p class="home-facts">${c("facts").replace("{sounds}", esc(numberText(lang, sfxCopy[lang].homeCount, sfx.themes)))}</p>
-    </div>
-    <div class="home-stage" data-hero-preview>
-      <div class="home-stage-controls home-stage-effects" role="group" aria-label="${t("r3.effectsLabel")}">${effectButtons}</div>
-      <div class="hero-art" role="img" aria-label="${c("stageLabel")}">
-        <img src="${heroPoster}" width="960" height="540" alt="" fetchpriority="high">
-        <canvas width="${stageWidth}" height="${stageHeight}" hidden></canvas>
-      </div>
-      <div class="home-stage-controls home-stage-palettes" role="group" aria-label="${t("r3.palettesLabel")}">${paletteButtons}</div>
-    </div>
-  </section>`;
+  const hero = renderFoundry({ lang, copy, esc, t, products, downloads, sfx });
 
   const effectTiles = shelfEffects.map(([id, slug], i) => {
     const href = slug === "explosion" ? guidePaths.explosions : `/effects/?cat=${id.split("/")[0]}`;
@@ -113,7 +89,7 @@ export function renderHome({ lang, copy, esc, translate, products, downloads, sf
     const preview = previewFor(href);
     return `<a class="home-tool" href="${href + (query ?? "")}" data-hover-preview="${preview}">
     <div class="home-tile-media" data-hover-stage>${tileImage(`/previews/r2/${picture}.webp`)}</div>
-    <div class="home-tool-body"><span aria-hidden="true" style="--tool-icon:url('/free-icons/samples/${toolIcons[i]}.svg')"></span>
+    <div class="home-tool-body"><img class="home-tool-icon" alt="" width="19" height="19" loading="lazy" src="/free-icons/samples/${toolIcons[i]}.svg">
       <div><b>${t(title)}</b><p>${t(desc)}</p></div></div>
   </a>`;
   }).join("");

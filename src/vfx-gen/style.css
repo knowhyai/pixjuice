@@ -42,16 +42,19 @@
 .vfx-pane-head > span { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2); white-space: nowrap; }
 .vfx-stage {
   --check-base: #12101b;
-  --check-alt: #1a1726;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
   block-size: clamp(218px, 35vw, 384px);
   overflow: clip;
-  background: conic-gradient(var(--check-alt) 25%, var(--check-base) 0 50%, var(--check-alt) 0 75%, var(--check-base) 0) 50% / 24px 24px;
+  background: var(--check-base) url("/previews/home/dungeon.webp") center / cover;
   border-block: 1px solid var(--line);
 }
-.vfx-stage[data-light="true"] { --check-base: #d4cdde; --check-alt: #ede9f2; }
+.vfx-stage[data-light="true"] {
+  --check-base: #d4cdde;
+  --check-alt: #ede9f2;
+  background: conic-gradient(var(--check-alt) 25%, var(--check-base) 0 50%, var(--check-alt) 0 75%, var(--check-base) 0) 50% / 24px 24px;
+}
 .vfx-stage canvas { display: block; height: 100%; width: auto; min-height: 0; max-width: 100%; aspect-ratio: 1; object-fit: contain; image-rendering: pixelated; }
 .vfx-timeline { display: grid; grid-template-columns: auto 44px 44px minmax(26px, 1fr) auto; gap: 5px; align-items: center; padding: 9px 11px 2px; }
 .vfx-play { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }

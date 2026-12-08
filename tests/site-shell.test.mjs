@@ -118,7 +118,9 @@ test("localized pages have accurate license metadata, canonical links, and sitem
     assert.equal([...homeHtml.matchAll(/data-generator-card/g)].length, 1);
     assert.equal([...homeHtml.matchAll(/class="catalog-card prop-card"/g)].length, 12);
     assert.doesNotMatch(homeHtml, /<\/article>\s*,\s*<article class="catalog-card prop-card"/);
-    assert.equal([...homeHtml.matchAll(/<audio preload="none" data-ogg="\/sfx-library\//g)].length, 4);
+    assert.equal([...homeHtml.matchAll(/<audio preload="none" data-ogg="\/sfx-library\//g)].length, 5);
+    assert.equal([...homeHtml.matchAll(/class="foundry-tab"[^>]*role="tab"/g)].length, 3);
+    assert.match(homeHtml, /data-hero-telemetry[^<]+<\/span>\s*<span>[^<]+ · MIT/);
     assert.equal([...homeHtml.matchAll(/class="home-waveform"/g)].length, 4);
     assert.match(homeHtml, /\/previews\/home\/hit\.webp/);
     assert.match(homeHtml, new RegExp(`/previews/home/boss-${lang}\\.webp`));
