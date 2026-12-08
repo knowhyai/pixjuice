@@ -7,23 +7,26 @@
   --site-right: max(var(--site-gutter), env(safe-area-inset-right));
   --site-content: min(calc(var(--site-width) - var(--site-left) - var(--site-right)), calc(100% - var(--site-left) - var(--site-right)));
   --card-radius: 10px;
-  --bg: #0b0a10;
-  --bg2: #12101a;
-  --panel: #171522;
-  --panel2: #1e1b2c;
-  --line: #2b2740;
-  --text: #dcd8ec;
-  --dim: #8d87a6;
-  --faint: #5d5878;
-  --acc: #ff4d6d; /* juice red */
+  --bg: #131316;
+  --bg2: #19191d;
+  --panel: #1e1e23;
+  --panel2: #28282e;
+  --line: #3c3a45;
+  --text: #f2eff5;
+  --dim: #bdb8c3;
+  --faint: #a49eac;
+  --acc: #ff657e; /* juice red */
   --acc2: #4cd7ff; /* syrup cyan */
   --good: #57e389;
   --radius-sm: 4px;
   --radius-md: 6px;
   --shadow-pixel: 2px 2px 0 #000;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --primary: #f4f0f5;
+  --on-primary: #19171d;
+  --primary-hover: #ded8e2;
   --focus-ring: 2px solid var(--acc2);
-  --surface-hover: #211d32;
+  --surface-hover: #2e2d35;
   --mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
@@ -31,6 +34,14 @@
 
 * { box-sizing: border-box; }
 h1, h2, h3 { text-wrap: balance; }
+h1 { font-weight: 600; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
+[contenteditable]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
 
 /* class display rules (grid/flex) would otherwise beat the UA's [hidden] */
 [hidden] { display: none !important; }
@@ -48,7 +59,7 @@ body {
 a { color: var(--acc2); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-::selection { background: var(--acc); color: #fff; }
+::selection { background: var(--primary); color: var(--on-primary); }
 
 .wrap { max-width: var(--site-width); margin-inline: auto; padding-inline: var(--site-left) var(--site-right); }
 
@@ -920,7 +931,7 @@ footer {
 
 .center-box { text-align: center; padding: 90px 20px; }
 .center-box h1,
-.center-box .err-code { font-size: 64px; margin: 0; letter-spacing: 3px; font-weight: 800; }
+.center-box .err-code { font-size: 64px; margin: 0; letter-spacing: 3px; font-weight: 600; }
 .center-box h1 span,
 .center-box .err-code span { color: var(--acc); }
 .center-box p { color: var(--dim); }
@@ -995,10 +1006,9 @@ footer {
 }
 
 /* Site-wide theme and fixed navigation geometry. */
-:root { --dim:#aaa4bc; --faint:#8e88a4; }
-:root[data-theme="light"] { color-scheme:light; --bg:#f4f0e8; --bg2:#ebe6dc; --panel:#fffcf6; --panel2:#e7e0d4; --line:#c9c1b3; --text:#28251f; --dim:#5e574d; --faint:#62594f; --acc:#ad2844; --acc2:#096178; --good:#26713a; --surface-hover:#dfd8ca; }
+:root[data-theme="light"] { color-scheme:light; --bg:#f4f0e8; --bg2:#ebe6dc; --panel:#fffcf6; --panel2:#e7e0d4; --line:#c9c1b3; --text:#28251f; --dim:#5e574d; --faint:#62594f; --acc:#ad2844; --acc2:#096178; --good:#226534; --surface-hover:#dfd8ca; --primary:#28251f; --on-primary:#fffdf7; --primary-hover:#453c32; }
 :root { --head-h: 77px; } /* real header height; feel pages refine it via header-offset.ts */
-.head { position:sticky; top:0; z-index:1000; background:color-mix(in srgb, var(--bg2) 94%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.head { position:sticky; top:0; z-index:100; background:var(--bg2); border-bottom:1px solid var(--line); }
 .head .head-in { max-width:var(--site-width); height:76px; padding:10px var(--site-right) 10px var(--site-left); flex-wrap:nowrap; gap:14px; }
 .head .mark { width:36px; height:36px; }
 .head .brand .brand-name { font-size:25px; }
@@ -1008,7 +1018,7 @@ footer {
 .head .nav:not(:has(> .theme-toggle)) { visibility: hidden; }
 .head .nav > a,.head summary { white-space:nowrap; display:flex; align-items:center; min-height:40px; font-size:13.5px; }
 .head .nav .cur { color:var(--acc2); text-decoration:underline; text-underline-offset:7px; }
-.head .tools-menu { background:var(--panel); border-width:1px; box-shadow:0 12px 32px rgba(0, 0, 0, 0.45); }
+.head .tools-menu { background:var(--panel); border-width:1px; box-shadow:0 4px 0 rgba(0, 0, 0, .16); }
 .head .lang { max-width:106px; padding:6px 8px; font-size:12.5px; border-width:1px; min-height:36px; }
 .head .theme-toggle { display:inline-flex; align-items:center; justify-content:center; width:36px; min-width:36px; min-height:36px; padding:0; border-width:1px; box-shadow:none; }
 .head .theme-toggle svg { display:block; }
@@ -1052,7 +1062,7 @@ html.cmdk-open { overflow: hidden; }
 .cmdk-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 2000;
+  z-index: 120;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -1089,7 +1099,6 @@ html.cmdk-open { overflow: hidden; }
   color: var(--text);
   font: 600 15px/1.3 inherit !important;
   padding: 4px 0 !important;
-  outline: none !important;
 }
 .cmdk-input::placeholder { color: var(--faint); font-weight: 500; }
 .cmdk-esc {
@@ -1261,7 +1270,7 @@ a.recipe-card:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
   flex: 1;
 }
 .recipe-card-body b { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
-.recipe-card-body p { margin: 0; color: var(--dim); font-size: 13.5px; line-height: 1.48; }
+.recipe-card-body p { margin: 0; color: var(--dim); font-size: 13.5px; line-height: 1.5; }
 .recipe-card-body small { color: var(--faint); font: 600 11.5px/1.4 var(--mono); }
 .recipe-card-cta {
   margin-top: auto;
@@ -1507,9 +1516,8 @@ a.recipe-card:hover .recipe-card-cta { filter: brightness(1.08); }
     min-height: 40px;
     padding-bottom: 2px;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    scrollbar-width: thin;
   }
-  .effects-sidebar .chips::-webkit-scrollbar { display: none; }
   .effects-sidebar .chip {
     width: auto;
     flex: none;
@@ -1801,7 +1809,7 @@ main > .vfx-tutorial { width: 100%; }
 [data-r3-faq].tpl-faq { padding: 0; }
 [data-r3-faq] details { margin-top: 8px; padding: 12px 15px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--panel); }
 [data-r3-faq] summary { cursor: pointer; font-weight: 650; font-size: .9375rem; }
-[data-r3-faq] p { max-width: 85ch; margin: 8px 0 0; color: var(--dim); font-size: .9375rem; }
+[data-r3-faq] p { max-width: 80ch; margin: 8px 0 0; color: var(--dim); font-size: .9375rem; }
 
 .effects-hero + .vfx-guide-links { margin-block: 0 16px; }
 .effects-hero + .vfx-guide-links h2 { font-size: .95rem; }
@@ -1840,14 +1848,16 @@ main > .vfx-tutorial { width: 100%; }
   .head .brand .sub { white-space: normal; max-width: none; }
   .head .lang { max-width: 98px; }
   .head .cmdk-kbd { display: none; }
-  .head .nav-toggle { display: inline-flex; min-height: 44px; padding-inline: 10px; }
+  .head .nav-toggle { display: inline-flex; align-items: center; padding: 0 10px; }
+  .head .nav > :is(.nav-toggle, .cmdk-trigger, .lang, .theme-toggle) { height: 40px; min-height: 40px; }
+  .head .nav > :is(.cmdk-trigger, .theme-toggle) { justify-content: center; width: 40px; padding: 0; }
   .head .nav-channels { display: none; }
   .head .nav-toggle[aria-expanded="true"] + .nav-channels {
     display: grid; gap: 2px; position: absolute; inset: 100% var(--site-right) auto var(--site-left);
     max-height: calc(100dvh - var(--head-h) - 12px);
     overflow-y: auto; padding: 8px 12px; background: var(--panel);
     border: 1px solid var(--line); border-radius: 8px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, .4);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .16);
   }
   .head [data-channel] > summary { display: flex; justify-content: space-between; }
   .head .nav-channels [data-channel] > .tools-menu {

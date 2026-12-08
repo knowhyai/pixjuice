@@ -1,0 +1,42 @@
+export const foundryCopy = {
+  en: {
+    intro: "Cast, recolor and export pixel effects. Build with matching CC0 props and sounds, then tune the impact.",
+    download: "Download Sprite Sheet", editor: "Open Editor", facts: ["244 VFX", "12 Cohesive Props", "{sounds}", "10 Feel Labs", "No Signup"],
+    tabs: ["VFX Stage", "Cohesive Assets", "Game Feel"], stages: "Foundry stages",
+    cast: "Cast effect", hit: "Strike target", shake: "Screen shake", stop: "Hit-stop", flash: "Flash",
+    intensity: "Shake intensity", frames: "frames", sheet: "PNG sprite sheet", generator: "CC0 generator",
+    assetHeading: "One Cohesive Style", formats: ["2D Sprite", "3D GLB", "Inventory Icon"], sound: "Audition CC0 barrel break",
+  },
+  zh: {
+    intro: "现场施放、换色并导出像素特效，搭配同风格 CC0 素材与音效，再调出你想要的打击感。",
+    download: "下载精灵图", editor: "打开编辑器", facts: ["244 个特效", "12 款同风格道具", "{sounds}", "10 个手感实验", "无需注册"],
+    tabs: ["特效舞台", "同风格素材", "游戏手感"], stages: "工坊舞台",
+    cast: "施放特效", hit: "击打目标", shake: "屏幕震动", stop: "命中停顿", flash: "闪光",
+    intensity: "震动强度", frames: "帧", sheet: "PNG 精灵图", generator: "CC0 生成器",
+    assetHeading: "一套统一风格", formats: ["2D 精灵", "3D GLB", "背包图标"], sound: "试听 CC0 木桶破裂声",
+  },
+  ja: {
+    intro: "ピクセルエフェクトを放ち、配色を変えて書き出す。統一感のある CC0 素材と効果音で手応えを調整できます。",
+    download: "スプライトシートを保存", editor: "エディターを開く", facts: ["244 種の VFX", "12 種の統一小物", "{sounds}", "10 種の操作感ラボ", "登録不要"],
+    tabs: ["VFX ステージ", "統一素材", "ゲームの手応え"], stages: "工房のステージ",
+    cast: "エフェクトを放つ", hit: "的を叩く", shake: "画面の揺れ", stop: "ヒットストップ", flash: "フラッシュ",
+    intensity: "揺れの強さ", frames: "フレーム", sheet: "PNG スプライトシート", generator: "CC0 ジェネレーター",
+    assetHeading: "統一されたスタイル", formats: ["2D スプライト", "3D GLB", "持ち物アイコン"], sound: "CC0 の樽が壊れる音を試聴",
+  },
+  ko: {
+    intro: "픽셀 효과를 터뜨리고 색을 바꿔 내보내세요. 통일된 CC0 소품과 소리를 더하고 타격감을 조절할 수 있습니다.",
+    download: "스프라이트 시트 다운로드", editor: "편집기 열기", facts: ["VFX 244개", "같은 스타일 소품 12개", "{sounds}", "손맛 실험실 10개", "가입 불필요"],
+    tabs: ["VFX 무대", "같은 스타일 에셋", "게임 손맛"], stages: "작업실 무대",
+    cast: "효과 발동", hit: "표적 타격", shake: "화면 흔들림", stop: "히트 스톱", flash: "섬광",
+    intensity: "흔들림 강도", frames: "프레임", sheet: "PNG 스프라이트 시트", generator: "CC0 생성기",
+    assetHeading: "하나로 통일된 스타일", formats: ["2D 스프라이트", "3D GLB", "인벤토리 아이콘"], sound: "CC0 나무통 파괴음 듣기",
+  },
+  es: {
+    intro: "Lanza, recolorea y exporta efectos de píxel. Combina objetos y sonidos CC0 del mismo estilo y ajusta el impacto.",
+    download: "Descargar hoja de sprites", editor: "Abrir editor", facts: ["244 VFX", "12 objetos a juego", "{sounds}", "10 laboratorios", "Sin registro"],
+    tabs: ["Escena VFX", "Recursos a juego", "Sensación de juego"], stages: "Escenas del taller",
+    cast: "Lanzar efecto", hit: "Golpear el objetivo", shake: "Sacudida de pantalla", stop: "Pausa de impacto", flash: "Destello",
+    intensity: "Intensidad de sacudida", frames: "fotogramas", sheet: "Hoja de sprites PNG", generator: "Generador CC0",
+    assetHeading: "Un estilo coherente", formats: ["Sprite 2D", "3D GLB", "Icono de inventario"], sound: "Escuchar un barril al romperse (CC0)",
+  },
+};

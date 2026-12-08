@@ -13,7 +13,7 @@ a.catalog-card:hover, .catalog-card:focus-within { border-color: var(--acc2); te
 .catalog-media--icons img[src*="/lucide/"] { background: #d5ddff; }
 .catalog-body { display: flex; flex-direction: column; flex: 1; gap: 5px; padding: 12px 14px; }
 .catalog-title { color: var(--text); font-size: 1rem; line-height: 1.3; }
-.catalog-body p { color: var(--dim); margin: 0; font-size: .875rem; line-height: 1.38; }
+.catalog-body p { color: var(--dim); margin: 0; font-size: .875rem; line-height: 1.5; }
 .catalog-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 4px; }
 .catalog-tags:empty { display: none; }
 .catalog-tags span { border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--dim); font-size: .72rem; }
@@ -201,4 +201,8 @@ nav.asset-channel-links { margin-block: 18px; }
 }
 @media (max-width: 1023px), (pointer: coarse) {
   .prop-shelf-sidebar .btn, .prop-card-controls .btn { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prop-card-stage img, .catalog-download, .prop-card-switch { transition: none; }
 }

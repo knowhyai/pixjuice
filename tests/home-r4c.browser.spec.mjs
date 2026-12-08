@@ -48,9 +48,10 @@ for (const viewport of viewports) {
       const stage = page.locator(".hero-art");
       const canvas = stage.locator("canvas").first();
       await expect(canvas).toBeVisible();
-      const ratio = await stage.evaluate(element => element.clientWidth / element.clientHeight);
-      expect(ratio).toBeCloseTo(16 / 9, 1);
-      if (!mobile) expect((await page.locator(".home-hero").boundingBox()).height).toBe(620);
+      const stageBounds = await stage.boundingBox();
+      const homeBounds = await page.locator(".home-hero").boundingBox();
+      expect(stageBounds.width).toBeGreaterThanOrEqual(homeBounds.width - 2);
+      if (!mobile) expect(stageBounds.width / stageBounds.height).toBeGreaterThan(3);
       const initial = await canvas.evaluate(element => element.toDataURL());
       await expect.poll(() => canvas.evaluate(element => element.toDataURL())).not.toBe(initial);
       await expect(page.locator('[data-hero-pal="arcane"]')).toHaveAttribute("aria-pressed", "true", { timeout: 5000 });
@@ -126,7 +127,7 @@ for (const viewport of viewports) {
       const layout = await page.evaluate(() => ({ ...window.homeMetrics, viewport: innerWidth, scrollWidth: document.documentElement.scrollWidth }));
       expect(layout.scrollWidth).toBe(layout.viewport);
       expect(layout.cls).toBe(0);
-      expect(layout.lcpSource).toContain("/previews/home/stage.webp");
+      expect(layout.lcpSource).toMatch(/\/previews\/home\/(?:stage|dungeon)\.webp$/);
       expect(errors).toEqual([]);
       expect(failures).toEqual([]);
 
