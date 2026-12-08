@@ -1,0 +1,17 @@
+PixelArtVFX All-Access Studio Pack — commercial project license
+
+An active purchase grants the buyer a non-exclusive license to use and adapt
+the paid bundle in personal and commercial projects, including distributing
+its assets and integration code as parts of a finished game or application.
+Keep third-party notices where their terms require it. Do not resell,
+sublicense, or redistribute the paid Studio Pack as a standalone competing
+asset pack. Paid bundle access, updates, and this license end upon refund or
+revocation under the PixelArtVFX Terms of Service.
+
+Individual CC0 assets remain under CC0, including after a refund. Third-party
+components retain their own licenses. See licenses/ and per-asset notices.
+This license does not grant rights in PixelArtVFX trademarks.
+
+Terms: https://pixelartvfx.com/terms/
+Refunds: https://pixelartvfx.com/refund/
+Support: support@pixelartvfx.com

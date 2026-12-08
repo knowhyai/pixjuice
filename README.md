@@ -56,12 +56,52 @@ To preview the live endpoint and run the browser checks from the repository root
 
 ```sh
 npm run build
-npx wrangler pages dev dist --ip 127.0.0.1 --port 4186 --compatibility-date 2025-11-25
+npx wrangler@4 pages dev dist --ip 127.0.0.1 --port 4186
 ```
 
 In a second terminal, run `npx playwright test --config tests/mcp.playwright.config.mjs`.
 Set `MCP_SCREENSHOT_DIR` to save the desktop, mobile, Inspector, and homepage
 captures.
+
+## Studio Pack checkout
+
+The $15 USD Studio Pack is a one-time live Waffo checkout. Order state lives in
+D1 and revocations are permanent. The buyer's browser has a short-lived signed
+claim for the checkout return. Returning buyers can verify their purchase with
+the order ID or checkout reference and the purchase email.
+
+Build and verify the private archive with Node 22 and FFmpeg on PATH.
+
+```sh
+npm run build
+npm run build:pro-pack
+npm run test:waffo:worker
+npx playwright test --config tests/waffo.playwright.config.mjs --workers=1
+```
+
+The ZIP lands in `.pro-pack/`, outside the public `dist/` directory. The dry-run
+Worker check builds with Wrangler 4 and exercises a fixture checkout, local
+D1 and a local R2 copy of the archive. Preview deployments have no payment
+bindings.
+
+### Before an authorized production release
+
+1. Configure the live $15 USD one-time product in the approved PixelArtVFX store.
+   Register the production webhook at `https://pixelartvfx.com/api/waffo/webhook`
+   for one-time completion, successful refunds, and chargebacks. Confirm the
+   actual provider event shapes in release QA.
+2. Create D1 `pixelartvfx-payments-live`, apply `migrations/0001_payments.sql`,
+   and set its actual ID in the release configuration. Bind the private
+   `pixelartvfx-pro-pack-private` R2 bucket as `PRO_PACK`. Keep public access
+   and custom domains disabled. Upload `pixelartvfx-pro-pack.zip` to that bucket
+   under the same name. Upload updated editions to the same private key so
+   existing orders can fetch the current pack.
+3. Set `WAFFO_MERCHANT_ID`, `WAFFO_STORE_ID`, and `WAFFO_PRODUCT_PRO` on the
+   production Pages environment. Add `WAFFO_PRIVATE_KEY` as an encrypted secret.
+4. Use `npx wrangler@4 pages deploy dist` with the authorized production
+   project and branch. Wrangler 3.114.17 uses a `crypto.createSign` stub and
+   cannot sign Waffo requests reliably. Run the purchase, restore, and refund
+   acceptance on the authorized release.
 
 ## Layout
 

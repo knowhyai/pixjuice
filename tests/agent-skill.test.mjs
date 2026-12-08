@@ -90,11 +90,16 @@ test("ads.txt and AdSense script preserve the origin/main source bytes", () => {
   }
 });
 
-test("Waffo pages, support footers and AdSense retain the origin/main build SHA-256 baseline", { skip: !distBuilt }, () => {
+const waffoLaunch = json("tests/fixtures/waffo-launch-compliance.json");
+test("compliance pages, support footers and AdSense match their reviewed build snapshots", { skip: !distBuilt }, () => {
   for (const [path, expected] of Object.entries(compliance.files)) {
     assert.equal(hash(readFileSync(`dist/${path}`)), expected, `${path} against ${compliance.baseline}`);
   }
-  for (const [path, expected] of Object.entries(compliance.pages)) {
+  const changedPages = ["", "zh/", "ja/", "ko/", "es/"].flatMap(prefix =>
+    ["pricing", "refund", "terms"].map(page => `${prefix}${page}/index.html`));
+  assert.deepEqual(Object.keys(waffoLaunch).sort(), changedPages.sort());
+  for (const [path, baseline] of Object.entries(compliance.pages)) {
+    const expected = waffoLaunch[path] ?? baseline;
     const html = read(`dist/${path}`);
     // A shared UI edit changes Vite's fingerprints. Keep the rest of the document byte-exact.
     const normalized = html.replace(/<head>[\s\S]*?<\/head>/, head =>
@@ -103,7 +108,7 @@ test("Waffo pages, support footers and AdSense retain the origin/main build SHA-
         return `${prefix}${stem}-[fingerprint]${extension}"`;
       }),
     );
-    assert.equal(hash(normalized), expected, `${path} against ${compliance.baseline}`);
+    assert.equal(hash(normalized), expected, `${path} against ${waffoLaunch[path] ? "Waffo checkout snapshot" : compliance.baseline}`);
   }
   for (const [path, expected] of Object.entries(compliance.mcp)) {
     const html = read(`dist/${path}`);

@@ -562,14 +562,16 @@ export class HitFeel {
     // 6 - directional sparks: the same cone as the web demo, aimed along the hit
     if (this.sparksOn && this.sparkCount > 0) {
       const angle = Phaser.Math.RadToDeg(Math.atan2(dir.y, dir.x));
-      this.liveSparks.push(this.scene.add.particles(hitPoint.x, hitPoint.y, this.sparkTexture, {
+      const emitter = this.scene.add.particles(hitPoint.x, hitPoint.y, this.sparkTexture, {
         speed: { min: 50, max: 160 },
         angle: { min: angle - 25, max: angle + 45 },
         gravityY: 420,
         lifespan: { min: 220, max: 460 },
         scale: { start: 1, end: 0 },
         emitting: false,
-      }).explode(this.sparkCount));
+      });
+      emitter.explode(this.sparkCount);
+      this.liveSparks.push(emitter);
     }
   }
 

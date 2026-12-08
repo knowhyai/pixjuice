@@ -1,0 +1,17 @@
+; Godot 4 starter project
+config_version=5
+
+[application]
+config/name="PixelArtVFX Hit Feel"
+run/main_scene="res://demo.tscn"
+
+[display]
+window/size/viewport_width=480
+window/size/viewport_height=270
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.07, 0.07, 0.1, 1)

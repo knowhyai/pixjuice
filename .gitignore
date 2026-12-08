@@ -10,3 +10,8 @@ dist/
 
 # Local Cloudflare Pages preview state
 .wrangler/
+
+# Private fulfillment build, uploaded only to a private bucket at release.
+.pro-pack/
+.dev.vars
+.dev.vars.*
