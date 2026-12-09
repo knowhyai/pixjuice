@@ -239,11 +239,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
-  padding-inline-start: 1.4rem;
+  list-style-position: inside;
+  padding: 0;
   margin: 0 0 16px;
   color: var(--dim);
 }
-.mcp-guide-progress li { padding-inline-start: 4px; margin-inline-end: 10px; }
+.mcp-guide-progress li { margin-inline-end: 10px; }
 .mcp-guide-progress [aria-current="step"] { color: var(--acc2); font-weight: 700; }
 .mcp-guide-fields {
   min-inline-size: 0;
