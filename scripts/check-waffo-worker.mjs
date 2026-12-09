@@ -110,8 +110,8 @@ try {
     headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),
   });
-  assert.equal((await mcp.json()).result.tools.length, 5);
-  console.log(`Pages Functions: ${gzip} bytes gzipped (${(gzip / 1024).toFixed(2)} KiB). Native SDK RSA signing, D1 revocation, private R2 download and five MCP tools passed in workerd.`);
+  assert.equal((await mcp.json()).result.tools.length, 10);
+  console.log(`Pages Functions: ${gzip} bytes gzipped (${(gzip / 1024).toFixed(2)} KiB). Native SDK RSA signing, D1 revocation, private R2 download and ten MCP tools passed in workerd.`);
 } finally {
   await mf.dispose();
 }

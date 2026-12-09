@@ -2,8 +2,8 @@ import "../style.css";
 import "./mcp.css";
 import { copyText } from "../lib/clipboard";
 import { syncHeaderOffset } from "../lib/header-offset";
-import { PROTOCOL_VERSIONS } from "../lib/mcp-contract";
-import { mcpCopy } from "../lib/mcp-copy.mjs";
+import { PROTOCOL_VERSIONS, SERVER_INFO } from "../lib/mcp-contract";
+import { mcpCopy, mcpGuideCopy } from "../lib/mcp-copy.mjs";
 import { mountSiteControls } from "../lib/site-controls";
 import { SITE_LOCALES } from "../lib/site-header";
 
@@ -117,6 +117,24 @@ async function rpc(method: string, params: unknown, signal: AbortSignal, version
 }
 
 let protocol: string | undefined;
+
+async function invokeTool(name: string, input: unknown, signal: AbortSignal) {
+  if (!protocol) {
+    const requested = PROTOCOL_VERSIONS[0];
+    const init = await rpc("initialize", {
+      protocolVersion: requested, capabilities: {}, clientInfo: { name: "PixelArtVFX Inspector", version: SERVER_INFO.version },
+    }, signal, requested);
+    const negotiated = init?.protocolVersion as typeof PROTOCOL_VERSIONS[number];
+    if (!PROTOCOL_VERSIONS.includes(negotiated)) throw new Error("Unsupported MCP protocol version");
+    await rpc("notifications/initialized", undefined, signal, negotiated, true);
+    protocol = negotiated;
+  }
+  const result = await rpc("tools/call", { name, arguments: input }, signal, protocol);
+  const text = result?.content?.[0]?.text;
+  if (typeof text !== "string") throw new Error("Invalid MCP tool response");
+  return { text, isError: Boolean(result.isError) };
+}
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (controller) return;
@@ -140,19 +158,8 @@ form.addEventListener("submit", async event => {
   status.dataset.state = "";
   status.textContent = copy.running;
   try {
-    if (!protocol) {
-      const requested = PROTOCOL_VERSIONS[0];
-      const init = await rpc("initialize", {
-        protocolVersion: requested, capabilities: {}, clientInfo: { name: "PixelArtVFX Inspector", version: "1.0.0" },
-      }, request.signal, requested);
-      const negotiated = init?.protocolVersion as typeof PROTOCOL_VERSIONS[number];
-      if (!PROTOCOL_VERSIONS.includes(negotiated)) throw new Error("Unsupported MCP protocol version");
-      await rpc("notifications/initialized", undefined, request.signal, negotiated, true);
-      protocol = negotiated;
-    }
-    const result = await rpc("tools/call", { name, arguments: input }, request.signal, protocol);
-    const text = result?.content?.[0]?.text;
-    if (typeof text !== "string") throw new Error("Invalid MCP tool response");
+    const result = await invokeTool(name, input, request.signal);
+    const { text } = result;
     if (controller === request) results.set(name, {
       text: result.isError ? text : JSON.stringify(JSON.parse(text), null, 2),
       error: Boolean(result.isError),
@@ -168,5 +175,82 @@ form.addEventListener("submit", async event => {
       run.disabled = false;
       renderResult();
     }
+  }
+});
+
+const guideCopy = mcpGuideCopy[lang] ?? mcpGuideCopy.en;
+const guideForm = document.querySelector<HTMLFormElement>("#juice-guide-form")!;
+const guideFields = [...guideForm.querySelectorAll("fieldset")];
+const guideProgress = [...guideForm.querySelectorAll(".mcp-guide-progress li")];
+const guideNext = guideForm.querySelector<HTMLButtonElement>("[data-guide-next]")!;
+const guideBack = guideForm.querySelector<HTMLButtonElement>("[data-guide-back]")!;
+const guidePlan = guideForm.querySelector<HTMLElement>("#juice-guide-plan")!;
+const guideList = guidePlan.querySelector("ul")!;
+const guideStatus = guideForm.querySelector<HTMLElement>("#juice-guide-status")!;
+let guideStep = 0;
+
+function showGuideStep(step: number) {
+  guideStep = step;
+  guideFields.forEach((fieldset, index) => { fieldset.hidden = step !== index; });
+  guideProgress.forEach((item, index) => {
+    if (step === index) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
+  });
+  guidePlan.hidden = step !== 2;
+  guideBack.hidden = step === 0;
+  guideNext.hidden = step === 2;
+  guideNext.textContent = step === 0 ? guideCopy.next : guideCopy.plan;
+  guideStatus.textContent = "";
+  if (step === 2) guidePlan.querySelector("h3")!.focus();
+  else guideFields[step].querySelector("select")!.focus();
+}
+
+guideBack.addEventListener("click", () => showGuideStep(guideStep - 1));
+guideForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (guideStep === 0) return showGuideStep(1);
+  if (guideStep !== 1 || guideNext.disabled) return;
+  guideNext.disabled = guideBack.disabled = true;
+  guideStatus.textContent = copy.running;
+  try {
+    const input = { answers: Object.fromEntries(new FormData(guideForm)) };
+    const result = await invokeTool("clarify_game_juice_brief", input, AbortSignal.timeout(10000));
+    if (result.isError) throw new Error(result.text);
+    const plan = JSON.parse(result.text);
+    if (plan.stage !== "plan" || !Array.isArray(plan.calls) || !plan.calls.length) throw new Error("Invalid routing plan");
+    const entries = [];
+    for (const call of plan.calls) {
+      const tab = Array.from(toolTabs.querySelectorAll<HTMLButtonElement>("[data-tool]"))
+        .find(option => option.dataset.tool === call.name);
+      if (!tab) throw new Error("Unknown tool in routing plan");
+      const json = JSON.stringify(call.arguments, null, 2);
+      const item = document.createElement("li");
+      item.className = "mcp-guide-call";
+      const content = document.createElement("div");
+      const name = document.createElement("code");
+      name.textContent = call.name;
+      const params = document.createElement("pre");
+      params.textContent = json;
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "mcp-button";
+      open.textContent = guideCopy.open;
+      open.addEventListener("click", () => {
+        tab.click();
+        args.value = json;
+        args.removeAttribute("aria-invalid");
+        document.getElementById("inspector")!.scrollIntoView({ block: "start" });
+        args.focus({ preventScroll: true });
+      });
+      content.append(name, params);
+      item.append(content, open);
+      entries.push(item);
+    }
+    guideList.replaceChildren(...entries);
+    showGuideStep(2);
+  } catch {
+    guideStatus.textContent = copy.failed;
+  } finally {
+    guideNext.disabled = guideBack.disabled = false;
   }
 });

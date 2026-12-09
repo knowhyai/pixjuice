@@ -1,4 +1,7 @@
-import { TOOLS, type Engine, type VfxTarget } from "./mcp-contract.ts";
+import { TOOLS, type COMBAT_ACTIONS, type CRAFTS, type HUD_ELEMENTS, type SPRITE_CATEGORIES, type Engine, type VfxTarget } from "./mcp-contract.ts";
+import { combatHitFeel } from "./mcp-combat.ts";
+import { clarifyBrief } from "./mcp-discovery.ts";
+import { hudJuice, pixelCraft, spriteChecklist } from "./mcp-pixel-craft.ts";
 import type { SandboxParams, SandboxPresetId } from "../feel/sandbox-params.ts";
 
 type Row = { id: string; title: string; zh?: string; tags?: string[]; description?: string; pageUrl: string };
@@ -6,6 +9,7 @@ type AssetType = "2d" | "3d" | "icon" | "sfx";
 type Asset = Row & {
   downloads: Partial<Record<AssetType, string>>;
   views?: Record<string, string>;
+  viewsBySize?: Record<string, Record<string, string>>;
   previewUrl?: string;
   bundleUrl?: string;
   category: string;
@@ -105,31 +109,35 @@ const engineUsage: Record<VfxTarget, string> = {
   shader: "Use nearest filtering and map each frame rectangle to normalized atlas UVs. Preserve the sampled alpha when recoloring RGB.",
 };
 
-type Args = Record<string, string | number>;
-function validate(tool: typeof TOOLS[number], input: unknown): Args {
+type Args = Record<string, string | number | Record<string, string>>;
+type InputShape = Pick<typeof TOOLS[number]["inputSchema"], "properties" | "required">;
+function validate(shape: InputShape, input: unknown): Args {
   if (input === undefined) input = {};
   if (input === null || typeof input !== "object" || Array.isArray(input)) throw new Error("arguments must be an object");
   const args = input as Record<string, unknown>;
-  for (const field of tool.inputSchema.required) {
+  for (const field of shape.required) {
     if (!Object.hasOwn(args, field)) throw new Error(`Missing argument: ${field}`);
   }
   for (const [key, value] of Object.entries(args)) {
-    const field = Object.hasOwn(tool.inputSchema.properties, key) ? tool.inputSchema.properties[key] : undefined;
+    const field = Object.hasOwn(shape.properties, key) ? shape.properties[key] : undefined;
     if (!field) throw new Error(`Unknown argument: ${key}`);
     if (field.type === "integer") {
       if (typeof value !== "number" || !Number.isInteger(value) || value < field.minimum! || value > field.maximum!) {
         throw new Error(`${key} must be an integer from ${field.minimum} to ${field.maximum}`);
       }
+    } else if (field.type === "object") {
+      if (value === undefined) throw new Error(`${key} must be an object`);
+      validate({ properties: field.properties ?? {}, required: [] }, value);
     } else if (typeof value !== "string" || value.length > (field.maxLength ?? 160)
-      || (field.enum && !field.enum.includes(value)) || (tool.inputSchema.required.includes(key) && !value.trim())) {
-      throw new Error(field.enum ? `${key} must be one of: ${field.enum.join(", ")}` : `${key} must be text (up to 160 characters)`);
+      || (field.enum && !field.enum.includes(value)) || (shape.required.includes(key) && !value.trim())) {
+      throw new Error(field.enum ? `${key} must be one of: ${field.enum.join(", ")}` : `${key} must be text (up to ${field.maxLength ?? 160} characters)`);
     }
   }
   return args as Args;
 }
 
 function assetResult(asset: Asset, type = "all", view?: string) {
-  const { zh, tags, downloads, views, previewUrl, ...metadata } = asset;
+  const { zh, tags, downloads, views, viewsBySize: _viewsBySize, previewUrl, ...metadata } = asset;
   return {
     ...metadata, titleZh: zh, tags,
     downloads: type === "all" ? downloads : { [type]: downloads[type as AssetType] },
@@ -279,7 +287,7 @@ function feelResult(index: FeelIndex, preset: SandboxPresetId, engine: Engine) {
 export async function callTool(name: string, input: unknown, index: ReadIndex): Promise<unknown> {
   const tool = TOOLS.find(item => item.name === name);
   if (!tool) throw new Error("Unknown tool");
-  const args = validate(tool, input);
+  const args = validate(tool.inputSchema, input);
   const query = String(args.query ?? "");
   const target = args.engine ?? "godot";
   switch (name) {
@@ -306,6 +314,33 @@ export async function callTool(name: string, input: unknown, index: ReadIndex): 
       const options = (await index("pages")).filter(row => !args.type || args.type === "all" || row.type === args.type);
       const matches = rank(options, query);
       return { total: matches.length, results: matches.slice(0, Number(args.limit ?? 5)) };
+    }
+    case "clarify_game_juice_brief":
+      return clarifyBrief(String(args.brief ?? ""), args.answers as Record<string, string> | undefined);
+    case "design_combat_hit_feel":
+      return combatHitFeel(args.action as typeof COMBAT_ACTIONS[number], target as Engine);
+    case "design_ui_hud_juice":
+      return hudJuice(args.element as typeof HUD_ELEMENTS[number], target as Engine);
+    case "get_pixel_vfx_craft":
+      return pixelCraft(args.slug as typeof CRAFTS[number]);
+    case "plan_cohesive_sprite_pack": {
+      const category = args.category as typeof SPRITE_CATEGORIES[number];
+      const view = String(args.view ?? "iso-standard");
+      const size = String(args.size ?? "64");
+      const candidates = (await index("assets")).filter(asset => {
+        const matchingCategory = asset.category === category || (category === "apparel-armor" && asset.id === "knight-shield");
+        return matchingCategory && asset.style === "realistic" && asset.license === "CC0-1.0" && asset.viewsBySize?.[size]?.[view];
+      });
+      const matches = rank(candidates, query);
+      return {
+        ...spriteChecklist(category, view, Number(size)),
+        totalMatches: matches.length,
+        matches: matches.slice(0, Number(args.limit ?? 5)).map(asset => ({
+          id: asset.id, title: asset.title, pageUrl: asset.pageUrl, license: asset.license, licenseUrl: asset.licenseUrl,
+          view, sizePx: Number(size), spriteUrl: asset.viewsBySize![size][view],
+          bundleUrl: asset.bundleUrl, iconUrl: asset.downloads.icon, glbUrl: asset.downloads["3d"],
+        })),
+      };
     }
     case "compose_juice_pack": {
       const engine = target as Engine;

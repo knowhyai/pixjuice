@@ -60,8 +60,14 @@ export default defineConfig({
       },
     },
   ],
+  resolve: {
+    // glTF Transform declares fs/path as disabled in its browser map.
+    alias: [{ find: /^node:(fs|path)$/, replacement: "$1" }],
+  },
   build: {
     target: "es2022",
+    // Existing localized dictionaries and route-isolated renderer chunks peak below 900 kB.
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       input: {
         main: "index.html",

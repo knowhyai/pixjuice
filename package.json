@@ -9,7 +9,7 @@
     "build": "node scripts/generate-outfit-demo.mjs && node scripts/gen-asset-pages.mjs && node scripts/render-fx-previews.mjs && tsc --noEmit && node scripts/check-sfx-presets.mjs && vite build && node scripts/gen-effect-pages.mjs && node scripts/localize-pages.mjs && node scripts/build-mcp-index.mjs && node scripts/check-site.mjs",
     "preview": "vite preview",
     "test": "node --test --test-concurrency=1 tests/index.mjs tests/waffo.test.mjs && npm run test:dist",
-    "test:dist": "vitest run tests/i18n-dist.test.mjs --maxWorkers=1",
+    "test:dist": "vitest run tests/i18n-dist.test.mjs tests/mcp-v2-dist.test.mjs --maxWorkers=1",
     "check": "tsc --noEmit",
     "check:sfx": "node scripts/check-sfx-presets.mjs",
     "check:sfx-library": "python3 scripts/generate-sfx-library.py --verify",

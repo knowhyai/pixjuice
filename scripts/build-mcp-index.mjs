@@ -2,7 +2,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { effects } from "pixelfx/fx/index";
 import { audioCollections, templateCatalog, feelCatalog } from "../src/data/assets-catalog.mjs";
-import { gameViews } from "../src/lib/assets/game-views.mjs";
+import { gameViews, viewSizes } from "../src/lib/assets/game-views.mjs";
 import { SITE_URL } from "../src/lib/site-origin.mjs";
 import { dungeonProducts } from "./lib/asset-products.mjs";
 import { editorPath, effectFacts, landingPath } from "./lib/effect-pages.mjs";
@@ -36,17 +36,19 @@ const props = manifest.assets.filter(asset => isPublicListing(asset) && /^CC0\b/
   const id = canonical?.id ?? asset.id;
   const icon = canonical?.icon ?? asset.icon;
   const sprites = canonical?.sprites ?? asset.sprites;
-  const views = Object.fromEntries(gameViews.flatMap(({ id: view }) => {
-    const files = asset.game_views?.presets[view];
-    return files ? [[view, assetUrl(files[64])]] : [];
-  }).filter(([, path]) => path));
+  const viewsBySize = Object.fromEntries(viewSizes.filter(size => size === 64 || size === 128).map(size => [
+    size, Object.fromEntries(gameViews.flatMap(({ id: view }) => {
+      const file = asset.game_views?.presets[view]?.[size];
+      return file ? [[view, assetUrl(file)]] : [];
+    })),
+  ]));
   return {
     id, title: asset.name.en, zh: asset.name.zh, category: asset.category, style: asset.style_tier,
     tags: [...asset.tags, asset.palette, ...(icon ? ["inventory", "backpack", "icon", "背包"] : [])],
     license: cc0, licenseUrl: assetUrl(asset.license.file),
     pageUrl: url(`/free-assets/${id}/`), previewUrl: assetUrl(asset.thumb),
     downloads: { "2d": assetUrl(sprites?.pixel ?? sprites?.idle), "3d": assetUrl(asset.glb?.lod0), icon: assetUrl(icon) },
-    views, bundleUrl: canonical ? url(`/free-assets/downloads/${id}.zip`) : undefined,
+    views: viewsBySize[64], viewsBySize, bundleUrl: canonical ? url(`/free-assets/downloads/${id}.zip`) : undefined,
   };
 });
 
