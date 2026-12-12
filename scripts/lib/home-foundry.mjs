@@ -11,7 +11,7 @@ export function renderFoundry({ lang, copy, esc, t, products, downloads, sfx }) 
   const data = foundryCopy[lang];
   const local = key => esc(data[key]);
   const editor = `/editor/?fx=${defaultEffect}`;
-  const sounds = numberText(lang, sfxCopy[lang].homeCount, sfx.themes);
+  const sounds = numberText(lang, sfxCopy[lang].homeCount, sfx.items.length);
   const facts = data.facts.map(fact => `<li>${esc(fact.replace("{sounds}", sounds))}</li>`).join("");
   const toggle = (name, value, checked = false) => `<label class="foundry-toggle"><input type="checkbox" data-${name}${checked ? ' checked' : ''}> ${local(value)}</label>`;
   const range = (key, label, max, value, step, units) => `<label class="foundry-range" for="foundry-${key}"><span>${local(label)}</span>

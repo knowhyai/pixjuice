@@ -242,6 +242,22 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
           await expect(page.locator("[data-tune]").first()).toBeEnabled();
           await expect(page.locator(".studio-offer")).toHaveAttribute("href", prefix + "/pricing/");
           await layout(page);
+          if (!cat) {
+            const packMetrics = await page.locator("[data-sfx-pack]").evaluateAll(cards => cards.map(card => {
+              const rect = card.getBoundingClientRect();
+              const [title, zip] = [...card.querySelectorAll("a")];
+              const titleRect = title.getBoundingClientRect();
+              const zipRect = zip.getBoundingClientRect();
+              return {
+                height: Math.round(rect.height),
+                stacked: zipRect.top >= titleRect.bottom - 1,
+                overflow: title.scrollWidth > title.clientWidth || zip.scrollWidth > zip.clientWidth,
+              };
+            }));
+            expect(packMetrics).toHaveLength(14);
+            expect(new Set(packMetrics.map(item => item.height)).size).toBe(1);
+            expect(packMetrics.every(item => item.stacked && !item.overflow)).toBe(true);
+          }
           if (!cat || cat === "retro-8bit/") await shot(cat ? "retro" : "library");
         }
         const card = page.locator("#railgun-charge");

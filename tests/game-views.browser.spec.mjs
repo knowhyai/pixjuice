@@ -88,6 +88,11 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
           await expect(cards.first().locator(".catalog-cta")).toHaveText(gameViewCopy[lang].pick + " →");
           await expect(page.locator("[data-kind-filter]")).toHaveCount(0);
           await snap(page, `${lang}-${width}-${kind}-default`);
+          const filterToggle = page.locator("[data-catalog-filter-toggle]");
+          if (width === 390 && kind === "assets") {
+            await expect(filterToggle).toBeVisible();
+            await filterToggle.click();
+          }
           for (const format of ["views", "pixel", "glb"]) {
             await page.locator(`[data-format-filter="${format}"]`).click();
             await expect(page.locator(`[data-format-filter="${format}"]`)).toHaveAttribute("aria-pressed", "true");

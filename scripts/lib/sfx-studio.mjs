@@ -3,15 +3,20 @@ import { sfxCopy } from "../../src/data/sfx-copy.mjs";
 const labels = {
   en: ["Tune", "Pitch", "Speed", "Bitcrush", "Reverb", "Off", "Dry", "Dungeon", "Hall", "Randomize", "Replay", "Space", "Reset", "Close", "Export WAV", "Engine quick start", "All lossless masters and engine starter kits. Pay once, no subscription."],
   zh: ["调音", "音高", "速度", "位深压缩", "混响", "关", "干声", "地牢", "大厅", "随机变体", "重播", "空格", "重置", "关闭", "导出 WAV", "引擎接入速查", "全套无损母带与引擎入门包，一次买断，无订阅。"],
-  ja: ["音を調整", "ピッチ", "速度", "ビットクラッシュ", "残響", "オフ", "原音", "地下室", "ホール", "ランダム", "再生", "スペース", "リセット", "閉じる", "WAV 保存", "エンジン導入例", "全効果音のロスレス音源とエンジン別スターターキット。買い切りで定期購入なし。"],
+  ja: ["音を調整", "ピッチ", "速度", "ビットクラッシュ", "残響", "オフ", "原音", "地下室", "ホール", "ランダム", "再生", "スペース", "リセット", "閉じる", "WAV 保存", "エンジン導入例", "全ロスレス音源・原版とエンジン別スターターキット。買い切りで定期購入なし。"],
   ko: ["조절", "음높이", "속도", "비트 분쇄", "잔향", "끔", "원음", "던전", "홀", "무작위", "다시 재생", "스페이스", "초기화", "닫기", "WAV 저장", "엔진 연동 예제", "전체 무손실 원본과 엔진 시작 키트를 구독 없이 한 번에 구매하세요."],
   es: ["Ajustar", "Tono", "Velocidad", "Bitcrush", "Reverberación", "No", "Seco", "Mazmorra", "Sala", "Aleatorio", "Repetir", "Espacio", "Restablecer", "Cerrar", "Exportar WAV", "Inicio rápido por motor", "Todos los originales sin pérdida y kits para motores. Pago único, sin suscripción."],
 };
 
 export const tuneLabel = lang => labels[lang][0];
 
+export function studioOffer(lang, extraClass = "") {
+  const cls = extraClass ? `studio-offer ${extraClass}` : "studio-offer";
+  return `<a href="/pricing/" class="${cls}"><strong>Studio Pack · $15 →</strong> ${labels[lang][16]}</a>`;
+}
+
 export function studio(lang, id) {
-  const [, pitch, speed, crush, space, off, dry, dungeon, hall, random, replay, key, reset, close, save, engines, offer] = labels[lang];
+  const [, pitch, speed, crush, space, off, dry, dungeon, hall, random, replay, key, reset, close, save, engines] = labels[lang];
   return `<dialog class="studio" aria-labelledby="studio-title" data-studio data-failure="${sfxCopy[lang].failed}">
     <form method="dialog">
       <header><div><small>LIVE SFX STUDIO</small><h2 id="studio-title"></h2></div>
@@ -38,5 +43,5 @@ export function studio(lang, id) {
     "Phaser 3": `preload() { this.load.audio('cue', ['OGG/${id}.ogg', 'M4A/${id}.m4a']); }\ncreate() { this.input.once('pointerdown', () =&gt; this.sound.play('cue')); }`,
     "RPG Maker MZ · audio/se/ · OGG": `AudioManager.playSe({ name: "${id}", volume: 80, pitch: 100, pan: 0 });`,
   }).map(([title, code]) => `<section><strong>${title}</strong><pre><code>${code}</code></pre></section>`).join("")}</div></details>
-  <a href="/pricing/" class="studio-offer"><strong>Studio Pack · $15 →</strong> ${offer}</a>`;
+  ${studioOffer(lang)}`;
 }
