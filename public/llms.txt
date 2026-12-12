@@ -61,4 +61,5 @@
 - [Contact](https://pixelartvfx.com/contact/)
 - [Credits & Licenses](https://pixelartvfx.com/credits/)
 
-- [Game sound effects](https://pixelartvfx.com/free-assets/sounds/): 120 CC0 1.0 clips in 14 categories, including 10 weather and ambience loops. WAV, OGG and M4A. Free commercial use without attribution. Tune and export WAV locally.
+- [Game sound effects](https://pixelartvfx.com/free-assets/sounds/): 150 commercial-free game sound effects, strictly partitioned by license: 120 CC0 1.0 pure-code DSP clips (zero AI, 14 categories) plus 30 Apache-2.0 realistic dark-fantasy Foley masters generated offline with OpenMOSS MOSS-SoundEffect-v2.0 (WAV, OGG, M4A; tune and export WAV locally).
+- [Realistic dark-fantasy SFX (Apache-2.0)](https://pixelartvfx.com/free-assets/sounds/realistic/): 30 realistic dark-fantasy Foley clips (48 kHz WAV + OGG + M4A) across 6 categories (bosses & monsters, melee physics, 5 seamless ambience loops, magic elements, dungeon mechanisms, footsteps & props) under Apache-2.0 with NOTICE.

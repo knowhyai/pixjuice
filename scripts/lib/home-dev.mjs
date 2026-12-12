@@ -8,7 +8,7 @@ import { effects } from "pixelfx/fx/index";
 import { buildAssetDownloads, dungeonProducts } from "./asset-products.mjs";
 import { prepareHomeMedia } from "./home-media.mjs";
 import { renderHome } from "./home-page.mjs";
-import { buildSfxDownloads, readSfxLibrary, renderSfxPage, sfxCategoryGuide, sfxPath } from "./sfx-library.mjs";
+import { buildSfxDownloads, readSfxLibrary, renderSfxPage, sfxCategoryGuide, sfxPath, sfxRealisticGuide } from "./sfx-library.mjs";
 import { loadAssetGuides, renderAssetGuide } from "./asset-guides.mjs";
 import { renderCatalog } from "./r2-catalog.mjs";
 import { soundCategories } from "../../src/data/sfx-copy.mjs";
@@ -77,7 +77,7 @@ export async function configureHomeDev(server) {
         const [, language, channel, category] = assetsRoute;
         const lang = language || "en";
         const t = key => translate(lang, key);
-        if (category && !soundCategories.includes(category)) return next();
+        if (category && category !== "realistic" && !soundCategories.includes(category)) return next();
         if (channel === "props/") {
           const path = "free-assets/props/";
           const guide = assetGuides.get(lang).get(path);
@@ -88,9 +88,10 @@ export async function configureHomeDev(server) {
           await send(res, req.url, htmlFor(prefixLocalizedHrefs(document, lang), lang, "/" + path, guide.title, guide.description));
         } else if (channel) {
           const root = assetGuides.get(lang).get(sfxPath);
-          const guide = category ? sfxCategoryGuide(lang, category, root) : root;
+          const realisticOnly = category === "realistic";
+          const guide = realisticOnly ? sfxRealisticGuide(lang, root) : category ? sfxCategoryGuide(lang, category, root) : root;
           const original = await readFile(join(sfxPath, "index.html"), "utf8");
-          const content = renderSfxPage(original, { lang, guide, library: sfx, packs: sfxPacks, category, t });
+          const content = renderSfxPage(original, { lang, guide, library: sfx, packs: sfxPacks, category: realisticOnly ? undefined : category, realisticOnly, t });
           await send(res, req.url, htmlFor(prefixLocalizedHrefs(content, lang), lang, "/" + sfxPath + (category ? category + "/" : ""), guide.title, guide.description));
         } else {
           const original = await readFile("free-assets/index.html", "utf8");

@@ -98,14 +98,21 @@ if (library) {
   const format = new Intl.NumberFormat(locale);
   const normalize = (value: string) => value.toLocaleLowerCase(locale).normalize("NFD").replace(/\p{M}/gu, "");
   const searchLabels = soundCards.map(card => normalize(card.dataset.search!));
+  const styleFilters = new Set(["any-style", "code-dsp", "retro", "hybrid", "realistic"]);
+  const validFilters = new Set(chips.map(chip => chip.dataset.sfxFilter!));
+  const params = new URLSearchParams(location.search);
   let category = "all";
   let style = "any-style";
+  const paramStyle = params.get("style");
+  if (paramStyle && styleFilters.has(paramStyle) && validFilters.has(paramStyle)) style = paramStyle;
   function apply(): void {
     const words = normalize(search.value.trim()).split(/\s+/);
     let shown = 0;
     for (const [index, card] of soundCards.entries()) {
+      const styleMatch = style === "any-style"
+        || (style === "code-dsp" ? card.dataset.origin === "code-dsp" : style === card.dataset.style);
       const match = (category === "all" || category === card.dataset.category)
-        && (style === "any-style" || style === card.dataset.style)
+        && styleMatch
         && words.every(word => searchLabels[index].includes(word));
       if (!match && !card.hidden) stopHiddenSfx(card);
       card.hidden = !match;
@@ -121,9 +128,10 @@ if (library) {
     chip.disabled = false;
     chip.addEventListener("click", () => {
       const filter = chip.dataset.sfxFilter!;
-      if (["any-style", "retro", "hybrid"].includes(filter)) style = filter;
+      if (styleFilters.has(filter)) style = filter;
       else category = filter;
       apply();
     });
   }
+  if (style !== "any-style") apply();
 }

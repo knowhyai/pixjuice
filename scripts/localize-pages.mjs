@@ -22,7 +22,7 @@ import { renderPixelReady } from "./lib/prop-ready.mjs";
 import { renderDungeonPropPage, renderPropGuide } from "./lib/dungeon-prop-page.mjs";
 import { propCopy } from "../src/data/dungeon-prop-copy.mjs";
 import { catalogFilterGate, renderCatalog, templateFile } from "./lib/r2-catalog.mjs";
-import { buildSfxDownloads, readSfxLibrary, renderSfxPage, sfxCategoryGuide, sfxCategoryPaths, sfxPath } from "./lib/sfx-library.mjs";
+import { buildSfxDownloads, readSfxLibrary, realisticSfxPath, renderSfxPage, sfxCategoryGuide, sfxCategoryPaths, sfxPath, sfxRealisticGuide } from "./lib/sfx-library.mjs";
 import { readUiKitLibrary, renderUiKitPage, uiKitPath } from "./lib/ui-kit-page.mjs";
 import { uiKitItemName } from "../src/data/ui-kit-copy.mjs";
 import { soundCategories, soundName } from "../src/data/sfx-copy.mjs";
@@ -47,9 +47,12 @@ const { LAYERS, renderSandboxControls, statusParts } = await readDictionary('src
 const guides = Object.fromEntries(await Promise.all(langs.map(async lang => [lang, await loadGuides(lang)])));
 const assetGuides = Object.fromEntries(await Promise.all(langs.map(async lang => [lang, await loadAssetGuides(lang)])));
 const sfxCategories = new Map(sfxCategoryPaths.map((path, i) => [path, soundCategories[i]]));
-for (const lang of langs) for (const [path, category] of sfxCategories) {
-  const guide = sfxCategoryGuide(lang, category, assetGuides[lang].get(sfxPath));
-  assetGuides[lang].set(path, guide);
+for (const lang of langs) {
+  for (const [path, category] of sfxCategories) {
+    const guide = sfxCategoryGuide(lang, category, assetGuides[lang].get(sfxPath));
+    assetGuides[lang].set(path, guide);
+  }
+  assetGuides[lang].set(realisticSfxPath, sfxRealisticGuide(lang, assetGuides[lang].get(sfxPath)));
 }
 const names = Object.fromEntries(await Promise.all(langs.filter(lang => lang !== "en").map(async lang =>
   [lang, JSON.parse(await readFile(`src/lib/locales/fx-${lang}.json`, "utf8"))])));
@@ -95,9 +98,9 @@ const advertisingDisclosure = {
   ko: ['제3자 광고 쿠키 및 동의 철회', 'Google과 제3자 광고주는 광고를 게재하거나 효과를 측정하기 위해 쿠키 또는 로컬 식별자를 사용할 수 있습니다. <a href="https://adssettings.google.com">Google 광고 설정</a>에서 맞춤 광고를 관리할 수 있습니다. 동의를 철회하거나 이 사이트의 광고 요청을 중지하려면 <a href="/ko/privacy/?noads=1">광고 표시 안 함 설정</a>을 사용하거나 Global Privacy Control을 켜세요.'],
   es: ['Cookies publicitarias de terceros y retirada del consentimiento', 'Google y otros anunciantes pueden usar cookies o identificadores locales para mostrar anuncios o medir su eficacia. Gestiona la personalización en <a href="https://adssettings.google.com">Configuración de anuncios de Google</a>. Para retirar tu consentimiento o detener las solicitudes de anuncios de este sitio, usa la <a href="/es/privacy/?noads=1">preferencia sin anuncios</a>, activa Global Privacy Control.'],
 };
-const paths=['','effects/','credits/',...COMPLIANCE_PATHS,'mcp/',...guidePaths,'vfx-generator/','tree-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,...sfxCategoryPaths,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
+const paths=['','effects/','credits/',...COMPLIANCE_PATHS,'mcp/',...guidePaths,'vfx-generator/','tree-generator/','editor/','text-fit/','audio-envelope/','camera-shake/','audio-scenes/','weapon-switch/','reload/','typewriter/','image-to-pixel-art/','normal-map/','pixel-art-upscaler/','sprite-sheet/','templates/','templates/gacha/','templates/save-load/','templates/settlement/','tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/','free-assets/',...assetGuidePaths,...sfxCategoryPaths,realisticSfxPath,'free-resources/','free-icons/','feel/','game-feel/','feel/hit/','feel/boss-hp/','feel/jump/','feel/move/','feel/camera/','feel/spring/',...manifest.assets.map(a=>`free-assets/${a.id}/`),...products.map(id=>`free-assets/${id}/`)];
 const listedPaths=paths.filter(path=>{
-  if(!path.startsWith('free-assets/')||path==='free-assets/'||assetGuidePaths.includes(path)||sfxCategories.has(path))return true;
+  if(!path.startsWith('free-assets/')||path==='free-assets/'||assetGuidePaths.includes(path)||sfxCategories.has(path)||path===realisticSfxPath)return true;
   const id=path.slice('free-assets/'.length).replace(/\/$/,'');
   const asset=manifest.assets.find(a=>a.id===id);
   if(asset)return isPublicListing(asset);
@@ -176,7 +179,8 @@ await unlink(guideShellPath);
 for(const path of paths) {
  const isGuide = guidePaths.includes(path);
  const soundCategory = sfxCategories.get(path);
- const isSfx = path === sfxPath || soundCategory;
+ const isRealisticSfx = path === realisticSfxPath;
+ const isSfx = path === sfxPath || soundCategory || isRealisticSfx;
  const isUiKit = path === uiKitPath;
  const original=isGuide ? guideShell : isSfx ? sfxShell : await readFile(join(outDir,path,'index.html'),'utf8');
  const tool=TOOL_SEO[path];
@@ -374,10 +378,16 @@ for(const path of paths) {
     });
   }
   if (isSfx) {
-    json[0].hasPart = sfx.items.filter(item => !soundCategory || item.cat === soundCategory).map(item => ({
+    const sfxItems = isRealisticSfx
+      ? sfx.items.filter(item => item.license === 'Apache-2.0')
+      : sfx.items.filter(item => !soundCategory || item.cat === soundCategory);
+    json[0].hasPart = sfxItems.map(item => ({
       '@type': 'AudioObject', name: soundName(lang, item.theme) + item.id.slice(item.theme.length),
       contentUrl: SITE + item.files.wav.url, encodingFormat: 'audio/wav', duration: `PT${item.dur}S`,
-      license: 'https://creativecommons.org/publicdomain/zero/1.0/', isAccessibleForFree: true,
+      license: item.license === 'Apache-2.0'
+        ? 'https://www.apache.org/licenses/LICENSE-2.0'
+        : 'https://creativecommons.org/publicdomain/zero/1.0/',
+      isAccessibleForFree: true,
     }));
   }
   if (isUiKit) {
@@ -390,7 +400,7 @@ for(const path of paths) {
   }
   if (assetGuide) {
     html = isSfx
-      ? renderSfxPage(html, { lang, guide: assetGuide, library: sfx, packs: sfxPacks, category: soundCategory, t })
+      ? renderSfxPage(html, { lang, guide: assetGuide, library: sfx, packs: sfxPacks, category: soundCategory, realisticOnly: isRealisticSfx, t })
       : isUiKit
         ? renderUiKitPage(html, { lang, guide: assetGuide, library: uiKit, t })
         : renderAssetGuide(html,assetGuide,path,t,esc,lang);
@@ -399,7 +409,7 @@ for(const path of paths) {
       itemListElement: [
         [t('nav.home'), url(lang,'')],
         [t('nav.assets'), url(lang,'free-assets/')],
-        ...(soundCategory ? [[t('nav.sounds'), url(lang,sfxPath)]] : []),
+        ...(soundCategory || isRealisticSfx ? [[t('nav.sounds'), url(lang,sfxPath)]] : []),
         [assetGuide.heading, url(lang,path)],
       ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
     });
@@ -514,7 +524,7 @@ const localizedUrls=[...listedPaths.flatMap(p=>langs.map(l=>url(l,p))),...effect
 sitemap=sitemap.replace('</urlset>',localizedUrls.map(loc=>`  <url><loc>${loc}</loc></url>`).join('\n')+'\n</urlset>');
 await writeFile(join(outDir,'sitemap.xml'),sitemap);
 const llms = await readFile('public/llms.txt','utf8');
-const highlights = [...guidePaths, 'vfx-generator/', 'free-assets/', ...assetGuidePaths,...sfxCategoryPaths,'tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/'];
+const highlights = [...guidePaths, 'vfx-generator/', 'free-assets/', ...assetGuidePaths,...sfxCategoryPaths,realisticSfxPath,'tools/','damage-numbers/','dash-ghost/','templates/upgrade-draft/'];
 const commercialLinks = langs.map(lang => ['pricing/', 'refund/'].map(path => `- [${commercialCopy[lang][path.slice(0,-1)]}](${url(lang,path)})`).join('\n')).join('\n');
 const localizedLinks = langs.map(lang => SITE_LOCALES.find(locale => locale.code===lang).native + '\n' +
   highlights.map(path => {

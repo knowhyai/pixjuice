@@ -10,6 +10,12 @@ export const synonyms: Record<string, string[]> = {
   血条: ["hp", "health", "bar"], 蓝条: ["mp", "mana", "bar"], 经验条: ["xp", "bar"], 体力条: ["stamina", "bar"],
   弹窗: ["dialog", "panel", "9-slice"], 对话框: ["dialog", "panel", "9-slice"], 九宫格: ["9-slice", "panel"],
   按钮: ["button"], 徽章: ["badge"], 套件: ["ui-kit"], 格子: ["slot", "inventory"], 快捷栏: ["hotbar", "slot"],
+  巨龙: ["dragon", "roar"], 吼叫: ["roar", "growl"], 咆哮: ["roar", "growl"],
+  写实: ["realistic", "foley"], 铁甲: ["armor", "clank"], 铠甲: ["armor", "clank"],
+  石门: ["stone", "door", "slide"], 药水瓶: ["potion", "glass", "break"], 破碎: ["break", "shatter"],
+  壁炉: ["hearth", "campfire"], 冰晶: ["ice", "crystal", "shatter"], 雷电: ["thunder", "lightning"],
+  石像: ["golem", "stone", "stomp"], 巫妖: ["lich", "whisper"], 恶魔: ["demon", "growl"],
+  拉杆: ["lever", "mechanism"], 铁栅门: ["iron", "gate", "unlock"], 钱袋: ["coin", "pouch"],
 };
 
 export function briefConcepts(brief: string) {
@@ -38,6 +44,11 @@ const soundAliases: [RegExp, string][] = [
   [/dialog(?:ue)?\s*(?:box|panel)|弹窗|对话框|会話ウィンドウ|대화창/i, "dialog panel 9-slice ui-kit"],
   [/按钮|ボタン|버튼|bot[oó]n/i, "button ui-kit"],
   [/徽章|バッジ|배지|insignia/i, "badge ui-kit"],
+  [/巨龙|龙吼|ドラゴン|드래곤|drag[oó]n/i, "dragon roar"],
+  [/写实|リアル|리얼리스틱|realista/i, "realistic foley"],
+  [/铁甲|铠甲|鉄鎧|갑옷|armadura/i, "iron armor clank"],
+  [/石门|石扉|돌문|puerta de piedra/i, "heavy stone door slide"],
+  [/药水瓶|ポーション瓶|물약병|frasco/i, "glass potion break"],
 ];
 export function soundTerms(value: string) {
   return [value, ...soundAliases.filter(([pattern]) => pattern.test(value)).map(([, words]) => words)].join(" ");

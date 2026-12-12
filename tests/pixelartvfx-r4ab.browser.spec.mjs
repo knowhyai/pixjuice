@@ -143,7 +143,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
     test("audio downloads, icon transparency and localized contextual links", async ({ page }) => {
       const check = await monitor(page);
       await page.goto("/zh/free-assets/sounds/");
-      await expect(page.locator("[data-sfx-card]")).toHaveCount(108);
+      await expect(page.locator("[data-sfx-card]")).toHaveCount(138);
       await shot(page, "zh-sounds", width);
       const card = page.locator("#torch-crackle-loop");
       const button = card.locator("[data-sfx-play]");

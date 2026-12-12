@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { assetGuidePaths } from "./asset-guides.mjs";
-import { readSfxLibrary, sfxPath, sfxCategoryPaths } from "./sfx-library.mjs";
+import { readSfxLibrary, realisticSfxPath, sfxPath, sfxCategoryPaths } from "./sfx-library.mjs";
 import { SITE_URL } from "../../src/lib/site-origin.mjs";
 
 const decode = html => html.replace(/&(amp|quot|lt|gt);/g, (_, key) => ({ amp: "&", quot: '"', lt: "<", gt: ">" })[key]);
@@ -55,5 +55,12 @@ export async function checkAssetPages(root, lang, sitemapUrls, llms) {
     assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/, url);
     assert.equal([...html.matchAll(/data-sfx-card\b/g)].length, items.filter(i => i.theme === i.id && path === sfxPath + i.cat + "/").length, url);
   }
+  const realisticHtml = await get(realisticSfxPath);
+  const realisticUrl = `${SITE_URL}/${prefix}${realisticSfxPath}`;
+  assert.ok(sitemapUrls.has(realisticUrl) && llms.includes("](" + realisticUrl + ")"), realisticUrl);
+  assert.doesNotMatch(realisticHtml, /<meta name="robots" content="[^"]*noindex/, realisticUrl);
+  assert.equal([...realisticHtml.matchAll(/data-sfx-card\b/g)].length, items.filter(i => i.license === "Apache-2.0").length, realisticUrl);
+  assert.ok(!realisticHtml.includes("https://creativecommons.org/publicdomain/zero/1.0/"), `${realisticUrl}: realistic page must not emit CC0 AudioObject license`);
+  assert.ok(realisticHtml.includes("https://www.apache.org/licenses/LICENSE-2.0"), `${realisticUrl}: missing Apache-2.0 AudioObject license`);
   return results;
 }

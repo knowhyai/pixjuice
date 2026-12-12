@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.pixelartvfx/pixelartvfx",
   "title": "PixelArtVFX",
-  "description": "Plan game feel, combat, pixel HUDs and sprite kits with ten tools and a CC0 asset catalog.",
-  "version": "2.2.0",
+  "description": "Plan game feel, combat, pixel HUDs and sprite kits with ten tools, CC0 and Apache-2.0 assets.",
+  "version": "2.3.0",
   "websiteUrl": "https://pixelartvfx.com/mcp/",
   "remotes": [
     {
