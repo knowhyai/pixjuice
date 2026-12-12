@@ -109,7 +109,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/bars/ui-hp-bar.png",
-      "bytes": 258,
+      "bytes": 257,
       "tags": [
         "hp",
         "health",
@@ -134,7 +134,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/bars/ui-mp-bar.png",
-      "bytes": 248,
+      "bytes": 247,
       "tags": [
         "mp",
         "mana",
@@ -159,7 +159,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/bars/ui-xp-bar.png",
-      "bytes": 291,
+      "bytes": 290,
       "tags": [
         "xp",
         "exp",
@@ -184,7 +184,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/bars/ui-boss-hp-bar.png",
-      "bytes": 440,
+      "bytes": 439,
       "tags": [
         "boss",
         "hp",
@@ -209,7 +209,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/bars/ui-stamina-bar.png",
-      "bytes": 251,
+      "bytes": 250,
       "tags": [
         "stamina",
         "energy",
@@ -233,7 +233,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/bars/ui-shield-bar.png",
-      "bytes": 232,
+      "bytes": 231,
       "tags": [
         "shield",
         "ward",
@@ -258,7 +258,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/panels/ui-dialog-panel.png",
-      "bytes": 338,
+      "bytes": 337,
       "tags": [
         "dialog",
         "dialogue",
@@ -283,7 +283,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/panels/ui-boss-panel.png",
-      "bytes": 347,
+      "bytes": 345,
       "tags": [
         "boss",
         "quest",
@@ -308,7 +308,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/panels/ui-scroll-panel.png",
-      "bytes": 316,
+      "bytes": 315,
       "tags": [
         "scroll",
         "parchment",
@@ -332,7 +332,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/panels/ui-tooltip-panel.png",
-      "bytes": 209,
+      "bytes": 208,
       "tags": [
         "tooltip",
         "popup",
@@ -356,7 +356,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/panels/ui-hud-banner.png",
-      "bytes": 352,
+      "bytes": 353,
       "tags": [
         "banner",
         "header",
@@ -405,7 +405,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/slots/ui-slot-normal.png",
-      "bytes": 178,
+      "bytes": 176,
       "tags": [
         "slot",
         "inventory",
@@ -429,7 +429,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/slots/ui-slot-selected.png",
-      "bytes": 214,
+      "bytes": 212,
       "tags": [
         "slot",
         "selected",
@@ -453,7 +453,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/slots/ui-slot-epic.png",
-      "bytes": 256,
+      "bytes": 254,
       "tags": [
         "slot",
         "epic",
@@ -478,7 +478,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/slots/ui-slot-equip.png",
-      "bytes": 239,
+      "bytes": 237,
       "tags": [
         "slot",
         "equipment",
@@ -502,7 +502,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/slots/ui-hotbar-4.png",
-      "bytes": 444,
+      "bytes": 440,
       "tags": [
         "hotbar",
         "actionbar",
@@ -526,7 +526,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/slots/ui-slot-locked.png",
-      "bytes": 273,
+      "bytes": 272,
       "tags": [
         "slot",
         "locked",
@@ -556,7 +556,7 @@
       ],
       "frameHeight": 24,
       "file": "/ui-kit/buttons/ui-btn-primary.png",
-      "bytes": 406,
+      "bytes": 404,
       "tags": [
         "button",
         "primary",
@@ -581,7 +581,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/buttons/ui-btn-secondary.png",
-      "bytes": 220,
+      "bytes": 218,
       "tags": [
         "button",
         "secondary",
@@ -605,7 +605,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/buttons/ui-btn-confirm.png",
-      "bytes": 221,
+      "bytes": 219,
       "tags": [
         "button",
         "confirm",
@@ -629,7 +629,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/buttons/ui-btn-danger.png",
-      "bytes": 221,
+      "bytes": 219,
       "tags": [
         "button",
         "danger",
@@ -653,7 +653,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/buttons/ui-btn-close.png",
-      "bytes": 210,
+      "bytes": 209,
       "tags": [
         "button",
         "close",
@@ -677,7 +677,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/buttons/ui-slider-track.png",
-      "bytes": 289,
+      "bytes": 290,
       "tags": [
         "slider",
         "track",
@@ -701,7 +701,7 @@
       },
       "sliceable": false,
       "file": "/ui-kit/badges/ui-badge-heart.png",
-      "bytes": 195,
+      "bytes": 194,
       "tags": [
         "badge",
         "heart",
@@ -725,7 +725,7 @@
       },
       "sliceable": false,
       "file": "/ui-kit/badges/ui-badge-gem.png",
-      "bytes": 192,
+      "bytes": 191,
       "tags": [
         "badge",
         "gem",
@@ -750,7 +750,7 @@
       },
       "sliceable": false,
       "file": "/ui-kit/badges/ui-badge-coin.png",
-      "bytes": 202,
+      "bytes": 201,
       "tags": [
         "badge",
         "coin",
@@ -775,7 +775,7 @@
       },
       "sliceable": false,
       "file": "/ui-kit/badges/ui-badge-skull.png",
-      "bytes": 207,
+      "bytes": 206,
       "tags": [
         "badge",
         "skull",
@@ -800,7 +800,7 @@
       },
       "sliceable": false,
       "file": "/ui-kit/badges/ui-badge-star.png",
-      "bytes": 199,
+      "bytes": 198,
       "tags": [
         "badge",
         "star",
@@ -850,7 +850,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/overlays/ui-overlay-corners.png",
-      "bytes": 224,
+      "bytes": 228,
       "tags": [
         "overlay",
         "corners",
@@ -874,7 +874,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/overlays/ui-overlay-pips.png",
-      "bytes": 219,
+      "bytes": 218,
       "tags": [
         "overlay",
         "pips",
@@ -923,7 +923,7 @@
       },
       "sliceable": false,
       "file": "/ui-kit/overlays/ui-overlay-caret.png",
-      "bytes": 140,
+      "bytes": 139,
       "tags": [
         "overlay",
         "caret",
@@ -947,7 +947,7 @@
       },
       "sliceable": true,
       "file": "/ui-kit/overlays/ui-overlay-divider.png",
-      "bytes": 208,
+      "bytes": 207,
       "tags": [
         "overlay",
         "divider",

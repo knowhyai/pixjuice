@@ -7,8 +7,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { deflateSync } from "node:zlib";
-import { strToU8, zipSync } from "fflate";
+import { strToU8, zipSync, zlibSync } from "fflate";
 import { hexToRgb, UI_KIT_CATEGORIES, UI_KIT_PALETTES } from "../src/data/ui-kit-palettes.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -51,7 +50,7 @@ function encodePng(width, height, rgba) {
     raw[rowStart] = 0; // filter None
     rgba.copy(raw, rowStart + 1, y * width * 4, (y + 1) * width * 4);
   }
-  const idat = deflateSync(raw, { level: 9 });
+  const idat = Buffer.from(zlibSync(raw, { level: 9 }));
   return Buffer.concat([sig, pngChunk("IHDR", ihdr), pngChunk("IDAT", idat), pngChunk("IEND", Buffer.alloc(0))]);
 }
 
