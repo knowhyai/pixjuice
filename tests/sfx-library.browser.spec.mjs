@@ -35,8 +35,8 @@ async function setup(page, { forceAac = false } = {}) {
       }).observe({ type: "layout-shift", buffered: true });
     }
     window.AudioContext = class extends AudioContext {
-      constructor() {
-        super();
+      constructor(...options) {
+        super(...options);
         window.sfxTest.contexts++;
       }
       createMediaElementSource(audio) {
@@ -122,8 +122,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         expect(requests).toEqual([]);
         const stem = `${browserName}-${name}-${viewport.width}`;
         if (name.startsWith("sounds")) {
-          await expect(page.locator("[data-sfx-card]")).toHaveCount(48);
-          await expect(page.locator("[data-sfx-pack]")).toHaveCount(8);
+          await expect(page.locator("[data-sfx-card]")).toHaveCount(108);
+          await expect(page.locator("[data-sfx-pack]")).toHaveCount(14);
           await screen(page, stem + "-top.png");
         }
         const loop = player.locator("[data-sfx-loop]");
@@ -225,3 +225,74 @@ test("low-HP wraps in the narrow light theme with tappable controls", async ({ b
     await context.close();
   }
 });
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+  test.describe(`Live SFX Studio ${viewport.width}`, () => {
+    test.use({ viewport, isMobile: viewport.width === 375, hasTouch: viewport.width === 375 });
+    for (const lang of ["en", "ja", "zh", "es", "ko"]) {
+      test(lang, async ({ page }) => {
+        const { errors } = await setup(page);
+        const prefix = lang === "en" ? "" : "/" + lang;
+        const root = prefix + "/free-assets/sounds/";
+        const shot = async name => {
+          if (process.env.GOLD) await page.screenshot({ path: join(process.env.GOLD, `${lang}-${viewport.width}-${name}.png`) });
+        };
+        for (const cat of ["", "retro-8bit/", "boss-monsters/", "loot-progression/", "dialogue-voices/", "ambience-weather/", "scifi-laser/"]) {
+          expect((await page.goto(root + cat))?.status()).toBe(200);
+          await expect(page.locator("[data-tune]").first()).toBeEnabled();
+          await expect(page.locator(".studio-offer")).toHaveAttribute("href", prefix + "/pricing/");
+          await layout(page);
+          if (!cat) {
+            const packMetrics = await page.locator("[data-sfx-pack]").evaluateAll(cards => cards.map(card => {
+              const rect = card.getBoundingClientRect();
+              const [title, zip] = [...card.querySelectorAll("a")];
+              const titleRect = title.getBoundingClientRect();
+              const zipRect = zip.getBoundingClientRect();
+              return {
+                height: Math.round(rect.height),
+                stacked: zipRect.top >= titleRect.bottom - 1,
+                overflow: title.scrollWidth > title.clientWidth || zip.scrollWidth > zip.clientWidth,
+              };
+            }));
+            expect(packMetrics).toHaveLength(14);
+            expect(new Set(packMetrics.map(item => item.height)).size).toBe(1);
+            expect(packMetrics.every(item => item.stacked && !item.overflow)).toBe(true);
+          }
+          if (!cat || cat === "retro-8bit/") await shot(cat ? "retro" : "library");
+        }
+        const card = page.locator("#railgun-charge");
+        await card.locator("[data-sfx-play]").click();
+        await expect.poll(() => page.evaluate(() => window.sfxTest.events.length)).toBe(1);
+        await card.locator("[data-tune]").click();
+        const dialog = page.locator("[data-studio]");
+        await expect(dialog).toBeVisible();
+        await expect(dialog.locator("[data-site-footer]")).toHaveCount(0);
+        expect(await dialog.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+        await dialog.locator("[data-random]").click();
+        await dialog.locator("[name=pitch]").fill("7");
+        await dialog.locator("[name=speed]").fill("1.25");
+        await dialog.locator("[name=bits]").selectOption("4");
+        await dialog.locator("[name=space]").selectOption(".65");
+        await dialog.locator("[data-replay]").focus();
+        await page.keyboard.press("Space");
+        await expect(dialog.locator("output").first()).toHaveText("+7");
+        await expect(dialog.locator("[role=status]")).toBeEmpty();
+        await layout(page);
+        expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+        await shot("studio");
+        const pending = page.waitForEvent("download");
+        await dialog.locator("[data-save]").click();
+        const download = await pending;
+        expect(download.suggestedFilename()).toBe("railgun-charge-mix.wav");
+        const wav = await (await import("node:fs/promises")).readFile(await download.path());
+        expect(wav.toString("ascii", 0, 4)).toBe("RIFF");
+        expect(wav.readUInt32LE(24)).toBe(44100);
+        expect((wav.length - 44) / 88200).toBeCloseTo(.66 / 1.25 + .65, 3);
+        expect(wav.subarray(44).some(v => v !== 0)).toBe(true);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+        expect(errors).toEqual([]);
+      });
+    }
+  });
+}

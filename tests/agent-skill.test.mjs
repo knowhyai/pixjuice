@@ -57,7 +57,7 @@ test("skill assets, categories and VFX/SFX examples resolve in the built MCP cat
   const effects = indexes.vfx.filter(row => row.kind === "effect");
   const library = json("public/sfx-library/manifest.json");
   assert.equal(effects.length, 244);
-  assert.equal(library.items.length, 60);
+  assert.equal(library.items.length, 120);
   const pairs = [...read(`${skillPath}/references/vfx-sfx-pairing.md`).matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \|/gm)];
   assert.equal(pairs.length, 6);
   for (const [, effect, clip] of pairs) {

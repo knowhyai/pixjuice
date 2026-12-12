@@ -16,3 +16,18 @@ export function briefConcepts(brief: string) {
   }
   return words;
 }
+
+// Preserve the original phrase for exact multilingual matches.
+const soundAliases: [RegExp, string][] = [
+  [/8[ -]?bit|8ビット|8비트|复古|レトロ|레트로/i, "chiptune 8bit"],
+  [/首领|怪物|ボス|보스|jefes?/i, "boss"],
+  [/激光|レーザー|레이저|láser/i, "laser"],
+  [/宝箱|보물상자|cofre/i, "rare chest"],
+  [/升级|レベルアップ|레벨업|subir de nivel/i, "level up arpeggio"],
+  [/对话|会話|セリフ|대화|diálogo/i, "dialogue"],
+  [/雨|빗소리|lluvia/i, "rain"],
+  [/篝火|焚き火|모닥불|fogata|hoguera/i, "campfire"],
+];
+export function soundTerms(value: string) {
+  return [value, ...soundAliases.filter(([pattern]) => pattern.test(value)).map(([, words]) => words)].join(" ");
+}

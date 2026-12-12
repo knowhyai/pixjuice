@@ -1,11 +1,11 @@
 import { TOOLS, type COMBAT_ACTIONS, type CRAFTS, type HUD_ELEMENTS, SPRITE_CATEGORIES, type Engine, type VfxTarget } from "./mcp-contract.ts";
 import { combatHitFeel } from "./mcp-combat.ts";
-import { synonyms } from "./mcp-concepts.ts";
+import { synonyms, soundTerms } from "./mcp-concepts.ts";
 import { clarifyBrief } from "./mcp-discovery.ts";
 import { hudJuice, pixelCraft, spriteChecklist } from "./mcp-pixel-craft.ts";
 import type { SandboxParams, SandboxPresetId } from "../feel/sandbox-params.ts";
 
-type Row = { id: string; title: string; zh?: string; tags?: string[]; description?: string; pageUrl: string };
+type Row = { aliases?: string[]; id: string; title: string; zh?: string; tags?: string[]; description?: string; pageUrl: string };
 type AssetType = "2d" | "3d" | "icon" | "sfx";
 type Asset = Row & {
   downloads: Partial<Record<AssetType, string>>;
@@ -40,11 +40,11 @@ export type ReadIndex = <K extends keyof Indexes>(name: K) => Promise<Indexes[K]
 
 const stop = new Set(["a", "an", "and", "for", "in", "of", "the", "to", "with", "game", "effects"]);
 const generic = new Set(["sfx", "audio", "sound", "pixel", "icon", "asset", "template", "guide"]);
-const words = (value: string) => value.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\p{Script=Han}]+/gu) ?? [];
+const words = (value: string) => value.normalize("NFKC").toLowerCase().match(/[a-záéíóúüñ0-9]+|[\p{Script=Han}]+|[\p{Script=Hangul}]+|[\p{Script=Katakana}ー]+/gu) ?? [];
 const stem = (word: string) => word.length > 4 ? word.replace(/s$/, "") : word;
 
 function terms(query: string): string[][] {
-  const groups = words(query).filter(word => !stop.has(word)).flatMap(word => {
+  const groups = words(soundTerms(query)).filter(word => !stop.has(word)).flatMap(word => {
     if (!/\p{Script=Han}/u.test(word)) return [[stem(word)]];
     // Consume multi-character phrases first, then look for individual concepts.
     let remainder = word;
@@ -75,7 +75,7 @@ function rank<T extends Row>(rows: T[], query: string): T[] {
   const phrase = words(query).join(" ");
   return rows.map(row => {
     const name = words(`${row.id} ${row.title} ${row.zh ?? ""}`).map(stem);
-    const tags = words(row.tags?.join(" ") ?? "").map(stem);
+    const tags = words([...(row.tags ?? []), ...(row.aliases ?? [])].join(" ")).map(stem);
     const description = words(row.description ?? "").map(stem);
     const exact = [row.id, row.title, row.zh].some(value => value && words(value).join(" ") === phrase);
     const score = groups.reduce((sum, alternatives) => sum + Math.max(...alternatives.map(term => {
@@ -128,7 +128,7 @@ function validate(shape: InputShape, input: unknown): Args {
 }
 
 function assetResult(asset: Asset, type = "all", view?: string) {
-  const { zh, tags, downloads, views, viewsBySize: _viewsBySize, previewUrl, ...metadata } = asset;
+  const { aliases: _aliases, zh, tags, downloads, views, viewsBySize: _viewsBySize, previewUrl, ...metadata } = asset;
   return {
     ...metadata, titleZh: zh, tags,
     downloads: type === "all" ? downloads : { [type]: downloads[type as AssetType] },
@@ -281,6 +281,12 @@ export async function callTool(name: string, input: unknown, index: ReadIndex): 
   const args = validate(tool.inputSchema, input);
   const query = String(args.query ?? "");
   const target = args.engine ?? "godot";
+  const recommend = async (event: string) => {
+    const clips = (await index("assets")).filter(row => row.downloads.sfx && row.durationSeconds);
+    return rank(clips, event).slice(0, 3).map(row => ({
+      id: row.id, pageUrl: row.pageUrl, wav: row.downloads.sfx, license: row.license,
+    }));
+  };
   switch (name) {
     case "search_free_assets": {
       const type = String(args.type ?? "all");
@@ -306,12 +312,27 @@ export async function callTool(name: string, input: unknown, index: ReadIndex): 
       const matches = rank(options, query);
       return { total: matches.length, results: matches.slice(0, Number(args.limit ?? 5)) };
     }
-    case "clarify_game_juice_brief":
-      return clarifyBrief(String(args.brief ?? ""), args.answers as Record<string, string> | undefined);
-    case "design_combat_hit_feel":
-      return combatHitFeel(args.action as typeof COMBAT_ACTIONS[number], target as Engine);
-    case "design_ui_hud_juice":
-      return hudJuice(args.element as typeof HUD_ELEMENTS[number], target as Engine);
+    case "clarify_game_juice_brief": {
+      const brief = String(args.brief ?? "");
+      const plan = clarifyBrief(brief, args.answers as Record<string, string> | undefined);
+      return brief.trim() ? { ...plan, suggestedSfx: await recommend(brief) } : plan;
+    }
+    case "design_combat_hit_feel": {
+      const action = args.action as typeof COMBAT_ACTIONS[number];
+      const cues = {
+        "melee-slash": "sword-hit", "projectile-hit": "plasma-rifle", "boss-slam": "heavy-stomp",
+        "parry-block": "shield-shatter", "magic-burst": "dark-charge", "dash-dodge": "warp-jump",
+      };
+      return { ...combatHitFeel(action, target as Engine), suggestedSfx: await recommend(cues[action]) };
+    }
+    case "design_ui_hud_juice": {
+      const element = args.element as typeof HUD_ELEMENTS[number];
+      const cues = {
+        "boss-hp-bar": "boss-alarm", "damage-numbers": "hurt", "loot-pickup": "legendary-drop",
+        "level-up-banner": "level-up-arpeggio", "inventory-slot": "choice-hover", "button-press": "confirm-chime",
+      };
+      return { ...hudJuice(element, target as Engine), suggestedSfx: await recommend(cues[element]) };
+    }
     case "get_pixel_vfx_craft":
       return pixelCraft(args.slug as typeof CRAFTS[number]);
     case "plan_cohesive_sprite_pack": {

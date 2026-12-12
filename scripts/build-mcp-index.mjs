@@ -1,3 +1,4 @@
+import { soundName, sfxCopy, soundCategories } from "../src/data/sfx-copy.mjs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { effects } from "pixelfx/fx/index";
@@ -55,6 +56,9 @@ const props = manifest.assets.filter(asset => isPublicListing(asset) && /^CC0\b/
 const library = await readSfxLibrary();
 const sounds = library.items.filter(item => item.license === cc0).map(item => ({
   id: item.id, title: item.id.replaceAll("-", " "), category: item.cat, style: item.style, tags: item.tags,
+  aliases: Object.keys(sfxCopy).flatMap(lang => [
+    soundName(lang, item.theme), sfxCopy[lang].categories[soundCategories.indexOf(item.cat)],
+  ]),
   license: cc0, licenseUrl: audioLicense, pageUrl: url(`/free-assets/sounds/${item.cat}/`),
   previewUrl: url(item.files.ogg.url), downloads: { sfx: url(item.files.wav.url) },
   durationSeconds: item.dur, loop: item.loop, loopPoints: item.loopPoints, related: item.pairs_with,

@@ -3,8 +3,17 @@ import { getCatalogSelection, matchesAssetFilters, modelCategories, propFormats 
 import { renderPropShelf } from "./prop-cards.mjs";
 import { templateCatalog, feelCatalog } from "../../src/data/assets-catalog.mjs";
 import { renderSfxPackShelf } from "./sfx-library.mjs";
+import { studioOffer } from "./sfx-studio.mjs";
 import { sfxCopy } from "../../src/data/sfx-copy.mjs";
 import { previewFor } from "../../src/data/hover-previews.mjs";
+
+const filterToggleCopy = {
+  en: "Format & 2D/3D view",
+  zh: "格式与 2D/3D 视角",
+  ja: "形式・2D/3D 視点",
+  ko: "형식 및 2D/3D 시점",
+  es: "Formato y vista 2D/3D",
+};
 
 // A card with a hover preview (src/hover/) marks its media box as the stage the canvas overlays.
 const media = (image, preview) => `<div class="catalog-media"${preview ? " data-hover-stage" : ""}><img src="${image}" width="640" height="360" alt="" decoding="async"></div>`;
@@ -15,7 +24,7 @@ export const templateFile = (slug, lang) => `/downloads/${slug}${slug === "upgra
 // Apply query filters while parsing the static catalog, before the deferred
 // interactive bundle can reflow a shelf that has already painted.
 export const catalogFilterGate = `<script>
-  if (/[?&](type|format|kind)=/.test(location.search)) document.currentScript.parentElement.hidden = true;
+  if (/[?&](type|format|kind|propMode|propView)=/.test(location.search)) document.currentScript.parentElement.hidden = true;
 </script>`;
 
 const initialFilters = `<script>
@@ -26,11 +35,28 @@ const initialFilters = `<script>
     ${getCatalogSelection}
     ${matchesAssetFilters}
     const find = selector => [...root.querySelectorAll(selector)];
-    const selection = getCatalogSelection(find("[data-filter]"), find("[data-format-filter]"),
-      find("[data-kind-filter]"), new URLSearchParams(location.search));
+    const tabs = find("[data-filter]");
+    const formats = find("[data-format-filter]");
+    const kinds = find("[data-kind-filter]");
+    const selection = getCatalogSelection(tabs, formats, kinds, new URLSearchParams(location.search));
     const showFormats = selection.category === "all" || modelCategories.includes(selection.category);
     const filters = showFormats ? selection : { ...selection, format: "all", kind: "all" };
+    for (const [buttons, key, selected] of [
+      [tabs, "filter", selection.category],
+      [formats, "formatFilter", selection.format],
+      [kinds, "kindFilter", selection.kind],
+    ]) {
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset[key] === selected));
+    }
     root.querySelector("[data-catalog-formats]").hidden = !showFormats;
+    const toggle = root.querySelector("[data-catalog-filter-toggle]");
+    if (toggle) {
+      toggle.hidden = !showFormats;
+      toggle.dataset.active = String(filters.format !== "all" || filters.kind !== "all");
+      if (showFormats && (filters.format !== "all" || filters.kind !== "all" || /[?&](propMode|propView)=/.test(location.search))) {
+        toggle.setAttribute("aria-expanded", "true");
+      }
+    }
     for (const card of find("[data-asset-category]")) {
       card.hidden = !matchesAssetFilters({
         category: card.dataset.assetCategory,
@@ -117,8 +143,10 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   if (kind === "icons") return grid([...icons, iconDirectory]);
 
   const filters = [["all", t("r2.all")], ["props", t("r2.props")], ["buildings", esc(gameViewCopy[lang].building)], ["sounds", t("nav.sounds")], ["icons", t("r2.iconFilter")]];
-  return `<div class="catalog-filters" role="group" aria-label="${t("nav.allAssets")}">${filters.map(([id, label]) =>
+  return `${studioOffer(lang, "catalog-studio-offer")}
+    <div class="catalog-filters catalog-primary-filters" role="group" aria-label="${t("nav.allAssets")}">${filters.map(([id, label]) =>
     `<button type="button" class="btn" data-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("")}</div>
+    <button type="button" class="btn catalog-filter-toggle" data-catalog-filter-toggle aria-expanded="false"><span>${esc(filterToggleCopy[lang])}</span><span class="catalog-filter-caret" aria-hidden="true">▾</span></button>
     ${formats()}
     ${props()}
     ${grid([`<section class="sfx-pack-section sfx-hub-packs" data-asset-category="sounds">

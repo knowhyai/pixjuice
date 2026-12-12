@@ -89,7 +89,8 @@ Call `get_game_feel_recipe` for `subtle`, `crisp`, or `heavy` to refine the impa
 Read the returned hitstop, shake, flash, and knockback parameters in their original units.
 Treat presets as starting points and recheck durations against the project's action cadence.
 For an exact CC0 clip, search `type: "sfx"` by event or sample ID and audition the result.
-The site includes 60 synthesized CC0 effects alongside other sound catalog entries.
+The site includes 120 synthesized CC0 clips (108 themes plus 12 alternate takes) in 14 categories.
+Search ui, pickup, movement, melee, impact, magic, dungeon, game-state, retro-8bit, boss-monsters, scifi-laser, loot-progression, dialogue-voices, or ambience-weather. Use the WAV loop points for continuous ambience.
 
 Play swing audio and trails on release, then apply impact feedback once on confirmed contact.
 Align the burst, hit sound, flash, and shake to that event before tuning their intensity.

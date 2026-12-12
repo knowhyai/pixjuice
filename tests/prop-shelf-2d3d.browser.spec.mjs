@@ -116,6 +116,13 @@ for (const [width, height] of viewports) {
         const ids = await page.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id));
         expect(new Set(ids).size).toBe(ids.length);
         await imagesMatch(shelf, "iso-standard");
+        if (mobile && route === "free-assets") {
+          const filterToggle = page.locator("[data-catalog-filter-toggle]");
+          await expect(filterToggle).toBeVisible();
+          const firstBox = await cards.first().boundingBox();
+          expect(firstBox.y).toBeLessThan(580);
+          await filterToggle.click();
+        }
         const positions = await cards.evaluateAll(elements => elements.map(el => {
           const { x, y, width, height } = el.getBoundingClientRect();
           return { x, y, width, height };

@@ -23,7 +23,7 @@ import { renderDungeonPropPage, renderPropGuide } from "./lib/dungeon-prop-page.
 import { propCopy } from "../src/data/dungeon-prop-copy.mjs";
 import { catalogFilterGate, renderCatalog, templateFile } from "./lib/r2-catalog.mjs";
 import { buildSfxDownloads, readSfxLibrary, renderSfxPage, sfxCategoryGuide, sfxCategoryPaths, sfxPath } from "./lib/sfx-library.mjs";
-import { soundCategories } from "../src/data/sfx-copy.mjs";
+import { soundCategories, soundName } from "../src/data/sfx-copy.mjs";
 import { writeTemplateDownloads } from "./lib/r2-downloads.mjs";
 import { effects as fxMods } from "pixelfx/fx/index";
 import { GUIDE_REDIRECTS } from "./preview-routing.mjs";
@@ -368,6 +368,13 @@ for(const path of paths) {
         [t('vfx.name'), url(lang,path)],
       ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
     });
+  }
+  if (isSfx) {
+    json[0].hasPart = sfx.items.filter(item => !soundCategory || item.cat === soundCategory).map(item => ({
+      '@type': 'AudioObject', name: soundName(lang, item.theme) + item.id.slice(item.theme.length),
+      contentUrl: SITE + item.files.wav.url, encodingFormat: 'audio/wav', duration: `PT${item.dur}S`,
+      license: 'https://creativecommons.org/publicdomain/zero/1.0/', isAccessibleForFree: true,
+    }));
   }
   if (assetGuide) {
     html = isSfx

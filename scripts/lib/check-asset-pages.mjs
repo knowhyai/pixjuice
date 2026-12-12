@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { assetGuidePaths } from "./asset-guides.mjs";
-import { sfxPath, sfxCategoryPaths } from "./sfx-library.mjs";
+import { readSfxLibrary, sfxPath, sfxCategoryPaths } from "./sfx-library.mjs";
 import { SITE_URL } from "../../src/lib/site-origin.mjs";
 
 const decode = html => html.replace(/&(amp|quot|lt|gt);/g, (_, key) => ({ amp: "&", quot: '"', lt: "<", gt: ">" })[key]);
@@ -47,12 +47,13 @@ export async function checkAssetPages(root, lang, sitemapUrls, llms) {
     assert.ok(wordCount >= (path === sfxPath ? 120 : 300), `${url}: ${wordCount} words`);
     results.push({ path, title, description, wordCount });
   }
+  const { items } = await readSfxLibrary();
   for (const path of sfxCategoryPaths) {
     const html = await get(path);
     const url = `${SITE_URL}/${prefix}${path}`;
     assert.ok(sitemapUrls.has(url) && llms.includes("](" + url + ")"), url);
     assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/, url);
-    assert.equal([...html.matchAll(/data-sfx-card\b/g)].length, 6, url);
+    assert.equal([...html.matchAll(/data-sfx-card\b/g)].length, items.filter(i => i.theme === i.id && path === sfxPath + i.cat + "/").length, url);
   }
   return results;
 }

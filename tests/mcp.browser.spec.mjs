@@ -62,7 +62,9 @@ function observe(page) {
     if (message.type() === "error") issues.push(message.text());
   });
   page.on("requestfailed", request => {
-    if (request.url().startsWith(url)) issues.push(`${request.method()} ${request.url()} ${request.failure()?.errorText}`);
+    if (request.url().startsWith(url) && !(request.url().endsWith("/favicon.svg") && request.failure()?.errorText === "net::ERR_ABORTED")) {
+      issues.push(`${request.method()} ${request.url()} ${request.failure()?.errorText}`);
+    }
   });
   page.on("response", response => {
     if (response.url().startsWith(url) && response.status() >= 400) issues.push(`${response.status()} ${response.url()}`);
@@ -199,6 +201,7 @@ for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
     await load(page, "/");
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.locator(".home-stage")).toBeVisible();
+    await expect(page.locator(".home-facts")).toContainText("120 CC0 sounds");
     await expect(page.locator("footer").getByRole("link", { name: "MCP", exact: true })).toHaveAttribute("href", "/mcp/");
     await noOverflow(page);
     if (device === "desktop") {
@@ -207,8 +210,26 @@ for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
     }
     await load(page, "/free-assets/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/free game asset library/i);
+    await expect(page.locator(".studio-offer")).toHaveAttribute("href", "/pricing/");
+    await expect(page.locator(".studio-offer")).toContainText("Studio Pack · $15");
     await expect(page.locator("[data-prop-id]")).toHaveCount(12);
     const shelf = page.locator("[data-prop-shelf]");
+    const filterToggle = page.locator("[data-catalog-filter-toggle]");
+    if (device === "mobile") {
+      await expect(filterToggle).toBeVisible();
+      await expect(filterToggle).toHaveAttribute("aria-expanded", "false");
+      await expect(page.locator("[data-catalog-formats]")).toBeHidden();
+      await expect(shelf.locator(".prop-shelf-sidebar")).toBeHidden();
+      const firstCardBox = await shelf.locator(".prop-card").first().boundingBox();
+      expect(firstCardBox.y).toBeLessThan(580);
+      expect(viewport.height - firstCardBox.y).toBeGreaterThan(260);
+      await filterToggle.click();
+      await expect(filterToggle).toHaveAttribute("aria-expanded", "true");
+    } else {
+      await expect(filterToggle).toBeHidden();
+      await expect(page.locator("[data-catalog-formats]")).toBeVisible();
+      await expect(shelf.locator(".prop-shelf-sidebar")).toBeVisible();
+    }
     await shelf.locator('[data-prop-view="front-ortho"]').click();
     await expect(shelf.locator('[data-prop-view="front-ortho"]')).toHaveAttribute("aria-pressed", "true");
     await noOverflow(page);
@@ -216,6 +237,57 @@ for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
     expect(issues).toEqual([]);
   });
 }
+
+test("free-assets syncs filters to URL, restores on reload, and 5 locales expose 120 CC0 sounds and Studio Pack bridge", async ({ page, request }) => {
+  await page.setViewportSize(desktop);
+  await page.addInitScript(() => localStorage.setItem("pixjuice-locale", "en"));
+  const issues = observe(page);
+  for (const [locale, prefix, soundFact] of [
+    ["en", "", "120 CC0 sounds"],
+    ["zh", "/zh", "120 条 CC0 音效"],
+    ["ja", "/ja", "CC0 効果音 120 点"],
+    ["ko", "/ko", "CC0 효과음 120종"],
+    ["es", "/es", "120 sonidos CC0"],
+  ]) {
+    const homeRes = await request.get(`${prefix}/`);
+    expect(homeRes.status(), locale).toBe(200);
+    expect(await homeRes.text(), locale).toContain(`<li>${soundFact}</li>`);
+    const assetsRes = await request.get(`${prefix}/free-assets/`);
+    expect(assetsRes.status(), locale).toBe(200);
+    const assetsHtml = await assetsRes.text();
+    expect(assetsHtml, locale).toContain(`href="${prefix}/pricing/" class="studio-offer catalog-studio-offer"`);
+    expect(assetsHtml, locale).toContain("Studio Pack · $15");
+  }
+
+  await load(page, "/free-assets/?utm_source=bench#catalog-top");
+  await expect(page.locator(".studio-offer")).toBeVisible();
+  await page.locator('[data-filter="props"]').click();
+  expect(page.url()).toContain("?utm_source=bench&type=props#catalog-top");
+  await page.locator('[data-format-filter="glb"]').click();
+  expect(page.url()).toContain("?utm_source=bench&type=props&format=glb#catalog-top");
+  await page.waitForLoadState("networkidle");
+  await page.reload({ waitUntil: "networkidle" });
+  expect(page.url()).toContain("?utm_source=bench&type=props&format=glb#catalog-top");
+  await expect(page.locator('[data-filter="props"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-format-filter="glb"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-asset-category]:visible")).toHaveCount(8);
+
+  await page.locator('[data-filter="sounds"]').click();
+  expect(page.url()).toContain("?utm_source=bench&type=sounds#catalog-top");
+  expect(page.url()).not.toContain("format=");
+  await expect(page.locator("[data-catalog-formats]")).toBeHidden();
+  await page.waitForLoadState("networkidle");
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.locator('[data-filter="sounds"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-catalog-formats]")).toBeHidden();
+  await expect(page.locator('[data-asset-category="sounds"]')).toBeVisible();
+  await expect(page.locator("[data-prop-shelf]")).toBeHidden();
+
+  await page.locator('[data-filter="all"]').click();
+  expect(new URL(page.url()).search).toBe("?utm_source=bench");
+  expect(new URL(page.url()).hash).toBe("#catalog-top");
+  expect(issues).toEqual([]);
+});
 
 for (const [locale, path, copied] of [["en", "/mcp/", "Copied"], ["zh", "/zh/mcp/", "已复制"]]) {
   for (const [device, viewport] of [["desktop", desktop], ["mobile", { width: 375, height: 812 }]]) {

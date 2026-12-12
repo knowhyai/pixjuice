@@ -25,7 +25,30 @@ a.catalog-card:hover, .catalog-card:focus-within { border-color: var(--acc2); te
 .catalog-body > .catalog-actions { margin-top: auto; }
 .catalog-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .catalog-filters [aria-pressed="true"] { border-color: var(--acc2); color: var(--acc2); }
-.catalog-card[hidden], .catalog-filters[hidden] { display: none; }
+.catalog-card[hidden], .catalog-filters[hidden], .catalog-formats[hidden], .catalog-filter-toggle[hidden] { display: none; }
+.studio-offer.catalog-studio-offer { margin: 0 0 14px; padding: 11px 16px; }
+.catalog-filter-toggle { display: none; }
+@media (max-width: 850px) {
+  .catalog-page:has([data-catalog-filter-toggle]) { padding-top: 16px; }
+  .catalog-page:has([data-catalog-filter-toggle]) h1 { font-size: clamp(1.6rem, 6.2vw, 2.2rem); margin-bottom: 6px; }
+  .catalog-page:has([data-catalog-filter-toggle]) .catalog-intro { margin-bottom: 10px; font-size: .88rem; line-height: 1.45; }
+  .studio-offer.catalog-studio-offer { margin: 0 0 8px; padding: 8px 11px; font-size: .8rem; line-height: 1.38; gap: 3px 10px; }
+  .catalog-primary-filters { margin-bottom: 8px; }
+  .catalog-primary-filters .btn { padding: 6px 10px; font-size: .82rem; }
+  .catalog-filter-toggle:not([hidden]) {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 44px; margin: 0 0 12px; padding: 6px 12px; font-size: .82rem;
+  }
+  .catalog-filter-toggle:is([aria-expanded="true"], [data-active="true"]) {
+    border-color: var(--acc2); color: var(--acc2);
+  }
+  .catalog-filter-caret { font-size: .78rem; line-height: 1; }
+  .catalog-filter-toggle[aria-expanded="true"] .catalog-filter-caret { transform: rotate(180deg); }
+  .catalog-filter-toggle[aria-expanded="false"] ~ .catalog-formats,
+  .catalog-filter-toggle[aria-expanded="false"] ~ .prop-shelf > .prop-shelf-sidebar {
+    display: none;
+  }
+}
 .gf-catalog { padding-bottom: 14px; }
 .gf-catalog .catalog-body { padding-block: 8px; }
 .gf-catalog .catalog-body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }

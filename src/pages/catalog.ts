@@ -1,3 +1,4 @@
+import { mountStudio } from "../lib/sfx-studio";
 import "../style.css";
 import "./catalog.css";
 import "./sfx-library.css";
@@ -15,6 +16,7 @@ const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
 const formats = [...document.querySelectorAll<HTMLButtonElement>("[data-format-filter]")];
 const kinds = [...document.querySelectorAll<HTMLButtonElement>("[data-kind-filter]")];
 const formatBar = document.querySelector<HTMLElement>("[data-catalog-formats]");
+const filterToggle = document.querySelector<HTMLButtonElement>("[data-catalog-filter-toggle]");
 const cards = [...document.querySelectorAll<HTMLElement>("[data-asset-category]")].map(element => ({
   element,
   category: element.dataset.assetCategory,
@@ -24,9 +26,25 @@ const cards = [...document.querySelectorAll<HTMLElement>("[data-asset-category]"
 if (tabs.length || formats.length) {
   let { category, format, kind } = getCatalogSelection(tabs, formats, kinds, new URLSearchParams(location.search));
 
+  function syncUrl() {
+    const url = new URL(location.href);
+    const showFormats = category === "all" || modelCategories.includes(category);
+    if (tabs.length && category !== "all") url.searchParams.set("type", category);
+    else url.searchParams.delete("type");
+    if (showFormats && format !== "all") url.searchParams.set("format", format);
+    else url.searchParams.delete("format");
+    if (showFormats && kind !== "all") url.searchParams.set("kind", kind);
+    else url.searchParams.delete("kind");
+    history.replaceState(history.state, "", url);
+  }
+
   function apply() {
     const showFormats = category === "all" || modelCategories.includes(category);
     if (formatBar) formatBar.hidden = !showFormats;
+    if (filterToggle) {
+      filterToggle.hidden = !showFormats;
+      filterToggle.dataset.active = String(showFormats && (format !== "all" || kind !== "all"));
+    }
     for (const [buttons, key, selected] of [
       [tabs, "filter", category], [formats, "formatFilter", format], [kinds, "kindFilter", kind],
     ] as const) {
@@ -40,18 +58,29 @@ if (tabs.length || formats.length) {
     updatePropVisibility();
   }
 
+  filterToggle?.addEventListener("click", () => {
+    const open = filterToggle.getAttribute("aria-expanded") === "true";
+    filterToggle.setAttribute("aria-expanded", String(!open));
+  });
   for (const button of tabs) button.addEventListener("click", () => {
     category = button.dataset.filter!;
     kind = "all";
     if (category === "all") format = "all";
     apply();
+    syncUrl();
   });
   for (const button of formats) button.addEventListener("click", () => {
     format = button.dataset.formatFilter!;
     apply();
+    syncUrl();
   });
   for (const button of kinds) button.addEventListener("click", () => {
     kind = button.dataset.kindFilter!;
+    apply();
+    syncUrl();
+  });
+  window.addEventListener("popstate", () => {
+    ({ category, format, kind } = getCatalogSelection(tabs, formats, kinds, new URLSearchParams(location.search)));
     apply();
   });
   apply();
@@ -59,6 +88,7 @@ if (tabs.length || formats.length) {
 
 const library = document.querySelector<HTMLElement>("[data-sfx-library]");
 if (library) {
+  mountStudio(library);
   const soundCards = [...library.querySelectorAll<HTMLElement>("[data-sfx-card]")];
   const chips = [...library.querySelectorAll<HTMLButtonElement>("[data-sfx-filter]")];
   const search = library.querySelector<HTMLInputElement>("[data-sfx-search]")!;

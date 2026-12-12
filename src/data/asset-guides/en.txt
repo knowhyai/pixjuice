@@ -19,9 +19,9 @@ No. Use the frames that match your camera and keep consistent facing across the 
 Can I download the GLB by itself?
 Yes. Open a prop detail page for individual files, or grab its ZIP for the model, 2D art, and license together.
 ---
-Free Game Sound Effects — 48 CC0 OGG & WAV SFX Packs
+Free Game Sound Effects — 120 CC0 Clips in OGG & WAV
 Free Game Sound Effects
-Preview 48 CC0 game sound effects across eight categories, with 12 alternate takes. Download WAV masters or OGG, or grab the complete pack with AAC.
+Preview 108 CC0 game sound effects across fourteen categories, with 12 alternate takes. Download WAV masters or OGG, or grab the complete pack with AAC.
 ## Godot 4
 Import the WAV files and use AudioStreamPlayer for interface sounds or AudioStreamPlayer2D and 3D for positional effects. In the WAV import dock, select Detect from WAV to use the embedded points in torch-crackle-loop and low-hp-loop. With Forward loop mode, make sure the loop begins and ends at the intended points. Keep normalization off to preserve the level differences between categories.
 ## Unity
@@ -32,7 +32,7 @@ Serve OGG and M4A from the same origin. In preload(), use this.load.audio('coin'
 Can I use these effects commercially?
 Yes. The sounds are dedicated to the public domain under CC0 1.0. You can use and modify them without attribution.
 How many sounds are in the full pack?
-There are 48 themes and 12 alternate takes, for 60 distinct clips. Each is included as WAV, OGG and M4A.
+There are 108 themes and 12 alternate takes, for 120 distinct clips. Each is included as WAV, OGG and M4A.
 Which format should I use?
 WAV is the 44.1 kHz, 16-bit master and contains loop markers where applicable. OGG is smaller for distribution. M4A supplies an AAC web fallback.
 How do I loop the torch or low-HP sound?

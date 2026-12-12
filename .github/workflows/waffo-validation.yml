@@ -61,5 +61,6 @@ jobs:
           pages_pid=$!
           trap 'kill "$pages_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 "$TEST_URL/" > /dev/null
+          npx playwright test --config tests/sfx-library.playwright.config.mjs --project=chrome --workers=1
           npx playwright test --config tests/foundry-r6.playwright.config.mjs --workers=1
           npx playwright test --config tests/mcp.playwright.config.mjs --workers=1
