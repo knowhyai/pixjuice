@@ -22,7 +22,7 @@ Use the connected client tool and its discovered schema when available.
 - See the [MCP setup and inspector](https://pixelartvfx.com/mcp/) for other clients and HTTP examples.
 
 If MCP is unavailable, use the site's [asset shelf](https://pixelartvfx.com/free-assets/props/),
-[effect catalog](https://pixelartvfx.com/effects/), and [Game Feel lab](https://pixelartvfx.com/game-feel/).
+[Pixel UI Kit](https://pixelartvfx.com/free-assets/ui-kit/), [effect catalog](https://pixelartvfx.com/effects/), and [Game Feel lab](https://pixelartvfx.com/game-feel/).
 Distinguish assets you verified from candidates still awaiting verification.
 
 ## Start with a vague brief
@@ -32,7 +32,7 @@ Distinguish assets you verified from candidates still awaiting verification.
 3. Follow the returned `calls` in order. Each contains the exact tool name and JSON arguments. An explicit brief such as “Godot 4 isometric boss slam at 64px” goes directly to a plan.
 
 Use `design_combat_hit_feel` for a contact-frame timeline, hitstop, knockback, particles, and an engine adapter.
-Use `design_ui_hud_juice` for timed HUD tracks, snapping, and reduced-motion variants.
+Use `design_ui_hud_juice` for timed HUD tracks, snapping, reduced-motion variants, and matching CC0 9-Slice UI Kit sprites.
 Use `plan_cohesive_sprite_pack` for the dark-fantasy kit checklist, six camera specs, and published matching sprites.
 Use `get_pixel_vfx_craft` for a focused technique such as `audio-hitstop-sync` or `pixel-perfect-scaling`.
 Browse `pixelartvfx://crafts/{slug}` and `pixelartvfx://perspectives/{view}` for reference data.
@@ -67,6 +67,7 @@ The twelve matching entries can be looked up by these IDs:
 
 - Buildings: `stone-watchtower`, `blacksmith-forge-hut`, `dungeon-stone-arch`, `rune-altar-shrine`.
 - Props: `chest-wood`, `barrel-wood`, `gold-pile`, `torch-wall`, `potion-health`, `knight-shield`, `potion-mana`, `dungeon-iron-sword`.
+- Pixel UI Kit (36 CC0 9-Slice PNGs across `bars`, `panels`, `slots`, `buttons`, `badges`, `overlays` with 5 live palettes at `/free-assets/ui-kit/`): search with `type: "2d"` using English, Chinese, Japanese, Korean, or Spanish UI terms such as `hp bar`, `9-slice`, `inventory slot`, `血条`, `背包`, `弹窗`, or `体力バー`.
 
 Prefer `viewDownloadUrl` for a fixed-view sprite. Use the bundle when the project needs
 larger renders, the turntable sheet, the GLB, or the corresponding license.

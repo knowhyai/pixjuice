@@ -23,6 +23,8 @@ import { renderDungeonPropPage, renderPropGuide } from "./lib/dungeon-prop-page.
 import { propCopy } from "../src/data/dungeon-prop-copy.mjs";
 import { catalogFilterGate, renderCatalog, templateFile } from "./lib/r2-catalog.mjs";
 import { buildSfxDownloads, readSfxLibrary, renderSfxPage, sfxCategoryGuide, sfxCategoryPaths, sfxPath } from "./lib/sfx-library.mjs";
+import { readUiKitLibrary, renderUiKitPage, uiKitPath } from "./lib/ui-kit-page.mjs";
+import { uiKitItemName } from "../src/data/ui-kit-copy.mjs";
 import { soundCategories, soundName } from "../src/data/sfx-copy.mjs";
 import { writeTemplateDownloads } from "./lib/r2-downloads.mjs";
 import { effects as fxMods } from "pixelfx/fx/index";
@@ -68,6 +70,7 @@ const homeCopy = Object.fromEntries(await Promise.all(langs.map(async lang =>
   [lang, (await import(`../src/data/home/${lang}.mjs`)).default])));
 const sfx = await readSfxLibrary();
 const sfxPacks = await buildSfxDownloads(outDir, sfx);
+const uiKit = await readUiKitLibrary();
 await prepareHomeMedia(outDir, downloads, fxMods);
 const guideLinkAnchors = {
   'effects/': '<div class="effects-shell"',
@@ -174,6 +177,7 @@ for(const path of paths) {
  const isGuide = guidePaths.includes(path);
  const soundCategory = sfxCategories.get(path);
  const isSfx = path === sfxPath || soundCategory;
+ const isUiKit = path === uiKitPath;
  const original=isGuide ? guideShell : isSfx ? sfxShell : await readFile(join(outDir,path,'index.html'),'utf8');
  const tool=TOOL_SEO[path];
  const isCompliance=COMPLIANCE_PATHS.includes(path);
@@ -239,7 +243,7 @@ for(const path of paths) {
     html=html.replace('<main class="catalog-page">', opening => opening+catalogFilterGate);
   }
   html=html.replace(/<div data-catalog="([^"]+)"><\/div>/g, (_,kind) =>
-    renderCatalog(kind,{ lang, lookup:translate, esc, products:dungeon, downloads, groups:TOOL_GROUPS, sfxPacks }));
+    renderCatalog(kind,{ lang, lookup:translate, esc, products:dungeon, downloads, groups:TOOL_GROUPS, sfxPacks, uiKit }));
   if (path === "") html = html.replace('<main class="home-page" data-home-content></main>', () =>
     `<main class="home-page">${renderHome({
       lang, copy: homeCopy[lang], esc, translate, products: dungeon, downloads, sfx,
@@ -376,10 +380,20 @@ for(const path of paths) {
       license: 'https://creativecommons.org/publicdomain/zero/1.0/', isAccessibleForFree: true,
     }));
   }
+  if (isUiKit) {
+    json[0].hasPart = uiKit.items.map(item => ({
+      '@type': 'ImageObject', name: uiKitItemName(lang, item.id),
+      contentUrl: SITE + item.file, encodingFormat: 'image/png',
+      width: item.width, height: item.height,
+      license: 'https://creativecommons.org/publicdomain/zero/1.0/', isAccessibleForFree: true,
+    }));
+  }
   if (assetGuide) {
     html = isSfx
       ? renderSfxPage(html, { lang, guide: assetGuide, library: sfx, packs: sfxPacks, category: soundCategory, t })
-      : renderAssetGuide(html,assetGuide,path,t,esc,lang);
+      : isUiKit
+        ? renderUiKitPage(html, { lang, guide: assetGuide, library: uiKit, t })
+        : renderAssetGuide(html,assetGuide,path,t,esc,lang);
     json.push({
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [

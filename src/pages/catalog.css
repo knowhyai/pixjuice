@@ -70,6 +70,15 @@ a.catalog-card:hover, .catalog-card:focus-within { border-color: var(--acc2); te
 @media (min-width: 531px) {
   .catalog-grid > :nth-child(1 of .catalog-card:not([hidden])):nth-last-child(1 of .catalog-card:not([hidden])) { grid-column: 1 / -1; }
 }
+@media (min-width: 720px) {
+  .catalog-grid > .uikit-hub-card:nth-child(1 of .catalog-card:not([hidden])):nth-last-child(1 of .catalog-card:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch;
+  }
+  .catalog-grid > .uikit-hub-card:nth-child(1 of .catalog-card:not([hidden])):nth-last-child(1 of .catalog-card:not([hidden])) .uikit-hub-media {
+    border-bottom: 0; border-right: 1px solid var(--line);
+  }
+}
+.uikit-hub-media img { image-rendering: pixelated; image-rendering: crisp-edges; }
 @media (531px <= width <= 850px) {
   .catalog-grid > :nth-child(odd of .catalog-card:not([hidden])):nth-last-child(1 of .catalog-card:not([hidden])) { grid-column: 1 / -1; }
 }

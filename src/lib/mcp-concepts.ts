@@ -3,10 +3,13 @@ export const synonyms: Record<string, string[]> = {
   剑: ["sword"], 斩击: ["slash"], 砍击: ["slash"], 劈砍: ["slash"], 命中: ["hit"], 打击: ["hit", "impact"],
   火把: ["torch"], 爆炸: ["explosion"], 火: ["fire", "flame"], 金币: ["coin", "gold"], 树: ["tree"],
   宝箱: ["chest", "treasure"], 脚步: ["footstep"], 音效: ["sfx", "audio"], 声音: ["sound"], 音频: ["audio"], 建筑: ["building", "structure"],
-  图标: ["icon"], 背包: ["inventory", "icon"], 地牢: ["dungeon"], 冲刺: ["dash"],
+  图标: ["icon"], 背包: ["inventory", "slot", "icon"], 地牢: ["dungeon"], 冲刺: ["dash"],
   护盾: ["shield"], 拾取: ["pickup"], 粒子: ["particle"], 调色板: ["palette"],
   存档: ["save"], 教程: ["guide"], 模板: ["template"], 生成器: ["generator"],
   致命: ["critical"], 重击: ["heavy"], 轻击: ["subtle"],
+  血条: ["hp", "health", "bar"], 蓝条: ["mp", "mana", "bar"], 经验条: ["xp", "bar"], 体力条: ["stamina", "bar"],
+  弹窗: ["dialog", "panel", "9-slice"], 对话框: ["dialog", "panel", "9-slice"], 九宫格: ["9-slice", "panel"],
+  按钮: ["button"], 徽章: ["badge"], 套件: ["ui-kit"], 格子: ["slot", "inventory"], 快捷栏: ["hotbar", "slot"],
 };
 
 export function briefConcepts(brief: string) {
@@ -27,6 +30,14 @@ const soundAliases: [RegExp, string][] = [
   [/对话|会話|セリフ|대화|diálogo/i, "dialogue"],
   [/雨|빗소리|lluvia/i, "rain"],
   [/篝火|焚き火|모닥불|fogata|hoguera/i, "campfire"],
+  [/9[- ]?slice|九宫格|ナインスライス|나인슬라이스/i, "9-slice panel ui-kit"],
+  [/health\s*bar|hp\s*bar|血条|体力バー|체력\s*바|barra\s*de\s*vida/i, "hp health bar ui-kit"],
+  [/mana\s*bar|mp\s*bar|蓝条|魔力条|マナバー|마나\s*바/i, "mp mana bar ui-kit"],
+  [/inventory\s*slot|背包格?|インベントリ|인벤토리|ranura/i, "inventory slot ui-kit"],
+  [/ui\s*kit|ui\s*套件|uiキット|ui\s*키트|kit\s*ui/i, "ui-kit 9-slice panel"],
+  [/dialog(?:ue)?\s*(?:box|panel)|弹窗|对话框|会話ウィンドウ|대화창/i, "dialog panel 9-slice ui-kit"],
+  [/按钮|ボタン|버튼|bot[oó]n/i, "button ui-kit"],
+  [/徽章|バッジ|배지|insignia/i, "badge ui-kit"],
 ];
 export function soundTerms(value: string) {
   return [value, ...soundAliases.filter(([pattern]) => pattern.test(value)).map(([, words]) => words)].join(" ");

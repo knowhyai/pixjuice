@@ -1,7 +1,7 @@
 import { guideChunks, renderGuideBento } from "./guide-cards.mjs";
 import { readFile } from "node:fs/promises";
 
-export const assetGuidePaths = ["props", "sounds", "icons"].map(kind => `free-assets/${kind}/`);
+export const assetGuidePaths = ["props", "sounds", "icons", "ui-kit"].map(kind => `free-assets/${kind}/`);
 
 export async function loadAssetGuides(lang) {
   const file = new URL(`../../src/data/asset-guides/${lang}.txt`, import.meta.url);

@@ -93,9 +93,9 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
       await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
       await page.locator(".theme-toggle").click();
       await expect(page.locator("[data-site-footer] a[href='/zh/credits/']")).toHaveCount(1);
-      await expect(page.locator("[data-filter]")).toHaveCount(5);
+      await expect(page.locator("[data-filter]")).toHaveCount(6);
       await shot(page, "zh-free-assets", width);
-      for (const [key, count] of [["props", 8], ["buildings", 4], ["sounds", 1], ["icons", 13], ["all", 26]]) {
+      for (const [key, count] of [["props", 8], ["buildings", 4], ["sounds", 1], ["ui-kit", 1], ["icons", 13], ["all", 27]]) {
         await page.locator(`[data-filter="${key}"]`).click();
         await expect(page.locator("[data-asset-category]:visible")).toHaveCount(count);
       }

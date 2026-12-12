@@ -1,0 +1,987 @@
+{
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "licenseUrl": "/audio-scenes/licenses/CC0-1.0-legalcode.txt",
+  "bundle": "/ui-kit/pixelartvfx-dark-fantasy-ui-kit-cc0.zip",
+  "preview": "/ui-kit/preview-card.png",
+  "categories": [
+    "bars",
+    "panels",
+    "slots",
+    "buttons",
+    "badges",
+    "overlays"
+  ],
+  "palettes": [
+    {
+      "id": "obsidian-ember",
+      "swatches": [
+        "#1b1826",
+        "#cfa044",
+        "#e33b56",
+        "#3a8be0"
+      ],
+      "names": {
+        "en": "Obsidian Ember",
+        "zh": "黑曜余烬",
+        "ja": "黒曜エンバー",
+        "ko": "흑요 엠버",
+        "es": "Obsidiana Brasa"
+      }
+    },
+    {
+      "id": "arcane-violet",
+      "swatches": [
+        "#1a142d",
+        "#b58cff",
+        "#df48c6",
+        "#58c9ff"
+      ],
+      "names": {
+        "en": "Arcane Violet",
+        "zh": "秘法紫晶",
+        "ja": "アーケイン紫",
+        "ko": "비전 바이올렛",
+        "es": "Violeta Arcano"
+      }
+    },
+    {
+      "id": "frost-cyan",
+      "swatches": [
+        "#121d2b",
+        "#7cd4f0",
+        "#38b2e8",
+        "#7cf2d8"
+      ],
+      "names": {
+        "en": "Frost Cyan",
+        "zh": "冰霜苍青",
+        "ja": "フロスト青",
+        "ko": "프로스트 시안",
+        "es": "Escarcha Cian"
+      }
+    },
+    {
+      "id": "venom-emerald",
+      "swatches": [
+        "#132119",
+        "#94b856",
+        "#3cd16e",
+        "#a8e645"
+      ],
+      "names": {
+        "en": "Venom Emerald",
+        "zh": "剧毒翡翠",
+        "ja": "ヴェノム翠",
+        "ko": "베놈 에메랄드",
+        "es": "Esmeralda Veneno"
+      }
+    },
+    {
+      "id": "gilded-sun",
+      "swatches": [
+        "#241a14",
+        "#f0b842",
+        "#e85d2a",
+        "#ffd966"
+      ],
+      "names": {
+        "en": "Gilded Sun",
+        "zh": "圣金曜阳",
+        "ja": "ギルドサン",
+        "ko": "길디드 선",
+        "es": "Sol Dorado"
+      }
+    }
+  ],
+  "count": 36,
+  "items": [
+    {
+      "id": "ui-hp-bar",
+      "category": "bars",
+      "width": 96,
+      "height": 20,
+      "margin": {
+        "left": 10,
+        "right": 10,
+        "top": 5,
+        "bottom": 5
+      },
+      "sliceable": true,
+      "file": "/ui-kit/bars/ui-hp-bar.png",
+      "bytes": 257,
+      "tags": [
+        "hp",
+        "health",
+        "bar",
+        "crimson",
+        "vitality",
+        "hud",
+        "gauge",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-mp-bar",
+      "category": "bars",
+      "width": 96,
+      "height": 20,
+      "margin": {
+        "left": 10,
+        "right": 10,
+        "top": 5,
+        "bottom": 5
+      },
+      "sliceable": true,
+      "file": "/ui-kit/bars/ui-mp-bar.png",
+      "bytes": 247,
+      "tags": [
+        "mp",
+        "mana",
+        "bar",
+        "magic",
+        "sapphire",
+        "hud",
+        "gauge",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-xp-bar",
+      "category": "bars",
+      "width": 112,
+      "height": 16,
+      "margin": {
+        "left": 8,
+        "right": 8,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": true,
+      "file": "/ui-kit/bars/ui-xp-bar.png",
+      "bytes": 290,
+      "tags": [
+        "xp",
+        "exp",
+        "experience",
+        "progress",
+        "bar",
+        "gold",
+        "level",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-boss-hp-bar",
+      "category": "bars",
+      "width": 144,
+      "height": 28,
+      "margin": {
+        "left": 18,
+        "right": 18,
+        "top": 8,
+        "bottom": 8
+      },
+      "sliceable": true,
+      "file": "/ui-kit/bars/ui-boss-hp-bar.png",
+      "bytes": 439,
+      "tags": [
+        "boss",
+        "hp",
+        "health",
+        "bar",
+        "encounters",
+        "hud",
+        "ornate",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-stamina-bar",
+      "category": "bars",
+      "width": 96,
+      "height": 16,
+      "margin": {
+        "left": 10,
+        "right": 10,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": true,
+      "file": "/ui-kit/bars/ui-stamina-bar.png",
+      "bytes": 250,
+      "tags": [
+        "stamina",
+        "energy",
+        "endurance",
+        "bar",
+        "emerald",
+        "hud",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-shield-bar",
+      "category": "bars",
+      "width": 96,
+      "height": 16,
+      "margin": {
+        "left": 10,
+        "right": 10,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": true,
+      "file": "/ui-kit/bars/ui-shield-bar.png",
+      "bytes": 231,
+      "tags": [
+        "shield",
+        "ward",
+        "armor",
+        "barrier",
+        "bar",
+        "cyan",
+        "hud",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-dialog-panel",
+      "category": "panels",
+      "width": 64,
+      "height": 64,
+      "margin": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "sliceable": true,
+      "file": "/ui-kit/panels/ui-dialog-panel.png",
+      "bytes": 337,
+      "tags": [
+        "dialog",
+        "dialogue",
+        "panel",
+        "window",
+        "modal",
+        "stone",
+        "box",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-boss-panel",
+      "category": "panels",
+      "width": 64,
+      "height": 64,
+      "margin": {
+        "left": 14,
+        "right": 14,
+        "top": 14,
+        "bottom": 14
+      },
+      "sliceable": true,
+      "file": "/ui-kit/panels/ui-boss-panel.png",
+      "bytes": 345,
+      "tags": [
+        "boss",
+        "quest",
+        "panel",
+        "window",
+        "gold",
+        "ornate",
+        "modal",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-scroll-panel",
+      "category": "panels",
+      "width": 64,
+      "height": 64,
+      "margin": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "sliceable": true,
+      "file": "/ui-kit/panels/ui-scroll-panel.png",
+      "bytes": 315,
+      "tags": [
+        "scroll",
+        "parchment",
+        "notice",
+        "quest",
+        "panel",
+        "letter",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-tooltip-panel",
+      "category": "panels",
+      "width": 48,
+      "height": 48,
+      "margin": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "sliceable": true,
+      "file": "/ui-kit/panels/ui-tooltip-panel.png",
+      "bytes": 208,
+      "tags": [
+        "tooltip",
+        "popup",
+        "skill",
+        "info",
+        "panel",
+        "box",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-hud-banner",
+      "category": "panels",
+      "width": 112,
+      "height": 32,
+      "margin": {
+        "left": 16,
+        "right": 16,
+        "top": 8,
+        "bottom": 8
+      },
+      "sliceable": true,
+      "file": "/ui-kit/panels/ui-hud-banner.png",
+      "bytes": 353,
+      "tags": [
+        "banner",
+        "header",
+        "plate",
+        "top",
+        "hud",
+        "level-up",
+        "title",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-minimap-frame",
+      "category": "panels",
+      "width": 64,
+      "height": 64,
+      "margin": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "sliceable": true,
+      "file": "/ui-kit/panels/ui-minimap-frame.png",
+      "bytes": 361,
+      "tags": [
+        "minimap",
+        "radar",
+        "map",
+        "frame",
+        "hud",
+        "compass",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-slot-normal",
+      "category": "slots",
+      "width": 32,
+      "height": 32,
+      "margin": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/slots/ui-slot-normal.png",
+      "bytes": 176,
+      "tags": [
+        "slot",
+        "inventory",
+        "bag",
+        "item",
+        "grid",
+        "cell",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-slot-selected",
+      "category": "slots",
+      "width": 32,
+      "height": 32,
+      "margin": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/slots/ui-slot-selected.png",
+      "bytes": 212,
+      "tags": [
+        "slot",
+        "selected",
+        "active",
+        "focus",
+        "highlight",
+        "inventory",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-slot-epic",
+      "category": "slots",
+      "width": 32,
+      "height": 32,
+      "margin": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/slots/ui-slot-epic.png",
+      "bytes": 254,
+      "tags": [
+        "slot",
+        "epic",
+        "rare",
+        "legendary",
+        "loot",
+        "rarity",
+        "inventory",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-slot-equip",
+      "category": "slots",
+      "width": 32,
+      "height": 32,
+      "margin": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/slots/ui-slot-equip.png",
+      "bytes": 237,
+      "tags": [
+        "slot",
+        "equipment",
+        "weapon",
+        "armor",
+        "gear",
+        "inventory",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-hotbar-4",
+      "category": "slots",
+      "width": 128,
+      "height": 36,
+      "margin": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/slots/ui-hotbar-4.png",
+      "bytes": 440,
+      "tags": [
+        "hotbar",
+        "actionbar",
+        "skillbar",
+        "quickslot",
+        "slots",
+        "hud",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-slot-locked",
+      "category": "slots",
+      "width": 32,
+      "height": 32,
+      "margin": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/slots/ui-slot-locked.png",
+      "bytes": 272,
+      "tags": [
+        "slot",
+        "locked",
+        "cooldown",
+        "disabled",
+        "gray",
+        "inventory",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-btn-primary",
+      "category": "buttons",
+      "width": 64,
+      "height": 72,
+      "margin": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "states": [
+        "default",
+        "hover",
+        "pressed"
+      ],
+      "frameHeight": 24,
+      "file": "/ui-kit/buttons/ui-btn-primary.png",
+      "bytes": 404,
+      "tags": [
+        "button",
+        "primary",
+        "cta",
+        "action",
+        "states",
+        "hover",
+        "pressed",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-btn-secondary",
+      "category": "buttons",
+      "width": 64,
+      "height": 24,
+      "margin": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/buttons/ui-btn-secondary.png",
+      "bytes": 218,
+      "tags": [
+        "button",
+        "secondary",
+        "stone",
+        "slate",
+        "menu",
+        "cancel",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-btn-confirm",
+      "category": "buttons",
+      "width": 64,
+      "height": 24,
+      "margin": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/buttons/ui-btn-confirm.png",
+      "bytes": 219,
+      "tags": [
+        "button",
+        "confirm",
+        "accept",
+        "ok",
+        "green",
+        "emerald",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-btn-danger",
+      "category": "buttons",
+      "width": 64,
+      "height": 24,
+      "margin": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/buttons/ui-btn-danger.png",
+      "bytes": 219,
+      "tags": [
+        "button",
+        "danger",
+        "delete",
+        "attack",
+        "red",
+        "crimson",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-btn-close",
+      "category": "buttons",
+      "width": 24,
+      "height": 24,
+      "margin": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/buttons/ui-btn-close.png",
+      "bytes": 209,
+      "tags": [
+        "button",
+        "close",
+        "exit",
+        "cancel",
+        "icon",
+        "round",
+        "x"
+      ]
+    },
+    {
+      "id": "ui-slider-track",
+      "category": "buttons",
+      "width": 96,
+      "height": 24,
+      "margin": {
+        "left": 10,
+        "right": 10,
+        "top": 6,
+        "bottom": 6
+      },
+      "sliceable": true,
+      "file": "/ui-kit/buttons/ui-slider-track.png",
+      "bytes": 290,
+      "tags": [
+        "slider",
+        "track",
+        "knob",
+        "volume",
+        "settings",
+        "control",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-badge-heart",
+      "category": "badges",
+      "width": 24,
+      "height": 24,
+      "margin": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": false,
+      "file": "/ui-kit/badges/ui-badge-heart.png",
+      "bytes": 194,
+      "tags": [
+        "badge",
+        "heart",
+        "hp",
+        "health",
+        "life",
+        "icon",
+        "hud"
+      ]
+    },
+    {
+      "id": "ui-badge-gem",
+      "category": "badges",
+      "width": 24,
+      "height": 24,
+      "margin": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": false,
+      "file": "/ui-kit/badges/ui-badge-gem.png",
+      "bytes": 191,
+      "tags": [
+        "badge",
+        "gem",
+        "mp",
+        "mana",
+        "crystal",
+        "sapphire",
+        "icon",
+        "hud"
+      ]
+    },
+    {
+      "id": "ui-badge-coin",
+      "category": "badges",
+      "width": 24,
+      "height": 24,
+      "margin": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": false,
+      "file": "/ui-kit/badges/ui-badge-coin.png",
+      "bytes": 201,
+      "tags": [
+        "badge",
+        "coin",
+        "gold",
+        "currency",
+        "money",
+        "loot",
+        "icon",
+        "hud"
+      ]
+    },
+    {
+      "id": "ui-badge-skull",
+      "category": "badges",
+      "width": 24,
+      "height": 24,
+      "margin": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": false,
+      "file": "/ui-kit/badges/ui-badge-skull.png",
+      "bytes": 206,
+      "tags": [
+        "badge",
+        "skull",
+        "boss",
+        "warning",
+        "danger",
+        "death",
+        "icon",
+        "hud"
+      ]
+    },
+    {
+      "id": "ui-badge-star",
+      "category": "badges",
+      "width": 24,
+      "height": 24,
+      "margin": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": false,
+      "file": "/ui-kit/badges/ui-badge-star.png",
+      "bytes": 198,
+      "tags": [
+        "badge",
+        "star",
+        "level-up",
+        "rank",
+        "achievement",
+        "upgrade",
+        "icon",
+        "hud"
+      ]
+    },
+    {
+      "id": "ui-badge-quest",
+      "category": "badges",
+      "width": 24,
+      "height": 24,
+      "margin": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": false,
+      "file": "/ui-kit/badges/ui-badge-quest.png",
+      "bytes": 184,
+      "tags": [
+        "badge",
+        "quest",
+        "exclamation",
+        "alert",
+        "objective",
+        "npc",
+        "icon",
+        "hud"
+      ]
+    },
+    {
+      "id": "ui-overlay-corners",
+      "category": "overlays",
+      "width": 48,
+      "height": 48,
+      "margin": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "sliceable": true,
+      "file": "/ui-kit/overlays/ui-overlay-corners.png",
+      "bytes": 228,
+      "tags": [
+        "overlay",
+        "corners",
+        "reticle",
+        "selection",
+        "focus",
+        "frame",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-overlay-pips",
+      "category": "overlays",
+      "width": 80,
+      "height": 16,
+      "margin": {
+        "left": 6,
+        "right": 6,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": true,
+      "file": "/ui-kit/overlays/ui-overlay-pips.png",
+      "bytes": 218,
+      "tags": [
+        "overlay",
+        "pips",
+        "segments",
+        "progress",
+        "charges",
+        "combo",
+        "meter",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-overlay-arrow",
+      "category": "overlays",
+      "width": 24,
+      "height": 24,
+      "margin": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": false,
+      "file": "/ui-kit/overlays/ui-overlay-arrow.png",
+      "bytes": 187,
+      "tags": [
+        "overlay",
+        "arrow",
+        "cursor",
+        "pointer",
+        "menu",
+        "direction",
+        "hud"
+      ]
+    },
+    {
+      "id": "ui-overlay-caret",
+      "category": "overlays",
+      "width": 24,
+      "height": 16,
+      "margin": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": false,
+      "file": "/ui-kit/overlays/ui-overlay-caret.png",
+      "bytes": 139,
+      "tags": [
+        "overlay",
+        "caret",
+        "triangle",
+        "dialog",
+        "continue",
+        "prompt",
+        "blink"
+      ]
+    },
+    {
+      "id": "ui-overlay-divider",
+      "category": "overlays",
+      "width": 96,
+      "height": 12,
+      "margin": {
+        "left": 16,
+        "right": 16,
+        "top": 3,
+        "bottom": 3
+      },
+      "sliceable": true,
+      "file": "/ui-kit/overlays/ui-overlay-divider.png",
+      "bytes": 207,
+      "tags": [
+        "overlay",
+        "divider",
+        "separator",
+        "ornate",
+        "rule",
+        "line",
+        "9-slice"
+      ]
+    },
+    {
+      "id": "ui-overlay-toggle",
+      "category": "overlays",
+      "width": 40,
+      "height": 20,
+      "margin": {
+        "left": 6,
+        "right": 6,
+        "top": 4,
+        "bottom": 4
+      },
+      "sliceable": true,
+      "file": "/ui-kit/overlays/ui-overlay-toggle.png",
+      "bytes": 217,
+      "tags": [
+        "overlay",
+        "toggle",
+        "switch",
+        "mute",
+        "settings",
+        "control",
+        "on-off",
+        "9-slice"
+      ]
+    }
+  ]
+}

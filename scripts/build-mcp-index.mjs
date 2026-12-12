@@ -1,4 +1,5 @@
 import { soundName, sfxCopy, soundCategories } from "../src/data/sfx-copy.mjs";
+import { uiKitCopy, uiKitItemName } from "../src/data/ui-kit-copy.mjs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { effects } from "pixelfx/fx/index";
@@ -11,6 +12,7 @@ import { templateFile } from "./lib/r2-catalog.mjs";
 import { guidePaths, loadGuides } from "./lib/r3-guides.mjs";
 import { loadSiteTranslation, readDictionary } from "./lib/site-copy.mjs";
 import { readSfxLibrary } from "./lib/sfx-library.mjs";
+import { readUiKitLibrary } from "./lib/ui-kit-page.mjs";
 
 const out = process.env.PIXJUICE_OUTDIR || "dist";
 const urls = new Set();
@@ -77,6 +79,33 @@ const soundPacks = audioCollections.map(([id, key]) => ({
   downloads: { sfx: url(`/free-assets/downloads/${id}-sounds.zip`) },
 }));
 
+const uiKit = await readUiKitLibrary();
+const uiKitAssets = uiKit.items.map(item => ({
+  id: item.id,
+  title: uiKitItemName("en", item.id),
+  zh: uiKitItemName("zh", item.id),
+  category: `ui-${item.category}`,
+  style: "dark-fantasy-pixel",
+  tags: [...item.tags, "ui-kit", "pixel-ui", item.category],
+  aliases: Object.keys(uiKitCopy).flatMap(lang => [
+    uiKitItemName(lang, item.id),
+    uiKitCopy[lang].categories[item.category].replace(/\s*\(\d+\)$/, ""),
+    uiKitCopy[lang].navLabel,
+  ]),
+  license: cc0,
+  licenseUrl: url(uiKit.licenseUrl),
+  pageUrl: url("/free-assets/ui-kit/"),
+  previewUrl: url(item.file),
+  downloads: {
+    "2d": url(item.file),
+    ...(item.category === "badges" || item.category === "slots" ? { icon: url(item.file) } : {}),
+  },
+  bundleUrl: url(uiKit.bundle),
+  dimensions: { width: item.width, height: item.height },
+  nineSlice: item.margin,
+  sliceable: item.sliceable,
+}));
+
 const vfxZh = await json("src/lib/locales/fx-zh.json");
 const vfx = Object.entries(effects).map(([id, mod]) => {
   const f = effectFacts({ id, mod, meta: mod.meta });
@@ -140,7 +169,7 @@ for (const path of urls) {
   const file = join(out, path, path.endsWith("/") ? "index.html" : "");
   if (!(await stat(file).catch(() => null))?.isFile()) throw new Error(`Missing MCP catalog target: ${path}`);
 }
-const indexes = { assets: [...props, ...sounds, ...sceneSounds, ...soundPacks], vfx, feel, pages };
+const indexes = { assets: [...props, ...sounds, ...sceneSounds, ...soundPacks, ...uiKitAssets], vfx, feel, pages };
 await mkdir(join(out, "api"), { recursive: true });
 for (const [name, data] of Object.entries(indexes)) {
   await writeFile(join(out, "api", `mcp-${name}.json`), JSON.stringify(data) + "\n");
