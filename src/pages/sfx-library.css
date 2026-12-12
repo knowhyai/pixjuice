@@ -132,9 +132,10 @@
 @media (max-width: 620px) {
   .sfx-hero, .sfx-grid { grid-template-columns: minmax(0, 1fr); }
   .sfx-card { padding-inline: 12px; }
-  .sfx-pack { padding: 8px 10px; }
-  .sfx-pack .sfx-pack-name { font-size: .8rem; }
-  .sfx-pack a[download] { font-size: .73rem; }
+  .sfx-pack-grid { gap: 6px; }
+  .sfx-pack { padding: 8px 8px; }
+  .sfx-pack .sfx-pack-name { font-size: .75rem; letter-spacing: -.015em; }
+  .sfx-pack a[download] { font-size: .7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
