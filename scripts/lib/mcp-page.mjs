@@ -1,5 +1,6 @@
 import { SITE_URL } from "../../src/lib/site-origin.mjs";
-import { mcpCopy } from "../../src/lib/mcp-copy.mjs";
+import { mcpCopy, mcpGuideCopy } from "../../src/lib/mcp-copy.mjs";
+import { briefDefaults, briefOptions } from "../../src/lib/mcp-brief-options.mjs";
 import { escapeHtml as esc } from "./site-copy.mjs";
 import { mcpSkillCopy } from "./mcp-skill-copy.mjs";
 
@@ -38,6 +39,11 @@ const tools = [
   ["get_game_feel_recipe", { preset: "crisp", engine: "godot" }],
   ["search_templates_and_guides", { query: "godot", type: "guide", limit: 2 }],
   ["compose_juice_pack", { genre: "action-roguelike", event: "melee sword hit", engine: "godot" }],
+  ["clarify_game_juice_brief", { brief: "My 2D game combat feels flat" }],
+  ["design_combat_hit_feel", { action: "boss-slam", engine: "godot" }],
+  ["design_ui_hud_juice", { element: "boss-hp-bar", engine: "phaser" }],
+  ["plan_cohesive_sprite_pack", { category: "props", view: "iso-standard", size: "128", limit: 2 }],
+  ["get_pixel_vfx_craft", { slug: "audio-hitstop-sync" }],
 ];
 
 const tab = (id, label, controls, i, extra = "") =>
@@ -93,13 +99,50 @@ function renderSkill(copy, skill) {
   </section>`;
 }
 
+function renderGuide(g) {
+  const labels = [g.views, ["Godot 4", "Unity", "Phaser", "Web Canvas"], g.gaps, g.density];
+  const fields = Object.entries(briefOptions).map(([name, options], i) => `<div class="mcp-guide-field">
+    <label for="brief-${name}">${esc(g.fields[i])}</label>
+    <select id="brief-${name}" name="${name}">
+      ${options.map((id, j) => `<option value="${id}"${briefDefaults[name] === id ? " selected" : ""}>${esc(labels[i][j])}</option>`).join("")}
+    </select>
+  </div>`);
+  return `<section class="mcp-section" id="juice-guide" aria-labelledby="juice-guide-title">
+    <h2 id="juice-guide-title">${esc(g.title)}</h2>
+    <form id="juice-guide-form" class="mcp-surface mcp-guide" aria-labelledby="juice-guide-title">
+      <ol class="mcp-guide-progress">
+        ${g.steps.map((step, i) => `<li${i ? "" : ' aria-current="step"'}>${esc(step)}</li>`).join("")}
+      </ol>
+      <fieldset class="mcp-guide-fields">
+        <legend class="visually-hidden">${esc(g.steps[0])}</legend>
+        ${fields.slice(0, 2).join("")}
+      </fieldset>
+      <fieldset class="mcp-guide-fields" hidden>
+        <legend class="visually-hidden">${esc(g.steps[1])}</legend>
+        ${fields.slice(2).join("")}
+      </fieldset>
+      <div id="juice-guide-plan" hidden>
+        <h3 class="visually-hidden" tabindex="-1">${esc(g.steps[2])}</h3>
+        <ul></ul>
+      </div>
+      <div class="mcp-guide-actions">
+        <button class="mcp-button" type="button" data-guide-back hidden>${esc(g.back)}</button>
+        <button class="mcp-button mcp-run" type="submit" data-guide-next>${esc(g.next)}</button>
+        <span id="juice-guide-status" role="status"></span>
+      </div>
+    </form>
+  </section>`;
+}
+
 export function renderMcpPage(lang) {
   const c = mcpCopy[lang];
   const skill = mcpSkillCopy[lang];
+  const guide = mcpGuideCopy[lang];
+  const toolLabels = [...c.tools, ...guide.tools];
   return `
   <section class="mcp-hero" aria-labelledby="mcp-title">
     <div>
-      <p class="mcp-endpoint"><span></span> Streamable HTTP <span aria-hidden="true">·</span> /api/mcp</p>
+      <p class="mcp-endpoint"><span></span> v2.0 <span aria-hidden="true">·</span> /api/mcp</p>
       <h1 id="mcp-title">PixelArt<span>VFX</span> MCP</h1>
       <p class="mcp-lead">${esc(c.lead)}</p>
       <div class="mcp-quick"><code id="mcp-quick-command">${heroCommand}</code>${copyButton(c, "mcp-quick-command")}</div>
@@ -111,25 +154,13 @@ export function renderMcpPage(lang) {
       <div class="mcp-art-tile mcp-art-fire"><img src="/previews/home/fire.webp" width="480" height="270" alt=""></div>
     </div>
   </section>
-  <section class="mcp-section" aria-labelledby="mcp-setup">
-    <h2 id="mcp-setup">${esc(c.setup)}</h2>
-    <div class="mcp-surface">
-      <div class="mcp-tabs" role="tablist" aria-labelledby="mcp-setup">
-        ${clients.map(([name], i) => tab(`setup-tab-${i}`, name, `setup-panel-${i}`, i)).join("")}
-      </div>
-      ${clients.map(([, file, snippet], i) => `<div class="mcp-config" id="setup-panel-${i}" role="tabpanel" aria-labelledby="setup-tab-${i}"${i ? " hidden" : ""}>
-        <div class="mcp-label-row"><p>${esc(file)}</p>${copyButton(c, `setup-code-${i}`)}</div>
-        <pre tabindex="0"><code id="setup-code-${i}">${esc(snippet)}</code></pre>
-      </div>`).join("")}
-    </div>
-  </section>
-  ${renderSkill(c, skill)}
+  ${renderGuide(guide)}
   <section class="mcp-section" id="inspector" aria-labelledby="mcp-inspector-title">
-    <h2 id="mcp-inspector-title">${esc(c.inspector)}</h2>
+    <div class="mcp-inspector-heading"><h2 id="mcp-inspector-title">${esc(c.inspector)}</h2><p>${esc(guide.readOnly)}</p></div>
     <p class="mcp-section-intro">${esc(c.inspectorLead)}</p>
     <div class="mcp-surface">
       <div class="mcp-tabs" role="tablist" aria-labelledby="mcp-inspector-title">
-        ${tools.map(([name, args], i) => tab(`tool-tab-${i}`, c.tools[i], "mcp-tool-panel", i,
+        ${tools.map(([name, args], i) => tab(`tool-tab-${i}`, toolLabels[i], "mcp-tool-panel", i,
           `data-tool="${name}" data-args="${esc(pretty(args))}"`)).join("")}
       </div>
       <div id="mcp-tool-panel" role="tabpanel" aria-labelledby="tool-tab-0" class="mcp-inspector">
@@ -151,6 +182,19 @@ export function renderMcpPage(lang) {
       </div>
     </div>
   </section>
+  <section class="mcp-section" aria-labelledby="mcp-setup">
+    <h2 id="mcp-setup">${esc(c.setup)}</h2>
+    <div class="mcp-surface">
+      <div class="mcp-tabs" role="tablist" aria-labelledby="mcp-setup">
+        ${clients.map(([name], i) => tab(`setup-tab-${i}`, name, `setup-panel-${i}`, i)).join("")}
+      </div>
+      ${clients.map(([, file, snippet], i) => `<div class="mcp-config" id="setup-panel-${i}" role="tabpanel" aria-labelledby="setup-tab-${i}"${i ? " hidden" : ""}>
+        <div class="mcp-label-row"><p>${esc(file)}</p>${copyButton(c, `setup-code-${i}`)}</div>
+        <pre tabindex="0"><code id="setup-code-${i}">${esc(snippet)}</code></pre>
+      </div>`).join("")}
+    </div>
+  </section>
+  ${renderSkill(c, skill)}
   <section class="mcp-section mcp-examples" aria-labelledby="mcp-examples">
     <h2 id="mcp-examples">${esc(c.examples)}</h2>
     <ul>${c.prompts.map((prompt, i) => `<li><p id="mcp-prompt-${i}">${esc(prompt)}</p>${copyButton(c, `mcp-prompt-${i}`)}</li>`).join("")}</ul>

@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 
@@ -30,6 +30,28 @@ const exampleTools = [
     expect(data.vfx.id).toBe("melee/sword-slash");
     expect(data.feel.hitstopFrames).toBe(4);
     expect(data.feel.code).toContain("Camera2D");
+  }],
+  ["clarify_game_juice_brief", data => {
+    expect(data.stage).toBe("questions");
+    expect(data.questions).toHaveLength(3);
+  }],
+  ["design_combat_hit_feel", data => {
+    expect(data.action).toBe("boss-slam");
+    expect(data.timeline[0]).toMatchObject({ frame: 0, triggerSfx: true, freezeSimulation: true });
+    expect(data.code).toContain("func play_impact");
+  }],
+  ["design_ui_hud_juice", data => {
+    expect(data.element).toBe("boss-hp-bar");
+    expect(data.tracks.damageTrail.at(-1).atMs).toBe(360);
+  }],
+  ["plan_cohesive_sprite_pack", data => {
+    expect(data.perspectives).toHaveLength(6);
+    expect(data.matches).toHaveLength(2);
+    expect(data.matches[0].spriteUrl).toMatch(/iso-standard-128px\.png$/);
+  }],
+  ["get_pixel_vfx_craft", data => {
+    expect(data.slug).toBe("audio-hitstop-sync");
+    expect(data.parameters.leadingSilenceMaxMs).toBe(5);
   }],
 ];
 
@@ -82,7 +104,7 @@ async function runTool(page, name, check) {
   const returned = page.waitForResponse(res =>
     res.url() === `${url}/api/mcp` && res.request().postDataJSON()?.method === "tools/call" &&
     res.request().postDataJSON().params.name === name);
-  await page.locator(".mcp-run").click();
+  await page.locator("#inspector .mcp-run").click();
   expect((await returned).status()).toBe(200);
   await expect(page.locator("#mcp-status")).toHaveAttribute("data-state", "ok");
   const output = JSON.parse(await page.locator("#mcp-output").textContent());
@@ -90,7 +112,7 @@ async function runTool(page, name, check) {
   await noOverflow(page);
 }
 
-test("desktop setup, clipboard, keyboard tabs and all five live tools", async ({ page, context }) => {
+test("desktop setup, clipboard, keyboard tabs and all ten live tools", async ({ page, context }) => {
   await page.setViewportSize(desktop);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const issues = observe(page);
@@ -129,18 +151,21 @@ test("desktop setup, clipboard, keyboard tabs and all five live tools", async ({
 
   const args = page.locator("#mcp-args");
   await args.fill("{");
-  await page.locator(".mcp-run").click();
+  await page.locator("#inspector .mcp-run").click();
   await expect(args).toHaveAttribute("aria-invalid", "true");
   expect(methods).toHaveLength(0);
   await args.fill(JSON.stringify({ query: "宝箱", type: "2d", view: "iso-standard", limit: 2 }, null, 2));
 
   for (const [name, check] of exampleTools) await runTool(page, name, check);
-  expect(methods).toEqual(["initialize", "notifications/initialized", ...Array(5).fill("tools/call")]);
+  expect(methods).toEqual(["initialize", "notifications/initialized", ...exampleTools.map(() => "tools/call")]);
   await page.locator("#inspector").evaluate(node => node.scrollIntoView({ block: "start" }));
   await save(page, "mcp-inspector-desktop.png");
   await page.locator('[data-tool="search_free_assets"]').click();
   await expect(args).toHaveValue(/宝箱/);
   await expect(page.locator("#mcp-output")).toContainText("iso-standard");
+  await args.fill(JSON.stringify({ query: "torch" }));
+  await expect(page.locator("#mcp-status")).toHaveText("Parameters changed — click Run again");
+  await expect(page.locator("#mcp-output")).not.toContainText("chest-wood");
   expect(issues).toEqual([]);
 });
 
@@ -270,3 +295,85 @@ for (const [locale, path, copied] of [["en", "/mcp/", "Copied"], ["zh", "/zh/mcp
     }
   }
 }
+
+for (const [locale, viewport, image] of [
+  ["en", desktop, "mcp-v2-desktop.png"],
+  ["en", mobile, "mcp-v2-mobile.png"],
+  ["zh", desktop, "mcp-v2-zh-desktop.png"],
+  ["zh", mobile],
+  ["ja", mobile],
+  ["ko", mobile],
+  ["es", mobile],
+]) {
+  test(`three-step live guide in ${locale} at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const issues = observe(page);
+    await load(page, locale === "en" ? "/mcp/" : `/${locale}/mcp/`);
+    const guide = page.locator("#juice-guide");
+    await expect(guide.getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(guide.locator('[aria-current="step"]')).toHaveCount(1);
+    await noOverflow(page);
+    const destination = process.env.MCP_V2_SCREENSHOT_DIR;
+    if (image && destination) {
+      await mkdir(destination, { recursive: true });
+      await page.screenshot({ path: join(destination, image), animations: "disabled" });
+    }
+
+    await guide.locator("#brief-perspective").selectOption("isometric");
+    await guide.locator("#brief-engine").selectOption("phaser");
+    await guide.locator("[data-guide-next]").click();
+    await expect(guide.locator("#brief-gap")).toBeFocused();
+    await guide.locator("#brief-gap").selectOption("sprites");
+    await guide.locator("#brief-density").selectOption("dark-fantasy");
+    await guide.locator("[data-guide-back]").click();
+    await expect(guide.locator("#brief-perspective")).toHaveValue("isometric");
+    await expect(guide.locator("#brief-engine")).toHaveValue("phaser");
+    await guide.locator("[data-guide-next]").click();
+    await expect(guide.locator("#brief-density")).toHaveValue("dark-fantasy");
+
+    const routing = page.waitForResponse(response => response.url() === `${url}/api/mcp` &&
+      response.request().postDataJSON()?.params?.name === "clarify_game_juice_brief");
+    await guide.locator("[data-guide-next]").click();
+    expect((await routing).status()).toBe(200);
+    const calls = guide.locator(".mcp-guide-call");
+    await expect(calls).toHaveCount(2);
+    await expect(calls.first().locator("code")).toHaveText("plan_cohesive_sprite_pack");
+    await expect(guide.locator('li[aria-current="step"]')).toHaveText(await guide.locator(".mcp-guide-progress li").last().textContent());
+    await noOverflow(page);
+
+    await calls.first().getByRole("button").click();
+    const args = page.locator("#mcp-args");
+    await expect(args).toBeFocused();
+    expect(JSON.parse(await args.inputValue())).toEqual({ category: "props", view: "iso-standard", size: "128" });
+    await page.locator("#inspector .mcp-run").click();
+    await expect(page.locator("#mcp-status")).toHaveAttribute("data-state", "ok");
+    const result = JSON.parse(await page.locator("#mcp-output").textContent());
+    await calls.first().getByRole("button").click();
+    await expect(page.locator("#mcp-status")).toHaveAttribute("data-state", "stale");
+    await expect(page.locator("#mcp-output")).not.toContainText("spriteUrl");
+    expect(result.matches[0].spriteUrl).toMatch(/iso-standard-128px\.png$/);
+    await noOverflow(page);
+    expect(issues).toEqual([]);
+  });
+}
+
+test("local Pages dispatches all four Functions and serves static MCP indexes", async ({ request }) => {
+  test.skip(!["localhost", "127.0.0.1"].includes(new URL(url).hostname), "Local Pages only");
+  // Empty payloads reach validation without creating a checkout or contacting a merchant.
+  for (const [path, status, error] of [
+    ["mcp", 400, { code: -32600, message: "Invalid request" }],
+    ["waffo/checkout", 400, "invalid_request"],
+    ["waffo/webhook", 401, "invalid_signature"],
+    ["waffo/download", 400, "invalid_request"],
+  ]) {
+    const response = await request.post(`/api/${path}`, { data: {}, headers: { Origin: url } });
+    expect(response.status()).toBe(status);
+    expect((await response.json()).error).toEqual(error);
+  }
+  for (const index of ["assets", "feel", "pages", "vfx"]) {
+    const path = `/api/mcp-${index}.json`;
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    expect((await response.body()).equals(await readFile("dist" + path))).toBe(true);
+  }
+});

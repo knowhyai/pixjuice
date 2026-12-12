@@ -6,7 +6,8 @@ const copy = {
     reference: 'Order ID or checkout reference', email: 'Purchase email', download: 'Download studio pack',
     checking: 'Verifying your purchase…', done: 'Your ZIP download has started.',
     denied: 'We couldn’t verify this purchase. If you just paid, wait a moment and try again. For help, contact support.',
-    returning: 'Checking your payment and preparing the ZIP…',
+    returning: 'Waiting for payment confirmation…', retry: 'Check payment status again',
+    service: 'Download service temporarily unavailable. Please try again later.', receipt: 'No need to buy again. For manual recovery, use the order ID on your receipt and your purchase email. Need help?',
     merchant: 'Waffo.com Limited is the Merchant of Record and processes the one-time payment.',
   },
   zh: {
@@ -16,7 +17,8 @@ const copy = {
     reference: '订单号或结账参考号', email: '购买邮箱', download: '下载工作室套装',
     checking: '正在验证购买记录…', done: 'ZIP 文件已开始下载。',
     denied: '暂时无法确认购买记录。如果刚完成付款，请稍候再试。如需帮助，请联系客服。',
-    returning: '正在确认付款并准备 ZIP 文件…',
+    returning: '正在等待付款确认…', retry: '再次检查付款状态',
+    service: '下载服务暂时不可用，请稍后重试。', receipt: '无需重复购买。手动恢复请填写收据上的订单号和付款邮箱。如需帮助，请联系',
     merchant: 'Waffo.com Limited 是名义商户，负责处理这笔一次性付款。',
   },
   ja: {
@@ -26,7 +28,8 @@ const copy = {
     reference: '注文番号または決済参照番号', email: '購入時のメールアドレス', download: 'スタジオパックをダウンロード',
     checking: '購入を確認しています…', done: 'ZIP のダウンロードを開始しました。',
     denied: '購入を確認できませんでした。お支払い直後の場合は、少し待ってからお試しください。必要に応じてサポートへご連絡ください。',
-    returning: '決済を確認し、ZIP を準備しています…',
+    returning: 'お支払いの確認を待っています…', retry: '支払い状況を再確認',
+    service: '現在ダウンロードできません。後でもう一度お試しください。', receipt: '再購入は不要です。手動で復元するには領収書の注文番号と購入時のメールアドレスを入力してください。お問い合わせ先',
     merchant: 'Waffo.com Limited が販売主体（Merchant of Record）として、今回の決済を処理します。',
   },
   ko: {
@@ -36,7 +39,8 @@ const copy = {
     reference: '주문 ID 또는 결제 참조 번호', email: '구매 이메일', download: '스튜디오 팩 다운로드',
     checking: '구매 내역을 확인하는 중…', done: 'ZIP 다운로드를 시작했습니다.',
     denied: '구매 내역을 확인할 수 없습니다. 방금 결제했다면 잠시 후 다시 시도하거나 지원팀에 문의해 주세요.',
-    returning: '결제를 확인하고 ZIP을 준비하는 중…',
+    returning: '결제 확인을 기다리고 있습니다…', retry: '결제 상태 다시 확인',
+    service: '일시적으로 다운로드할 수 없습니다. 나중에 다시 시도하세요.', receipt: '다시 구매할 필요가 없습니다. 수동 복구 시 영수증의 주문 ID와 결제 이메일을 입력하세요. 문의',
     merchant: 'Waffo.com Limited가 판매 주체(Merchant of Record)로서 일회성 결제를 처리합니다.',
   },
   es: {
@@ -46,7 +50,8 @@ const copy = {
     reference: 'ID del pedido o referencia del pago', email: 'Correo de la compra', download: 'Descargar el paquete',
     checking: 'Verificando tu compra…', done: 'La descarga del ZIP ha comenzado.',
     denied: 'No pudimos verificar la compra. Si acabas de pagar, espera un momento y vuelve a intentarlo. Si necesitas ayuda, contacta con soporte.',
-    returning: 'Verificando el pago y preparando el ZIP…',
+    returning: 'Esperando la confirmación del pago…', retry: 'Volver a comprobar el pago',
+    service: 'Servicio de descarga temporalmente no disponible. Inténtalo más tarde.', receipt: 'No hace falta volver a comprar. Para recuperar la descarga, usa el ID del pedido del recibo y el correo de compra. ¿Necesitas ayuda?',
     merchant: 'Waffo.com Limited es el comerciante registrado (Merchant of Record) y procesa el pago único.',
   },
 };
@@ -65,7 +70,7 @@ export function restoreForm(lang) {
   return `<section class="pack-restore" aria-labelledby="pack-restore-title">
     <h2 id="pack-restore-title" tabindex="-1">${c.title}</h2>
     <p>${c.intro}</p>
-    <form data-pack-restore data-checking="${c.checking}" data-returning="${c.returning}" data-done="${c.done}" data-denied="${c.denied}" aria-describedby="pack-restore-status">
+    <form data-pack-restore data-service="${c.service}" data-checking="${c.checking}" data-returning="${c.returning}" data-done="${c.done}" data-denied="${c.denied}" aria-describedby="pack-restore-status">
       <div class="pack-restore-fields">
         <div><label for="pack-order">${c.reference}</label><input id="pack-order" name="order" type="text" maxlength="84" spellcheck="false" autocapitalize="off" required></div>
         <div><label for="pack-email">${c.email}</label><input id="pack-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
@@ -73,5 +78,7 @@ export function restoreForm(lang) {
       <button class="pack-download" type="submit" disabled>${c.download}</button>
       <p id="pack-restore-status" class="pack-status" role="status"></p>
     </form>
+    <button type="button" class="pack-download" data-pack-retry hidden>${c.retry}</button>
+    <p>${c.receipt} <a href="mailto:support@pixelartvfx.com">support@pixelartvfx.com</a></p>
   </section>`;
 }

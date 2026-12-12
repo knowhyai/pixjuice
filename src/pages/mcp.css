@@ -17,7 +17,7 @@
   line-height: 1.03;
   letter-spacing: -.055em;
   margin-block: 12px;
-  font-weight: 800;
+  font-weight: 740;
 }
 .mcp-hero h1 span { color: var(--acc); }
 .mcp-endpoint {
@@ -142,9 +142,9 @@
   border-radius: var(--radius-sm);
   font: 700 .84rem/1.2 system-ui, sans-serif;
   cursor: pointer;
-  transition: transform 135ms var(--ease-out), background-color 135ms ease;
+  transition: background-color 135ms ease;
 }
-.mcp-page button:active:not(:disabled):not(:focus-visible) { transform: scale(.97); }
+
 .mcp-page :focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 .mcp-inspector .mcp-tool-name { color: var(--acc2); margin-bottom: 10px; overflow-wrap: anywhere; }
 .mcp-editor { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 13px; }
@@ -207,10 +207,14 @@
 }
 /* Keep the tallest prompt in the grid so tabs never move neighboring sections. */
 .mcp-agent-panel[inert] { visibility: hidden; }
-.mcp-agent-panel p { max-width: 82ch; overflow-wrap: anywhere; }
+.mcp-agent-panel p { max-width: 74ch; overflow-wrap: anywhere; }
 @media (hover: hover) and (pointer: fine) {
-  .mcp-page .mcp-button:not(.mcp-run):hover, .mcp-tabs button:hover { background: var(--surface-hover, var(--panel2)); }
-  .mcp-page .mcp-run:not(:disabled):hover { background: color-mix(in srgb, var(--acc2) 88%, var(--text)); }
+  .mcp-page .mcp-button:hover { background: var(--surface-hover, var(--panel2)); }
+  .mcp-page .mcp-button:active { background: color-mix(in srgb, var(--panel2) 82%, var(--acc2)); }
+  .mcp-tabs button:hover { background: var(--surface-hover, var(--panel2)); }
+  .mcp-tabs button:active { background: color-mix(in srgb, var(--panel2) 82%, var(--acc2)); }
+  .mcp-page .mcp-button.mcp-run:hover { background: color-mix(in srgb, var(--acc2) 88%, var(--text)); }
+  .mcp-page .mcp-button.mcp-run:active { background: color-mix(in srgb, var(--acc2) 78%, var(--text)); }
 }
 @media (max-width: 780px) {
   .mcp-hero { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 24px; }
@@ -228,5 +232,73 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .mcp-page .mcp-button { transition: none; }
-  .mcp-page button:active:not(:disabled):not(:focus-visible) { transform: none; }
+}
+
+.mcp-guide { padding: clamp(14px, 2.4vw, 24px); }
+.mcp-guide-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style-position: inside;
+  padding: 0;
+  margin: 0 0 16px;
+  color: var(--dim);
+}
+.mcp-guide-progress li { margin-inline-end: 10px; }
+.mcp-guide-progress [aria-current="step"] { color: var(--acc2); font-weight: 700; }
+.mcp-guide-fields {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.mcp-guide-fields:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+.mcp-guide-field { display: grid; min-inline-size: 0; gap: 6px; }
+.mcp-guide-field label { font-weight: 650; }
+.mcp-guide-field select {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
+  color: var(--text);
+  font: inherit;
+}
+.mcp-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+#juice-guide-status { color: var(--dim); }
+#juice-guide-plan ul { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0; }
+.mcp-guide-call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.mcp-guide-call code { overflow-wrap: anywhere; color: var(--acc2); }
+.mcp-guide-call pre { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .83rem; }
+.mcp-guide-call > div { min-inline-size: 0; }
+.mcp-inspector-heading { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+.mcp-inspector-heading p { color: var(--dim); font-size: .9rem; margin-bottom: 12px; }
+
+@media (max-width: 620px) {
+  .mcp-art { display: none; }
+  .mcp-links { column-gap: 12px; font-size: .9rem; }
+  .mcp-guide-progress { gap: 7px 12px; font-size: .9rem; }
+  .mcp-guide-progress li { margin-inline-end: 5px; }
+  .mcp-guide-fields:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
 }

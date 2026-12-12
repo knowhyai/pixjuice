@@ -1,0 +1,78 @@
+{
+  "revision": "efeb057e273dfb4610141d46ed1fbb8be3a671eb",
+  "source": {
+    "pricing/index.html": "78c92c358e13d11d96a974c93611554aeca3d506d0facae222d20dd99bd43bb1",
+    "refund/index.html": "00bd8087cd87de2c9f2049eace9c97975bb8fe6ea3dbf718b7f4fa64e80fe98e",
+    "terms/index.html": "a80e6102373a9bd2ab3c1ed53fb6a46878558b6b719793a0fcd77d0e6e96cad1",
+    "public/ads.txt": "12c6a5786aee791c469fc66a85cf7b5db8f91d47e54dc9be3370fababc081584",
+    "public/adsense.js": "da8ad10147ba6752bb81e13cbb3de86bc147392d199d670c15ae66ebd0d4d412",
+    "functions/api/waffo/checkout.ts": "69eeab75dc90b475739f6be141c79c5edd7dd0308eb66444df583429dc83af95",
+    "functions/api/waffo/download.ts": "971e9ad8a62b48d0a0c9b0e94f21576ebbb1558b65d5a3bf2fb55288532a0435",
+    "functions/api/waffo/webhook.ts": "b3ed58217490db55eeef901282d37d01c29f14451f97d2f07d2cc901f7f9628e"
+  },
+  "build": {
+    "dist/ads.txt": "12c6a5786aee791c469fc66a85cf7b5db8f91d47e54dc9be3370fababc081584",
+    "dist/adsense.js": "da8ad10147ba6752bb81e13cbb3de86bc147392d199d670c15ae66ebd0d4d412",
+    "dist/refund/index.html": "9664391a81dcc309a39076063818f864996e80613e5fbb0039b7ba5adc08f012",
+    "dist/terms/index.html": "e197806d85510ec9cc778210a19f4b3e849078dbf42e7533191537d982228f8a",
+    "dist/zh/refund/index.html": "d6368f5593fdd4daf4c85b086254e1e83e72e6ba04ee7cdd91f20c0ae6e56df5",
+    "dist/zh/terms/index.html": "76869fae60dcbb8bb9d09d56d7913874702c72573dbfdb76aa9f73df365ce853",
+    "dist/ja/refund/index.html": "17b8d923b5b444756f97d7bef25d4fcd808df5a2227baa35b254b24aca31bcf3",
+    "dist/ja/terms/index.html": "518b7c3a0b94a0117414b6f560da45957afd09daa9a925710325e41aaef7993f",
+    "dist/ko/refund/index.html": "af9061e1bc73c5b2551cadab74c91de17380afb8116a5e62fb70059c5113106d",
+    "dist/ko/terms/index.html": "d382b6a1faceb28665e82c1af70c68a7a82d9266ceaf8a00c669935a4901622f",
+    "dist/es/refund/index.html": "34bdb0833537dcbf0faf2de4272c7b660bcb5f154e26485fb312f227ddbbe8fe",
+    "dist/es/terms/index.html": "426145cdec330b73ab96dbfb8088a25b46695a4a7c611b35f92ac0e25807631f"
+  },
+  "toolsSha256": "76a8495bc978eefcfc08240b52d0cb3573dd483e2658929ea7c86483f13d1741",
+  "outputs": {
+    "search_free_assets": {
+      "args": {
+        "query": "宝箱",
+        "type": "2d",
+        "view": "iso-standard",
+        "limit": 2
+      },
+      "sha256": "896965e1b8bd5d3a1b5f8dfb8bf30b74dd6a6aadc5602db76750850b72391468"
+    },
+    "get_vfx_recipe": {
+      "args": {
+        "query": "sword slash",
+        "kind": "effect",
+        "engine": "godot",
+        "limit": 1
+      },
+      "sha256": "78658fb628ee43a00f0680d02107325d4aab94d18068568ec23d36aeb1df9770"
+    },
+    "get_game_feel_recipe": {
+      "args": {
+        "preset": "crisp",
+        "engine": "godot"
+      },
+      "sha256": "568a20df3f33b02be1bbd4423f624f828f60b75925bf3005815cec574fa11021"
+    },
+    "search_templates_and_guides": {
+      "args": {
+        "query": "godot",
+        "type": "guide",
+        "limit": 2
+      },
+      "sha256": "523eeb3df68d2de4debb74522208f986f6776423537b73649f486077612f258e"
+    },
+    "compose_juice_pack": {
+      "args": {
+        "genre": "action-roguelike",
+        "event": "melee sword hit",
+        "engine": "godot"
+      },
+      "sha256": "4bb4d8a04cd04a1ea367375c3f9032b2426eac5db038671738fd155dcdbf8f64"
+    }
+  },
+  "recovery": {
+    "dist/pricing/index.html": "1bf9fc0bff9b400cc4914e6b776b23dd3e40f6ca358dba27d99c0b30d32f0eec",
+    "dist/zh/pricing/index.html": "590cfc47be9d724607b1801f5a749b50fa8f217c992d297a5dc5d741a617147f",
+    "dist/ja/pricing/index.html": "e050a3626b4b381d4ec106dc1addce5afc98b081fd1e6b72a7a0f325bf7f4a45",
+    "dist/ko/pricing/index.html": "d769f732f3e7ac9ddae828fe4b3e90deaccc8c4219ab973405ca97efc0bb6521",
+    "dist/es/pricing/index.html": "0cd8be1bb73a1d4d9641b4d35ec49c6b44c942fc05bf1c730e8b9a1117612f68"
+  }
+}

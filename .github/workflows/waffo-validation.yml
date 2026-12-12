@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/waffo-validation.yml'
+      - 'public/_routes.json'
       - 'functions/**'
       - 'migrations/**'
       - 'pricing/**'

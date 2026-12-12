@@ -13,7 +13,7 @@ Aim to deliver importable assets, a working trigger, and a reproducible playtest
 ## Connect the catalog
 
 Use the PixelArtVFX Streamable HTTP MCP endpoint at https://pixelartvfx.com/api/mcp.
-The service exposes five read-only tools and requires no API key.
+MCP v2 exposes ten read-only tools and requires no API key or approval.
 Use the connected client tool and its discovered schema when available.
 
 - Claude Code: `claude mcp add --transport http pixelartvfx https://pixelartvfx.com/api/mcp`
@@ -24,6 +24,19 @@ Use the connected client tool and its discovered schema when available.
 If MCP is unavailable, use the site's [asset shelf](https://pixelartvfx.com/free-assets/props/),
 [effect catalog](https://pixelartvfx.com/effects/), and [Game Feel lab](https://pixelartvfx.com/game-feel/).
 Distinguish assets you verified from candidates still awaiting verification.
+
+## Start with a vague brief
+
+1. Call `clarify_game_juice_brief` with a short `brief` or open the three-step guide on the MCP page.
+2. Ask its questions about perspective, engine, polish gap, and pixel density. Offer the recommended defaults. Send the complete `answers` object back when the choices are agreed.
+3. Follow the returned `calls` in order. Each contains the exact tool name and JSON arguments. An explicit brief such as “Godot 4 isometric boss slam at 64px” goes directly to a plan.
+
+Use `design_combat_hit_feel` for a contact-frame timeline, hitstop, knockback, particles, and an engine adapter.
+Use `design_ui_hud_juice` for timed HUD tracks, snapping, and reduced-motion variants.
+Use `plan_cohesive_sprite_pack` for the dark-fantasy kit checklist, six camera specs, and published matching sprites.
+Use `get_pixel_vfx_craft` for a focused technique such as `audio-hitstop-sync` or `pixel-perfect-scaling`.
+Browse `pixelartvfx://crafts/{slug}` and `pixelartvfx://perspectives/{view}` for reference data.
+The MCP prompt picker includes **Socratic game juice kickoff** and **Polish boss combat**.
 
 ## 1. Lock the art direction and camera
 

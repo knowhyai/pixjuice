@@ -23,8 +23,11 @@ class FlashPipeline extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {
   }
 }
 
+const webgl = Boolean(document.createElement('canvas').getContext('webgl'));
+document.querySelector('#canvas-notice').hidden = webgl;
+
 new Phaser.Game({
-  type: Phaser.WEBGL,
+  type: webgl ? Phaser.WEBGL : Phaser.CANVAS,
   parent: 'game',
   width: 480,
   height: 270,
@@ -40,16 +43,16 @@ new Phaser.Game({
       const spark = this.make.graphics({ add: false });
       spark.fillStyle(0xffd456).fillRect(0, 0, 4, 4).generateTexture('spark', 4, 4);
       spark.destroy();
-      this.renderer.pipelines.addPostPipeline('packFlash', FlashPipeline);
+      if (webgl) this.renderer.pipelines.addPostPipeline('packFlash', FlashPipeline);
       const world = this.add.container();
       const target = this.physics.add.sprite(240, 184, 'chest').setOrigin(.5, 1);
-      target.setPostPipeline('packFlash');
+      if (webgl) target.setPostPipeline('packFlash');
       world.add(target);
       const hit = new HitFeel(this, world, target, 'spark');
       this.input.on('pointerdown', () => {
         target.setPosition(240, 184);
         hit.impact(new Phaser.Math.Vector2(1, 0), new Phaser.Math.Vector2(240, 150));
-        target.getPostPipeline('packFlash').started = performance.now();
+        if (webgl) target.getPostPipeline('packFlash').started = performance.now();
         this.sound.play('hit');
       });
     },

@@ -1,4 +1,5 @@
 import { ENDPOINT, INSTALL, PROMPTS, PROTOCOL_VERSIONS, SERVER_INFO, TOOLS } from "../../src/lib/mcp-contract.ts";
+import { readResource, resourceList, resourceTemplates } from "../../src/lib/mcp-pixel-craft.ts";
 import { callTool, type ReadIndex } from "../../src/lib/mcp-tools.ts";
 
 const cors = {
@@ -95,13 +96,17 @@ export async function onRequest({ request, env }: Context): Promise<Response> {
         protocolVersion: version,
         capabilities: { tools: { listChanged: false }, prompts: { listChanged: false }, resources: {} },
         serverInfo: SERVER_INFO,
-        instructions: "Search published CC0 assets, pixel effects, Game Feel recipes, and game-dev guides. See https://pixelartvfx.com/mcp/ for examples.",
+        instructions: "For a vague game polish request, start with clarify_game_juice_brief and follow its specialist calls. Search published CC0 assets, pixel effects, Game Feel recipes, and game-dev guides. See https://pixelartvfx.com/mcp/ for examples.",
       }, version);
     }
     case "ping": return reply({});
     case "tools/list": return reply({ tools: TOOLS });
-    case "resources/list": return reply({ resources: [] });
-    case "resources/templates/list": return reply({ resourceTemplates: [] });
+    case "resources/list": return reply({ resources: resourceList });
+    case "resources/templates/list": return reply({ resourceTemplates });
+    case "resources/read": {
+      const resource = readResource(params.uri);
+      return resource ? reply({ contents: [resource] }) : failure(id, -32002, "Unknown resource");
+    }
     case "prompts/list": return reply({ prompts: PROMPTS.map(({ name, title, description }) => ({
       name, title, description, arguments: [{ name: "engine", description: "godot, unity, phaser, or canvas", required: false }],
     })) });
@@ -112,9 +117,17 @@ export async function onRequest({ request, env }: Context): Promise<Response> {
       if (typeof engine !== "string" || !["godot", "unity", "phaser", "canvas"].includes(engine)) {
         return failure(id, -32602, "Unknown engine");
       }
+      let text: string;
+      if (prompt.name === "socratic_game_juice_kickoff") {
+        const input = isObject(params.arguments) && params.arguments.engine ? { answers: { engine } } : {};
+        text = `Call clarify_game_juice_brief with ${JSON.stringify(input)}. Ask me its returned questions, use the recommended defaults if I defer, then re-submit the complete answers. Call the returned tools with their exact JSON arguments and summarize the first playable change.`;
+      } else if (prompt.name === "polish_boss_combat") {
+        text = `Call design_combat_hit_feel with {"action":"boss-slam","engine":"${engine}"}, design_ui_hud_juice with {"element":"boss-hp-bar","engine":"${engine}"}, and get_pixel_vfx_craft with {"slug":"audio-hitstop-sync"}. Align the HUD damage event, contact-frame effects, and audio onset, then give me a reduced-motion playtest.`;
+      } else {
+        text = `Use PixelArtVFX’s compose_juice_pack for "${prompt.event}" in my ${engine} game. Use the real asset links and show where to attach the engine code in my project.`;
+      }
       return reply({ description: prompt.description, messages: [{ role: "user", content: {
-        type: "text",
-        text: `Use PixelArtVFX’s compose_juice_pack for "${prompt.event}" in my ${engine} game. Use the real asset links and show where to attach the engine code in my project.`,
+        type: "text", text,
       } }] });
     }
     case "tools/call": {

@@ -224,6 +224,15 @@ for(const path of paths) {
   if (path==='mcp/') ({ title, description: desc } = mcpCopy[lang]);
   if (path === 'pricing/' || path === 'refund/') { title = commercialCopy[lang][path.slice(0,-1)] + ' — PixelArtVFX'; desc = commercialCopy[lang].notice; }
   let html=original.replace('<html lang="en">',`<html lang="${lang}">`);
+  if (path === 'privacy/') {
+    const paidPack = {
+      zh: ['付费套装结账与订单恢复', 'Waffo 负责处理付款。我们在 Cloudflare D1 中保留购买邮箱、订单及交易记录，用于验证购买、恢复下载和处理退款。有效期为两小时的 Cookie 可在结账后帮助同一浏览器恢复订单。如需了解保留期限或申请删除，请联系'],
+      ja: ['有料パックの決済と注文の復元', '決済は Waffo が処理します。購入確認、ダウンロードの復元、返金対応のため、購入者のメールアドレス、注文・取引記録を Cloudflare D1 に保管します。決済後は有効期限が2時間の Cookie で同じブラウザーから注文を復元できます。保管期間のお問い合わせや削除のご依頼は次の宛先までご連絡ください。'],
+      ko: ['유료 팩 결제 및 주문 복구', 'Waffo가 결제를 처리합니다. 구매 확인, 다운로드 복구 및 환불 처리를 위해 구매자 이메일과 주문 및 거래 기록을 Cloudflare D1에 보관합니다. 결제 후 2시간 동안 유효한 쿠키로 같은 브라우저에서 주문을 복구할 수 있습니다. 보관 기간 문의 및 삭제 요청은 다음 주소로 보내 주세요.'],
+      es: ['Pago de paquetes y recuperación de pedidos', 'Waffo procesa los pagos. Conservamos el correo del comprador y los registros de pedidos y transacciones en Cloudflare D1 para verificar compras, recuperar descargas y gestionar reembolsos. Una cookie de dos horas permite recuperar el pedido en el mismo navegador. Para consultar el plazo de conservación o solicitar la eliminación de datos, escribe a'],
+    }[lang];
+    if (paidPack) html = html.replace(/<section id="paid-pack">[\s\S]*?<\/section>/, `<section id="paid-pack"><h2>${paidPack[0]}</h2><p>${paidPack[1]} <a href="mailto:support@pixelartvfx.com">support@pixelartvfx.com</a></p></section>`);
+  }
   if(path==='mcp/') html=html.replace('data-mcp-page></main>',()=>`data-mcp-page>${renderMcpPage(lang)}</main>`);
   if(treePage) html=html.replace('data-tree-page></main>',()=>`data-tree-page>${renderTreePage(lang,key=>translate(lang,key),d.faq)}</main>`);
   if (path === 'free-assets/' || path === 'free-assets/props/') {

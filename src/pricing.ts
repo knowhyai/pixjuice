@@ -45,17 +45,24 @@ if (buy && purchaseStatus) {
 const form = document.querySelector<HTMLFormElement>('[data-pack-restore]');
 const restoreStatus = document.querySelector('#pack-restore-status');
 const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
-if (form && restoreStatus && submit) {
+const retry = document.querySelector<HTMLButtonElement>('[data-pack-retry]');
+if (form && restoreStatus && submit && retry) {
   async function download(data: Record<string, string>, auto = false) {
-    if (!form || !restoreStatus || !submit) return;
+    if (!form || !restoreStatus || !submit || !retry || submit.disabled) return;
+    retry.disabled = true;
     submit.disabled = true;
     restoreStatus.textContent = (auto ? form.dataset.returning : form.dataset.checking) ?? '';
     try {
       let response = await post('download', data);
       // Waffo may redirect before the order is visible to GraphQL.
-      if (auto && response.status === 403) {
-        await new Promise(resolve => setTimeout(resolve, 1250));
+      for (const delay of [1000, 2000, 3000]) {
+        if (!auto || response.status !== 403) break;
+        await new Promise(resolve => setTimeout(resolve, delay));
         response = await post('download', data);
+      }
+      if (response.status >= 400 && response.status < 500) {
+        restoreStatus.textContent = (auto && response.status === 403 ? form.dataset.returning : form.dataset.denied) ?? '';
+        return;
       }
       if (!response.ok || response.headers.get('Content-Type') !== 'application/zip') {
         throw new Error('Download unavailable');
@@ -68,10 +75,12 @@ if (form && restoreStatus && submit) {
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      retry.hidden = true;
       restoreStatus.textContent = form.dataset.done ?? '';
     } catch {
-      restoreStatus.textContent = form.dataset.denied ?? '';
+      restoreStatus.textContent = form.dataset.service ?? '';
     } finally {
+      retry.disabled = false;
       submit.disabled = false;
     }
   }
@@ -94,6 +103,9 @@ if (form && restoreStatus && submit) {
     url.searchParams.delete('orderRef');
     history.replaceState(null, '', url.pathname + url.search + url.hash);
     document.querySelector<HTMLElement>('#pack-restore-title')?.focus();
-    void download(orderId ? { orderId } : orderRef ? { orderRef } : {}, true);
+    const data: Record<string, string> = orderId ? { orderId } : orderRef ? { orderRef } : {};
+    retry.hidden = false;
+    retry.addEventListener('click', () => void download(data, true));
+    void download(data, true);
   }
 }
