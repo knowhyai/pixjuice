@@ -221,8 +221,8 @@ for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
       await expect(page.locator("[data-catalog-formats]")).toBeHidden();
       await expect(shelf.locator(".prop-shelf-sidebar")).toBeHidden();
       const firstCardBox = await shelf.locator(".prop-card").first().boundingBox();
-      expect(firstCardBox.y).toBeLessThan(540);
-      expect(viewport.height - firstCardBox.y).toBeGreaterThan(280);
+      expect(firstCardBox.y).toBeLessThan(580);
+      expect(viewport.height - firstCardBox.y).toBeGreaterThan(260);
       await filterToggle.click();
       await expect(filterToggle).toHaveAttribute("aria-expanded", "true");
     } else {

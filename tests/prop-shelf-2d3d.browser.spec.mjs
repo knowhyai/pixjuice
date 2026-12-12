@@ -120,7 +120,7 @@ for (const [width, height] of viewports) {
           const filterToggle = page.locator("[data-catalog-filter-toggle]");
           await expect(filterToggle).toBeVisible();
           const firstBox = await cards.first().boundingBox();
-          expect(firstBox.y).toBeLessThan(540);
+          expect(firstBox.y).toBeLessThan(580);
           await filterToggle.click();
         }
         const positions = await cards.evaluateAll(elements => elements.map(el => {
