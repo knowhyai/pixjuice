@@ -19,24 +19,24 @@ Puedes elegir las que necesite tu cámara y conservar la misma orientación entr
 ¿Puedo descargar solo el GLB?
 Sí. Abre la ficha de un objeto para acceder a sus archivos por separado.
 ---
-Efectos de sonido gratis — 108 temas CC0 en WAV y OGG
+Efectos de sonido gratis — 150 clips CC0 y Apache-2.0
 Efectos de sonido gratis para juegos
-Escucha 108 efectos de sonido CC0 en catorce categorías, con 12 variantes. Descarga WAV u OGG por separado, o consigue el paquete completo con M4A.
+Escucha 150 efectos de sonido gratis para uso comercial: 120 clips DSP por código CC0 1.0 y 30 Foley realistas Apache-2.0 en WAV, OGG y M4A.
 ## Godot 4
-Importa el WAV y reproduce sonidos de interfaz con AudioStreamPlayer, o eventos posicionales con AudioStreamPlayer2D o AudioStreamPlayer3D. Activa la detección de bucle del WAV para la antorcha y el pulso de vida baja. Si eliges el modo Forward manualmente, consulta los puntos de inicio y fin del archivo README. Desactiva la normalización para conservar las diferencias de nivel.
+Importa el WAV y reproduce sonidos de interfaz con AudioStreamPlayer, o eventos posicionales con AudioStreamPlayer2D o AudioStreamPlayer3D. Activa la detección de bucle del WAV para la antorcha y el pulso de vida baja, o activa el modo Forward en los cinco bucles ambientales realistas. Desactiva la normalización para conservar las diferencias de nivel.
 ## Unity
-Para los efectos cortos que se repiten a menudo, selecciona Decompress On Load en Load Type. Organiza la salida de Audio Source en grupos del mezclador y ajusta el volumen durante una partida con otros efectos y música. Si Unity reproduce el WAV completo, recorta el sonido a los puntos del bucle y activa Loop en Audio Source.
+Para los efectos cortos que se repiten a menudo, selecciona Decompress On Load en Load Type. Organiza la salida de Audio Source en grupos del mezclador y ajusta el volumen durante una partida con otros efectos y música. Activa Loop en Audio Source para los bucles y recorta a los puntos del WAV cuando corresponda.
 ## Phaser 3
 En preload(), usa this.load.audio('coin', ['OGG/coin.ogg', 'M4A/coin.m4a']) para que el navegador elija el formato compatible. Inicia el audio con una interacción del jugador y pasa { loop: true } al reproducir los bucles. Alterna entre las tomas numeradas de pasos, monedas y golpes cuando sucedan varias veces seguidas.
 ??
-¿Puedo usarlos en un juego comercial?
-Sí. Los sonidos se ofrecen bajo CC0 1.0. Puedes usarlos o modificarlos sin atribución.
-¿Cuántos efectos incluye el ZIP completo?
-Incluye 108 temas y 12 variantes, con un total de 120 clips distintos en WAV, OGG y M4A.
+¿Puedo usar los 150 efectos en un juego comercial?
+Sí, con separación transparente de licencias: 120 efectos DSP por código son CC0 1.0 (sin atribución) y 30 Foley realistas de fantasía oscura son Apache-2.0 (OpenMOSS MOSS-SoundEffect-v2.0; conserva LICENSE y NOTICE al redistribuir).
+¿Cómo se reparten los 150 efectos?
+Los 120 clips CC0 (108 temas y 12 variantes) permanecen en paquetes 100 % CC0, y los 30 clips realistas se distribuyen en un ZIP aparte bajo Apache-2.0 con su aviso NOTICE.
 ¿Qué formato me conviene usar?
-WAV es el original PCM de 44,1 kHz y 16 bits. OGG reduce el tamaño de distribución y M4A ofrece AAC como alternativa web.
+WAV es el máster PCM de 16 bits sin pérdida (44,1 kHz en CC0 DSP y 48 kHz en Foley realistas). OGG reduce el tamaño y M4A aporta alternativa web AAC.
 ¿Cómo hago que suene un bucle?
-Activa la repetición en la tarjeta para escucharlo. En tu motor, usa los puntos de bucle incluidos en el WAV.
+Activa la repetición en la tarjeta para escucharlo. En tu motor, activa el bucle Forward o usa los puntos de bucle incluidos en cada WAV CC0.
 ---
 Iconos gratis para inventarios e interfaces de juego
 Iconos gratis de inventario e interfaz para juegos

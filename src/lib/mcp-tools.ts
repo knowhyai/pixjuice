@@ -15,8 +15,11 @@ type Asset = Row & {
   bundleUrl?: string;
   category: string;
   style?: string;
+  origin?: string;
+  model?: string;
   license: string;
   licenseUrl: string;
+  noticeUrl?: string;
   durationSeconds?: number;
   loop?: boolean;
   loopPoints?: unknown;
@@ -288,6 +291,7 @@ export async function callTool(name: string, input: unknown, index: ReadIndex): 
     const clips = (await index("assets")).filter(row => row.downloads.sfx && row.durationSeconds);
     return rank(clips, event).slice(0, 3).map(row => ({
       id: row.id, pageUrl: row.pageUrl, wav: row.downloads.sfx, license: row.license,
+      ...(row.origin ? { origin: row.origin, licenseUrl: row.licenseUrl } : {}),
     }));
   };
   const recommendUi = async (queryText: string) => {

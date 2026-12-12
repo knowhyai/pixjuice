@@ -114,7 +114,7 @@ test.each([
 
 test("v2.1 finds all 120 CC0 clips by ID and routes multilingual cues", async () => {
   const assets = await indexes("assets");
-  const clips = assets.filter(row => row.downloads.sfx?.includes("/sfx-library/"));
+  const clips = assets.filter(row => row.downloads.sfx?.includes("/sfx-library/") && row.license === "CC0-1.0");
   expect(clips).toHaveLength(120);
   const run = (name, args) => callTool(name, args, async key => key === "assets" ? assets : indexes(key));
   const search = async query => (await run("search_free_assets", { type: "sfx", query })).results;
@@ -179,4 +179,59 @@ test("v2.2 indexes all 36 CC0 Pixel UI Kit sprites with 9-Slice margins and mult
 
   const pack = await run("compose_juice_pack", { genre: "dark-fantasy RPG", event: "血条", engine: "godot" });
   expect(pack.assets.some(row => row.id.startsWith("ui-"))).toBe(true);
+});
+
+test("v2.3 indexes all 30 realistic dark-fantasy SFX under Apache-2.0 with multilingual routing", async () => {
+  const assets = await indexes("assets");
+  const realistic = assets.filter(row => row.origin === "realistic" && row.downloads.sfx?.includes("/sfx-library/realistic/"));
+  expect(realistic).toHaveLength(30);
+  expect(assets.filter(row => row.downloads.sfx?.includes("/sfx-library/"))).toHaveLength(150);
+
+  const run = (name, args) => callTool(name, args, async key => key === "assets" ? assets : indexes(key));
+  const searchSfx = async query => (await run("search_free_assets", { type: "sfx", query, limit: 6 })).results;
+
+  for (const clip of realistic) {
+    const top = (await searchSfx(clip.id))[0];
+    expect(top.id).toBe(clip.id);
+    expect(top.license).toBe("Apache-2.0");
+    expect(top.origin).toBe("realistic");
+    expect(top.licenseUrl).toContain("/licenses/MOSS-SoundEffect-v2.0-Apache-2.0.txt");
+    expect(top.bundleUrl).toContain("pixelartvfx-realistic-sfx-batch1-apache2.zip");
+  }
+
+  for (const [query, expectedId] of Object.entries({
+    "dragon roar": "dragon-roar-deep",
+    "巨龙吼叫": "dragon-roar-deep",
+    "sword clash": "steel-sword-clash-heavy",
+    "armor clank": "iron-armor-clank",
+    "stone door": "heavy-stone-door-slide",
+    "potion break": "glass-potion-break",
+    "footstep gravel": "footstep-gravel-crunch",
+    "tavern hearth": "tavern-hearth-ambience",
+    "石门": "heavy-stone-door-slide",
+    "铁甲": "iron-armor-clank",
+    "药水瓶": "glass-potion-break",
+    "冰晶": "ice-crystal-shatter",
+  })) {
+    const results = await searchSfx(query);
+    expect(results.map(row => row.id), query).toContain(expectedId);
+    const match = results.find(row => row.id === expectedId);
+    expect(match.license).toBe("Apache-2.0");
+    expect(match.origin).toBe("realistic");
+  }
+
+  const campfireResults = await searchSfx("campfire");
+  expect(campfireResults.map(row => row.id)).toContain("campfire-crackle");
+  expect(campfireResults.map(row => row.id)).toContain("tavern-hearth-ambience");
+
+  const footstepResults = await searchSfx("footstep");
+  expect(footstepResults.some(row => row.license === "CC0-1.0")).toBe(true);
+  expect(footstepResults.some(row => row.license === "Apache-2.0")).toBe(true);
+
+  const brief = await run("clarify_game_juice_brief", { brief: "Godot 巨龙吼叫写实音效" });
+  expect(brief.suggestedSfx.some(row => row.id === "dragon-roar-deep" && row.license === "Apache-2.0")).toBe(true);
+
+  const pack = await run("compose_juice_pack", { genre: "dark-fantasy RPG", event: "dragon roar deep", engine: "godot" });
+  expect(pack.assets[0].id).toBe("dragon-roar-deep");
+  expect(pack.assets[0].license).toBe("Apache-2.0");
 });

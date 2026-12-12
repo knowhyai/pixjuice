@@ -201,7 +201,7 @@ for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
     await load(page, "/");
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.locator(".home-stage")).toBeVisible();
-    await expect(page.locator(".home-facts")).toContainText("120 CC0 sounds");
+    await expect(page.locator(".home-facts")).toContainText("150 free SFX");
     await expect(page.locator("footer").getByRole("link", { name: "MCP", exact: true })).toHaveAttribute("href", "/mcp/");
     await noOverflow(page);
     if (device === "desktop") {
@@ -238,16 +238,16 @@ for (const [device, viewport] of [["desktop", desktop], ["mobile", mobile]]) {
   });
 }
 
-test("free-assets syncs filters to URL, restores on reload, and 5 locales expose 120 CC0 sounds and Studio Pack bridge", async ({ page, request }) => {
+test("free-assets syncs filters to URL, restores on reload, and 5 locales expose 150 free SFX and Studio Pack bridge", async ({ page, request }) => {
   await page.setViewportSize(desktop);
   await page.addInitScript(() => localStorage.setItem("pixjuice-locale", "en"));
   const issues = observe(page);
   for (const [locale, prefix, soundFact] of [
-    ["en", "", "120 CC0 sounds"],
-    ["zh", "/zh", "120 条 CC0 音效"],
-    ["ja", "/ja", "CC0 効果音 120 点"],
-    ["ko", "/ko", "CC0 효과음 120종"],
-    ["es", "/es", "120 sonidos CC0"],
+    ["en", "", "150 free SFX"],
+    ["zh", "/zh", "150 条免费音效"],
+    ["ja", "/ja", "無料効果音 150 点"],
+    ["ko", "/ko", "무료 효과음 150종"],
+    ["es", "/es", "150 SFX gratis"],
   ]) {
     const homeRes = await request.get(`${prefix}/`);
     expect(homeRes.status(), locale).toBe(200);

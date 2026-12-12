@@ -1,6 +1,6 @@
 ---
 name: pixelartvfx
-description: Build cohesive pixel-art game scenes and tune game feel with PixelArtVFX assets, VFX recipes, and CC0 sound effects. Use for combat impact, loot feedback, six-view dungeon props, and sprite import in Godot 4, Unity, Phaser 3, or Three.js.
+description: Build cohesive pixel-art game scenes and tune game feel with PixelArtVFX assets, VFX recipes, and 150 commercial-free sound effects (120 CC0 code DSP + 30 Apache-2.0 realistic Foley). Use for combat impact, loot feedback, six-view dungeon props, and sprite import in Godot 4, Unity, Phaser 3, or Three.js.
 ---
 
 # PixelArtVFX
@@ -13,7 +13,7 @@ Aim to deliver importable assets, a working trigger, and a reproducible playtest
 ## Connect the catalog
 
 Use the PixelArtVFX Streamable HTTP MCP endpoint at https://pixelartvfx.com/api/mcp.
-MCP v2 exposes ten read-only tools and requires no API key or approval.
+MCP v2.3 exposes ten read-only tools and requires no API key or approval.
 Use the connected client tool and its discovered schema when available.
 
 - Claude Code: `claude mcp add --transport http pixelartvfx https://pixelartvfx.com/api/mcp`
@@ -89,9 +89,9 @@ Check candidate packs for missing or weak matches and pick exact assets when nee
 Call `get_game_feel_recipe` for `subtle`, `crisp`, or `heavy` to refine the impact.
 Read the returned hitstop, shake, flash, and knockback parameters in their original units.
 Treat presets as starting points and recheck durations against the project's action cadence.
-For an exact CC0 clip, search `type: "sfx"` by event or sample ID and audition the result.
-The site includes 120 synthesized CC0 clips (108 themes plus 12 alternate takes) in 14 categories.
-Search ui, pickup, movement, melee, impact, magic, dungeon, game-state, retro-8bit, boss-monsters, scifi-laser, loot-progression, dialogue-voices, or ambience-weather. Use the WAV loop points for continuous ambience.
+For an exact clip, search `type: "sfx"` by event or sample ID and check the returned `license` before importing.
+The library offers 150 commercial-free clips, strictly partitioned by license: 120 pure-code DSP clips under CC0 1.0 (108 themes plus 12 alternate takes across 14 categories, zero AI) plus 30 realistic dark-fantasy Foley masters under Apache-2.0 (OpenMOSS MOSS-SoundEffect-v2.0, 48 kHz WAV, 6 categories including 5 seamless ambience loops at `/free-assets/sounds/realistic/`).
+Search ui, pickup, movement, melee, impact, magic, dungeon, game-state, retro-8bit, boss-monsters, scifi-laser, loot-progression, dialogue-voices, ambience-weather, or realistic Foley terms (`dragon roar`, `sword clash`, `armor clank`, `stone door`, `potion break`, `campfire`). Use WAV loop points for continuous ambience.
 
 Play swing audio and trails on release, then apply impact feedback once on confirmed contact.
 Align the burst, hit sound, flash, and shake to that event before tuning their intensity.
@@ -121,7 +121,7 @@ Keep HUD orientation and screen edges independent of camera shake.
 Keep the transient sound attack in sync with the rendered contact frame.
 Trim excess silence and preserve the tail with a short release where needed.
 Record asset IDs, source URLs, import settings, and licenses next to the integration.
-Retain CC0 provenance and include the MIT notice when redistributing material covered by that license.
+Retain CC0 provenance, keep MIT notices for MIT effects, and keep Apache-2.0 license + NOTICE files when redistributing the 30 realistic Foley clips.
 
 ## 4. Verify the feel in play
 

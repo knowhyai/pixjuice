@@ -56,8 +56,12 @@ test("skill assets, categories and VFX/SFX examples resolve in the built MCP cat
 
   const effects = indexes.vfx.filter(row => row.kind === "effect");
   const library = json("public/sfx-library/manifest.json");
+  const realisticLibrary = json("public/sfx-library/realistic-manifest.json");
   assert.equal(effects.length, 244);
   assert.equal(library.items.length, 120);
+  assert.equal(realisticLibrary.items.length, 30);
+  assert.ok(entrypoint.includes("Apache-2.0"));
+  assert.ok(entrypoint.includes("/free-assets/sounds/realistic/"));
   const pairs = [...read(`${skillPath}/references/vfx-sfx-pairing.md`).matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \|/gm)];
   assert.equal(pairs.length, 6);
   for (const [, effect, clip] of pairs) {

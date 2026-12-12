@@ -19,24 +19,24 @@ No. Use the frames that match your camera and keep consistent facing across the 
 Can I download the GLB by itself?
 Yes. Open a prop detail page for individual files, or grab its ZIP for the model, 2D art, and license together.
 ---
-Free Game Sound Effects — 120 CC0 Clips in OGG & WAV
+Free Game Sound Effects — 150 CC0 & Apache-2.0 Clips
 Free Game Sound Effects
-Preview 108 CC0 game sound effects across fourteen categories, with 12 alternate takes. Download WAV masters or OGG, or grab the complete pack with AAC.
+Preview 150 commercial-free game SFX: 120 CC0 1.0 pure-code DSP clips plus 30 Apache-2.0 realistic dark-fantasy Foley masters in WAV, OGG and M4A.
 ## Godot 4
-Import the WAV files and use AudioStreamPlayer for interface sounds or AudioStreamPlayer2D and 3D for positional effects. In the WAV import dock, select Detect from WAV to use the embedded points in torch-crackle-loop and low-hp-loop. With Forward loop mode, make sure the loop begins and ends at the intended points. Keep normalization off to preserve the level differences between categories.
+Import the WAV files and use AudioStreamPlayer for interface sounds or AudioStreamPlayer2D and 3D for positional effects. In the WAV import dock, select Detect from WAV to use the embedded points in torch-crackle-loop and low-hp-loop, or enable Forward loop mode on the five realistic ambience loops. Keep normalization off to preserve the level differences between categories.
 ## Unity
 Use Decompress On Load for short cues you expect to trigger frequently. Route them through an Audio Mixer and adjust the gain in a real gameplay scene. Use a single mono source for positional effects. For a loop, trim to the WAV loop points in your editor if Unity plays the entire file, then enable Loop on the Audio Source.
 ## Phaser 3
 Serve OGG and M4A from the same origin. In preload(), use this.load.audio('coin', ['OGG/coin.ogg', 'M4A/coin.m4a']) so Phaser can choose a supported format. Start playback with a user gesture, and pass { loop: true } when playing a loop. Rotate the numbered takes on repeated footsteps, hits and coins.
 ??
-Can I use these effects commercially?
-Yes. The sounds are dedicated to the public domain under CC0 1.0. You can use and modify them without attribution.
-How many sounds are in the full pack?
-There are 108 themes and 12 alternate takes, for 120 distinct clips. Each is included as WAV, OGG and M4A.
+Can I use all 150 effects in commercial games?
+Yes, with clear license separation: 120 pure-code DSP sounds are CC0 1.0 (no attribution needed), and 30 realistic dark-fantasy Foley clips are Apache-2.0 (OpenMOSS MOSS-SoundEffect-v2.0; retain LICENSE and NOTICE when redistributing).
+How are the 150 sounds partitioned?
+There are 108 pure-code DSP themes plus 12 alternate takes (120 CC0 clips) and 30 realistic dark-fantasy Foley masters (Apache-2.0) in a separate ZIP pack.
 Which format should I use?
-WAV is the 44.1 kHz, 16-bit master and contains loop markers where applicable. OGG is smaller for distribution. M4A supplies an AAC web fallback.
-How do I loop the torch or low-HP sound?
-Turn on Loop preview to hear repeated playback on this page. For engine import, use the start and end points embedded in each loop WAV.
+WAV is the lossless PCM master (44.1 kHz for CC0 DSP, 48 kHz for realistic Foley). OGG is compact for distribution and M4A supplies an AAC web fallback.
+How do I loop the torch, ambience or low-HP sounds?
+Turn on Loop preview to audition seamless playback on this page. For engine import, enable Forward loop or use the start and end points embedded in each CC0 loop WAV.
 ---
 Free Inventory & UI Game Icons — Open-Source Packs
 Free Inventory and UI Game Icons

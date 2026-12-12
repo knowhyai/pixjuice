@@ -1,4 +1,4 @@
-import { soundName, sfxCopy, soundCategories } from "../src/data/sfx-copy.mjs";
+import { realisticCategories, soundName, sfxCopy, soundCategories } from "../src/data/sfx-copy.mjs";
 import { uiKitCopy, uiKitItemName } from "../src/data/ui-kit-copy.mjs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -64,6 +64,67 @@ const sounds = library.items.filter(item => item.license === cc0).map(item => ({
   license: cc0, licenseUrl: audioLicense, pageUrl: url(`/free-assets/sounds/${item.cat}/`),
   previewUrl: url(item.files.ogg.url), downloads: { sfx: url(item.files.wav.url) },
   durationSeconds: item.dur, loop: item.loop, loopPoints: item.loopPoints, related: item.pairs_with,
+}));
+const realisticAliases = {
+  "dragon-roar-deep": ["dragon roar", "巨龙吼叫", "巨龙咆哮", "龙吼", "ドラゴン咆哮", "드래곤 포효", "rugido de dragón"],
+  "stone-golem-stomp": ["stone golem", "golem stomp", "boss stomp", "石像巨人", "重踏", "ゴーレム", "골렘"],
+  "lich-whisper-curse": ["lich whisper", "curse", "巫妖", "诅咒", "リッチ", "리치"],
+  "demon-growl-aggro": ["demon growl", "恶魔咆哮", "悪魔", "악마"],
+  "slime-wet-splat": ["slime splat", "史莱姆", "スライム", "슬라임"],
+  "steel-sword-clash-heavy": ["sword clash", "steel clash", "刀剑交锋", "重剑碰撞", "剣の激突", "검 격돌", "choque de espadas"],
+  "shield-parry-ring": ["shield parry", "盾反", "盾牌格挡", "盾パリィ", "방패 패링"],
+  "iron-armor-clank": ["armor clank", "plate armor", "铠甲声", "铁甲碰撞", "鎧の音", "갑옷 소리", "armadura"],
+  "arrow-wood-thunk": ["arrow thunk", "箭矢", "弓箭命中", "矢", "화살"],
+  "heavy-axe-cleave": ["axe cleave", "重斧", "劈砍", "斧", "도끼"],
+  "dungeon-torch-fire": ["torch fire", "campfire", "火把燃烧", "地牢火把", "松明", "횃불"],
+  "rain-stone-courtyard": ["rain courtyard", "石庭雨声", "下雨", "雨音", "빗소리"],
+  "cave-wind-howl": ["cave wind", "洞穴风声", "洞窟の風", "동굴 바람"],
+  "tavern-hearth-ambience": ["campfire", "hearth", "fireplace", "壁炉", "酒馆壁炉", "篝火", "暖炉", "벽난로"],
+  "swamp-bubbles-night": ["swamp bubbles", "沼泽冒泡", "沼地", "늪지대"],
+  "fireball-whoosh-impact": ["fireball whoosh", "火球爆炸", "火球", "ファイアボール", "화염구"],
+  "ice-crystal-shatter": ["ice shatter", "冰晶碎裂", "冰冻破碎", "氷砕け", "얼음 파쇄"],
+  "thunder-lightning-crack": ["lightning crack", "thunder", "雷电", "闪电雷鸣", "落雷", "번개"],
+  "arcane-portal-hum": ["arcane portal", "传送门", "ポータル", "포털"],
+  "healing-chime-shimmer": ["healing chime", "治愈音效", "治疗", "回復", "치유"],
+  "wooden-chest-creak-open": ["wooden chest", "chest creak", "木箱开启", "宝箱", "宝箱開封", "나무 상자"],
+  "heavy-stone-door-slide": ["stone door", "石门打开", "石门滑动", "石扉", "돌문", "puerta de piedra"],
+  "iron-gate-unlock": ["iron gate", "gate unlock", "铁门开锁", "鉄格子", "철문"],
+  "lever-mechanism-clunk": ["lever clunk", "机关拉杆", "レバー", "레버"],
+  "glass-potion-break": ["potion break", "glass break", "药水破碎", "药水瓶碎裂", "ポーション破損", "물약병 깨짐", "frasco roto"],
+  "footstep-stone-boot": ["footstep", "stone footstep", "脚步声", "踏石脚步", "足音", "발소리", "pisada"],
+  "footstep-gravel-crunch": ["footstep", "gravel footstep", "碎石脚步", "砂利の足音", "자갈 발소리"],
+  "footstep-water-splash": ["footstep", "water footstep", "涉水脚步", "水たまり足音", "물웅덩이 발소리"],
+  "coin-pouch-drop": ["coin pouch", "钱袋", "金币袋", "金貨袋", "동전 주머니"],
+  "body-fall-leather": ["body fall", "倒地声", "倒れ込み", "쓰러짐"],
+};
+const realisticSounds = library.items.filter(item => item.license === "Apache-2.0").map(item => ({
+  id: item.id,
+  title: soundName("en", item.id),
+  zh: soundName("zh", item.id),
+  category: item.realisticCat,
+  style: "realistic",
+  origin: "realistic",
+  model: item.model,
+  tags: [...item.tags, item.cat, item.realisticCat],
+  aliases: [
+    ...Object.keys(sfxCopy).flatMap(lang => [
+      soundName(lang, item.id),
+      sfxCopy[lang].realistic.categories[realisticCategories.indexOf(item.realisticCat)],
+      sfxCopy[lang].categories[soundCategories.indexOf(item.cat)],
+    ]),
+    ...(realisticAliases[item.id] ?? []),
+    "realistic", "foley", "dark fantasy", "写实", "暗黑奇幻", "リアル", "리얼리스틱", "realista", "apache-2.0",
+  ],
+  license: "Apache-2.0",
+  licenseUrl: url(item.licenseUrl),
+  noticeUrl: url(item.noticeUrl),
+  pageUrl: url("/free-assets/sounds/realistic/"),
+  previewUrl: url(item.files.ogg.url),
+  downloads: { sfx: url(item.files.wav.url) },
+  bundleUrl: url("/sfx-library/packs/pixelartvfx-realistic-sfx-batch1-apache2.zip"),
+  durationSeconds: item.dur,
+  loop: item.loop,
+  loopPoints: item.loopPoints,
 }));
 const { items: sceneClips } = await json("public/audio-scenes/catalog.json");
 const sceneSounds = sceneClips.filter(item => item.commercial_use && item.license_id === cc0).map(item => ({
@@ -169,9 +230,9 @@ for (const path of urls) {
   const file = join(out, path, path.endsWith("/") ? "index.html" : "");
   if (!(await stat(file).catch(() => null))?.isFile()) throw new Error(`Missing MCP catalog target: ${path}`);
 }
-const indexes = { assets: [...props, ...sounds, ...sceneSounds, ...soundPacks, ...uiKitAssets], vfx, feel, pages };
+const indexes = { assets: [...props, ...sounds, ...realisticSounds, ...sceneSounds, ...soundPacks, ...uiKitAssets], vfx, feel, pages };
 await mkdir(join(out, "api"), { recursive: true });
 for (const [name, data] of Object.entries(indexes)) {
   await writeFile(join(out, "api", `mcp-${name}.json`), JSON.stringify(data) + "\n");
 }
-console.log(`MCP indexes: ${indexes.assets.length} CC0 records, ${vfx.length} VFX recipes, ${Object.keys(PRESETS).length} hit presets, ${pages.length} pages; ${urls.size} verified targets.`);
+console.log(`MCP indexes: ${indexes.assets.length} asset records (${realisticSounds.length} Apache-2.0 realistic SFX), ${vfx.length} VFX recipes, ${Object.keys(PRESETS).length} hit presets, ${pages.length} pages; ${urls.size} verified targets.`);

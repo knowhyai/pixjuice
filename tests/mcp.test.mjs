@@ -205,7 +205,7 @@ test("official MCP registry schema validates server.json and Pages routes only M
   assert.equal(registry.name, "com.pixelartvfx/pixelartvfx");
   assert.equal(registry.name.split("/").at(-1), SERVER_INFO.name);
   assert.equal(registry.title, SERVER_INFO.title);
-  assert.equal(registry.version, "2.2.0");
+  assert.equal(registry.version, "2.3.0");
   assert.equal(registry.version, SERVER_INFO.version);
   assert.deepEqual(registry.remotes, [{ type: "streamable-http", url: ENDPOINT }]);
   assert.deepEqual(routes, { version: 1, include: ["/api/mcp", "/api/waffo/checkout", "/api/waffo/webhook", "/api/waffo/download"], exclude: [] });

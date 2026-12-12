@@ -122,7 +122,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         expect(requests).toEqual([]);
         const stem = `${browserName}-${name}-${viewport.width}`;
         if (name.startsWith("sounds")) {
-          await expect(page.locator("[data-sfx-card]")).toHaveCount(108);
+          await expect(page.locator("[data-sfx-card]")).toHaveCount(138);
           await expect(page.locator("[data-sfx-pack]")).toHaveCount(14);
           await screen(page, stem + "-top.png");
         }
@@ -291,6 +291,96 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         expect(wav.subarray(44).some(v => v !== 0)).toBe(true);
         await page.keyboard.press("Escape");
         await expect(dialog).toBeHidden();
+        expect(errors).toEqual([]);
+      });
+    }
+  });
+}
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+  test.describe(`Realistic Dark-Fantasy SFX (Apache-2.0) ${viewport.width}x${viewport.height}`, () => {
+    test.use({ viewport, isMobile: viewport.width === 375, hasTouch: viewport.width === 375 });
+    for (const lang of ["en", "zh", "ja", "ko", "es"]) {
+      test(lang, async ({ page }) => {
+        const { errors, requests } = await setup(page);
+        const prefix = lang === "en" ? "" : "/" + lang;
+        const shotDir = process.env.REALISTIC_SHOTS;
+        const saveShot = async label => {
+          if (!shotDir) return;
+          await mkdir(shotDir, { recursive: true });
+          await page.screenshot({ path: join(shotDir, `${lang}-${viewport.width}-${label}.png`) });
+        };
+
+        // 1. Main sounds page: filter Realistic (Apache-2.0) vs Code DSP (CC0)
+        expect((await page.goto(`${prefix}/free-assets/sounds/`))?.status()).toBe(200);
+        await expect(page.locator("[data-sfx-card]")).toHaveCount(138);
+        await expect(page.locator('[data-sfx-filter="realistic"]')).toBeEnabled();
+        await layout(page);
+        if (lang === "en" || lang === "zh") await saveShot("sounds-all");
+
+        await page.locator('[data-sfx-filter="realistic"]').click();
+        await expect(page.locator("[data-sfx-card]:visible")).toHaveCount(30);
+        await expect(page.locator('[data-sfx-card][data-license="Apache-2.0"]:visible')).toHaveCount(30);
+        await expect(page.locator('[data-sfx-card][data-license="CC0-1.0"]:visible')).toHaveCount(0);
+        await saveShot("sounds-filtered-realistic");
+
+        await page.locator('[data-sfx-filter="code-dsp"]').click();
+        await expect(page.locator("[data-sfx-card]:visible")).toHaveCount(108);
+        await expect(page.locator('[data-sfx-card][data-license="CC0-1.0"]:visible')).toHaveCount(108);
+        await expect(page.locator('[data-sfx-card][data-license="Apache-2.0"]:visible')).toHaveCount(0);
+
+        // 2. Dedicated /free-assets/sounds/realistic/ route
+        expect((await page.goto(`${prefix}/free-assets/sounds/realistic/`))?.status()).toBe(200);
+        await expect(page.locator("[data-sfx-card]")).toHaveCount(30);
+        await expect(page.locator('[data-sfx-card][data-license="Apache-2.0"]')).toHaveCount(30);
+        await expect(page.locator('[data-sfx-card][data-license="CC0-1.0"]')).toHaveCount(0);
+        await layout(page);
+        await saveShot("realistic-page");
+
+        // Sub-category filter check (5 clips per realistic category)
+        await page.locator('[data-sfx-filter="ambience-loops"]').click();
+        await expect(page.locator("[data-sfx-card]:visible")).toHaveCount(5);
+        await page.locator('[data-sfx-filter="all"]').click();
+        await expect(page.locator("[data-sfx-card]:visible")).toHaveCount(30);
+
+        // Verify Apache-2.0 bundle ZIP download
+        await verifyDownload(page, page.locator("a.sfx-bundle"));
+
+        // Play realistic clip + verify decoded Web Audio output
+        const dragon = page.locator("#dragon-roar-deep");
+        await dragon.locator("[data-sfx-play]").click();
+        await expect.poll(() => page.evaluate(() => window.sfxTest.events.length)).toBeGreaterThanOrEqual(1);
+        await expect.poll(() => page.evaluate(() => {
+          const analyser = window.sfxTest.analyser;
+          if (!analyser) return 0;
+          const bins = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(bins);
+          return Math.max(...bins);
+        })).toBeGreaterThan(10);
+        expect(requests.some(u => u.includes("/sfx-library/realistic/dragon-roar-deep."))).toBe(true);
+
+        // Open Live SFX Studio on realistic clip, tune, and export WAV
+        await dragon.locator("[data-tune]").click();
+        const dialog = page.locator("[data-studio]");
+        await expect(dialog).toBeVisible();
+        await dialog.locator("[name=pitch]").fill("-4");
+        await dialog.locator("[name=speed]").fill("1.15");
+        await dialog.locator("[name=bits]").selectOption("8");
+        await dialog.locator("[name=space]").selectOption(".65");
+        await expect(dialog.locator("output").first()).toHaveText("-4");
+        await layout(page);
+        if (lang === "en" || lang === "zh") await saveShot("realistic-studio");
+        const pending = page.waitForEvent("download");
+        await dialog.locator("[data-save]").click();
+        const download = await pending;
+        expect(download.suggestedFilename()).toBe("dragon-roar-deep-mix.wav");
+        const wav = await (await import("node:fs/promises")).readFile(await download.path());
+        expect(wav.toString("ascii", 0, 4)).toBe("RIFF");
+        expect(wav.length).toBeGreaterThan(44100);
+        expect(wav.subarray(44).some(v => v !== 0)).toBe(true);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+        await layout(page);
         expect(errors).toEqual([]);
       });
     }
