@@ -1,5 +1,6 @@
-import { TOOLS, type COMBAT_ACTIONS, type CRAFTS, type HUD_ELEMENTS, type SPRITE_CATEGORIES, type Engine, type VfxTarget } from "./mcp-contract.ts";
+import { TOOLS, type COMBAT_ACTIONS, type CRAFTS, type HUD_ELEMENTS, SPRITE_CATEGORIES, type Engine, type VfxTarget } from "./mcp-contract.ts";
 import { combatHitFeel } from "./mcp-combat.ts";
+import { synonyms } from "./mcp-concepts.ts";
 import { clarifyBrief } from "./mcp-discovery.ts";
 import { hudJuice, pixelCraft, spriteChecklist } from "./mcp-pixel-craft.ts";
 import type { SandboxParams, SandboxPresetId } from "../feel/sandbox-params.ts";
@@ -37,16 +38,6 @@ type FeelIndex = {
 type Indexes = { assets: Asset[]; vfx: Vfx[]; feel: FeelIndex; pages: Page[] };
 export type ReadIndex = <K extends keyof Indexes>(name: K) => Promise<Indexes[K]>;
 
-const synonyms: Record<string, string[]> = {
-  打击感: ["hitstop", "shake"], 顿帧: ["hitstop"], 屏震: ["shake"], 像素: ["pixel"],
-  剑: ["sword"], 斩击: ["slash"], 命中: ["hit"], 打击: ["hit", "impact"],
-  爆炸: ["explosion"], 火: ["fire", "flame"], 金币: ["coin", "gold"], 树: ["tree"],
-  宝箱: ["chest", "treasure"], 脚步: ["footstep"], 音效: ["sfx", "audio"], 建筑: ["building", "structure"],
-  图标: ["icon"], 背包: ["inventory", "icon"], 地牢: ["dungeon"], 冲刺: ["dash"],
-  护盾: ["shield"], 拾取: ["pickup"], 粒子: ["particle"], 调色板: ["palette"],
-  存档: ["save"], 教程: ["guide"], 模板: ["template"], 生成器: ["generator"],
-  致命: ["critical"], 重击: ["heavy"], 轻击: ["subtle"],
-};
 const stop = new Set(["a", "an", "and", "for", "in", "of", "the", "to", "with", "game", "effects"]);
 const generic = new Set(["sfx", "audio", "sound", "pixel", "icon", "asset", "template", "guide"]);
 const words = (value: string) => value.normalize("NFKC").toLowerCase().match(/[a-z0-9]+|[\p{Script=Han}]+/gu) ?? [];
@@ -326,20 +317,28 @@ export async function callTool(name: string, input: unknown, index: ReadIndex): 
     case "plan_cohesive_sprite_pack": {
       const category = args.category as typeof SPRITE_CATEGORIES[number];
       const view = String(args.view ?? "iso-standard");
-      const size = String(args.size ?? "64");
-      const candidates = (await index("assets")).filter(asset => {
-        const matchingCategory = asset.category === category || (category === "apparel-armor" && asset.id === "knight-shield");
-        return matchingCategory && asset.style === "realistic" && asset.license === "CC0-1.0" && asset.viewsBySize?.[size]?.[view];
-      });
-      const matches = rank(candidates, query);
+      const targetSize = Number(args.size ?? 64);
+      const size = String(Math.max(64, targetSize));
+      const published = (await index("assets")).filter(asset =>
+        asset.style === "realistic" && asset.license === "CC0-1.0" && asset.viewsBySize?.[size]?.[view]);
+      const byCategory = (key: string) => published.filter(asset =>
+        asset.category === key || (key === "apparel-armor" && asset.id === "knight-shield"));
+      const publishedCounts = Object.fromEntries(SPRITE_CATEGORIES.map(key => [key, byCategory(key).length]));
+      const matches = rank(byCategory(category), query);
+      const sources = matches.slice(0, Number(args.limit ?? 5)).map(asset => ({
+        id: asset.id, title: asset.title, pageUrl: asset.pageUrl, license: asset.license, licenseUrl: asset.licenseUrl,
+        view, sizePx: Number(size), spriteUrl: asset.viewsBySize![size][view],
+        bundleUrl: asset.bundleUrl, iconUrl: asset.downloads.icon, glbUrl: asset.downloads["3d"],
+      }));
+      const native = targetSize >= 64 && args.style !== "retro";
       return {
-        ...spriteChecklist(category, view, Number(size)),
-        totalMatches: matches.length,
-        matches: matches.slice(0, Number(args.limit ?? 5)).map(asset => ({
-          id: asset.id, title: asset.title, pageUrl: asset.pageUrl, license: asset.license, licenseUrl: asset.licenseUrl,
-          view, sizePx: Number(size), spriteUrl: asset.viewsBySize![size][view],
-          bundleUrl: asset.bundleUrl, iconUrl: asset.downloads.icon, glbUrl: asset.downloads["3d"],
-        })),
+        ...spriteChecklist(category, view, targetSize),
+        publishedCounts,
+        availability: publishedCounts[category] ? "published" : "planning blueprint only",
+        nativeMatch: native && matches.length > 0,
+        totalMatches: native ? matches.length : 0,
+        matches: native ? sources : [],
+        ...(!native && { optionalSources: sources }),
       };
     }
     case "compose_juice_pack": {

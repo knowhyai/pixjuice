@@ -27,7 +27,7 @@ const answers = Object.fromEntries(Object.entries(briefOptions).map(([key, value
 
 export const COMBAT_ACTIONS = ["melee-slash", "projectile-hit", "boss-slam", "parry-block", "magic-burst", "dash-dodge"] as const;
 export const HUD_ELEMENTS = ["boss-hp-bar", "damage-numbers", "loot-pickup", "level-up-banner", "inventory-slot", "button-press"] as const;
-export const SPRITE_CATEGORIES = ["props", "mounts", "plants-herbs", "apparel-armor", "pets", "creatures"] as const;
+export const SPRITE_CATEGORIES = ["props", "buildings", "mounts", "plants-herbs", "apparel-armor", "pets", "creatures"] as const;
 export const CRAFTS = ["palette-ramp-hue-shift", "pixel-perfect-scaling", "additive-glow-discipline", "sprite-outline-contrast",
   "looping-frame-cadence", "audio-hitstop-sync"] as const;
 function tool(name: string, description: string, properties: Record<string, Field>, required: string[] = []) {
@@ -77,7 +77,8 @@ export const TOOLS = [
   tool("plan_cohesive_sprite_pack", "Plan a dark-fantasy sprite kit with six camera specs, 64/128 px outputs and matching published CC0 assets.", {
     category: choice(...SPRITE_CATEGORIES),
     view: choice(...gameViews.map(view => view.id)),
-    size: choice("64", "128"),
+    size: choice("16", "32", "64", "128"),
+    style: choice("retro", "dark-fantasy"),
     query: text("Optional asset name or theme for catalog matches."),
     limit: limit(8),
   }, ["category"]),

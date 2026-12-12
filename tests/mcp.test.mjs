@@ -195,7 +195,7 @@ test("compose_juice_pack returns compact, engine-specific parameters, VFX and CC
   assert.ok(recipe.ranges.hitstopMs.max >= 160);
   assert.ok(requested.includes("/api/mcp-feel.json"));
 });
-test("official MCP registry schema validates server.json and the only Function route is /api/mcp", () => {
+test("official MCP registry schema validates server.json and Pages routes only MCP and Waffo endpoints", () => {
   const ajv = new Ajv({ strict: false, allErrors: true });
   ajv.addFormat("uri", value => {
     try { return Boolean(new URL(value).protocol); } catch { return false; }
@@ -208,7 +208,7 @@ test("official MCP registry schema validates server.json and the only Function r
   assert.equal(registry.version, "2.0.0");
   assert.equal(registry.version, SERVER_INFO.version);
   assert.deepEqual(registry.remotes, [{ type: "streamable-http", url: ENDPOINT }]);
-  assert.deepEqual(routes, { version: 1, include: ["/api/mcp"], exclude: [] });
+  assert.deepEqual(routes, { version: 1, include: ["/api/mcp", "/api/waffo/checkout", "/api/waffo/webhook", "/api/waffo/download"], exclude: [] });
 });
 test("source, public, Functions and existing build output have zero former-brand strings", async () => {
   const cwd = resolve(new URL(root).pathname);
@@ -254,10 +254,10 @@ test("Socratic discovery returns choices and routes complete answers through cal
   const routed = await tool("clarify_game_juice_brief", { brief: "Godot 4 isometric game, 64px boss slam" });
   assert.equal(routed.stage, "plan");
   assert.deepEqual(routed.calls[0], { name: "design_combat_hit_feel", arguments: { action: "boss-slam", engine: "godot" } });
-  assert.deepEqual(routed.assumed, []);
+  assert.deepEqual(routed.assumed, ["density"]);
   const first = {
     combat: "design_combat_hit_feel", sprites: "plan_cohesive_sprite_pack",
-    hud: "design_ui_hud_juice", audio: "get_pixel_vfx_craft",
+    hud: "design_ui_hud_juice", audio: "search_free_assets",
   };
   for (const [gap, expected] of Object.entries(first)) {
     const answers = { perspective: "isometric", engine: "phaser", gap, density: "dark-fantasy" };

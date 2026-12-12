@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 
@@ -163,6 +163,9 @@ test("desktop setup, clipboard, keyboard tabs and all ten live tools", async ({ 
   await page.locator('[data-tool="search_free_assets"]').click();
   await expect(args).toHaveValue(/宝箱/);
   await expect(page.locator("#mcp-output")).toContainText("iso-standard");
+  await args.fill(JSON.stringify({ query: "torch" }));
+  await expect(page.locator("#mcp-status")).toHaveText("Parameters changed — click Run again");
+  await expect(page.locator("#mcp-output")).not.toContainText("chest-wood");
   expect(issues).toEqual([]);
 });
 
@@ -345,8 +348,32 @@ for (const [locale, viewport, image] of [
     await page.locator("#inspector .mcp-run").click();
     await expect(page.locator("#mcp-status")).toHaveAttribute("data-state", "ok");
     const result = JSON.parse(await page.locator("#mcp-output").textContent());
+    await calls.first().getByRole("button").click();
+    await expect(page.locator("#mcp-status")).toHaveAttribute("data-state", "stale");
+    await expect(page.locator("#mcp-output")).not.toContainText("spriteUrl");
     expect(result.matches[0].spriteUrl).toMatch(/iso-standard-128px\.png$/);
     await noOverflow(page);
     expect(issues).toEqual([]);
   });
 }
+
+test("local Pages dispatches all four Functions and serves static MCP indexes", async ({ request }) => {
+  test.skip(!["localhost", "127.0.0.1"].includes(new URL(url).hostname), "Local Pages only");
+  // Empty payloads reach validation without creating a checkout or contacting a merchant.
+  for (const [path, status, error] of [
+    ["mcp", 400, { code: -32600, message: "Invalid request" }],
+    ["waffo/checkout", 400, "invalid_request"],
+    ["waffo/webhook", 401, "invalid_signature"],
+    ["waffo/download", 400, "invalid_request"],
+  ]) {
+    const response = await request.post(`/api/${path}`, { data: {}, headers: { Origin: url } });
+    expect(response.status()).toBe(status);
+    expect((await response.json()).error).toEqual(error);
+  }
+  for (const index of ["assets", "feel", "pages", "vfx"]) {
+    const path = `/api/mcp-${index}.json`;
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    expect((await response.body()).equals(await readFile("dist" + path))).toBe(true);
+  }
+});

@@ -13,19 +13,14 @@
   "build": {
     "dist/ads.txt": "12c6a5786aee791c469fc66a85cf7b5db8f91d47e54dc9be3370fababc081584",
     "dist/adsense.js": "da8ad10147ba6752bb81e13cbb3de86bc147392d199d670c15ae66ebd0d4d412",
-    "dist/pricing/index.html": "8b8f9d91d28cd16d8f978288964e8bdbefa882381651f1f956bcb327b6033f24",
     "dist/refund/index.html": "9664391a81dcc309a39076063818f864996e80613e5fbb0039b7ba5adc08f012",
     "dist/terms/index.html": "e197806d85510ec9cc778210a19f4b3e849078dbf42e7533191537d982228f8a",
-    "dist/zh/pricing/index.html": "3eed29c0f528ba45de8d1441cdc9d9553eb77bb60d59a8da23e25381579ce6b7",
     "dist/zh/refund/index.html": "d6368f5593fdd4daf4c85b086254e1e83e72e6ba04ee7cdd91f20c0ae6e56df5",
     "dist/zh/terms/index.html": "76869fae60dcbb8bb9d09d56d7913874702c72573dbfdb76aa9f73df365ce853",
-    "dist/ja/pricing/index.html": "ea1d673d83c77d26330af409f6f51616a38905b7b39d1e956f98e8dc7e33a848",
     "dist/ja/refund/index.html": "17b8d923b5b444756f97d7bef25d4fcd808df5a2227baa35b254b24aca31bcf3",
     "dist/ja/terms/index.html": "518b7c3a0b94a0117414b6f560da45957afd09daa9a925710325e41aaef7993f",
-    "dist/ko/pricing/index.html": "4609fb0fc3e29e8768565726325a589ae285e1f639e80641aaeb07056ad727a9",
     "dist/ko/refund/index.html": "af9061e1bc73c5b2551cadab74c91de17380afb8116a5e62fb70059c5113106d",
     "dist/ko/terms/index.html": "d382b6a1faceb28665e82c1af70c68a7a82d9266ceaf8a00c669935a4901622f",
-    "dist/es/pricing/index.html": "19cbc55b970721efc45c66d9578b736d19374d09da08fa2adfc66d0b4abc9c36",
     "dist/es/refund/index.html": "34bdb0833537dcbf0faf2de4272c7b660bcb5f154e26485fb312f227ddbbe8fe",
     "dist/es/terms/index.html": "426145cdec330b73ab96dbfb8088a25b46695a4a7c611b35f92ac0e25807631f"
   },
@@ -72,5 +67,12 @@
       },
       "sha256": "4bb4d8a04cd04a1ea367375c3f9032b2426eac5db038671738fd155dcdbf8f64"
     }
+  },
+  "recovery": {
+    "dist/pricing/index.html": "1bf9fc0bff9b400cc4914e6b776b23dd3e40f6ca358dba27d99c0b30d32f0eec",
+    "dist/zh/pricing/index.html": "590cfc47be9d724607b1801f5a749b50fa8f217c992d297a5dc5d741a617147f",
+    "dist/ja/pricing/index.html": "e050a3626b4b381d4ec106dc1addce5afc98b081fd1e6b72a7a0f325bf7f4a45",
+    "dist/ko/pricing/index.html": "d769f732f3e7ac9ddae828fe4b3e90deaccc8c4219ab973405ca97efc0bb6521",
+    "dist/es/pricing/index.html": "0cd8be1bb73a1d4d9641b4d35ec49c6b44c942fc05bf1c730e8b9a1117612f68"
   }
 }

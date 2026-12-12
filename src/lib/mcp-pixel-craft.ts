@@ -149,6 +149,7 @@ export const perspectives = gameViews.map(view => ({
 
 const roadmaps: Record<typeof SPRITE_CATEGORIES[number], { title: string; subjects: string[]; states: string[] }> = {
   props: { title: "Props", subjects: ["chest", "barrel", "torch", "potion", "shield"], states: ["idle", "interact", "opened or broken"] },
+  buildings: { title: "Buildings", subjects: ["watchtower", "forge", "arch", "shrine"], states: ["intact", "damaged"] },
   mounts: { title: "Mounts", subjects: ["pack horse", "armored steed", "saddle and reins"], states: ["idle", "walk", "gallop", "mount and dismount"] },
   "plants-herbs": { title: "Plants & Herbs", subjects: ["healroot", "nightshade", "moss clump"], states: ["seedling", "grown", "harvested"] },
   "apparel-armor": { title: "Apparel & Armor", subjects: ["shield", "iron cuirass", "leather boots", "traveler cloak"], states: ["ground pickup", "equipped", "damaged"] },
@@ -158,6 +159,8 @@ const roadmaps: Record<typeof SPRITE_CATEGORIES[number], { title: string; subjec
 
 export function spriteChecklist(category: keyof typeof roadmaps, view: string, size: number) {
   return {
+    nativeSupply: "Native sprites are Dark Fantasy Hand-Painted Semi-Realistic at 64/128px. Retro art requires manual restyling.",
+    ...(size < 64 && { downscale: `Optionally downscale a 64px source to ${size}px with nearest-neighbor sampling, then clean up outlines and the palette by hand.` }),
     category, roadmap: roadmaps[category],
     style: {
       name: "Dark Fantasy Hand-Painted Semi-Realistic",
@@ -181,7 +184,7 @@ export function spriteChecklist(category: keyof typeof roadmaps, view: string, s
       { stage: "Export", check: "Render all six camera variants from the same source and inspect 64 px and 128 px at 1× with nearest filtering." },
       { stage: "Inventory", check: "Center each icon within the 104 px content box, then test the sheet on light and dark HUD backgrounds." },
     ],
-    catalogUrl: SITE_URL + "/free-assets/props/",
+    catalogUrl: SITE_URL + (category === "buildings" ? "/free-assets/?type=buildings" : "/free-assets/props/"),
   };
 }
 

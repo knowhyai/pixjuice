@@ -99,7 +99,17 @@ mountTabs(toolTabs, tab => {
   run.disabled = false;
   renderResult();
 });
-args.addEventListener("input", () => args.removeAttribute("aria-invalid"));
+function parametersChanged() {
+  args.removeAttribute("aria-invalid");
+  if (!results.delete(active.dataset.tool!) && !controller) return;
+  controller?.abort();
+  controller = undefined;
+  run.disabled = false;
+  output.textContent = copy.idle;
+  status.textContent = copy.stale;
+  status.dataset.state = "stale";
+}
+args.addEventListener("input", parametersChanged);
 
 async function rpc(method: string, params: unknown, signal: AbortSignal, version: string, notification = false) {
   const id = notification ? undefined : ++requestId;
@@ -238,7 +248,7 @@ guideForm.addEventListener("submit", async event => {
       open.addEventListener("click", () => {
         tab.click();
         args.value = json;
-        args.removeAttribute("aria-invalid");
+        parametersChanged();
         document.getElementById("inspector")!.scrollIntoView({ block: "start" });
         args.focus({ preventScroll: true });
       });

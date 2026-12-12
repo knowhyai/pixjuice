@@ -1,17 +1,22 @@
 {
-  "pricing/index.html": "67e2e085d503020c05f33f7a5ffb4eb2c6a25bc14938893a43e461d229068944",
+  "pricing/index.html": "b9ba575c3b4e0cb7dcf3e3029db2d3660b5646f21ac2bd1880ffbf8589f54d92",
   "refund/index.html": "4aaed4a0f9d28b941f6a6c962020ff13c23ff72d6d88ea7d4a2ba42a18af93f5",
   "terms/index.html": "ac182770a1934037014867ed0ecd1f4d960d27145b3092501da8c1d3c0fd6ac3",
-  "zh/pricing/index.html": "592ca1b1e6d35136bc43c0b1e73868ad6c93133e53a6e9e87bb6de6a6914e65c",
+  "zh/pricing/index.html": "3344264b1ad4b5048609554ccd9930642da12ddacb6ce28742cf83afe62ffa87",
   "zh/refund/index.html": "f018532e830d10ed359cd6aa84b526fcf08875a756fec57b7cacc09e5491a596",
   "zh/terms/index.html": "f0b0eede862f5e0fe250e05fb492f0fc2ac4f46e1acff817ba83ebd68a8f4863",
-  "ja/pricing/index.html": "71621fe4790e4c785d975e010c351ff4672483749f0e91dba00ca7be0f9c804d",
+  "ja/pricing/index.html": "26c911a6555147fe98e523b78ceb8821ab52dec1a117f9864f880f80340997dc",
   "ja/refund/index.html": "a0acdc30b903576ae0a948aa524789424e22540af7de00c31006c2e42938c646",
   "ja/terms/index.html": "d0d8fbbed02773f4e06e70c17c9ab7afaa2b6cf7c3aa8e0fb65e131a2a227dc3",
-  "ko/pricing/index.html": "73115f50f26a2177f28157e4004254150afda979f4b8a664d9f5b50d99a87e43",
+  "ko/pricing/index.html": "6befce57324b4456de4ff3db63924d9be3d6eaf32c027d239d421cb188204d49",
   "ko/refund/index.html": "2986b00ec8ce514b26b835875c7c626022d696b08dd3a488c86d57effda84983",
   "ko/terms/index.html": "e9c661bb27b7cbea5342af6d2818de50d91aa52a2b318f4119cc65953ec102ad",
-  "es/pricing/index.html": "9a918adfd4676744d3dc312df4e58e3aaec5fb9798f471f49c68798a2173e87b",
+  "es/pricing/index.html": "ba69a7bc24b1144b24516b48b0f0dd0241104bfdada856eae1d1a3ec8406c0d4",
   "es/refund/index.html": "0b41d783cb73091caa0a4117e6d5d20e4dee05722dc425ad4189326e45420354",
-  "es/terms/index.html": "3f2fe166cf145d80d3d38ec1a10a7dd50450ad2df284d79f431910736aa674b5"
+  "es/terms/index.html": "3f2fe166cf145d80d3d38ec1a10a7dd50450ad2df284d79f431910736aa674b5",
+  "privacy/index.html": "e4f5c161a06c687b768385276d52c42f962f046298c2810dbb92e435e4f63340",
+  "zh/privacy/index.html": "0d1e58f7f3469013bbf6f4dd4a994a06d180aaba23013ccf2a548861c8fc8d9f",
+  "ja/privacy/index.html": "9a2d605b9726e4b8f3d2d41749d25bb58623cbd41ee59d67f9ccc067ac535b04",
+  "ko/privacy/index.html": "e532cb1e5e78d304394b82971dcef149b48c3691e7619e634bf76a29bbc07732",
+  "es/privacy/index.html": "db5880762fdd13566049aa15b348d9083415cfb3871c40a4f3421dd249934f91"
 }

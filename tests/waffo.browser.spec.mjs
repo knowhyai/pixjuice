@@ -127,7 +127,13 @@ test('the private ZIP cannot be downloaded as a static asset', async ({ request 
   }
 });
 
-test('the offline Phaser starter loads its local assets and replays a hit', async ({ page }) => {
+for (const canvasOnly of [false, true]) test(`offline Phaser replays a hit (Canvas forced: ${canvasOnly})`, async ({ page }) => {
+  if (canvasOnly) await page.addInitScript(() => {
+    const context = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type.includes('webgl') ? null : context.call(this, type, ...args);
+    };
+  });
   const archive = await readFile('.pro-pack/pixelartvfx-pro-pack.zip').catch(error => {
     if (error.code !== 'ENOENT') throw error;
     return null;
@@ -152,9 +158,58 @@ test('the offline Phaser starter loads its local assets and replays a hit', asyn
   expect((await audio).ok()).toBe(true);
   const canvas = page.locator('canvas');
   await expect(canvas).toBeVisible();
+  if (canvasOnly) {
+    await expect(page.locator('#canvas-notice')).toBeVisible();
+    expect(await canvas.evaluate(node => Boolean(node.getContext('2d')))).toBe(true);
+  }
   await canvas.click();
   await page.waitForTimeout(550);
   await canvas.click();
   await page.waitForTimeout(550);
   expect(errors).toEqual([]);
+});
+
+test('a five-second payment delay recovers in this browser without a second checkout', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await context.addCookies([{ name: 'pxv_checkout', value: 'test-only', url: 'http://127.0.0.1:4193', httpOnly: true }]);
+  let start;
+  let attempts = 0;
+  let purchases = 0;
+  await page.route('**/api/waffo/checkout', route => { purchases++; return route.abort(); });
+  await page.route('**/api/waffo/download', async route => {
+    start ??= Date.now();
+    attempts++;
+    expect(route.request().postDataJSON()).toEqual({});
+    expect(await route.request().headerValue('cookie')).toContain('pxv_checkout=test-only');
+    await route.fulfill(Date.now() - start < 5000 ? { status: 403 } : { body: zip, contentType: 'application/zip' });
+  });
+  const download = page.waitForEvent('download', { timeout: 12000 });
+  await page.goto('/pricing/?checkout=success');
+  await expect(page.locator('#pack-restore-status')).toContainText('Waiting for payment confirmation');
+  await expectZip(await download);
+  expect(attempts).toBe(4);
+  expect(purchases).toBe(0);
+});
+
+test('bounded confirmation, service outage and manual recheck stay distinct', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  let attempts = 0;
+  await page.route('**/api/waffo/download', route => {
+    expect(route.request().postDataJSON()).toEqual({});
+    attempts++;
+    return route.fulfill(attempts <= 4 ? { status: 403 } : attempts === 5 ? { status: 503 } : { body: zip, contentType: 'application/zip' });
+  });
+  await page.goto('/pricing/?checkout=success');
+  const retry = page.getByRole('button', { name: 'Check payment status again' });
+  await expect(retry).toBeEnabled({ timeout: 10000 });
+  expect(attempts).toBe(4);
+  await expect(page.locator('#pack-restore-status')).toContainText('Waiting for payment confirmation');
+  await expect(page.locator('.pack-restore')).toContainText('receipt');
+  await expect(page.locator('.pack-restore a')).toHaveAttribute('href', 'mailto:support@pixelartvfx.com');
+  await retry.click();
+  await expect(page.locator('#pack-restore-status')).toContainText('temporarily unavailable');
+  const download = page.waitForEvent('download');
+  await retry.click();
+  await expectZip(await download);
+  await expect(retry).toBeHidden();
 });

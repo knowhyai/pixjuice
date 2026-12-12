@@ -96,7 +96,7 @@ test("compliance pages, support footers and AdSense match their reviewed build s
     assert.equal(hash(readFileSync(`dist/${path}`)), expected, `${path} against ${compliance.baseline}`);
   }
   const changedPages = ["", "zh/", "ja/", "ko/", "es/"].flatMap(prefix =>
-    ["pricing", "refund", "terms"].map(page => `${prefix}${page}/index.html`));
+    ["pricing", "refund", "terms", "privacy"].map(page => `${prefix}${page}/index.html`));
   assert.deepEqual(Object.keys(waffoLaunch).sort(), changedPages.sort());
   for (const [path, baseline] of Object.entries(compliance.pages)) {
     const expected = waffoLaunch[path] ?? baseline;
