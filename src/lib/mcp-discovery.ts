@@ -1,4 +1,4 @@
-import { briefConcepts } from "./mcp-concepts.ts";
+import { briefConcepts, soundTerms } from "./mcp-concepts.ts";
 import { briefDefaults, briefOptions } from "./mcp-brief-options.mjs";
 import { COMBAT_ACTIONS, HUD_ELEMENTS, SPRITE_CATEGORIES } from "./mcp-contract.ts";
 
@@ -16,8 +16,8 @@ const direct = (brief: string, ids: readonly string[]) => ids.find(id => brief.i
 
 export function clarifyBrief(explicit: string, supplied: Partial<Answers> = {}) {
   const brief = explicit.trim().toLowerCase().replaceAll(/[-_–]/g, " ");
-  const concepts = briefConcepts(brief);
-  const audio = ["audio", "sfx", "sound", "sounds"].some(word => concepts.has(word));
+  const concepts = briefConcepts(soundTerms(brief));
+  const audio = ["audio", "sfx", "sound", "sounds", "rain", "campfire", "laser", "dialogue", "chiptune"].some(word => concepts.has(word));
   const object = ["chest", "torch", "barrel", "potion", "shield", "watchtower", "forge", "shrine"].find(word => concepts.has(word));
   const size = brief.match(/(?:^|[^0-9])(16|32|64|128)\s*px/i)?.[1];
   const action = direct(brief, COMBAT_ACTIONS) ?? find(brief, [
@@ -68,7 +68,7 @@ export function clarifyBrief(explicit: string, supplied: Partial<Answers> = {}) 
     ...(known.density === "retro" && { style: "retro" }),
   } };
   const slash = { name: "get_vfx_recipe", arguments: { query: "slash", ...(known.engine && { engine }) } };
-  const soundQuery = ["coin", "pickup", "footstep", "slash", "explosion", "hit"].filter(word => concepts.has(word)).join(" ");
+  const soundQuery = ["rain", "campfire", "laser", "dialogue", "chiptune", "loot", "boss", "chest", "level", "coin", "pickup", "footstep", "slash", "explosion", "hit"].filter(word => concepts.has(word)).join(" ") || brief.slice(0, 100);
   const sound = { name: "search_free_assets", arguments: { type: "sfx", ...(soundQuery && { query: soundQuery }) } };
   const extra = [
     ...(audio && gap !== "audio" ? [sound] : []),

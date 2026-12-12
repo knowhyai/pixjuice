@@ -19,9 +19,9 @@ Puedes elegir las que necesite tu cámara y conservar la misma orientación entr
 ¿Puedo descargar solo el GLB?
 Sí. Abre la ficha de un objeto para acceder a sus archivos por separado.
 ---
-Efectos de sonido gratis — 48 temas CC0 en WAV y OGG
+Efectos de sonido gratis — 108 temas CC0 en WAV y OGG
 Efectos de sonido gratis para juegos
-Escucha 48 efectos de sonido CC0 en ocho categorías, con 12 variantes. Descarga WAV u OGG por separado, o consigue el paquete completo con M4A.
+Escucha 108 efectos de sonido CC0 en catorce categorías, con 12 variantes. Descarga WAV u OGG por separado, o consigue el paquete completo con M4A.
 ## Godot 4
 Importa el WAV y reproduce sonidos de interfaz con AudioStreamPlayer, o eventos posicionales con AudioStreamPlayer2D o AudioStreamPlayer3D. Activa la detección de bucle del WAV para la antorcha y el pulso de vida baja. Si eliges el modo Forward manualmente, consulta los puntos de inicio y fin del archivo README. Desactiva la normalización para conservar las diferencias de nivel.
 ## Unity
@@ -32,7 +32,7 @@ En preload(), usa this.load.audio('coin', ['OGG/coin.ogg', 'M4A/coin.m4a']) para
 ¿Puedo usarlos en un juego comercial?
 Sí. Los sonidos se ofrecen bajo CC0 1.0. Puedes usarlos o modificarlos sin atribución.
 ¿Cuántos efectos incluye el ZIP completo?
-Incluye 48 temas y 12 variantes, con un total de 60 clips distintos en WAV, OGG y M4A.
+Incluye 108 temas y 12 variantes, con un total de 120 clips distintos en WAV, OGG y M4A.
 ¿Qué formato me conviene usar?
 WAV es el original PCM de 44,1 kHz y 16 bits. OGG reduce el tamaño de distribución y M4A ofrece AAC como alternativa web.
 ¿Cómo hago que suene un bucle?

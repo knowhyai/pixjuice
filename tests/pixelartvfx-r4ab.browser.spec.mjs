@@ -99,7 +99,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
         await page.locator(`[data-filter="${key}"]`).click();
         await expect(page.locator("[data-asset-category]:visible")).toHaveCount(count);
       }
-      await expect(page.locator("[data-sfx-pack]")).toHaveCount(8);
+      await expect(page.locator("[data-sfx-pack]")).toHaveCount(14);
       const crossChannel = page.locator(".asset-cross-channel");
       await expect(crossChannel.locator("a")).toHaveCount(3);
       await crossChannel.scrollIntoViewIfNeeded();
@@ -143,7 +143,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
     test("audio downloads, icon transparency and localized contextual links", async ({ page }) => {
       const check = await monitor(page);
       await page.goto("/zh/free-assets/sounds/");
-      await expect(page.locator("[data-sfx-card]")).toHaveCount(48);
+      await expect(page.locator("[data-sfx-card]")).toHaveCount(108);
       await shot(page, "zh-sounds", width);
       const card = page.locator("#torch-crackle-loop");
       const button = card.locator("[data-sfx-play]");

@@ -111,3 +111,23 @@ test.each([
     expect(html).toContain(text);
   }
 });
+
+test("v2.1 finds all 120 CC0 clips by ID and routes multilingual cues", async () => {
+  const assets = await indexes("assets");
+  const clips = assets.filter(row => row.downloads.sfx?.includes("/sfx-library/"));
+  expect(clips).toHaveLength(120);
+  const run = (name, args) => callTool(name, args, async key => key === "assets" ? assets : indexes(key));
+  const search = async query => (await run("search_free_assets", { type: "sfx", query })).results;
+  for (const clip of clips) expect((await search(clip.id))[0].id).toBe(clip.id);
+  for (const [query, category] of Object.entries({
+    "8-bit": "retro-8bit", 复古: "retro-8bit", boss: "boss-monsters", 激光: "scifi-laser",
+    宝箱: "loot-progression", 升级: "loot-progression", 对话: "dialogue-voices", 下雨: "ambience-weather",
+    篝火: "ambience-weather", 焚き火: "ambience-weather", 레이저: "scifi-laser", diálogo: "dialogue-voices",
+  })) {
+    expect((await search(query)).map(row => row.category)).toContain(category);
+  }
+  expect((await run("design_combat_hit_feel", { action: "boss-slam", engine: "godot" })).suggestedSfx[0].id).toBe("heavy-stomp");
+  expect((await run("design_ui_hud_juice", { element: "loot-pickup", engine: "unity" })).suggestedSfx[0].id).toBe("legendary-drop");
+  expect((await run("clarify_game_juice_brief", { brief: "Godot 篝火音效" })).suggestedSfx[0].id).toBe("campfire-crackle");
+  expect((await run("compose_juice_pack", { genre: "RPG", event: "下雨", engine: "phaser" })).assets[0].id).toBe("rain-patter");
+});

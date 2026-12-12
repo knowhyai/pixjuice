@@ -1,7 +1,7 @@
 # VFX and SFX pairing
 
 Use `get_vfx_recipe` for an exact effect ID from the 244-effect catalog and `search_free_assets` with `type: "sfx"` for the sound ID.
-These are starting pairs using the 60-clip CC0 DSP library. Audition the sounds in the game mix.
+These are starting pairs using the 120-clip CC0 DSP library. Audition the sounds in the game mix.
 
 | Event | Pixel effect ID | CC0 DSP sound ID | Shared cue |
 | --- | --- | --- | --- |

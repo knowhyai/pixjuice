@@ -4,7 +4,7 @@ import { SITE_URL } from "./site-origin.mjs";
 
 export const ENDPOINT = `${SITE_URL}/api/mcp`;
 export const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"] as const;
-export const SERVER_INFO = { name: "pixelartvfx", title: "PixelArtVFX", version: "2.0.0" };
+export const SERVER_INFO = { name: "pixelartvfx", title: "PixelArtVFX", version: "2.1.0" };
 export const INSTALL = {
   claude: `claude mcp add --transport http pixelartvfx ${ENDPOINT}`,
   codex: `codex mcp add pixelartvfx --url ${ENDPOINT}`,

@@ -24,6 +24,12 @@ FADE = round(RATE * .003)
 TARGETS = {
     "ui": -24, "pickup": -20, "movement": -20, "melee": -16,
     "impact": -16, "magic": -16, "dungeon": -16, "game-state": -16,
+    "retro-8bit": -20,
+    "boss-monsters": -19,
+    "scifi-laser": -19,
+    "loot-progression": -20,
+    "dialogue-voices": -23,
+    "ambience-weather": -23,
 }
 LIMITS = {"ui": .25, "pickup": .60}
 EXPLOSIONS = {"small-explosion", "big-explosion"}
@@ -473,7 +479,7 @@ def run(verify):
             items.append(validate(recipe, directory))
             print(name, items[-1]["metrics"], flush=True)
         (directory / "preview.wav").unlink(missing_ok=True)
-        manifest = {"version": 1, "sampleRate": RATE, "bitDepth": 16, "themes": 48,
+        manifest = {"version": 1, "sampleRate": RATE, "bitDepth": 16, "themes": sum(i["theme"] == i["id"] for i in items),
                     "loudness": "BS.1770 K-weighting; duration-weighted single block for clips under 400 ms",
                     "categories": TARGETS, "items": items}
         (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

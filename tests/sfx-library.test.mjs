@@ -17,7 +17,9 @@ const loops = new Set(["torch-crackle-loop", "low-hp-loop"]);
 const limits = { ui: .25, pickup: .6 };
 const codecs = ["wav", "ogg", "m4a"];
 const langs = ["en", "zh", "ja", "ko", "es"];
-const target = { ui: -24, pickup: -20, movement: -20, melee: -16, impact: -16, magic: -16, dungeon: -16, "game-state": -16 };
+const target = { ui: -24, pickup: -20, movement: -20, melee: -16, impact: -16, magic: -16, dungeon: -16, "game-state": -16,
+  "retro-8bit": -20, "boss-monsters": -19, "scifi-laser": -19, "loot-progression": -20,
+  "dialogue-voices": -23, "ambience-weather": -23 };
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 
 function waveChunks(wav) {
@@ -33,14 +35,14 @@ function waveChunks(wav) {
   return chunks;
 }
 
-test("48 authored themes, 12 unique alternate takes, and audio QC across all three formats", async () => {
-  assert.equal(library.themes, 48);
-  assert.equal(library.items.length, 60);
-  assert.equal(new Set(library.items.map(clip => clip.seed)).size, 60);
+test("108 authored themes, 12 unique alternate takes, and audio QC across all three formats", async () => {
+  assert.equal(library.themes, 108);
+  assert.equal(library.items.length, 120);
+  assert.equal(new Set(library.items.map(clip => clip.seed)).size, 120);
   assert.deepEqual(library.categories, target);
   assert.deepEqual(Object.keys(target), soundCategories);
   for (const cat of soundCategories) {
-    assert.equal(library.items.filter(clip => clip.cat === cat && clip.id === clip.theme).length, 6);
+    assert.equal(library.items.filter(clip => clip.cat === cat && clip.id === clip.theme).length, soundCategories.indexOf(cat) < 8 ? 6 : 10);
   }
   for (const theme of ["coin", "footstep-stone", "sword-hit", "punch"]) {
     const takes = library.items.filter(clip => clip.theme === theme);
@@ -50,7 +52,7 @@ test("48 authored themes, 12 unique alternate takes, and audio QC across all thr
   for (const clip of library.items) {
     const { id, channels } = clip;
     assert.equal(channels, stereo.has(id) ? 2 : 1, id);
-    assert.equal(clip.loop, loops.has(id), id);
+    assert.equal(clip.loop, loops.has(id) || clip.cat === "ambience-weather", id);
     assert.equal(clip.highpassHz, id.endsWith("-explosion") ? 25 : 30, id);
     assert.ok(clip.fadeMs >= 2 && clip.fadeMs <= 5, id);
     assert.equal(clip.license, "CC0-1.0", id);
@@ -79,12 +81,17 @@ test("48 authored themes, 12 unique alternate takes, and audio QC across all thr
       const pcm = chunks.get("data");
       const frames = pcm.length / (2 * channels);
       const sample = (frame, channel) => pcm.readInt16LE((frame * channels + channel) * 2);
+      assert.ok(id && clip.theme && clip.tags.length && clip.style && clip.dur > .02 && clip.dur <= 5, id);
+      assert.ok(Math.abs(frames / 44100 - clip.dur) < .007, id);
+      let energy = 0;
       let onset = frames;
       for (let frame = 0; frame < frames; frame++) for (let channel = 0; channel < channels; channel++) {
         const value = Math.abs(sample(frame, channel));
-        assert.ok(value < 32767, label);
+        energy += value ** 2;
+        assert.ok(value / 32768 <= 10 ** (-.5 / 20), label);
         if (value >= 33 && frame < onset) onset = frame;
       }
+      assert.ok(Math.sqrt(energy / (frames * channels)) / 32768 > .001, label);
       assert.ok(onset / 44.1 <= 5 && frames / 44100 <= cap, label);
       for (let channel = 0; channel < channels; channel++) {
         assert.equal(sample(0, channel), 0, label);
@@ -105,11 +112,11 @@ test("48 authored themes, 12 unique alternate takes, and audio QC across all thr
   }
 });
 
-test("nine downloads contain the exact released audio, CC0 text and the three engine instructions", async t => {
+test("fifteen downloads contain the exact released audio, CC0 text and the three engine instructions", async t => {
   const folder = await mkdtemp(join(tmpdir(), "pixjuice-sfx-test-"));
   t.after(() => rm(folder, { recursive: true, force: true }));
   const packs = await buildSfxDownloads(folder, library);
-  assert.equal(packs.size, 9);
+  assert.equal(packs.size, 15);
   for (const [category, pack] of packs) {
     const zip = await readFile(join(folder, pack.href));
     const contents = unzipSync(zip);
@@ -129,11 +136,11 @@ test("nine downloads contain the exact released audio, CC0 text and the three en
   for (const lang of langs) {
     const guide = (await loadAssetGuides(lang)).get("free-assets/sounds/");
     const html = renderSfxLibrary({ lang, guide, library, packs, assetLabel: "Assets", soundsLabel: "Sounds" });
-    assert.equal([...html.matchAll(/data-sfx-card\b/g)].length, 48);
-    assert.equal([...html.matchAll(/data-sfx-pack=/g)].length, 8);
+    assert.equal([...html.matchAll(/data-sfx-card\b/g)].length, 108);
+    assert.equal([...html.matchAll(/data-sfx-pack=/g)].length, 14);
     assert.equal([...html.matchAll(/data-sfx-variant/g)].length, 4);
-    assert.equal([...html.matchAll(/data-sfx-loop/g)].length, 2);
-    assert.equal([...html.matchAll(/<audio preload="none"/g)].length, 48);
+    assert.equal([...html.matchAll(/data-sfx-loop/g)].length, 12);
+    assert.equal([...html.matchAll(/<audio preload="none"/g)].length, 108);
     assert.doesNotMatch(html, /<audio[^>]+\ssrc=|<source\b/);
     for (const clip of library.items.filter(clip => clip.id === clip.theme)) {
       assert.ok(html.includes(escapeHtml(soundName(lang, clip.id))), clip.id);

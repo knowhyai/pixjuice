@@ -1,3 +1,4 @@
+import { studio, tuneLabel } from "./sfx-studio.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { strToU8, zipSync } from "fflate";
@@ -42,7 +43,7 @@ export async function buildSfxDownloads(outDir, library) {
         "Use one delivery format per event, except when supplying browser format fallbacks.",
         "Files ending in _01, _02, and _03 are alternate takes for randomized playback.",
         "",
-        "Godot 4: Import WAV. For the torch and low-HP WAVs, choose Import > Edit > Loop Mode > Forward.",
+        "Godot 4: Import WAV. For loop WAVs, choose Import > Edit > Loop Mode > Forward.",
         "Use the WAV smpl points if the importer has not picked them up automatically. End points are inclusive here:",
         ...items.filter(item => item.loop).map(item => `  ${item.id}: frames ${item.loopPoints.join("–")}`),
         "Use AudioStreamPlayer2D / 3D for positional mono clips.",
@@ -132,6 +133,7 @@ function soundCard(item, variants, lang, pack) {
     </header>
     <div class="sfx-preview">
       ${soundPlay(name, copy)}${soundWave(item.peaks)}
+      <button type="button" class="studio-open" data-tune disabled aria-haspopup="dialog">${tuneLabel(lang)}</button>
     </div>
     <div class="sfx-specs"><span data-sfx-duration>${duration(lang, item)}</span><span>${loudness(lang, item)}</span>
       ${variantSelector(variants, lang, copy)}${item.loop ? loopButton(name, copy) : ""}</div>
@@ -169,12 +171,17 @@ export function renderSfxLibrary({ lang, guide, library, packs, category, assetL
   <section class="sfx-hero">
     <div><a class="sfx-trust" href="${licensePath}">${esc(copy.trust)}</a>
       <h1>${esc(category ? `${guide.heading} · ${copy.categoryTitle}` : guide.heading)}</h1>
-      <p class="catalog-intro">${esc(category ? guide.description : copy.intro)}</p></div>
+      <p class="catalog-intro">${esc(copy.intro)}</p>
+      <div class="studio-shortcuts">
+        <button type="button" class="studio-open" data-demo aria-haspopup="dialog" disabled>▶ ${tuneLabel(lang)} · ${esc(soundName(lang, themes[0].id))}</button>
+        <a href="#sfx-heading">${esc(copy.heading)} ↓</a>
+      </div></div>
     <a class="sfx-bundle" href="${pack.href}" download>
       <strong>${esc(category ? guide.heading : numberText(lang, copy.bundle, library.themes))} <span aria-hidden="true">↓</span></strong>
       <span>${archiveLabel(pack, lang)} · ${esc(numberText(lang, copy.files, pack.items))}</span>
     </a>
   </section>
+  ${studio(lang, themes[0].id)}
   <section class="sfx-pack-section" aria-labelledby="sfx-packs-heading">
     <h2 id="sfx-packs-heading">${esc(copy.packs)}</h2>${renderSfxPackShelf(lang, packs)}
   </section>

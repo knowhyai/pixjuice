@@ -1,3 +1,4 @@
+import { mountStudio } from "../lib/sfx-studio";
 import "../style.css";
 import "./catalog.css";
 import "./sfx-library.css";
@@ -59,6 +60,7 @@ if (tabs.length || formats.length) {
 
 const library = document.querySelector<HTMLElement>("[data-sfx-library]");
 if (library) {
+  mountStudio(library);
   const soundCards = [...library.querySelectorAll<HTMLElement>("[data-sfx-card]")];
   const chips = [...library.querySelectorAll<HTMLButtonElement>("[data-sfx-filter]")];
   const search = library.querySelector<HTMLInputElement>("[data-sfx-search]")!;
