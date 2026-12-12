@@ -58,3 +58,24 @@ Cada colección tiene sus propios términos. Consulta su ficha y el sitio de ori
 Sí. Los seis iconos CC0 admiten cambios. Para iconos de terceros, aplica los términos de la colección correspondiente.
 ¿Dónde están los modelos y las hojas de sprites que combinan?
 Abre la colección de objetos o la ficha correspondiente para acceder al modelo GLB, las hojas PNG y la licencia.
+---
+Kit UI Pixel Gratis Fantasía Oscura — 36 PNG 9-Slice
+Kit UI Pixel Gratis de Fantasía Oscura
+Descarga 36 PNG transparentes CC0 de interfaz pixel art con márgenes 9-Slice y 5 paletas en vivo para Godot 4, Unity, Phaser 3 y RPG Maker MZ.
+## Monta un HUD de mazmorra coherente en seis categorías
+Todas las piezas del paquete comparten la misma piedra obsidiana oscura, biseles de hierro forjado y remaches de latón antiguo. Combina la barra HP carmesí, la barra MP zafiro y la barra XP dorada junto a sus insignias de corazón, gema y estrella para crear un bloque superior izquierdo listo para jugar. Coloca la barra HP de jefe en el centro superior durante combates clave y ancla la barra rápida de cuatro ranuras en la parte inferior. Como cada sprite respeta una cuadrícula estricta de 4 píxeles sin suavizado, todo encaja con los objetos e iconos de mazmorra del catálogo.
+## Estira paneles y barras sin distorsión con márgenes 9-Slice
+Cada panel, barra, ranura y botón incluye márgenes exactos de recorte 9-Slice registrados en manifest.json y visibles en el inspector interactivo superior. Al estirar un cuadro de diálogo para textos largos o traducciones, las esquinas con remaches conservan su escala nativa mientras los lados se expanden con limpieza. Configura el filtrado de textura en Nearest en Godot 4 o Point en Unity para que los bordes y relieves sigan nítidos a escala entera 2x, 3x o 4x. Activa las guías rojas y cian antes de importar para comprobar los cuatro márgenes en píxeles.
+## Recolorea en cinco paletas sin perder nitidez de píxel
+Alterna al instante entre Obsidiana Brasa, Violeta Arcano, Escarcha Cian, Esmeralda Veneno y Sol Dorado en el navegador para ver cambiar todo el HUD y las 36 tarjetas. Cada PNG maestro usa una paleta semántica exacta de 33 colores sin antialiasing, de modo que el Canvas sustituye piedra, metal, oro y gemas sin halos borrosos. Descarga el ZIP completo CC0 con los originales o exporta cualquier sprite recoloreado en formato PNG 1:1 para mazmorras de hielo, pantanos venenosos o salas reales.
+## Integra el kit en Godot 4, Unity, Phaser 3 y CSS
+En Godot 4, carga cualquier panel PNG en un nodo NinePatchRect, introduce los cuatro márgenes Patch Margin y activa el filtro de textura Nearest. En Unity, cambia Filter Mode a Point, define los cuatro bordes en Sprite Editor y elige el modo Sliced en el componente UI Image. En Phaser 3, activa pixelArt y llama a this.add.nineslice con los márgenes del manifiesto. Para interfaces web o complementos de RPG Maker, combina border-image-slice con image-rendering pixelated para mantener menús nítidos en escritorio y móvil.
+??
+¿Este Kit UI Pixel es gratuito para juegos comerciales?
+Sí. Los 36 PNG transparentes, el manifiesto 9-Slice y cualquier PNG recoloreado desde el taller están bajo CC0 1.0 Universal para uso comercial sin atribución.
+¿Qué motores admiten estos paneles pixel art 9-Slice?
+Todos los PNG funcionan directamente en Godot 4 NinePatchRect, Unity Sprite Editor 9-Slice, Phaser 3 add.nineslice, RPG Maker MZ, GameMaker y CSS border-image.
+¿Las exportaciones recoloreadas en el navegador pierden nitidez?
+No. Cada sprite maestro usa una paleta indexada sin antialiasing, así que el Canvas remapea cada píxel RGB 1:1 y exporta un PNG nítido por vecino más cercano.
+¿Cómo se usa la hoja de tres estados del botón principal?
+El botón principal viene en una hoja vertical de 64x72 con tres cuadros de 64x24 apilados para Normal, Hover y Pulsado, todos con márgenes 9-Slice de 8/8/6/6 píxeles.

@@ -12,9 +12,9 @@ export async function checkAssetPages(root, lang, sitemapUrls, llms) {
   const prefix = lang === "en" ? "" : `${lang}/`;
   const get = path => readFile(join(root, prefix, path, "index.html"), "utf8");
   const hub = await get("free-assets/");
-  assert.deepEqual([...hub.matchAll(/data-filter="([^"]+)"/g)].map(match => match[1]), ["all", "props", "buildings", "sounds", "icons"]);
+  assert.deepEqual([...hub.matchAll(/data-filter="([^"]+)"/g)].map(match => match[1]), ["all", "props", "buildings", "sounds", "ui-kit", "icons"]);
   assert.deepEqual(new Set([...hub.matchAll(/data-asset-category="([^"]+)"/g)].map(match => match[1])),
-    new Set(["props", "buildings", "sounds", "icons"]));
+    new Set(["props", "buildings", "sounds", "ui-kit", "icons"]));
   assert.equal([...hub.matchAll(/class="asset-cross-channel"/g)].length, 1);
   assert.doesNotMatch(hub, /<meta name="robots" content="[^"]*noindex/);
   const results = [];

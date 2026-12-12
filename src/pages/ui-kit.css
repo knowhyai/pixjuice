@@ -1,0 +1,279 @@
+/* Dark Foundry Pixel UI Kit Workshop & 36-Item Catalog */
+.uikit-page { --uikit-accent: var(--acc2); }
+
+.uikit-hero {
+  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(14px, 3vw, 36px);
+  padding: clamp(16px, 2.8vw, 24px);
+  border: 1px solid var(--line); border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--uikit-accent) 14%, transparent), transparent 62%),
+    var(--panel);
+}
+.uikit-page .uikit-hero h1 {
+  font-size: clamp(1.55rem, 3.2vw, 2.45rem); letter-spacing: -.03em;
+  margin-block: 8px 6px; line-height: 1.15; text-wrap: balance; word-break: auto-phrase;
+}
+.uikit-geo-summary { margin: 0; max-width: 62ch; font-size: .92rem; line-height: 1.5; }
+.uikit-bundle { text-decoration: none; }
+
+/* Live Dark-Dungeon HUD & 9-Slice Workbench */
+.uikit-workbench {
+  margin-top: 16px; padding: clamp(14px, 2.5vw, 22px);
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--panel);
+}
+.uikit-workbench-head {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+  gap: 12px 18px; margin-bottom: 14px;
+}
+.uikit-workbench-head small {
+  display: block; font: 650 .72rem/1.3 var(--mono); letter-spacing: .12em; color: var(--acc2);
+}
+.uikit-workbench-head h2 { margin: 3px 0 4px; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.2; }
+.uikit-workbench-head p { margin: 0; color: var(--dim); font-size: .86rem; line-height: 1.45; }
+
+.uikit-palettes { display: flex; flex-wrap: wrap; gap: 6px; }
+.uikit-palette-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 40px; padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg2); color: var(--text);
+  font: 600 .8rem/1.2 var(--sans, system-ui); cursor: pointer; touch-action: manipulation;
+}
+.uikit-palette-btn[aria-pressed="true"] {
+  border-color: var(--acc2); color: var(--acc2);
+  background: color-mix(in srgb, var(--acc2) 12%, var(--bg2));
+}
+.uikit-swatches { display: inline-flex; gap: 2px; }
+.uikit-swatches i {
+  display: block; width: 9px; height: 9px; border-radius: 2px;
+  border: 1px solid #0006;
+}
+
+.uikit-workbench-grid {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px; align-items: stretch;
+}
+
+/* Assembled Dungeon HUD Stage */
+.uikit-hud-stage {
+  display: grid; gap: 10px; align-content: space-between;
+  padding: 14px; border-radius: 10px; border: 1px solid #352e46;
+  background:
+    linear-gradient(180deg, #100d17 0%, #171321 100%);
+  background-image:
+    linear-gradient(to right, #ffffff08 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff08 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 45%, #241e33, #0d0a13 85%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  min-width: 0; overflow: hidden;
+}
+.uikit-hud-top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 10px;
+}
+.uikit-hud-vitals { display: grid; gap: 6px; min-width: 0; }
+.uikit-hud-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.uikit-hud-right { display: flex; align-items: start; gap: 8px; margin-inline-start: auto; }
+.uikit-hud-mini-meta { display: grid; justify-items: end; gap: 6px; }
+.uikit-hud-boss { display: flex; justify-content: center; }
+.uikit-hud-bottom {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px;
+}
+.uikit-hud-dialog-wrap { display: grid; gap: 6px; flex: 1 1 210px; min-width: 0; }
+.uikit-hud-dialog-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.uikit-hud-dock { display: grid; justify-items: end; gap: 6px; min-width: 0; }
+
+.uikit-hud-piece {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; cursor: pointer; max-width: 100%; min-width: 0;
+}
+.uikit-hud-piece img {
+  display: block; image-rendering: pixelated; image-rendering: crisp-edges;
+  max-width: 100%; height: auto;
+}
+.uikit-hud-piece.is-badge img { width: 32px; height: 32px; }
+.uikit-hud-piece.is-bar img { width: 144px; height: 30px; }
+.uikit-hud-piece.is-xp img { width: 168px; height: 24px; }
+.uikit-hud-piece.is-boss-bar { width: min(264px, 100%); }
+.uikit-hud-piece.is-boss-bar img { width: 100%; height: auto; aspect-ratio: 144 / 28; }
+.uikit-hud-piece.is-minimap img { width: 84px; height: 84px; }
+.uikit-hud-piece.is-toggle img { width: 60px; height: 30px; }
+.uikit-hud-piece.is-pips img { width: 120px; height: 24px; }
+.uikit-hud-piece.is-hotbar { width: min(192px, 100%); }
+.uikit-hud-piece.is-hotbar img { width: 100%; height: auto; aspect-ratio: 128 / 36; }
+.uikit-hud-piece.is-dialog {
+  width: 100%; min-height: 92px; padding: 0; overflow: hidden;
+  justify-content: flex-start;
+}
+.uikit-hud-piece.is-dialog img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
+}
+.uikit-hud-dialog-copy {
+  position: relative; z-index: 1; display: grid; gap: 3px;
+  padding: 16px 18px; text-align: start; color: #f2ead8;
+  text-shadow: 0 1px 0 #09080e;
+}
+.uikit-hud-dialog-copy b { font: 700 .76rem/1.2 var(--mono); color: #f5d87e; letter-spacing: .06em; }
+.uikit-hud-dialog-copy span { font-size: .78rem; line-height: 1.35; }
+.uikit-hud-piece.is-btn { padding: 0; }
+.uikit-hud-piece.is-btn img { width: 96px; height: 36px; }
+.uikit-hud-btn-label {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 .72rem/1 var(--mono); color: #fff8ea; text-shadow: 0 1px 0 #09080e;
+  pointer-events: none;
+}
+
+.uikit-hud-piece:hover,
+.uikit-hud-piece[aria-pressed="true"] {
+  border-color: var(--acc2);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc2) 55%, transparent);
+  background: color-mix(in srgb, var(--acc2) 10%, transparent);
+}
+
+/* 9-Slice Inspector */
+.uikit-inspector {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg2); min-width: 0;
+}
+.uikit-inspector-head {
+  display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px;
+}
+.uikit-inspector-head small {
+  display: block; font: 600 .7rem/1.3 var(--mono); color: var(--dim); letter-spacing: .08em;
+}
+.uikit-inspector-head h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.25; }
+
+.uikit-guide-toggle {
+  min-height: 36px; padding: 5px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  font: 600 .76rem/1.2 var(--sans, system-ui); cursor: pointer;
+}
+.uikit-guide-toggle[aria-pressed="true"] {
+  border-color: var(--acc2); color: var(--acc2);
+  background: color-mix(in srgb, var(--acc2) 12%, var(--panel));
+}
+
+.uikit-inspector-stage {
+  display: grid; place-items: center; min-height: 168px; padding: 8px;
+  border-radius: 8px; border: 1px solid var(--line);
+  background-color: #14121d;
+  background-image:
+    linear-gradient(45deg, #1f1b2b 25%, transparent 25%),
+    linear-gradient(-45deg, #1f1b2b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f1b2b 75%),
+    linear-gradient(-45deg, transparent 75%, #1f1b2b 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  overflow: hidden;
+}
+.uikit-inspector-stage canvas {
+  display: block; max-width: 100%; height: auto;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+
+.uikit-specs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0;
+}
+.uikit-specs > div {
+  padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel);
+}
+.uikit-specs dt { font-size: .7rem; color: var(--dim); margin-bottom: 2px; }
+.uikit-specs dd { margin: 0; font: 650 .78rem/1.3 var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.uikit-slice-note { margin: 0; font-size: .78rem; color: var(--acc2); }
+
+.uikit-inspector-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto;
+}
+.uikit-export-btn {
+  flex: 1 1 170px; min-height: 44px; padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--acc2); background: var(--acc2); color: var(--bg);
+  font: 700 .84rem/1.2 var(--sans, system-ui); cursor: pointer;
+}
+.uikit-export-btn:hover { filter: brightness(1.06); }
+.uikit-original-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  font: 600 .8rem/1.2 var(--mono); text-decoration: none;
+}
+.uikit-original-link:hover { border-color: var(--acc2); color: var(--acc2); text-decoration: none; }
+.uikit-export-status { margin: 0; min-height: 1.3em; font-size: .76rem; color: var(--dim); }
+
+/* 36-Item Equal-Height Catalog Grid */
+.uikit-catalog { margin-top: 24px; }
+.uikit-filters { margin: 12px 0 16px; }
+.uikit-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.uikit-card {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+}
+.uikit-card[hidden] { display: none; }
+.uikit-card[data-selected="true"] { border-color: var(--acc2); }
+
+.uikit-card-stage {
+  display: grid; place-items: center; width: 100%; height: 118px; padding: 12px;
+  border: 0; border-bottom: 1px solid var(--line); cursor: pointer;
+  background-color: #14121d;
+  background-image: radial-gradient(ellipse at 50% 55%, #272238, #110f19 82%);
+}
+.uikit-card-stage img {
+  display: block; max-width: 100%; max-height: 88px; width: auto; height: auto;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  filter: drop-shadow(0 4px 6px #0009);
+}
+.uikit-card-body {
+  display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 12px;
+}
+.uikit-card-head {
+  display: flex; align-items: start; justify-content: space-between; gap: 8px;
+}
+.uikit-card-head h3 { margin: 0; font-size: .92rem; line-height: 1.28; }
+.uikit-cat-badge {
+  flex: 0 0 auto; padding: 2px 6px; border-radius: 4px;
+  border: 1px solid var(--line); font-size: .7rem; color: var(--dim);
+}
+.uikit-card-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 10px;
+  font: .74rem/1.3 var(--mono); color: var(--dim);
+}
+.uikit-card-actions {
+  display: flex; gap: 8px; margin-top: auto; padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.uikit-card-inspect, .uikit-card-dl {
+  flex: 1 1 0; min-height: 40px; padding: 6px 8px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--bg2); color: var(--text);
+  font: 600 .78rem/1.2 var(--mono); cursor: pointer;
+}
+.uikit-card-dl { color: var(--acc2); border-color: color-mix(in srgb, var(--acc2) 45%, var(--line)); }
+.uikit-card-inspect:hover, .uikit-card-dl:hover { border-color: var(--acc2); }
+
+/* Hub featured card crisp pixel preview */
+.uikit-hub-media img { image-rendering: pixelated; image-rendering: crisp-edges; object-fit: cover; }
+
+.uikit-page :is(a, button):focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+@media (max-width: 960px) {
+  .uikit-workbench-grid { grid-template-columns: minmax(0, 1fr); }
+  .uikit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .uikit-hero { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 12px; }
+  .uikit-page .uikit-hero h1 { font-size: clamp(1.38rem, 6vw, 1.8rem); margin-block: 6px 4px; }
+  .uikit-geo-summary { font-size: .84rem; }
+  .uikit-workbench { padding: 12px; margin-top: 12px; }
+  .uikit-palette-btn { min-height: 36px; padding: 5px 9px; font-size: .75rem; }
+  .uikit-hud-stage { padding: 10px; }
+  .uikit-hud-piece.is-bar img { width: 120px; height: 25px; }
+  .uikit-hud-piece.is-xp img { width: 140px; height: 20px; }
+  .uikit-hud-piece.is-minimap img { width: 64px; height: 64px; }
+  .uikit-specs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .uikit-grid { grid-template-columns: minmax(0, 1fr); }
+}

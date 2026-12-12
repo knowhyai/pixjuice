@@ -58,3 +58,24 @@ Can I change the icon colors or crop them?
 The six CC0 PNGs can be edited freely. Check the license for any third-party icon before modifying it.
 Where do I get the matching models and pixel sheets?
 Open the props collection or a prop’s detail page to find the GLB, sprite sheets and license.
+---
+Free Dark Fantasy Pixel UI Kit — 36 CC0 9-Slice PNGs
+Free Dark Fantasy Pixel UI Kit
+Download 36 CC0 dark-fantasy pixel UI PNGs with 9-Slice margins and 5 live color palettes. Free for Godot 4, Unity, Phaser 3 and RPG Maker MZ.
+## Assemble a cohesive RPG HUD from six categories
+Every sprite in the kit shares the same dark obsidian stone palette, forged iron bevels, and hammered brass rivets. Combine the crimson HP bar, sapphire MP bar, and gilded XP bar with matching heart, mana gem, and star badges for an instant top-left player cluster. Add the armored boss HP bar across the top center for encounters and dock the four-slot action hotbar along the bottom edge. Because every piece uses crisp nearest-neighbor edges and a unified 4px pixel grid, panels, slots, buttons, and overlays sit together without clashing borders or mixed pixel scales.
+## Stretch panels and bars cleanly with 9-Slice margins
+Every panel, status bar, slot, and button ships with exact pixel margins recorded in manifest.json and visible in the live 9-Slice inspector above. Corners stay locked at native resolution while straight edges tile or stretch smoothly to fit arbitrary dialogue lengths, inventory grids, or localized text strings. Keep texture filtering set to Nearest in Godot 4 or Point in Unity so corner rivets and inner bevels remain razor-sharp at 2x, 3x, or 4x integer UI scale. Toggle the red and cyan 9-Slice guides on any sprite before importing to verify its exact left, right, top, and bottom cuts.
+## Recolor in five palettes without losing pixel edges
+Switch between Obsidian Ember, Arcane Violet, Frost Cyan, Venom Emerald, and Gilded Sun directly in your browser to preview full dungeon HUD mood changes in real time. Each master sprite uses a strict 33-color semantic index with zero anti-aliasing, so browser Canvas remapping replaces stone, metal, gold, and gem ramps cleanly with zero edge haloing. Download the complete 36-piece CC0 ZIP for the default Obsidian Ember masters, or export individual recolored PNGs on demand to match ice dungeons, poison swamps, or royal boss halls.
+## Wire the kit into Godot 4, Unity, Phaser 3 and CSS
+In Godot 4, load any panel PNG into a NinePatchRect, enter the four Patch Margin values, and enable Nearest canvas texture filtering. In Unity, switch Filter Mode to Point, open the Sprite Editor to enter the Border values, and set UI Image Type to Sliced. In Phaser 3, call this.add.nineslice with the four margin integers and enable pixelArt in your game configuration. For web overlays or RPG Maker plugins, pair border-image-slice with image-rendering pixelated so menus stay crisp across desktop and mobile viewports.
+??
+Is this Dark Fantasy Pixel UI Kit free for commercial games?
+Yes. All 36 PNG sprites, the 9-Slice manifest, and any recolored PNG you export from the workshop are dedicated to the public domain under CC0 1.0 Universal with no attribution required.
+Which engines support these 9-Slice pixel UI panels?
+Every transparent PNG works directly in Godot 4 NinePatchRect, Unity Sprite Editor 9-Slice, Phaser 3 add.nineslice, RPG Maker MZ, GameMaker, and CSS border-image.
+Do browser-recolored PNG exports stay pixel-perfect?
+Yes. Every master PNG uses an exact indexed palette with zero anti-aliasing, so the workshop remaps RGB pixels 1:1 on an offscreen Canvas and exports a crisp nearest-neighbor PNG.
+How do the 3-state primary button sprites work?
+The primary action button ships as a vertical 64x72 sprite sheet containing three 64x24 frames stacked top to bottom for Default, Hover, and Pressed states with matching 8/8/6/6 9-Slice margins.

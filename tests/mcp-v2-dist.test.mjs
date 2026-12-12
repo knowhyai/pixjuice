@@ -131,3 +131,52 @@ test("v2.1 finds all 120 CC0 clips by ID and routes multilingual cues", async ()
   expect((await run("clarify_game_juice_brief", { brief: "Godot 篝火音效" })).suggestedSfx[0].id).toBe("campfire-crackle");
   expect((await run("compose_juice_pack", { genre: "RPG", event: "下雨", engine: "phaser" })).assets[0].id).toBe("rain-patter");
 });
+
+test("v2.2 indexes all 36 CC0 Pixel UI Kit sprites with 9-Slice margins and multilingual routing", async () => {
+  const assets = await indexes("assets");
+  const uiItems = assets.filter(row => row.style === "dark-fantasy-pixel" && row.nineSlice);
+  expect(uiItems).toHaveLength(36);
+  const run = (name, args) => callTool(name, args, async key => key === "assets" ? assets : indexes(key));
+  const searchUi = async query => (await run("search_free_assets", { type: "2d", query, limit: 6 })).results;
+
+  for (const item of uiItems) {
+    const top = (await searchUi(item.id))[0];
+    expect(top.id).toBe(item.id);
+    expect(top.nineSlice).toEqual(item.nineSlice);
+    expect(top.license).toBe("CC0-1.0");
+  }
+
+  for (const [query, expectedCat] of Object.entries({
+    "health bar": "ui-bars",
+    "hp bar": "ui-bars",
+    "9-slice": "ui-panels",
+    "inventory slot": "ui-slots",
+    "血条": "ui-bars",
+    "背包": "ui-slots",
+    "弹窗": "ui-panels",
+    "UI 套件": "ui-panels",
+    "体力バー": "ui-bars",
+    "체력 바": "ui-bars",
+    "barra de vida": "ui-bars",
+  })) {
+    const results = await searchUi(query);
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.map(row => row.category)).toContain(expectedCat);
+  }
+
+  const bossHud = await run("design_ui_hud_juice", { element: "boss-hp-bar", engine: "godot" });
+  expect(bossHud.suggestedUiAssets[0].id).toBe("ui-boss-hp-bar");
+  expect(bossHud.suggestedUiAssets[0].nineSlice).toEqual({ left: 18, right: 18, top: 8, bottom: 8 });
+
+  const slotHud = await run("design_ui_hud_juice", { element: "inventory-slot", engine: "unity" });
+  expect(slotHud.suggestedUiAssets.map(row => row.id)).toContain("ui-slot-selected");
+
+  const brief = await run("clarify_game_juice_brief", { brief: "Godot 暗黑奇幻 RPG 血条与 9-slice 弹窗 UI 套件" });
+  expect(brief.stage).toBe("plan");
+  expect(brief.calls.some(call => call.name === "design_ui_hud_juice")).toBe(true);
+  expect(brief.calls.some(call => call.name === "search_free_assets" && call.arguments.type === "2d")).toBe(true);
+  expect(brief.suggestedUiAssets.length).toBeGreaterThan(0);
+
+  const pack = await run("compose_juice_pack", { genre: "dark-fantasy RPG", event: "血条", engine: "godot" });
+  expect(pack.assets.some(row => row.id.startsWith("ui-"))).toBe(true);
+});

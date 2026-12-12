@@ -3,8 +3,10 @@ import { getCatalogSelection, matchesAssetFilters, modelCategories, propFormats 
 import { renderPropShelf } from "./prop-cards.mjs";
 import { templateCatalog, feelCatalog } from "../../src/data/assets-catalog.mjs";
 import { renderSfxPackShelf } from "./sfx-library.mjs";
+import { renderUiKitHubCard } from "./ui-kit-page.mjs";
 import { studioOffer } from "./sfx-studio.mjs";
 import { sfxCopy } from "../../src/data/sfx-copy.mjs";
+import { uiKitCopy } from "../../src/data/ui-kit-copy.mjs";
 import { previewFor } from "../../src/data/hover-previews.mjs";
 
 const filterToggleCopy = {
@@ -70,7 +72,7 @@ const initialFilters = `<script>
   })();
 </script>`;
 
-export function renderCatalog(kind, { lang, lookup, esc, products, downloads, groups, sfxPacks }) {
+export function renderCatalog(kind, { lang, lookup, esc, products, downloads, groups, sfxPacks, uiKit }) {
   const t = key => esc(lookup(lang, key));
   const img = (path, preview) => media(path.replace("/previews/en/", lang === "zh" ? "/previews/zh/" : "/previews/en/"), preview);
   const grid = cards => `<div class="catalog-grid">${cards.join("")}</div>`;
@@ -142,7 +144,7 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
   });
   if (kind === "icons") return grid([...icons, iconDirectory]);
 
-  const filters = [["all", t("r2.all")], ["props", t("r2.props")], ["buildings", esc(gameViewCopy[lang].building)], ["sounds", t("nav.sounds")], ["icons", t("r2.iconFilter")]];
+  const filters = [["all", t("r2.all")], ["props", t("r2.props")], ["buildings", esc(gameViewCopy[lang].building)], ["sounds", t("nav.sounds")], ["ui-kit", esc(uiKitCopy[lang].hubFilter)], ["icons", t("r2.iconFilter")]];
   return `${studioOffer(lang, "catalog-studio-offer")}
     <div class="catalog-filters catalog-primary-filters" role="group" aria-label="${t("nav.allAssets")}">${filters.map(([id, label]) =>
     `<button type="button" class="btn" data-filter="${id}" aria-pressed="${id === "all"}">${label}</button>`).join("")}</div>
@@ -152,9 +154,9 @@ export function renderCatalog(kind, { lang, lookup, esc, products, downloads, gr
     ${grid([`<section class="sfx-pack-section sfx-hub-packs" data-asset-category="sounds">
       <h2><a href="/free-assets/sounds/">${esc(sfxCopy[lang].packs)}</a></h2>
       ${renderSfxPackShelf(lang, sfxPacks)}
-    </section>`, ...icons, iconDirectory])}
+    </section>`, renderUiKitHubCard(lang, uiKit?.zipBytes ?? 20083), ...icons, iconDirectory])}
     <nav class="asset-channel-links" aria-label="${t("r2.assetCollections")}">
-      ${action("/free-assets/props/", t("nav.props"))}${action("/free-assets/sounds/", t("nav.sounds"))}${action("/free-assets/icons/", t("nav.icons"))}
+      ${action("/free-assets/props/", t("nav.props"))}${action("/free-assets/sounds/", t("nav.sounds"))}${action("/free-assets/ui-kit/", esc(uiKitCopy[lang].navLabel))}${action("/free-assets/icons/", t("nav.icons"))}
     </nav>
     <section class="asset-cross-channel">
       <h2>${t("r2.moreChannels")}</h2>

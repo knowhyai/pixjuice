@@ -13,6 +13,7 @@
     "check": "tsc --noEmit",
     "check:sfx": "node scripts/check-sfx-presets.mjs",
     "check:sfx-library": "python3 scripts/generate-sfx-library.py --verify",
+    "check:ui-kit": "node scripts/generate-ui-kit.mjs --verify",
     "build:pro-pack": "node scripts/build-pro-pack-bundle.mjs",
     "test:waffo:worker": "node scripts/check-waffo-worker.mjs"
   },

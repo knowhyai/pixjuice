@@ -21,6 +21,9 @@ type Asset = Row & {
   loop?: boolean;
   loopPoints?: unknown;
   author?: string;
+  dimensions?: { width: number; height: number };
+  nineSlice?: { left: number; right: number; top: number; bottom: number };
+  sliceable?: boolean;
 };
 type Vfx = Row & { kind: string; parameters: unknown };
 type Page = Row & { type: string };
@@ -287,6 +290,13 @@ export async function callTool(name: string, input: unknown, index: ReadIndex): 
       id: row.id, pageUrl: row.pageUrl, wav: row.downloads.sfx, license: row.license,
     }));
   };
+  const recommendUi = async (queryText: string) => {
+    const uiRows = (await index("assets")).filter(row => row.style === "dark-fantasy-pixel" && row.nineSlice);
+    return rank(uiRows, queryText).slice(0, 3).map(row => ({
+      id: row.id, title: row.title, pageUrl: row.pageUrl, png: row.downloads["2d"],
+      bundleUrl: row.bundleUrl, dimensions: row.dimensions, nineSlice: row.nineSlice, license: row.license,
+    }));
+  };
   switch (name) {
     case "search_free_assets": {
       const type = String(args.type ?? "all");
@@ -315,7 +325,13 @@ export async function callTool(name: string, input: unknown, index: ReadIndex): 
     case "clarify_game_juice_brief": {
       const brief = String(args.brief ?? "");
       const plan = clarifyBrief(brief, args.answers as Record<string, string> | undefined);
-      return brief.trim() ? { ...plan, suggestedSfx: await recommend(brief) } : plan;
+      if (!brief.trim()) return plan;
+      const suggestedUiAssets = await recommendUi(brief);
+      return {
+        ...plan,
+        suggestedSfx: await recommend(brief),
+        ...(suggestedUiAssets.length ? { suggestedUiAssets } : {}),
+      };
     }
     case "design_combat_hit_feel": {
       const action = args.action as typeof COMBAT_ACTIONS[number];
@@ -331,7 +347,19 @@ export async function callTool(name: string, input: unknown, index: ReadIndex): 
         "boss-hp-bar": "boss-alarm", "damage-numbers": "hurt", "loot-pickup": "legendary-drop",
         "level-up-banner": "level-up-arpeggio", "inventory-slot": "choice-hover", "button-press": "confirm-chime",
       };
-      return { ...hudJuice(element, target as Engine), suggestedSfx: await recommend(cues[element]) };
+      const uiHints = {
+        "boss-hp-bar": "boss hp bar skull",
+        "damage-numbers": "tooltip hp bar pips",
+        "loot-pickup": "epic slot coin corners",
+        "level-up-banner": "hud banner star xp bar",
+        "inventory-slot": "inventory slot selected hotbar",
+        "button-press": "primary confirm danger button",
+      };
+      return {
+        ...hudJuice(element, target as Engine),
+        suggestedSfx: await recommend(cues[element]),
+        suggestedUiAssets: await recommendUi(uiHints[element]),
+      };
     }
     case "get_pixel_vfx_craft":
       return pixelCraft(args.slug as typeof CRAFTS[number]);

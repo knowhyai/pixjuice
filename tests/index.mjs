@@ -66,3 +66,4 @@ import "./mcp.test.mjs";
 import "./commercial.test.mjs";
 
 import "./agent-skill.test.mjs";
+import "./ui-kit.test.mjs";
